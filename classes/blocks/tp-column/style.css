@@ -1,0 +1,36 @@
+/**
+ * CSS for both Frontend+Backend.
+ */
+.tpgb-column{
+	position: relative;
+    min-height: 1px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.tpgb-column .tpgb-column-wrap{
+	width: 100%;
+    position: relative;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+	transition : all .3s ease;
+}
+.tpgb-column-inner {
+    position: relative;
+    width: 100%;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    -ms-flex-line-pack: start;
+    align-content: flex-start;
+	display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.tpgb-column-inner > * {
+    width: 100%;
+    position: relative;
+}
+.tpgb-column-wrap > .tpgb-column-inner > *:not(:last-child){ 
+	margin-bottom: 20px;
+}
