@@ -57,7 +57,7 @@ class Tpgb_Blocks_Global_Options {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}{margin: {{globalMargin}};}',
+						'selector' => '{{PLUS_WRAP}}{margin: {{globalMargin}} !important;}',
 					],
 				],
 			],
@@ -214,7 +214,7 @@ class Tpgb_Blocks_Global_Options {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'globalWidth', 'relation' => '==', 'value' => 'inline' ]],
-						'selector' => '{{PLUS_WRAP}}{ display:inline-block;width: auto; }',
+						'selector' => '{{PLUS_BLOCK}},{{PLUS_WRAP}}{ display:inline-block;width: auto; }',
 					],
 				],
 			],
@@ -223,7 +223,7 @@ class Tpgb_Blocks_Global_Options {
 				'default' => '',
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}{ position:relative;z-index: {{globalZindex}}; }',
+						'selector' => '{{PLUS_WRAP}}{ position:relative;z-index: {{globalZindex}} !important; }',
 					],
 				],
 			],
@@ -743,10 +743,15 @@ class Tpgb_Blocks_Global_Options {
 		$extBtniconFont = (!empty($attributes['extBtniconFont'])) ? $attributes['extBtniconFont'] : '';
 		$extBtniconName = (!empty($attributes['extBtniconName'])) ? $attributes['extBtniconName'] : '';
 		$extBtniconPosition = (!empty($attributes['extBtniconPosition'])) ? $attributes['extBtniconPosition'] : 'after';
-
+		$IBoxLinkTgl = (!empty($attributes['IBoxLinkTgl'])) ? $attributes['IBoxLinkTgl'] : false;
+		
 			$output ='';
 			$output .='<div class="tpgb-adv-button button-'.esc_attr($extBtnStyle).'">';
-				$output .= '<a class="button-link-wrap"  href="'.(!empty($extBtnUrl['url']) ? esc_url($extBtnUrl['url'])  : '').'" target="'.(!empty($extBtnUrl['target']) ? '_blank' : '').'">';
+				if(!empty($IBoxLinkTgl)){
+					$output .= '<div class="button-link-wrap">';
+				}else{
+					$output .= '<a class="button-link-wrap"  href="'.(!empty($extBtnUrl['url']) ? $extBtnUrl['url']  : '').'" target="'.(!empty($extBtnUrl['target']) ? '_blank' : '').'">';
+				}
 					if($extBtnStyle == 'style-8'){
 						if($extBtniconPosition == 'before'){
 							(($extBtniconFont == 'font_awesome' && !empty($extBtniconName)  ) ? $output .= '<span class="btn-icon button-'.esc_attr($extBtniconPosition).'"><i class="'.esc_attr($extBtniconName).' "></i></span>' : '');
@@ -767,7 +772,11 @@ class Tpgb_Blocks_Global_Options {
 							}
 						$output .= '</span>';
 					}
-				$output .= '</a>';
+				if(!empty($IBoxLinkTgl)){
+					$output .= '</div>';
+				}else{
+					$output .= '</a>';
+				}
 			$output .='</div>';
 
 		return $output;

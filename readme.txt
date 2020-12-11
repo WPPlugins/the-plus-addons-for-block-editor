@@ -1,10 +1,10 @@
 === The Plus Addons for Gutenberg ===
 Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
-Donate link: https://theplusaddons.com/gutenberg/pricing/
+Donate link: https://theplusaddons.com/gutenberg/
 Tags: gutenberg, gutenberg addons, gutenberg blocks, gutenberg widgets, the plus addons for gutenberg, the plus widgets gutenberg, free gutenberg addons,drag and drop, gutenberg widget pack, popular addons for gutenberg, powerful addons for gutenberg, best addons for gutenberg
 Requires at least: 4.0
 Tested up to: 5.5
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -126,6 +126,12 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+
+= 1.0.1 = 11 December 2020
+- Fix : Advance Tab Styling Fixed (Each Block)
+- Fix : Creative Image : Margin CSS Fixed
+- Fix : Infobox Style 3 : Margin CSS Fixed
+- Fix : Other Minor bug fix
 
 = 1.0.0 = 09 December 2020
 - Initial Release

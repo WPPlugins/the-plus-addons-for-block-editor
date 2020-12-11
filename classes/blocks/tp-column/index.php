@@ -50,7 +50,7 @@ function tpgb_tp_section_column() {
 				'default' => [ 'md' => '' ],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap > .tpgb-column-inner > *:not(:last-child){ margin-bottom:{{blockSpace}}; }',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner > *:not(:last-child){ margin-bottom:{{blockSpace}}; }',
 					],
 				],
 			],
@@ -62,7 +62,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap',
 					],
 				],
 			],
@@ -74,7 +74,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}:hover .tpgb-column-wrap',
+						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap',
 					],
 				],
 			],
@@ -96,7 +96,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap',
 					],
 				],
 			],
@@ -118,7 +118,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}:hover .tpgb-column-wrap',
+						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap',
 					],
 				],
 			],
@@ -135,7 +135,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap{ border-radius: {{NormalBradius}}; }',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap{ border-radius: {{NormalBradius}}; }',
 					],
 				],
 			],
@@ -152,7 +152,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}:hover .tpgb-column-wrap{ border-radius: {{HoverBradius}}; }',
+						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap{ border-radius: {{HoverBradius}}; }',
 					],
 				],
 			],
@@ -169,7 +169,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap',
 					],
 				],
 			],
@@ -186,7 +186,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}:hover .tpgb-column-wrap',
+						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap',
 					],
 				],
 			],
@@ -203,7 +203,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap{margin: {{Margin}};}',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap{margin: {{Margin}};}',
 					],
 				],
 			],
@@ -220,7 +220,7 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-column-wrap{padding: {{Padding}} !important;}',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap{padding: {{Padding}} !important;}',
 					],
 				],
 			],

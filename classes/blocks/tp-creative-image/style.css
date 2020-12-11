@@ -26,6 +26,7 @@
 }
 .tpgb-creative-img-wrap {
     font-size: 0;
+	display:block;
 }
 
 .tpgb-animate-image .tpgb-creative-img-wrap.tpgb-creative-mask-media {
