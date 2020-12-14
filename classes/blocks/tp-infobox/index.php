@@ -26,6 +26,17 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$iconstyleType = (!empty($attributes['iconstyleType'])) ? $attributes['iconstyleType'] : 'none';
 	$contenthoverEffect = (!empty($attributes['contenthoverEffect'])) ? $attributes['contenthoverEffect'] : '';
 	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	if(!empty($imageName) && !empty($imageName['id'])){
 		$info_img = $imageName['id'];
 		$imgSrc = wp_get_attachment_image_src($info_img , $imageSize);
@@ -146,7 +157,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 				
 			$getInfoBox .= '</div>';
 	
-    $output .= '<div class="tpgb-infobox tpgb-block-'.esc_attr($block_id).' info-box-'.esc_attr($styleType).'">';
+    $output .= '<div class="tpgb-infobox tpgb-block-'.esc_attr($block_id).' info-box-'.esc_attr($styleType).' '.esc_attr($blockClass).'">';
 		$output .='<div class="post-inner-loop ">';
 			$output .=$getInfoBox;
 		$output .= '</div>';

@@ -6,7 +6,17 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 	$output = '';
     $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
     $style = (!empty($attributes['style'])) ? $attributes['style'] : 'style-1';
-    
+    $className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	$ItemRepeater = (!empty($attributes['ItemRepeater'])) ? $attributes['ItemRepeater'] : [];
 	
 	//Carousel Options
@@ -14,7 +24,7 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 	$carousel_settings = json_encode($carousel_settings);
 	
 
-    $output .= '<div class="tpgb-testimonials tpgb-carousel testimonial-'.esc_attr($style).' tpgb-block-'.esc_attr($block_id).'" data-carousel-option=\'' . $carousel_settings . '\' >';
+    $output .= '<div class="tpgb-testimonials tpgb-carousel testimonial-'.esc_attr($style).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-carousel-option=\'' . $carousel_settings . '\' >';
 		$output .= '<div class="post-loop-inner ">';
 			
 			if( !empty( $ItemRepeater ) ){

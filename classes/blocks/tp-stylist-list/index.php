@@ -11,6 +11,16 @@ function tpgb_tp_stylist_list_render_callback( $attributes, $content) {
     $hoverInverseEffect = (!empty($attributes['hoverInverseEffect'])) ? $attributes['hoverInverseEffect'] : false;
 	
     $readMoreToggle = (!empty($attributes['readMoreToggle'])) ? $attributes['readMoreToggle'] : false;
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	
 	$alignattr ='';
 	if($alignment!==''){
@@ -30,7 +40,7 @@ function tpgb_tp_stylist_list_render_callback( $attributes, $content) {
 	
 	$i=0;$j=0;
 	
-    $output .= '<div class="tpgb-stylist-list tpgb-block-'.esc_attr($block_id).' '.esc_attr($alignattr).' '.esc_attr($hoverInvertClass).'">';
+    $output .= '<div class="tpgb-stylist-list tpgb-block-'.esc_attr($block_id).' '.esc_attr($alignattr).' '.esc_attr($hoverInvertClass).' '.esc_attr($blockClass).'">';
 		if(!empty($listsRepeater)){
 		
 			

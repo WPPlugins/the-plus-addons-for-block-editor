@@ -7,6 +7,16 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 	$style = (!empty($attributes['style'])) ? $attributes['style'] : 'style-1';
 	$socialIcon = (!empty($attributes['socialIcon'])) ? $attributes['socialIcon'] : [];
 	$Alignment = (!empty($attributes['Alignment'])) ? $attributes['Alignment'] : 'text-center';
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	
 	$alignattr ='';
 	if($Alignment!==''){
@@ -18,7 +28,7 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 	
 	$i =0;
 	$output = '';
-    $output .= '<div class="tpgb-social-icons '.esc_attr($style).' '.esc_attr($alignattr).' tpgb-block-'.esc_attr($block_id).'">';
+    $output .= '<div class="tpgb-social-icons '.esc_attr($style).' '.esc_attr($alignattr).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		if(!empty($socialIcon)){
 		$output .='<ul class="tpgb-social-list ">';
 			

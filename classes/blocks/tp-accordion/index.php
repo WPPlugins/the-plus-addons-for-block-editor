@@ -13,11 +13,20 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 	$ActiconName = (!empty($attributes['ActiconName'])) ? $attributes['ActiconName'] : 'fas fa-minus';
 	$iconAlign = (!empty($attributes['iconAlign'])) ? $attributes['iconAlign'] : 'end';
 	$titleTag = (!empty($attributes['titleTag'])) ? $attributes['titleTag'] : 'h3';
-	
 	$descAlign = (!empty($attributes['descAlign'])) ? $attributes['descAlign'] :'';
-
-	$i=0;
 	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
+	$i=0;
 	//Get Toogle icon
 	$tgicon = '';
 	if(!empty($toggleIcon)){	
@@ -34,6 +43,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 			$tgicon .= '</span>';
 		$tgicon .= '</div>';
 	}
+	
 	
 	
 	$loop_content = '';
@@ -80,7 +90,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 		endforeach;
 	}
 	
-	$output .= '<div class="tpgb-accordion tpgb-block-'.esc_attr($block_id).'">';
+	$output .= '<div class="tpgb-accordion tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="tpgb-accordion-wrapper " data-type="accordion">';
 			$output .= $loop_content;
 		$output .= '</div>';

@@ -29,7 +29,16 @@ function tpgb_tp_google_map_render_callback( $attributes, $content) {
 	$lightness = (!empty($attributes['lightness'])) ? $attributes['lightness'] : '';
 	
 	$gmapType = (!empty($attributes['gmapType'])) ? $attributes['gmapType'] : 'roadmap';
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
 	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	
 	$json_map  = [];
 	$json_map['places']  = [];
@@ -73,7 +82,7 @@ function tpgb_tp_google_map_render_callback( $attributes, $content) {
 	$json_map = str_replace("'", "&apos;", json_encode( $json_map ) );
 	
 	$output = '';
-    $output .= '<div class="tpgb-google-map tpgb-block-'.esc_attr($block_id).'" >';
+    $output .= '<div class="tpgb-google-map tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		
 		$output .= '<div id="gmap-'.esc_attr($block_id).'" class="tpgb-adv-map" data-id="gmap-'.esc_attr($block_id).'" data-map-settings="'.htmlentities($json_map, ENT_QUOTES, "UTF-8").'" ></div>';
 		

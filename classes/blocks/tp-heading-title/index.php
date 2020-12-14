@@ -31,6 +31,17 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 	$subTitleCount = (!empty($attributes['subTitleCount'])) ? $attributes['subTitleCount'] : '3';
 	$subTitleDots = (!empty($attributes['subTitleDots'])) ? $attributes['subTitleDots'] : false;
 	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] : '';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] : '';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	$getExtraTitle = '';
 	if(!empty($extraTitle)){
 		$getExtraTitle .='<span class="title-s ">'.wp_kses_post($extraTitle).'</span>';
@@ -111,7 +122,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 			$getSubTitle .= '</div>';
 	}
 	
-    $output .= '<div class="tpgb-heading-title heading_style  tpgb-block-'.esc_attr($block_id).' heading-'.esc_attr($style).'">';
+    $output .= '<div class="tpgb-heading-title heading_style  tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' heading-'.esc_attr($style).'">';
 		$output .='<div class="sub-style">';
 			if($style=='style-5'){
 				$output .='<div class="vertical-divider top"></div>';

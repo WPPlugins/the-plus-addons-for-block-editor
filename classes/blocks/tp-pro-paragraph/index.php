@@ -10,8 +10,17 @@ function tpgb_tp_pro_paragraph_render_callback( $attributes ) {
     $titleTag = (!empty($attributes['titleTag'])) ? $attributes['titleTag'] : 'h3';
 	$content = (!empty($attributes['content'])) ? $attributes['content'] : '';
 	$descTag = (!empty($attributes['descTag'])) ? $attributes['descTag'] : 'p';
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
 	
-    $output .= '<div class="tpgb-pro-paragraph tpgb-block-'.esc_attr($block_id).'">';
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+    $output .= '<div class="tpgb-pro-paragraph tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		if(!empty($Showtitle) && !empty($title)){
 			$output .= '<'.esc_attr($titleTag).' class="pro-heading-inner">';
 				$output .= wp_kses_post($title);

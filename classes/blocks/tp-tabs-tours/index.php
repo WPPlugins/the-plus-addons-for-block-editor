@@ -14,7 +14,17 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 	$titleShow =  (!empty($attributes['titleShow'])) ? $attributes['titleShow'] : false;
 	$navPosition = (!empty($attributes['navPosition'])) ? $attributes['navPosition'] :'top' ;
 	$VerticalAlign = (!empty($attributes['VerticalAlign'])) ? $attributes['VerticalAlign'] :'';
-
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	$output = '';
 	$tab_nav = '';
 	$tab_content = '';
@@ -138,7 +148,7 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 
 	$tab_content .= '<div class="tpgb-tabs-content-wrapper" >' .$content_loop. '</div>';
 	
-	$output .= '<div class="tpgb-tabs-tours tpgb-block-'.esc_attr($block_id).'  tab-view-'.esc_attr($tabLayout).' ">';
+	$output .= '<div class="tpgb-tabs-tours tpgb-block-'.esc_attr($block_id).'  tab-view-'.esc_attr($tabLayout).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="tpgb-tabs-wrapper '.esc_attr($responsive_class).' "    data-tab-default="1" data-tab-hover="no" >';
 			if($navPosition == 'top' || $navPosition == 'left'  ){
 				$output .= $tab_nav.$tab_content;

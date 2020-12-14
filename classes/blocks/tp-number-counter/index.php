@@ -23,6 +23,17 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	$target = (!empty($attributes['linkURL']['target'])) ? '_blank' : '';
 	$nofollow = (!empty($attributes['linkURL']['nofollow'])) ? 'nofollow' : '';
 	$verticalCenter = (!empty($attributes['verticalCenter'])) ? $attributes['verticalCenter'] : false;
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	if(!empty($imagestore) && !empty($imagestore['id'])){
 		$counter_img = $imagestore['id'];
 		$imgSrc = wp_get_attachment_image_src($counter_img , $imageSize);
@@ -92,7 +103,7 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 		$getImg .= '</a>';
 	}
 	$output = '';
-    $output .= '<div class="tpgb-number-counter counter-'.esc_attr($style).' '.esc_attr($alignment).' tpgb-block-'.esc_attr($block_id).'">';
+    $output .= '<div class="tpgb-number-counter counter-'.esc_attr($style).' '.esc_attr($alignment).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="number-counter-inner '.esc_attr($vCenter).'">';
 			if($style=='style-1'){
 				$output .= '<div class="counter-wrap-content">';

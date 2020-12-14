@@ -13,6 +13,17 @@ function tpgb_tp_draw_svg_render_callback( $attributes, $content) {
 	$fillToggle = (!empty($attributes['fillToggle'])) ? $attributes['fillToggle'] : false;
 	$fillColor = (!empty($attributes['fillColor'])) ? $attributes['fillColor'] : '';
 	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	$fillEnable=$fill_color = '';
 	if(!empty($fillToggle)){
 		$fillEnable = 'yes';
@@ -33,7 +44,7 @@ function tpgb_tp_draw_svg_render_callback( $attributes, $content) {
 		$svgsrc = TPGB_URL.'assets/images/svg/'.esc_attr($svgList).'.svg';
 	}
 	$output = '';
-	$output .= '<div class="tpgb-draw-svg tpgb-block-'.esc_attr($block_id).' '.esc_attr($draw_hover).'" data-id="tpgb-block-'.esc_attr($block_id).'" data-type="'.esc_attr($drawType).'" data-duration="'.esc_attr($duration).'" data-stroke="'.esc_attr($strokeColor).'" data-fillColor="'.esc_attr($fill_color).'" data-fillEnable="'.esc_attr($fillEnable).'">';
+	$output .= '<div class="tpgb-draw-svg tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($draw_hover).'" data-id="tpgb-block-'.esc_attr($block_id).'" data-type="'.esc_attr($drawType).'" data-duration="'.esc_attr($duration).'" data-stroke="'.esc_attr($strokeColor).'" data-fillColor="'.esc_attr($fill_color).'" data-fillEnable="'.esc_attr($fillEnable).'">';
 		$output .= '<div class="svg-inner-block">';
 			$output .= '<object id="tpgb-block-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgsrc).'">';
 			$output .= '</object>';

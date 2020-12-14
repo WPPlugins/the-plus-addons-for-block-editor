@@ -372,7 +372,17 @@ function tpgb_tp_video_callback( $settings, $content) {
 	
     $block_id    = isset ( $settings[ 'block_id' ] ) ? $settings[ 'block_id' ] : '';
     $anim_styles = isset ( $settings[ 'style' ] ) ? $settings[ 'style' ] : 'style-1';
-
+	$className = (!empty($settings['className'])) ? $settings['className'] : '';
+	$align = (!empty($settings['align'])) ? $settings['align'] : '';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
     $VideoType = $settings[ 'VideoType' ];
     $YoutubeID = $VimeoID   = $mp4Url   = '';
     if( ! empty ( $settings[ "YoutubeID" ] ) ) {
@@ -595,9 +605,9 @@ function tpgb_tp_video_callback( $settings, $content) {
     }
 
     $uid          = uniqid ( 'video_player' );
-    $video_player = '<div class="tp-video tpgb-video-box tpgb-block-' . $block_id . ' ' . esc_attr ( $uid ) . '">';
+    $video_player = '<div class="tp-video tpgb-video-box tpgb-block-' . $block_id . ' ' . esc_attr ( $uid ) . ' '.esc_attr($blockClass).'">';
     $video_player .= '<div class="tpgb_video_player ' . esc_attr ( $video_touchable ) . ' ' . esc_attr ( $video_space ) . ' text-' . esc_attr ( $IconAlign_video ) . '">';
-    $video_player .= $video_content;
+	$video_player .= $video_content;
     $video_player .= '</div>';
     $video_player .= '</div>';
 	

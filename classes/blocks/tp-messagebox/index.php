@@ -16,6 +16,18 @@ function tpgb_tp_messagebox_render_callback( $attributes, $content) {
 	$descText = (!empty($attributes['descText'])) ? $attributes['descText'] : '';
 	$iconstyleType = (!empty($attributes['iconstyleType'])) ? $attributes['iconstyleType'] : 'none';
 	$extBtnshow = (!empty($attributes['extBtnshow'])) ? $attributes['extBtnshow'] : false ;
+	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	$arrow='';
 	if(!empty($msgArrow)){
 		$arrow .= 'msg-arrow-'.esc_attr($icnPosition);
@@ -55,7 +67,7 @@ function tpgb_tp_messagebox_render_callback( $attributes, $content) {
 	$getbutton = '';
 	$getbutton .= Tpgb_Blocks_Global_Options::load_plusButton_saves($attributes);
 	
-    $output .= '<div class="tpgb-messagebox tpgb-block-'.esc_attr($block_id).'">';
+    $output .= '<div class="tpgb-messagebox tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 				$output .='<div class="messagebox-bg-box ">';
 					$output .='<div class="message-media ">';
 						if(!empty($icon) && $icnPosition=='prefix'){

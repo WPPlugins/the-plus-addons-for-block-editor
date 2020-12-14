@@ -28,7 +28,16 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	$preText = (!empty($attributes['preText'])) ? $attributes['preText'] : '';
 	$priceValue = (!empty($attributes['priceValue'])) ? $attributes['priceValue'] : '';
 	$postText = (!empty($attributes['postText'])) ? $attributes['postText'] : '';
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
 	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	
 	$extBtnshow = (!empty($attributes['extBtnshow'])) ? $attributes['extBtnshow'] : false ;
 	
@@ -122,7 +131,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	}
 		
 	$output = '';
-    $output .= '<div class="tpgb-pricing-table pricing-'.esc_attr($style).' '.esc_attr($hoverStyle).' tpgb-block-'.esc_attr($block_id).'">';
+    $output .= '<div class="tpgb-pricing-table pricing-'.esc_attr($style).' '.esc_attr($hoverStyle).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		 $output .= '<div class="pricing-table-inner">';
 		if($style=='style-1'){
 			$output .= $getTitleContent;

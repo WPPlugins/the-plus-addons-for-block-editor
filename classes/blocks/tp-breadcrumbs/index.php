@@ -589,6 +589,17 @@ function tpgb_tp_breadcrumbs_callback( $attributes, $content) {
     $uid = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
     $style = (!empty($attributes['style'])) ? $attributes['style'] : '';
     
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
     $icons = $icontype = '';
     if($attributes['homeIcon'] == "icon") {
         if(!empty($attributes["iconFontStyle"]) && $attributes["iconFontStyle"] == 'font_awesome') {
@@ -647,7 +658,7 @@ function tpgb_tp_breadcrumbs_callback( $attributes, $content) {
     $breadcrumbs_last_sec_tri_normal = '';
     $breadcrumbs_bar = '';	
     
-    $breadcrumbs_bar .= '<div class="tp-breadcrumbs tpgb-block-'.esc_attr($uid).'">';
+    $breadcrumbs_bar .= '<div class="tp-breadcrumbs tpgb-block-'.esc_attr($uid).' '.esc_attr($blockClass).'">';
     $breadcrumbs_bar .= '<div class="pt_plus_breadcrumbs_bar '.  trim( $cssClass ) .'">';
     
     if(!empty($attributes['bredWidth']) && $style == 'style-1') {

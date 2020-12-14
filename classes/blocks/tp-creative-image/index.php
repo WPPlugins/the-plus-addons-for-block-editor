@@ -188,6 +188,16 @@ add_action( 'init', 'tpgb_tp_creative_image_render' );
 function tpgb_tp_creative_image_callback( $settings, $content) {
 	
 	$block_id	= !empty($settings['block_id']) ? $settings['block_id'] : '';
+	$className = (!empty($settings['className'])) ? $settings['className'] :'';
+	$align = (!empty($settings['align'])) ? $settings['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	
 	$contentImage = $imgID ='';
 	if ( isset( $settings['SelectImg']['id'] ) && !empty($settings['SelectImg']['id'])) {
@@ -242,7 +252,7 @@ function tpgb_tp_creative_image_callback( $settings, $content) {
 	$cssClass .= (!empty($settings["Alignment"]['xs'])) ? ' text-mobile-' . esc_attr($settings["Alignment"]['xs']) : '';
 
 	$uidWidget = uniqid("plus");
-	$output = '<div id="'.esc_attr($uidWidget).'" class="tpgb-creative-image tpgb-block-'.esc_attr($block_id).'">';
+	$output = '<div id="'.esc_attr($uidWidget).'" class="tpgb-creative-image tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="tpgb-anim-img-parallax" >';
 			$output .= '<div class="tpgb-animate-image '.esc_attr($uid).' ' .  trim( $cssClass ) . ' ">
 				<figure>' . $html . '</figure>

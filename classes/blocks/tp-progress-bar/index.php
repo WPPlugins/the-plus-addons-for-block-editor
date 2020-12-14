@@ -30,7 +30,16 @@ function tpgb_tp_progress_bar_render_callback( $attributes, $content) {
 	$pieColor1 = (!empty($attributes['pieColor1'])) ? $attributes['pieColor1'] : '#FFA500';
 	$pieColor2 = (!empty($attributes['pieColor2'])) ? $attributes['pieColor2'] : '#008000';
 	$fillReverse = (!empty($attributes['fillReverse'])) ? $attributes['fillReverse'] : false;
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
 	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	//image size
 	if(!empty($imageName) && !empty($imageName['id'])){
 		$pbar_img = $imageName['id'];
@@ -119,7 +128,7 @@ function tpgb_tp_progress_bar_render_callback( $attributes, $content) {
 		$circleBorder = 'pie-circle-border';
 	}
 		
-    $output .= '<div class="tpgb-progress-bar tpgb-block-'.esc_attr($block_id).' '.esc_attr($piechartClass).'" '.$piechantAttr.'>';
+    $output .= '<div class="tpgb-progress-bar tpgb-block-'.esc_attr($block_id).' '.esc_attr($piechartClass).' '.esc_attr($blockClass).'" '.$piechantAttr.'>';
 		//Progrssbar
 		if($layoutType =='progressbar'){
 			if($styleType=='style-1'){

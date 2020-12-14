@@ -127,6 +127,10 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 
 == Changelog ==
 
+= 1.0.2 = 14 December 2020
+- Update : Compatibility with .alignfull & .alignwide classes of Gutenberg
+- Update : Static CSS for Default Column Width Values
+
 = 1.0.1 = 11 December 2020
 - Fix : Advance Tab Styling Fixed (Each Block)
 - Fix : Creative Image : Margin CSS Fixed

@@ -22,6 +22,17 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	$showDots = (!empty($attributes['showDots'])) ? $attributes['showDots'] : [ 'md' => false ];
 	$showArrows = (!empty($attributes['showArrows'])) ? $attributes['showArrows'] : [ 'md' => false ];
 	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
 	$count = '';
 	$carouselClass = '';
 	if($layoutType=='carousel'){
@@ -46,7 +57,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	}
 			
 	$output = '';
-    $output .= '<div class="tpgb-flipbox '.esc_attr($carouselClass).' '.esc_attr($Sliderclass).' list-'.esc_attr($layoutType).' flip-box-style-1 tpgb-block-'.esc_attr($block_id).'" data-carousel-option=\'' . $carousel_settings . '\'>';
+    $output .= '<div class="tpgb-flipbox '.esc_attr($carouselClass).' '.esc_attr($Sliderclass).' list-'.esc_attr($layoutType).' flip-box-style-1 tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-carousel-option=\'' . $carousel_settings . '\'>';
 		if($layoutType=='listing'){
 			$output .= '<div class="flip-box-inner content_hover_effect ">';
 				$output .= '<div class="flip-box-bg-box">';

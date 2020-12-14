@@ -19,6 +19,16 @@ function tpgb_pricing_list( $attributes, $content) {
 	$imgShape = (!empty($attributes['imgShape'])) ? $attributes['imgShape'] : 'none';
 	$maskImg = (!empty($attributes['maskImg'])) ? $attributes['maskImg'] : '';
 	$imageSize = (!empty($attributes['imageSize'])) ? $attributes['imageSize'] : 'thumbnail';
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
 	
 	if(!empty($imageField) && !empty($imageField['id'])){
 		$price_img = $imageField['id'];
@@ -64,7 +74,7 @@ function tpgb_pricing_list( $attributes, $content) {
 		$cssData .= '.tpgb-block-'.esc_attr($block_id).'.tpgb-pricing-list .food-img.img-custom{mask-image: url('.esc_url($maskImg['url']).');-webkit-mask-image: url('.esc_url($maskImg['url']).');}';
 	}
 	$output = '';
-    	$output .= '<div class="tpgb-pricing-list tpgb-block-'.esc_attr($block_id).' food-menu-'.esc_attr($style).'">';
+    	$output .= '<div class="tpgb-pricing-list tpgb-block-'.esc_attr($block_id).' food-menu-'.esc_attr($style).' '.esc_attr($blockClass).'">';
 			$output .='<div class="food-menu-box '.esc_attr($box_Align).'">';
 				if($style=='style-1'){
 					if(!empty($tagField)){

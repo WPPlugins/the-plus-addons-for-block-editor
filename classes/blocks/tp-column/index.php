@@ -4,9 +4,28 @@
  */
 function tpgb_tp_section_column_render_callback( $attributes, $content) {
 	$output = '';
-    $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
-    
-    $output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).'">';
+    $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("column");
+	$Width = (!empty($attributes['Width'])) ? $attributes['Width'] : [ 'md' => 100, 'sm' => 100, 'xs' => 100 ];
+    $className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	
+	if(!empty($Width)){
+		if(!empty($Width['md'])){
+			$blockClass .= ' tpgb-md-col-'.intval($Width['md']);
+		}
+		if(!empty($Width['sm'])){
+			$blockClass .= ' tpgb-sm-col-'.intval($Width['sm']);
+		}
+		if(!empty($Width['xs'])){
+			$blockClass .= ' tpgb-xs-col-'.intval($Width['xs']);
+		}
+	}
+	
+    $output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="tpgb-column-wrap">';
 			$output .= '<div class="tpgb-column-inner">';
 				$output .= $content;

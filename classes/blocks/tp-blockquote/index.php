@@ -286,7 +286,18 @@ function tpgb_tp_blockquote_callback($attributes, $content) {
 	$output = '';
     $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
 	
-    $output ='<div class="tp-blockquote tpgb-block-'.esc_attr($block_id).'">';
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
+    $output ='<div class="tp-blockquote tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
         $output .='<div class="tpgb-blockquote-inner tpgb-quote-'.esc_attr($attributes['style']).'">';
             if($attributes['style'] == 'style-2') {
                 $output .= '<span class="tpgb-quote-left"><i class="fa fa-quote-left" aria-hidden="true"></i></span>';

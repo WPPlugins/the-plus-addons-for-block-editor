@@ -793,7 +793,18 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
 	$TbSort = (!empty($attributes['TbSort'])) ? $attributes['TbSort'] : false;
     $IconPosition = (!empty($attributes['IconPosition'])) ? $attributes['IconPosition'] : 'left';
     $ImgPosition = (!empty($attributes['ImgPosition'])) ? $attributes['ImgPosition'] : 'left';
-   
+	
+	$className = (!empty($attributes['className'])) ? $attributes['className'] :'';
+	$align = (!empty($attributes['align'])) ? $attributes['align'] :'';
+	
+	$blockClass = '';
+	if(!empty($className)){
+		$blockClass .= $className;
+	}
+	if(!empty($align)){
+		$blockClass .= ' align'.$align;
+	}
+	
     $sorting = (!empty($TbSort)) ? 'yes' : 'no';
     $Search = 'no';
     $Filter = 'no';
@@ -801,7 +812,7 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
     $DTHeader = '';
     $DTBody = '';
 
-    $DataTable .= '<div class="tpgb-block-'.esc_attr($block_id).'">';
+    $DataTable .= '<div class="tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
         $DataTable .= '<div class="tpgb-table-wrapper">';
             $DataTable .= '<table class="tpgb-table" id="tpgb-table-id-'.esc_attr($block_id).'" data-id="'.esc_attr($block_id).'" data-sort-table="'.esc_attr($sorting).'" data-show-entry="'.esc_attr($Filter).'" data-searchable="'.esc_attr($Search).'" role="grid">';
 
