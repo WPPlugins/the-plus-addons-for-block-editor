@@ -439,7 +439,6 @@ class Tp_Core_Init_Blocks {
 
 			// set block meta
 			if ($is_preview==false) {
-				update_post_meta($post_id, '__tpgb_available_blocks', serialize($params['available_blocks']));
 				return ['success' => true, 'message' => __('Plus block css updated.', 'tpgb'), 'data' => $params];
 			}else{
 				return ['success' => true, 'message' => __('Plus block preview css updated.', 'tpgb'), 'data' => $params];

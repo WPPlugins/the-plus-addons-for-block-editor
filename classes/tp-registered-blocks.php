@@ -685,8 +685,9 @@ Class Tpgb_Library {
 			}
 			
 			//fontawesome icon load frontend
+			$fontawesome_load = Tp_Blocks_Helper::get_extra_option('fontawesome_load');
 			$fontawesome_pro = Tp_Blocks_Helper::get_extra_option('fontawesome_pro_kit');
-			if(empty($fontawesome_pro) || !defined('TPGBP_VERSION')){
+			if((empty($fontawesome_load) || $fontawesome_load=='enable' || empty($fontawesome_pro) || !defined('TPGBP_VERSION')) && $fontawesome_load!='disable'){
 				wp_enqueue_style('tpgb-fontawesome', TPGB_URL.'assets/css/extra/fontawesome.min.css', array());
 			}
 			if ( is_admin_bar_showing() ) {
