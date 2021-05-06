@@ -3,17 +3,17 @@ Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
 Donate link: https://theplusaddons.com/gutenberg/
 Tags: gutenberg, gutenberg addons, gutenberg blocks, gutenberg widgets, the plus addons for gutenberg, the plus widgets gutenberg, free gutenberg addons,drag and drop, gutenberg widget pack, popular addons for gutenberg, powerful addons for gutenberg, best addons for gutenberg
 Requires at least: 4.0
-Tested up to: 5.5
-Stable tag: 1.0.1
+Tested up to: 5.7
+Stable tag: 1.0.3
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
 == Description ==
 
-Say Hello to the newest member of the family, Introducing The Plus Addons for Gutenberg. A pack of addons which will help gutenberg shine brighter than ever.
+Say Hello to the newest member of the family, Introducing [The Plus Addons for Gutenberg.](https://theplusaddons.com/gutenberg/) A pack of addons which will help gutenberg shine brighter than ever.
 
-[Team POSIMYTH](https://posimyth.com/) is constantly trying to improve the web and have already developed some wonderful and user friendly Addons for Elementor and WPBakery Page Builders. And we have added one more in our list. 
+Team POSIMYTH is constantly trying to improve the web and have already developed some wonderful and user friendly Addons for Elementor and WPBakery Page Builders. And we have added one more in our list. 
 
 Presenting, [The Plus Addons for Gutenberg](https://theplusaddons.com/gutenberg/).<br>
 
@@ -126,6 +126,10 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+
+
+= 1.0.3 = 14 December 2020
+- Update : Performance improvement for plugin used without any blocks used
 
 = 1.0.2 = 14 December 2020
 - Update : Compatibility with .alignfull & .alignwide classes of Gutenberg
