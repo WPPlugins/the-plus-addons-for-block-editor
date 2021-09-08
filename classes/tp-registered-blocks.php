@@ -1182,7 +1182,7 @@ Class Tpgb_Library {
 	/*
 	 * Dynamic Style Forcely Remove In Version
 	 * @since 1.1.3
-	 */
+	 
 	public function dynamic_style_version_clear_cache(){
 		$option_name = 'tpgb_version_dynamic_cache';
 		$get_version = get_option( $option_name );
@@ -1202,7 +1202,7 @@ Class Tpgb_Library {
 				update_option( $option_name, $versions );
 			}
 		}
-	}
+	}*/
 	
 	/**
 	 * Returns the instance.
@@ -1398,7 +1398,7 @@ Class Tpgb_Library {
 		add_action( 'wp_footer', [ $this, 'wp_footer' ] );
 		
 		if (is_admin()) {
-			add_action('admin_init', array($this, 'dynamic_style_version_clear_cache'));
+			//add_action('admin_init', array($this, 'dynamic_style_version_clear_cache'));
 			add_action('wp_ajax_tpgb_all_perf_clear_cache', array($this, 'tpgb_smart_perf_clear_cache'));
 			add_action('wp_ajax_tpgb_all_dynamic_clear_style', array($this, 'tpgb_dynamic_style_cache'));
 			add_action('wp_ajax_tpgb_backend_clear_cache', array($this, 'tpgb_backend_clear_cache'));
