@@ -77,7 +77,7 @@ echo '<div class="tpgb-panel-welcome-page">';
 				}else{
 					$memory_check_req = '<span class="check-req-wrong">'.$check_wrong_req.'</span>';
 				}
-				echo '<div class="sys-req-label"><span>'.esc_html__('Memory Limit : ','tpgb').'</br>'.ini_get('memory_limit').esc_html__(' Uncheck Required 256M','tpgb').'</span>'.$memory_check_req.'</div>';
+				echo '<div class="sys-req-label"><span>'.esc_html__('Memory Limit : ','tpgb'). ini_get('memory_limit').'</br>'.esc_html__('(Required 256M)','tpgb').'</span>'.$memory_check_req.'</div>';
 				
 				$gzip_check_req = '';
 				if (substr_count($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip')){
@@ -97,12 +97,24 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-title">'.esc_html__('What’s New?','tpgb').'</div>';
 				echo '<div class="tpgb-sec-subtitle">'.esc_html__('Stay tuned at this place as We are working day and night for new blocks, features, design layouts, bug fixes and compatibility with WordPress Eco System.','tpgb').'</div>';
 				echo '<div class="tpgb-sec-border"></div>';
+				
+				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('11 Sep 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.1.5','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : Option of "Reusable Block" in The Plus Settings','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : Assets Regenerate Option Added','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : Backend Google Font Issue Update','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : TP Image Block :  Backend Link Modal box removed','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+				
 				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('08 Sep 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.1.4','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Fix : Option of Dynamic Cache from The Plus Settings removed','tpgb').'</li>';
 					echo '</ul>';
 				echo '</div>';
+				
 				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('08 Sep 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.1.3','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';

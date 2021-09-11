@@ -982,11 +982,11 @@ Class Tpgb_Library {
 		
 				//Parent
 				$wp_admin_bar->add_node( [
-					'id'	=> 'tpda-purge-clear',					
+					'id'	=> 'tpda-purge-clear',
 					'meta'	=> array(
 						'class' => 'tpda-purge-clear',
 					),
-					'title' => esc_html__( 'TPDA Gutenberg Performance', 'tpgb' ),
+					'title' => esc_html__( 'TPAG Performance', 'tpgb' ),
 					
 				] );
 				
@@ -1012,6 +1012,16 @@ Class Tpgb_Library {
 				foreach( $args as $each_arg) {
 					$wp_admin_bar->add_node($each_arg);
 				}
+				
+				//Parent
+				$wp_admin_bar->add_node( [
+					'id'	=> 'tpgb_edit_template',
+					'meta'	=> array(
+						'class' => 'tpgb_edit_template',
+					),
+					'title' => esc_html__( 'Edit Template', 'tpgb' ),
+					
+				] );
 		}
 	}
 	
@@ -1182,7 +1192,7 @@ Class Tpgb_Library {
 	/*
 	 * Dynamic Style Forcely Remove In Version
 	 * @since 1.1.3
-	 
+	 */
 	public function dynamic_style_version_clear_cache(){
 		$option_name = 'tpgb_version_dynamic_cache';
 		$get_version = get_option( $option_name );
@@ -1202,7 +1212,7 @@ Class Tpgb_Library {
 				update_option( $option_name, $versions );
 			}
 		}
-	}*/
+	}
 	
 	/**
 	 * Returns the instance.
@@ -1398,7 +1408,7 @@ Class Tpgb_Library {
 		add_action( 'wp_footer', [ $this, 'wp_footer' ] );
 		
 		if (is_admin()) {
-			//add_action('admin_init', array($this, 'dynamic_style_version_clear_cache'));
+			add_action('admin_init', array($this, 'dynamic_style_version_clear_cache'));
 			add_action('wp_ajax_tpgb_all_perf_clear_cache', array($this, 'tpgb_smart_perf_clear_cache'));
 			add_action('wp_ajax_tpgb_all_dynamic_clear_style', array($this, 'tpgb_dynamic_style_cache'));
 			add_action('wp_ajax_tpgb_backend_clear_cache', array($this, 'tpgb_backend_clear_cache'));

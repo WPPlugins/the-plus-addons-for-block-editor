@@ -72,9 +72,9 @@ class Tpgb_Gutenberg_Settings_Options {
 		
 		if(defined('TPGBP_VERSION')){
 			$options = get_option( 'tpgb_white_label' );
-			$this->setting_name = (!empty($options['tpgb_plugin_name'])) ? $options['tpgb_plugin_name'] : __('ThePlus Gutenberg','tpgb');
+			$this->setting_name = (!empty($options['tpgb_plugin_name'])) ? $options['tpgb_plugin_name'] : __('The Plus Settings','tpgb');
 		}else{
-			$this->setting_name = esc_html__('The Plus Gutenberg', 'tpgb');
+			$this->setting_name = esc_html__('The Plus Settings', 'tpgb');
 		}
 		
         require_once TPGB_PATH.'includes/metabox/cmb2-conditionals.php';
@@ -141,6 +141,17 @@ class Tpgb_Gutenberg_Settings_Options {
 						$this,
 						'admin_page_display'
 					));
+					
+					if($option_tab['title'] =='Plus Blocks'){
+						add_submenu_page(
+							$option_tabs[0]['id'],
+							$this->setting_name,
+							esc_html__( 'Reusable Blocks', 'tpgb' ),
+							'edit_posts',
+							'edit.php?post_type=wp_block',
+							'',
+						);
+					}
 				}else{
 					$label_options=get_option( 'tpgb_white_label' );	
 					if( ((empty($label_options['tpgb_hidden_label']) || $label_options['tpgb_hidden_label']!='on') && ($option_tab['id'] == "tpgb_white_label" || $option_tab['id'] == "tpgb_activate")) || !defined('TPGBP_VERSION')){

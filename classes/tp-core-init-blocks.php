@@ -31,6 +31,8 @@ class Tp_Core_Init_Blocks {
 	private static $instance;
 	
 	protected $tpgb_global = 'tpgb_global_options';
+
+	protected $template_ids = array();
 	/**
 	 *  Initiator
 	 */
@@ -64,6 +66,9 @@ class Tp_Core_Init_Blocks {
 		add_action('wp_enqueue_scripts', array($this, 'enqueue_post_css'));
 		add_action('wp_footer', array($this, 'template_load_block_css_js'));
 		add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_css_js'));
+		
+		//admin bar enqueue scripts
+		add_action( 'wp_footer', [ $this, 'admin_bar_enqueue_scripts' ] );
 	}
 	
 	/**
@@ -736,6 +741,7 @@ class Tp_Core_Init_Blocks {
 	 */
 	public function enqueue_post_css($post_id = ''){
 		if(!empty($post_id)){
+			array_push($this->template_ids, $post_id);
 			$upload_dir			= wp_get_upload_dir();
 			$upload_base_dir 	= trailingslashit($upload_dir['basedir']);
 			$css_path			= $upload_base_dir . "theplus_gutenberg/plus-css-{$post_id}.css";
@@ -1072,6 +1078,88 @@ class Tp_Core_Init_Blocks {
 				unlink($css_preview_path);
 			}
 		}
+	}
+	
+	/*
+	 * Admin Bar enqueue Scripts
+	 * @since 1.1.5
+	 */
+	public function admin_bar_enqueue_scripts(){
+		global $wp_admin_bar;
+		
+		if ( ! is_super_admin()
+			 || ! is_object( $wp_admin_bar ) 
+			 || ! function_exists( 'is_admin_bar_showing' ) 
+			 || ! is_admin_bar_showing() ) {
+			return;
+		}
+		
+		if(class_exists('Tpgb_Library')){
+			$tpgb_libraby = Tpgb_Library::get_instance();
+			if(isset($tpgb_libraby->plus_template_blocks)){
+				$this->template_ids = array_unique(array_merge($this->template_ids, $tpgb_libraby->plus_template_blocks));
+				
+			}
+		}
+		
+		// Load js 'tpgb-admin-bar' before 'admin-bar'
+		wp_dequeue_script( 'admin-bar' );
+
+		wp_enqueue_script(
+			'tpgb-admin-bar',
+			TPGB_URL."assets/js/main/general/tpgb-admin-bar.min.js",
+			[],
+			TPGB_VERSION,
+			true
+		);
+
+		wp_enqueue_script( // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+			'admin-bar',
+			null,
+			[ 'tpgb-admin-bar' ],
+			false,
+			true
+		);
+		
+		$template_list = [];
+		if(!empty($this->template_ids)){
+			foreach($this->template_ids as $key => $post_id){
+				if(!isset($template_list[$post_id])){
+					$posts = get_post($post_id);
+					if(isset($posts->post_title)){
+						$template_list[$post_id]['id'] = $post_id;
+						$template_list[$post_id]['title'] = $posts->post_title;
+						$template_list[$post_id]['edit_url'] = esc_url( get_edit_post_link( $post_id ) );
+					}
+					if(isset($posts->post_type)){
+						$template_list[$post_id]['post_type'] = $posts->post_type;
+						$post_type_obj = get_post_type_object( $posts->post_type );
+						$template_list[$post_id]['post_type_name'] = $post_type_obj->labels->singular_name;
+						
+						if($posts->post_type==='nxt_builder'){
+							if ( get_post_meta( $post_id, 'nxt-hooks-layout', true ) ){
+								$layout = get_post_meta( $post_id, 'nxt-hooks-layout', true );
+								$type = '';
+								if(!empty($layout) && $layout==='sections'){
+									$type = get_post_meta( $post_id, 'nxt-hooks-layout-sections', true );
+								}else if(!empty($layout) && $layout==='pages'){
+									$type = get_post_meta( $post_id, 'nxt-hooks-layout-pages', true );
+								}
+								$template_list[$post_id]['nexter_layout'] = $layout;
+								$template_list[$post_id]['nexter_type'] = $type;
+							}
+						}
+					}
+				}
+			}
+		}
+		
+		$template_list1 = array_column($template_list, 'post_type');
+		array_multisort($template_list1, SORT_DESC, $template_list);
+		$tpgb_template = ['tpgb_edit_template' => $template_list ];
+		$scripts = 'var TpgbAdminbar = '. wp_json_encode($tpgb_template);
+
+		wp_add_inline_script( 'tpgb-admin-bar', $scripts, 'before' );
 	}
 }
 

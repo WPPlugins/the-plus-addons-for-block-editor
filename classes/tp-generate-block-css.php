@@ -789,7 +789,7 @@ class Tp_Generate_Blocks_Css {
 		if (isset($val['bgType']) && $val['bgType'] == '') {
 			$val['bgDefaultColor'] = '';
 		}
-		if ($val['bgType'] !== '') {
+		if (isset($val['bgType']) && $val['bgType'] !== '') {
 			$bgType = isset($val['bgType']) ? $val['bgType'] : '';
 			$bgImage = isset($val['bgImage']) ? $val['bgImage'] : '';
 			$bgimgPosition = isset($val['bgimgPosition']) ? $val['bgimgPosition'] : '';

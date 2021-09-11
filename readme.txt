@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: gutenberg, gutenberg addons, gutenberg blocks, gutenberg widgets, the plus addons for gutenberg, the plus widgets gutenberg, free gutenberg addons,drag and drop, gutenberg widget pack, popular addons for gutenberg, powerful addons for gutenberg, best addons for gutenberg
 Requires at least: 4.0
 Tested up to: 5.8
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -13,7 +13,7 @@ Make your Gutenberg workflow Easy and Fast. Add Extra 75+ Blocks, 300+ Prebuild 
 
 == Description ==
 
-In the Vision to Make Gutenberg Editor for WordPress limitless, we step in the new era of WordPress Block Editor with The Plus Blocks for Gutenberg . Get more than <strong>75+ Dynamic Blocks, 300+ Prebuild UI Blocks</strong> , along with some of the most advanced functionalities like Blog builder, Woo Builder, Mega Menu, Filtered Gallery and much more to supercharge your Guteberg Editor like never before.Whether you're working on your Perfect blog, creating a sale generating online store or building a website for your next big idea, you can do it all with Gutenberg when you have [The Plus Blocks for Gutenberg](https://theplusblocks.com/).
+In the Vision to Make Gutenberg Editor for WordPress limitless, we step in the new era of WordPress Block Editor with The Plus Blocks for Gutenberg. Get more than <strong>75+ Dynamic Blocks, 300+ Prebuild UI Blocks</strong> , along with some of the most advanced functionalities like Blog builder, Woo Builder, Mega Menu, Filtered Gallery and much more to supercharge your Guteberg Editor like never before.Whether you're working on your Perfect blog, creating a sale generating online store or building a website for your next big idea, you can do it all with Gutenberg when you have [The Plus Blocks for Gutenberg](https://theplusblocks.com/).
 
 Enjoy a Complete<strong> No-Code experience</strong> and build everything with your simple mouse clicks. <strong>No Technical knowledge</strong> required, just plug-in and get started. Crafted with care and love to seamlessly integrate for smooth & happy workflow to impress your clients. Perfect for <strong>Bloggers, Freelancer, Marketer, Agency Owners, Designers</strong> and anyone who loves using Gutenberg giving  you the freedom to innovate.
 
@@ -173,8 +173,14 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.1.5 = 11 Sep 2021
+- Added : Option of "Reusable Block" in The Plus Settings
+- Update : Assets Regenerate Option Added
+- Update : Backend Google Font Issue Update
+- Update : TP Image Block : Backend Link Modal box removed
+
 = 1.1.4 = 08 Sep 2021
-Fix : Option of Dynamic Cache from The Plus Settings removed
+- Fix : Option of Dynamic Cache from The Plus Settings removed
 
 = 1.1.3 = 08 Sep 2021
 - Added : Block : TP External Form Styler (Contact Form 7, Gravity Form, Everest Form etc..)

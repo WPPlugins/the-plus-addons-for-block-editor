@@ -1355,11 +1355,73 @@ a.tpgb-panel-social {
     position: relative;
 }
 
-.tpgb-remove-dynamic-style  .tpgb-tooltip-dynamic:after {content: '(Required only in special case)';position: absolute;left: 35px;background: #6f14f1;font-size: 11px;padding: 0px 5px;border-radius: 3px;color: #fff;opacity: 0;visibility: hidden;transition: all .3s ease;}
+.tpgb-remove-dynamic-style  .tpgb-tooltip-dynamic:after {content: 'By using this option, You can clear dynamic Assets(CSS Files) of each page, template and all parts of website. This option will be required to use sometimes when you migrate site to new domain or similar tasks.';
+	position: absolute;
+    left: 35px;
+    background: #6f14f1;
+    font-size: 11px;
+    line-height: 1.5em;
+    padding: 5px;
+    border-radius: 3px;
+    color: #fff;
+    opacity: 0;
+    visibility: hidden;
+    transition: all .3s ease;
+    width: 400px;
+    z-index: 1;}
 
 .tpgb-remove-dynamic-style  .tpgb-tooltip-dynamic:hover:after {
     opacity: 1;
     visibility: visible;
+}
+#cmb2-metabox-tpgb_performance .tpgb-remove-dynamic-style {
+    width: 60%;
+    justify-content: space-around;
+    margin-top: 35px;
+    background: transparent;
+    border: 1px solid #d4d4d4;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: unset;
+    padding: 15px 20px;
+    box-shadow: none;
+}
+#cmb2-metabox-tpgb_performance .tpgb-remove-dynamic-style .cmb-th {
+    white-space: normal;
+	max-width: 60%;
+}
+
+#cmb2-metabox-tpgb_performance .tpgb-remove-dynamic-style .cmb-th .cmb2-metabox-description {
+    max-width: initial;
+    text-align: left;
+    margin-top: 10px;
+	}
+#cmb2-metabox-tpgb_performance .tpgb-remove-dynamic-style .cmb-td {
+    float: none;
+    margin-top: 0;
+}
+#tpgb-remove-dynamic-style {
+	margin-top: 0;
+    background: #c5c5c5;
+    color: #464646;
+    display: flex;
+    box-shadow: none;
+}
+#tpgb-remove-smart-cache{
+	display:inline-flex;
+}
+.cmb-row.tpgb-remove-dynamic-style:after {
+    position: absolute;
+}
+#tpgb-remove-dynamic-style:hover {
+    background: #c5c5c5de;
+}
+#tpgb-remove-smart-cache:hover {
+    background: #6f14f1de;
+}
+.tpgb-panel-btn:hover {
+    background: #6f14f1e6;
 }
 /*Dyanmic Style Remove*/
 /*tpgb-form performance*/
