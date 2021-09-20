@@ -193,6 +193,7 @@
     top: 0;
     left: 0;
 	opacity: 0;
+	z-index: -1;
     -webkit-animation-duration: 1.5s;
     animation-duration: 1.5s;
     -webkit-animation-fill-mode: forwards;
@@ -229,6 +230,7 @@
         transform: scale(1.4)
     }
 }
+/* Admin Bar Css */
 #wp-admin-bar-tpgb_edit_template .ab-item.tpgb-admin-sub-item {
     display: -webkit-box;
     display: -ms-flexbox;
@@ -257,3 +259,12 @@
     background: #3a3c3e;
     padding-top: 0;
 }
+
+/* Theme Compatibility Css */
+
+/* Hello Elementor */
+.alignfull .tpgb-before-after .tpgb-before-sepicon > img,.alignfull .tpgb-creative-image img,.alignfull .tpgb-flipbox img.service-img,.alignfull .tpgb-process-steps .tpgb-process-steps-wrapper img.tp-icon-img,.alignfull img.progress-bar-img{
+    width: auto;
+}
+/* Hello Elementor */
+/* Theme Compatibility Css */

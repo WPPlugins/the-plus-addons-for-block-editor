@@ -479,7 +479,7 @@ function tpgb_tp_progress_bar() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'iconIcon']],
-						'selector' => '{{PLUS_WRAP}} .progres-ims i{ color: {{iconColor}}; }',
+						'selector' => '{{PLUS_WRAP}} .progres-ims { color: {{iconColor}}; }',
 					],
 				],
 			],
@@ -505,7 +505,7 @@ function tpgb_tp_progress_bar() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'iconImage']],
-						'selector' => '{{PLUS_WRAP}} .progress-bar-img { width: {{imgSize}}; }',
+						'selector' => '{{PLUS_WRAP}} .progres-ims .progress-bar-img { width: {{imgSize}}; }',
 					],
 				],
 			],

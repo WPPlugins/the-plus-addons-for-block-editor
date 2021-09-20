@@ -1,6 +1,6 @@
 <?php
 /* Block : Tp Column
- * @since : 1.1.3
+ * @since : 1.1.5
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -76,7 +76,7 @@ function tpgb_tp_section_column() {
 				'default' => [ 'md' => '' ],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner > *:not(:last-child){ margin-bottom:{{blockSpace}}; }',
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner > *:not(:last-child){ margin-bottom:{{blockSpace}}; }{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner > .block-editor-inner-blocks > .block-editor-block-list__layout > .block-editor-block-list__block:not(:nth-last-child(2)){ margin-bottom:{{blockSpace}}; }',
 					],
 				],
 			],
