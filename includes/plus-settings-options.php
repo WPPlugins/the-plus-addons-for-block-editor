@@ -1149,6 +1149,18 @@ class Tpgb_Gutenberg_Settings_Options {
 				),
 			),
 			array(
+				'name' => esc_html__('Google Fonts','tpgb'),
+				'desc' => esc_html__('Note : If you disable this, It will not load Google Font on site as well as stop showing values in Font Family Selection.','tpgb'),
+				'id'   => 'gfont_load',
+				'type' => 'select',
+				'show_option_none' => false,
+				'default' => 'enable',
+				'options' => array(
+					'enable' => esc_html__('Enable', 'tpgb'),
+					'disable' => esc_html__('Disable', 'tpgb'),
+				),
+			),
+			array(
 				'name' => esc_html__('Font Awesome Loading','tpgb'),
 				'desc' => esc_html__('Note : If you disable this, It will stop loading at frontend throughout your website.','tpgb'),
 				'id'   => 'fontawesome_load',

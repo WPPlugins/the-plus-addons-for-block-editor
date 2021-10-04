@@ -1,6 +1,6 @@
 <?php
 /* Block : Flip Box
- * @since : 1.1.3
+ * @since : 1.1.7
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -11,6 +11,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	$iconType = (!empty($attributes['iconType'])) ? $attributes['iconType'] : 'icon';
 	$iconStore = (!empty($attributes['iconStore'])) ? $attributes['iconStore'] : '';
 	$iconStyle = (!empty($attributes['iconStyle'])) ? $attributes['iconStyle'] : 'none';
+	$svgIcon = (!empty($attributes['svgIcon'])) ? $attributes['svgIcon'] : '';
 	$imagestore = (!empty($attributes['imagestore'])) ? $attributes['imagestore'] : '';
 	$imageSize = (!empty($attributes['imageSize'])) ? $attributes['imageSize'] : 'thumbnail';
 	$title = (!empty($attributes['title'])) ? $attributes['title'] : '';
@@ -20,6 +21,11 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	$backCarouselBtn = (!empty($attributes['backCarouselBtn'])) ? $attributes['backCarouselBtn'] : false;
 	
 	$flipcarousel = (!empty($attributes['flipcarousel'])) ? $attributes['flipcarousel'] : [];
+	
+	$svgDraw = (!empty($attributes['svgDraw'])) ? $attributes['svgDraw'] : 'delayed';
+	$svgstroColor = (!empty($attributes['svgstroColor'])) ? $attributes['svgstroColor'] : '';
+	$svgfillColor = (!empty($attributes['svgfillColor'])) ? $attributes['svgfillColor'] : 'none';
+	$svgDura = (!empty($attributes['svgDura'])) ? $attributes['svgDura'] : 90;
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
@@ -58,7 +64,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 		if($layoutType=='listing'){
 			$output .= '<div class="flip-box-inner content_hover_effect ">';
 				$output .= '<div class="flip-box-bg-box">';
-					$output .= '<div class="service-flipbox flip-'.esc_attr($flipType).'" height-full"}>';
+					$output .= '<div class="service-flipbox flip-'.esc_attr($flipType).' height-full">';
 						$output .= '<div class="service-flipbox-holder height-full text-center perspective bezier-1">';
 							$output .= '<div class="service-flipbox-front bezier-1 no-backface origin-center">';
 								$output .= '<div class="service-flipbox-content width-full">';
@@ -69,6 +75,12 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 									}
 									if($iconType=='img' && !empty($imagestore)){
 										$output .= $imgSrc;
+									}
+									if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url']) ){
+										$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
+											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+											$output .= '</object>';
+										$output .= '</div>';
 									}
 									$output .= '<div class="service-content">';
 										$output .= '<div class="service-title">'.wp_kses_post($title).'</div>';
@@ -119,6 +131,12 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 													$imgSrc = '<img src="'.esc_url($imgSrc).'" class="service-img" alt="'.esc_attr__('FlipBox','tpgb').'"/>';
 												}
 												$output .= $imgSrc;
+											}
+											if($item['iconType']=='svg' && isset($item['svgFIcon']) && isset($item['svgFIcon']['url'])){
+												$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($item['_key']).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
+													$output .= '<object id="service-svg-'.esc_attr($item['_key']).'" type="image/svg+xml" data="'.$item['svgFIcon']['url'].'">';
+													$output .= '</object>';
+												$output .= '</div>';
 											}
 											$output .= '<div class="service-content">';
 												$output .= '<div class="service-title">'.wp_kses_post($item['title']).'</div>';
@@ -308,6 +326,12 @@ function tpgb_flipbox() {
 							'url' => TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg',
 						],
 					],
+					'svgFIcon' => [
+						'type' => 'object',
+						'default' => [
+							'url' => '',
+						],
+					],
 					'nmlBG' => [
 						'type' => 'object',
 						'default' => (object) [
@@ -374,6 +398,9 @@ function tpgb_flipbox() {
 					'imagestore' => [
 						'url' => TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg',
 					],
+					'svgFIcon' => [
+						'url' => '',
+					],
 				],
 				[
 					'_key' => '1',
@@ -385,6 +412,9 @@ function tpgb_flipbox() {
 					'btnUrl' => ['url'  => ''],
 					'imagestore' => [
 						'url' => TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg',
+					],
+					'svgFIcon' => [
+						'url' => '',
 					],
 				] 
 			]
@@ -405,6 +435,12 @@ function tpgb_flipbox() {
 			'type' => 'object',
 			'default' => [
 				'url' => TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg',
+			],
+		],
+		'svgIcon' => [
+			'type' => 'object',
+			'default' => [
+				'url' => ''
 			],
 		],
 		'imageSize' => [
@@ -691,6 +727,35 @@ function tpgb_flipbox() {
 					'selector' => '{{PLUS_WRAP}} .flip-horizontal:hover .service-icon',
 				],
 			],
+		],
+		
+		'svgDraw' => [
+			'type' => 'string',
+			'default' => 'delayed',	
+		],
+		'svgDura' => [
+			'type' => 'string',
+			'default' => '90',
+		],
+		'svgmaxWidth' => [
+			'type' => 'object',
+			'default' => [ 
+				'md' => '',
+				"unit" => 'px',
+			],
+			'style' => [
+				(object) [
+					'selector' => '{{PLUS_WRAP}} .flip-box-inner .tpgb-draw-svg{ max-width: {{svgmaxWidth}}; max-height: {{svgmaxWidth}}; }',
+				],
+			],
+		],
+		'svgstroColor' => [
+			'type' => 'string',
+			'default' => '#000000',
+		],
+		'svgfillColor' => [
+			'type' => 'string',
+			'default' => '',
 		],
 		'imgWidth' => [
 			'type' => 'object',

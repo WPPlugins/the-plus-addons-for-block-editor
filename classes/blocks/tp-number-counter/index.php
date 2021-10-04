@@ -1,6 +1,6 @@
 <?php
 /* Block : Number Counter
- * @since : 1.1.3
+ * @since : 1.1.7
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +25,12 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	$target = (!empty($attributes['linkURL']['target'])) ? '_blank' : '';
 	$nofollow = (!empty($attributes['linkURL']['nofollow'])) ? 'nofollow' : '';
 	$verticalCenter = (!empty($attributes['verticalCenter'])) ? $attributes['verticalCenter'] : false;
+	
+	$svgIcon = (!empty($attributes['svgIcon'])) ? $attributes['svgIcon'] : '';
+	$svgDraw = (!empty($attributes['svgDraw'])) ? $attributes['svgDraw'] : 'delayed';
+	$svgstroColor = (!empty($attributes['svgstroColor'])) ? $attributes['svgstroColor'] : '';
+	$svgfillColor = (!empty($attributes['svgfillColor'])) ? $attributes['svgfillColor'] : 'none';
+	$svgDura = (!empty($attributes['svgDura'])) ? $attributes['svgDura'] : 90;
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
@@ -94,6 +100,21 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	if(!empty($linkURL)){
 		$getImg .= '</a>';
 	}
+	
+	$getsvg = '';
+	$getsvg .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
+	if(!empty($linkURL)){
+		$getsvg .= '<a href="'.esc_url($linkURL).'" target="'.$target.' "  rel="'.$nofollow.' ">';
+	}
+		
+		$getsvg .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+		$getsvg .= '</object>';
+
+	if(!empty($linkURL)){
+		$getsvg .= '</a>';
+	}
+	$getsvg .= '</div>';
+	
 	$output = '';
     $output .= '<div class="tpgb-number-counter counter-'.esc_attr($style).' '.esc_attr($alignment).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="number-counter-inner '.esc_attr($vCenter).'">';
@@ -104,6 +125,9 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 					}
 					if($iconType=='img'){
 						$output .= $getImg;
+					}
+					if($iconType=='svg'){
+						$output .= $getsvg;
 					}
 					$output .= $getCounterNo;
 					if(!empty($title)){
@@ -118,6 +142,9 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 					}
 					if($iconType=='img'){
 						$output .= $getImg;
+					}
+					if($iconType=='svg'){
+						$output .= $getsvg;
 					}
 				$output .= '</div>';
 				$output .= '<div class="counter-content">';
@@ -214,7 +241,12 @@ function tpgb_number_counter() {
 			'type' => 'string',
 			'default' => 'thumbnail',	
 		],
-		
+		'svgIcon' => [
+			'type' => 'object',
+			'default' => [
+				'url' => '',
+			],
+		],
 		'titleTypo' => [
 			'type'=> 'object',
 			'default'=> (object) [
@@ -722,6 +754,34 @@ function tpgb_number_counter() {
 		'verticalCenter' => [
 			'type' => 'boolean',
 			'default' => false,	
+		],
+		'svgDraw' => [
+			'type' => 'string',
+			'default' => 'delayed',	
+		],
+		'svgDura' => [
+			'type' => 'string',
+			'default' => '90',
+		],
+		'svgmaxWidth' => [
+			'type' => 'object',
+			'default' => [ 
+				'md' => '',
+				"unit" => 'px',
+			],
+			'style' => [
+				(object) [
+					'selector' => '{{PLUS_WRAP}} .counter-wrap-content .tpgb-draw-svg{ max-width: {{svgmaxWidth}}; max-height: {{svgmaxWidth}}; }',
+				],
+			],
+		],
+		'svgstroColor' => [
+			'type' => 'string',
+			'default' => '#000000',
+		],
+		'svgfillColor' => [
+			'type' => 'string',
+			'default' => '',
 		],
 	);
 	$attributesOptions = array_merge($attributesOptions,$globalBgOption,$globalpositioningOption, $globalPlusExtrasOption);

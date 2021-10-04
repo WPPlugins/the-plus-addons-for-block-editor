@@ -861,6 +861,7 @@ class Tp_Generate_Blocks_Css {
 	
 	/*
 	 * Css Typography Style
+	 * @since 1.1.7
 	 */
 	public function cssTypography( $val ){
 		$cssfont = '';
@@ -878,7 +879,8 @@ class Tp_Generate_Blocks_Css {
 			$css .= "text-decoration:var(--tpgb-T". $typo . "-text-decoration);";
 			return $css;
 		}
-		if (isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='') {
+		if(isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='' && isset($val['fontFamily']['customFont']) && $val['fontFamily']['customFont'] !=''){
+		}else if (isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='') {
 			if ( !in_array($val['fontFamily']['family'], ['Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', 'Trebuchet MS', 'Georgia']) ) {
 				$cssfont = '@import url(https://fonts.googleapis.com/css?family=' . preg_replace('/\s/i', '+', $val['fontFamily']['family']) . ':' . (isset($val['fontFamily']['fontWeight']) ? $val['fontFamily']['fontWeight'] : 400) . ');';
 			}
@@ -895,7 +897,9 @@ class Tp_Generate_Blocks_Css {
 		}
 		$css ='';
 		if( isset($val['fontFamily']) && $val['fontFamily'] != '' ){
-			if( isset($val['fontFamily']['family']) && $val['fontFamily']['family'] != '' ){
+			if( isset($val['fontFamily']['family']) && $val['fontFamily']['family'] != '' && isset($val['fontFamily']['customFont']) && $val['fontFamily']['customFont'] !=''){
+				$css .= ( $val['fontFamily']['family'] ) ? "font-family:'" . $val['fontFamily']['family'] . "',Sans-serif;" : '';
+			}else if( isset($val['fontFamily']['family']) && $val['fontFamily']['family'] != '' ){
 				$css .= ( $val['fontFamily']['family'] ) ? "font-family:'" . $val['fontFamily']['family'] . ( $val['fontFamily']['type'] ? "'," . $val['fontFamily']['type'] : "'") .";" : '';
 			}
 			if(isset($val['fontFamily']['fontWeight'])){

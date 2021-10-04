@@ -1,6 +1,6 @@
 <?php
 /* Block : Info Box
- * @since : 1.1.3
+ * @since : 1.1.7
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -27,6 +27,12 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$Description = (!empty($attributes['Description'])) ? $attributes['Description'] : '';
 	$iconstyleType = (!empty($attributes['iconstyleType'])) ? $attributes['iconstyleType'] : 'none';
 	$contenthoverEffect = (!empty($attributes['contenthoverEffect'])) ? $attributes['contenthoverEffect'] : '';
+	
+	$svgIcon = (!empty($attributes['svgIcon'])) ? $attributes['svgIcon'] : '';
+	$svgDraw = (!empty($attributes['svgDraw'])) ? $attributes['svgDraw'] : 'delayed';
+	$svgstroColor = (!empty($attributes['svgstroColor'])) ? $attributes['svgstroColor'] : '';
+	$svgfillColor = (!empty($attributes['svgfillColor'])) ? $attributes['svgfillColor'] : 'none';
+	$svgDura = (!empty($attributes['svgDura'])) ? $attributes['svgDura'] : 90;
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	$imgSrc ='';
@@ -66,6 +72,11 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 					$getIcon .='</span>';
 				}else if($iconType=='image'){
 					$getIcon .= $imgSrc;
+				}else if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
+					$getIcon .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
+						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+						$getIcon .= '</object>';
+					$getIcon .= '</div>';
 				}
 				$getIcon .='</div>';
 			$getIcon .='</div>';
@@ -221,6 +232,10 @@ function tpgb_tp_infobox() {
 				'default'=> 'fab fa-angellist',
 			],
 			'imageName' => [
+				'type' => 'object',
+				'default' => [],
+			],
+			'svgIcon' => [
 				'type' => 'object',
 				'default' => [],
 			],
@@ -1134,6 +1149,35 @@ function tpgb_tp_infobox() {
 			'contenthoverEffect' => [
 				'type' => 'string',
 				'default' => '',	
+			],
+			
+			'svgDraw' => [
+				'type' => 'string',
+				'default' => 'delayed',	
+			],
+			'svgDura' => [
+				'type' => 'string',
+				'default' => '90',
+			],
+			'svgmaxWidth' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .service-icon-wrap .tpgb-draw-svg{ max-width: {{svgmaxWidth}}; max-height: {{svgmaxWidth}}; }',
+					],
+				],
+			],
+			'svgstroColor' => [
+				'type' => 'string',
+				'default' => '#000000',
+			],
+			'svgfillColor' => [
+				'type' => 'string',
+				'default' => '',
 			],
 		);
 	$attributesOptions = array_merge($attributesOptions,$globalBgOption,$globalpositioningOption,$plusButton_options, $globalPlusExtrasOption);

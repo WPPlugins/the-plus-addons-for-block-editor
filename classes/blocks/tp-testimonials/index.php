@@ -190,7 +190,7 @@ function tpgb_tp_testimonials() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .testi-author-title',
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .testi-author-title',
 					],
 				],
 			],
@@ -199,7 +199,7 @@ function tpgb_tp_testimonials() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .testi-author-title{color: {{AuthortitleNormalColor}};}',
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .testi-author-title{color: {{AuthortitleNormalColor}};}',
 					],
 				],
             ],

@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: gutenberg, gutenberg addons, gutenberg blocks, gutenberg widgets, the plus addons for gutenberg, the plus widgets gutenberg, free gutenberg addons,drag and drop, gutenberg widget pack, popular addons for gutenberg, powerful addons for gutenberg, best addons for gutenberg
 Requires at least: 4.0
 Tested up to: 5.8
-Stable tag: 1.1.6
+Stable tag: 1.1.7
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -89,7 +89,7 @@ and much more, scroll down to explore more below
 
 ### 🏆 30+ Premium Blocks & Extensions
 
-1.  <strong>[Anything Carousal Remote](https://theplusblocks.com/plus-blocks/carousel-remote/)</strong> - Connect any carousel using unique id to trigger carousel motion
+1.  <strong>[Anything Carousel Remote](https://theplusblocks.com/plus-blocks/carousel-remote/)</strong> - Connect any carousel using unique id to trigger carousel motion
 2. <strong>[Anything Carousel ](https://theplusblocks.com/plus-blocks/carousel-anything/)</strong> - An effective way to display different images, videos, and other media in a sequence of slides like Carousel
 3. <strong>[Expand](https://theplusblocks.com/plus-blocks/expand/)</strong> - Show or Hide complete info on the page, when it cannot be viewed fully on the initial screen using Expand or Read More options
 4. <strong>[Heading Animation](https://theplusblocks.com/plus-blocks/heading-animation/)</strong> - Create animated impactful header that draws attention
@@ -173,6 +173,26 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.1.7 = 04 Oct 2021
+- Added : InfoBox : SVG Icon Option
+- Added : Pricing Table : SVG Icon Option
+- Added : FlipBox : SVG Icon Option
+- Added : Number Counter : SVG Icon Option
+- Added : Extra option : Disable Google Font Load
+- Update : TP Post Image : New Styling Options
+- Update : Improved Regenerate Assets : CSS Regenration
+- Compatibility : Nexter Theme : Improved CSS Regeneration Process
+- Compatibility : Blocksy Theme : Global Colors and Custom Font Family Connection
+- Compatibility : Stackable Gutenberg Blocks : Global Colors
+- Compatibility : Astra Theme : CSS Related Compatibility with Testing
+- Compatibility : Guten Theme : CSS Related Compatibility with Testing
+- Compatibility : PopularFX Theme : CSS Related Compatibility with Testing
+- Compatibility : GO Theme : CSS Related Compatibility with Testing
+- Compatibility : Neve Theme : CSS Related Compatibility with Testing
+- Fix : TP Post Content : Editor Error Bug
+- Fix : TP Post Image : Bug Fix
+- Fix : Other Bug Fixes & Improvements
+
 = 1.1.6 = 20 Sep 2021
 - Update : Theme Compatibility (Hello Elementor) 
 - Fix : Carousel Bug in Most of Carousel related Blocks

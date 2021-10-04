@@ -1085,7 +1085,7 @@ function tpgb_post_query($attr){
 		if(isset($query_var['cat'])){
 			$query_args['category__in'] = $query_var['cat'];
 		}
-		if(isset($query_var[$attr["taxonomySlug"]]) && $query!=='post'){		
+		if(isset($query_var[$attr["taxonomySlug"]]) && $attr['postType']!=='post'){		
 					
 			$query_args['tax_query'] = array(						
 			  array(		

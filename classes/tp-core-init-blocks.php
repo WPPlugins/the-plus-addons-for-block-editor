@@ -239,6 +239,12 @@ class Tp_Core_Init_Blocks {
 			$GoogleMap_Api = Tp_Blocks_Helper::get_extra_option('googlemap_api');
 		}
 		
+		$googleFont_Load = Tp_Blocks_Helper::get_extra_option('gfont_load');
+		$googleFonts = false;
+		if( empty($googleFont_Load) || (!empty($googleFont_Load) && $googleFont_Load!='disable') ){
+			$googleFonts = true;
+		}
+		
 		$wp_localize_tpgb = array(
 			'category' => TPGB_CATEGORY,
 			'activated_blocks' => Tp_Blocks_Helper::get_block_enabled([]),
@@ -251,6 +257,7 @@ class Tp_Core_Init_Blocks {
 			'ajax_url' => esc_url( admin_url( 'admin-ajax.php' ) ),
 			'image_sizes' => Tp_Blocks_Helper::get_image_sizes(),
 			'googlemap_api' => $GoogleMap_Api,
+			'googlefont_load' => $googleFonts,
 			'fontawesome' => false,
 			'contactform_list' => Tp_Blocks_Helper::get_contact_form_post(),
 			'calderaform_list' => Tp_Blocks_Helper::get_caldera_forms_post(),
@@ -664,7 +671,7 @@ class Tp_Core_Init_Blocks {
 				$css_path = $upload_base_dir . "theplus_gutenberg/plus-css-{$template_id}.css";
 				if (file_exists($css_path)) {
 					$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$template_id}.css";
-					$plus_version=get_post_meta( $post_id, '_block_css', true );
+					$plus_version=get_post_meta( $template_id, '_block_css', true );
 					if(empty($plus_version)){
 						$plus_version = TPGB_VERSION;
 					}
@@ -1082,7 +1089,7 @@ class Tp_Core_Init_Blocks {
 	
 	/*
 	 * Admin Bar enqueue Scripts
-	 * @since 1.1.5
+	 * @since 1.1.7
 	 */
 	public function admin_bar_enqueue_scripts(){
 		global $wp_admin_bar;
@@ -1144,6 +1151,8 @@ class Tp_Core_Init_Blocks {
 									$type = get_post_meta( $post_id, 'nxt-hooks-layout-sections', true );
 								}else if(!empty($layout) && $layout==='pages'){
 									$type = get_post_meta( $post_id, 'nxt-hooks-layout-pages', true );
+								}else if(!empty($layout) && $layout==='code_snippet'){
+									$type = get_post_meta( $post_id, 'nxt-hooks-layout-code-snippet', true );
 								}
 								$template_list[$post_id]['nexter_layout'] = $layout;
 								$template_list[$post_id]['nexter_type'] = $type;

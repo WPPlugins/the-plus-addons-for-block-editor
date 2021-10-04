@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Image
- * @since	: 1.1.3
+ * @since	: 1.1.7
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -157,6 +157,106 @@ function tpgb_post_image_content() {
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image:hover a:after,{{PLUS_WRAP}}.tpgb-post-image.post-img-bg .tpgb-featured-image:after',
+					],
+				],
+			],
+			'postimgbor' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openBorder' => 0,	
+					'type' => '',	
+					'color' => '',
+					'width' => (object) [
+						'md' => (object)[
+							'top' => '',
+							'left' => '',
+							'bottom' => '',
+							'right' => '',
+						],
+						"unit" => "",
+					],
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image .tpgb-featured-img',
+					],
+				],
+			],
+			'postimgHvrbor' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openBorder' => 0,	
+					'type' => '',	
+					'color' => '',
+					'width' => (object) [
+						'md' => (object)[
+							'top' => '',
+							'left' => '',
+							'bottom' => '',
+							'right' => '',
+						],
+						"unit" => "",
+					],
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image:hover .tpgb-featured-img',
+					],
+				],
+			],
+			'postimgbRad' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => [
+						"top" => '',
+						"right" => '',
+						"bottom" => '',
+						"left" => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image .tpgb-featured-img,{{PLUS_WRAP}} .tpgb-featured-image a:after{ border-radius : {{postimgbRad}}; }',
+					],
+				],
+			],
+			'postimgbhvrRad' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => [
+						"top" => '',
+						"right" => '',
+						"bottom" => '',
+						"left" => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image:hover .tpgb-featured-img,{{PLUS_WRAP}} .tpgb-featured-image:hover a:after{ border-radius : {{postimgbhvrRad}}; }',
+					],
+				],
+			],
+			'postimgBshad' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openShadow' => 0,
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image .tpgb-featured-img',
+					],
+				],
+			],
+			'postimghvrBshad' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openShadow' => 0,
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-featured-image:hover .tpgb-featured-img',
 					],
 				],
 			],

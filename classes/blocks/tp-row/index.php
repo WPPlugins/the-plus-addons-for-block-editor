@@ -301,7 +301,7 @@ function tpgb_tp_section_row() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}{padding: {{Padding}};}',
+						'selector' => '{{PLUS_WRAP}}{padding: {{Padding}} !important;}',
 					],
 				],
 			],

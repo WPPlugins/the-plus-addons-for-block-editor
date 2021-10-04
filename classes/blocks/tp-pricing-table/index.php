@@ -1,6 +1,6 @@
 <?php
 /* Block : Pricing Table
- * @since : 1.1.3
+ * @since : 1.1.7
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -37,6 +37,12 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	
 	$hoverStyle = (!empty($attributes['hoverStyle'])) ? $attributes['hoverStyle'] : 'hover_normal';
 	
+	$svgIcon = (!empty($attributes['svgIcon'])) ? $attributes['svgIcon'] : '';
+	$svgDraw = (!empty($attributes['svgDraw'])) ? $attributes['svgDraw'] : 'delayed';
+	$svgstroColor = (!empty($attributes['svgstroColor'])) ? $attributes['svgstroColor'] : '';
+	$svgfillColor = (!empty($attributes['svgfillColor'])) ? $attributes['svgfillColor'] : 'none';
+	$svgDura = (!empty($attributes['svgDura'])) ? $attributes['svgDura'] : 90;
+	
 	$i = 0;
 	// Overlay
 	$contentOverlay = '';
@@ -48,7 +54,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	if($iconType=='icon'){
 		$icon_style = $iconStyle ;
 	}
-	$getPriceIcon .= '<div class="pricing-icon icon-'.esc_attr($icon_style).'">';
+	$getPriceIcon .= '<div class=" '.($iconType=='svg' ? ' tpgb-draw-svg' : ' pricing-icon' ).' icon-'.esc_attr($icon_style).'" '.($iconType=='svg' ? 'data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes"': '' ).' >';
 		if($iconType=='icon'){
 			$getPriceIcon .= '<i class="'.esc_attr($iconStore).'"></i>';
 		}
@@ -59,6 +65,10 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 				$imgSrc = '<img src='.esc_url($imgStore['url']).' class="pricing-icon-img" alt="'.esc_attr__('Icon','tpgb').'"/>';
 			}
 			$getPriceIcon .= $imgSrc;
+		}
+		if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
+			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+			$getPriceIcon .= '</object>';
 		}
 	$getPriceIcon .= '</div>';
 		
@@ -875,6 +885,38 @@ function tpgb_pricing_table() {
 			],
 		],
 		
+		'svgIcon' => [
+			'type' => 'object',
+			'default' => [],
+		],
+		'svgDraw' => [
+			'type' => 'string',
+			'default' => 'delayed',	
+		],
+		'svgDura' => [
+			'type' => 'string',
+			'default' => '90',
+		],
+		'svgmaxWidth' => [
+			'type' => 'object',
+			'default' => [ 
+				'md' => '',
+				"unit" => 'px',
+			],
+			'style' => [
+				(object) [
+					'selector' => '{{PLUS_WRAP}} .tpgb-draw-svg{ max-width: {{svgmaxWidth}}; max-height: {{svgmaxWidth}}; }',
+				],
+			],
+		],
+		'svgstroColor' => [
+			'type' => 'string',
+			'default' => '#000000',
+		],
+		'svgfillColor' => [
+			'type' => 'string',
+			'default' => '',
+		],
 	);
 	$attributesOptions = array_merge($attributesOptions,$globalBgOption,$globalpositioningOption,$plusButton_options, $globalPlusExtrasOption);
 	

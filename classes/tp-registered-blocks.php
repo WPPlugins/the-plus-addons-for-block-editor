@@ -424,7 +424,14 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
-		
+		'tpgb-draw-svg' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/extra/vivus.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/draw-svg/tpgb-draw-svg.min.js',
+				],
+			],
+		],
 	];
 	
 	if(has_filter('tpgb_blocks_register')) {
@@ -517,7 +524,7 @@ Class Tpgb_Library {
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 		
 		//Plus Extras Options Array
-		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form');
+		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg');
 		
 		if(has_filter('tpgb_exrta_conditions_blocks_register')) {
 			$plus_extras = apply_filters('tpgb_exrta_conditions_blocks_register', $plus_extras);
@@ -1298,7 +1305,10 @@ Class Tpgb_Library {
 				$this->transient_blocks[] = 'tpgb-wp-form';
 			}
 		}
-		
+		//Svg Icon Load 
+		if( ($blockname=='tpgb/tp-flipbox' && !empty($options) && !empty($options['iconType']) && $options['iconType'] == 'svg') || ($blockname=='tpgb/tp-infobox' && !empty($options) && !empty($options['iconType']) && $options['iconType'] == 'svg') || ($blockname=='tpgb/tp-number-counter' && !empty($options) && !empty($options['iconType']) && $options['iconType'] == 'svg') || ($blockname=='tpgb/tp-pricing-table' && !empty($options) && !empty($options['iconType']) && $options['iconType'] == 'svg') ){
+			$this->transient_blocks[] = 'tpgb-draw-svg';
+		}
 		if(has_filter('tpgb_has_blocks_condition')) {
 			$this->transient_blocks = apply_filters('tpgb_has_blocks_condition', $this->transient_blocks, $options, $blockname );
 		}
