@@ -36,6 +36,16 @@ class Tp_Generate_Blocks_Css {
 		}
 	}
 	
+	public function google_font_load(){
+		$googleFont_Load = Tp_Blocks_Helper::get_extra_option('gfont_load');
+		$googleFonts = false;
+		if( empty($googleFont_Load) || (!empty($googleFont_Load) && $googleFont_Load!='disable') ){
+			$googleFonts = true;
+			$googleFonts = apply_filters( 'tpgb_google_font_load', $googleFonts );
+		}
+		return $googleFonts;
+	}
+	
 	/*
 	 * Generate Dynamic Css
  	 */
@@ -55,7 +65,7 @@ class Tp_Generate_Blocks_Css {
 		
 		if( !empty($css_render) ){
 			$csstidy = new csstidy();
-			$csstidy->set_cfg('optimise_shorthands', 2);
+			$csstidy->set_cfg('optimise_shorthands', 1);
 			$csstidy->set_cfg('merge_selectors', 2);
 			$csstidy->set_cfg('remove_bslash',false);
 			$csstidy->set_cfg('sort_selectors',true);
@@ -880,7 +890,7 @@ class Tp_Generate_Blocks_Css {
 			return $css;
 		}
 		if(isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='' && isset($val['fontFamily']['customFont']) && $val['fontFamily']['customFont'] !=''){
-		}else if (isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='') {
+		}else if (isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='' && $this->google_font_load()) {
 			if ( !in_array($val['fontFamily']['family'], ['Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', 'Trebuchet MS', 'Georgia']) ) {
 				$cssfont = '@import url(https://fonts.googleapis.com/css?family=' . preg_replace('/\s/i', '+', $val['fontFamily']['family']) . ':' . (isset($val['fontFamily']['fontWeight']) ? $val['fontFamily']['fontWeight'] : 400) . ');';
 			}

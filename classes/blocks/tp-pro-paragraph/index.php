@@ -4,7 +4,7 @@
  * @since : 1.1.3
  */
 defined( 'ABSPATH' ) || exit;
-	
+
 function tpgb_tp_pro_paragraph_render_callback( $attributes ) {
 	$output = '';
     $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
@@ -75,6 +75,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-heading-inner,{{PLUS_WRAP}} .pro-paragraph-inner{ text-align: {{alignment}}; }',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'textTypo' => [
@@ -88,6 +89,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-paragraph-inner',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'textColor' => [
@@ -98,6 +100,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-paragraph-inner,{{PLUS_WRAP}} .pro-paragraph-inner p{ color: {{textColor}}; }',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'linkColor' => [
@@ -108,6 +111,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-paragraph-inner a{ color: {{linkColor}}; }',
 					],
 				],
+				'scopy' => true,
 			],
 			'linkHoverColor' => [
 				'type' => 'string',
@@ -117,6 +121,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-paragraph-inner a:hover{ color: {{linkHoverColor}}; }',
 					],
 				],
+				'scopy' => true,
 			],
 			'textShadow' => [
 				'type' => 'object',
@@ -133,6 +138,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-paragraph-inner',
 					],
 				],
+				'scopy' => true,
 			],
 			'HovertextShadow' => [
 				'type' => 'object',
@@ -149,6 +155,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-paragraph-inner:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'titleTypo' => [
@@ -163,6 +170,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'titleColor' => [
@@ -174,6 +182,7 @@ function tpgb_tp_pro_paragraph() {
 							'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner{ color: {{titleColor}}; }',
 					],
 				],
+				'scopy' => true,
 			],
 			'titleBtmSpace' => [
                 'type' => 'object',
@@ -184,6 +193,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-heading-inner{margin-bottom: {{titleBtmSpace}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'titleShadow' => [
 				'type' => 'object',
@@ -201,6 +211,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-heading-inner',
 					],
 				],
+				'scopy' => true,
 			],
 			'HovertitleShadow' => [
 				'type' => 'object',
@@ -218,6 +229,7 @@ function tpgb_tp_pro_paragraph() {
 						'selector' => '{{PLUS_WRAP}} .pro-heading-inner:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			
 		];

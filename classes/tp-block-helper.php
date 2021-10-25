@@ -118,6 +118,7 @@ class Tp_Blocks_Helper {
 			'tp-creative-image' => TPGB_CATEGORY.'/tp-creative-image',
 			'tp-data-table' => TPGB_CATEGORY.'/tp-data-table',
 			'tp-draw-svg' => TPGB_CATEGORY.'/tp-draw-svg',
+			'tp-dark-mode' => TPGB_CATEGORY.'/tp-dark-mode',
 			'tp-empty-space' => TPGB_CATEGORY.'/tp-empty-space',
 			'tp-external-form-styler' => TPGB_CATEGORY.'/tp-external-form-styler',
 			'tp-flipbox' => TPGB_CATEGORY.'/tp-flipbox',
@@ -1117,6 +1118,40 @@ class Tp_Blocks_Helper {
 		}
 
 		return $data;
+	}
+	
+	/*
+	 * Custom Font Load
+	 * @since 1.2.0
+	 */
+	public static function tpgb_custom_font(){
+		$custom_fonts = [ 
+			'id' => 'tpgb-custom-fonts',
+			'title' => __('Custom Fonts', 'tpgb'),
+			'options' => [],
+		];
+		/*Custom Fonts*/
+		if(class_exists('Bsf_Custom_Fonts_Taxonomy')){
+			$fonts = Bsf_Custom_Fonts_Taxonomy::get_fonts();
+			if(!empty($fonts)){
+				foreach ( $fonts as $font => $values ) {
+					$custom_fonts[ 'options' ][] = (object)['label' => $font, 'value' => $font ];
+				}
+			}
+		}
+		/*Use any Font*/
+		if(function_exists('uaf_get_font_families')){
+			$uaf_fonts = uaf_get_font_families();
+			if(!empty($uaf_fonts)){
+				foreach ( $uaf_fonts as $font => $values ) {
+					$custom_fonts[ 'options' ][] = (object)['label' => $values, 'value' => $values ];
+				}
+			}
+		}
+		if( !empty($custom_fonts['options']) ){
+			return wp_json_encode($custom_fonts);
+		}
+		return false;
 	}
 }
 

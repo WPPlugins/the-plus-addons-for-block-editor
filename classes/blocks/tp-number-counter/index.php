@@ -259,6 +259,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-title',
 				],
 			],
+			'scopy' => true,
 		],
 		'titleNmlColor' => [
 			'type' => 'string',
@@ -269,6 +270,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-title{ color: {{titleNmlColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'titleHvrColor' => [
 			'type' => 'string',
@@ -279,6 +281,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner:hover .counter-title{ color: {{titleHvrColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'titleTopSpace' => [
 			'type' => 'object',
@@ -292,6 +295,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-title{ margin-top: {{titleTopSpace}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'titleBottomSpace' => [
 			'type' => 'object',
@@ -305,6 +309,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-title{ margin-bottom: {{titleBottomSpace}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'digitTypo' => [
 			'type'=> 'object',
@@ -317,6 +322,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .nc-counter-number',
 				],
 			],
+			'scopy' => true,
 		],
 		'digitNmlColor' => [
 			'type' => 'string',
@@ -326,6 +332,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .nc-counter-number{ color: {{digitNmlColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'digitHvrColor' => [
 			'type' => 'string',
@@ -335,6 +342,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner:hover .nc-counter-number{ color: {{digitHvrColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'digitTopSpace' => [
 			'type' => 'object',
@@ -347,6 +355,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .nc-counter-number{ margin-top: {{digitTopSpace}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'symbolTypo' => [
 			'type'=> 'object',
@@ -360,6 +369,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-symbol-text',
 				],
 			],
+			'scopy' => true,
 		],
 		'symbolNmlColor' => [
 			'type' => 'string',
@@ -370,6 +380,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-symbol-text{ color: {{symbolNmlColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'symbolHvrColor' => [
 			'type' => 'string',
@@ -380,10 +391,12 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner:hover .counter-symbol-text{ color: {{symbolHvrColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'iconStyle' => [
 			'type' => 'string',
-			'default' => 'none',	
+			'default' => 'none',
+			'scopy' => true,
 		],
 		'iconSize' => [
 			'type' => 'object',
@@ -397,6 +410,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-icon-inner .counter-icon{ font-size: {{iconSize}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'iconWidth' => [
 			'type' => 'object',
@@ -410,6 +424,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-icon-inner { width: {{iconWidth}}; height: {{iconWidth}}; line-height: {{iconWidth}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'icnNmlColor' => [
 			'type' => 'string',
@@ -420,6 +435,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-icon-inner .counter-icon{ color: {{icnNmlColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'icnHvrColor' => [
 			'type' => 'string',
@@ -430,6 +446,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner:hover .counter-icon{ color: {{icnHvrColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'icnNormalBG' => [
 			'type' => 'object',
@@ -448,6 +465,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner .counter-icon-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'icnHoverBG' => [
 			'type' => 'object',
@@ -466,6 +484,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .number-counter-inner:hover .counter-icon-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'nmlBColor' => [
 			'type' => 'string',
@@ -479,6 +498,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .counter-icon-inner{ border-color: {{nmlBColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'hvrBColor' => [
 			'type' => 'string',
@@ -492,6 +512,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover .counter-icon-inner{ border-color: {{hvrBColor}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'nmlIcnBRadius' => [
 			'type' => 'object',
@@ -513,6 +534,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .counter-icon-inner{border-radius: {{nmlIcnBRadius}};}',
 				],
 			],
+			'scopy' => true,
 		],
 		'hvrIcnBRadius' => [
 			'type' => 'object',
@@ -534,6 +556,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover .counter-icon-inner{border-radius: {{hvrIcnBRadius}};}',
 				],
 			],
+			'scopy' => true,
 		],
 		'nmlIcnShadow' => [
 			'type' => 'object',
@@ -552,6 +575,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .counter-icon-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'hvrIcnShadow' => [
 			'type' => 'object',
@@ -570,6 +594,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover .counter-icon-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'imgWidth' => [
 			'type' => 'object',
@@ -583,6 +608,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .counter-image-inner { max-width: {{imgWidth}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgNmlBorder' => [
 			'type' => 'object',
@@ -607,6 +633,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgHvrBorder' => [
 			'type' => 'object',
@@ -631,6 +658,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgNmlBRadius' => [
 			'type' => 'object',
@@ -648,6 +676,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner{border-radius: {{bgNmlBRadius}};}',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgHvrBRadius' => [
 			'type' => 'object',
@@ -665,6 +694,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover {border-radius: {{bgHvrBRadius}};}',
 				],
 			],
+			'scopy' => true,
 		],
 		'normalBG' => [
 			'type' => 'object',
@@ -682,6 +712,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'hoverBG' => [
 			'type' => 'object',
@@ -699,6 +730,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgNmlShadow' => [
 			'type' => 'object',
@@ -716,6 +748,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgHvrShadow' => [
 			'type' => 'object',
@@ -733,6 +766,7 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner:hover',
 				],
 			],
+			'scopy' => true,
 		],
 		'bgPadding' => [
 			'type' => 'object',
@@ -750,18 +784,22 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}}.tpgb-number-counter .number-counter-inner{padding: {{bgPadding}};}',
 				],
 			],
+			'scopy' => true,
 		],
 		'verticalCenter' => [
 			'type' => 'boolean',
 			'default' => false,	
+			'scopy' => true,
 		],
 		'svgDraw' => [
 			'type' => 'string',
 			'default' => 'delayed',	
+			'scopy' => true,
 		],
 		'svgDura' => [
 			'type' => 'string',
 			'default' => '90',
+			'scopy' => true,
 		],
 		'svgmaxWidth' => [
 			'type' => 'object',
@@ -774,14 +812,17 @@ function tpgb_number_counter() {
 					'selector' => '{{PLUS_WRAP}} .counter-wrap-content .tpgb-draw-svg{ max-width: {{svgmaxWidth}}; max-height: {{svgmaxWidth}}; }',
 				],
 			],
+			'scopy' => true,
 		],
 		'svgstroColor' => [
 			'type' => 'string',
 			'default' => '#000000',
+			'scopy' => true,
 		],
 		'svgfillColor' => [
 			'type' => 'string',
 			'default' => '',
+			'scopy' => true,
 		],
 	);
 	$attributesOptions = array_merge($attributesOptions,$globalBgOption,$globalpositioningOption, $globalPlusExtrasOption);

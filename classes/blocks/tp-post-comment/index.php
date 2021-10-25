@@ -60,6 +60,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .comment-section-title,.tpgb-post-comment #respond.comment-respond h3#reply-title',
 					],
 				],
+				'scopy' => true,
 			],
 			'commColor' => [
 				'type' => 'string',
@@ -69,6 +70,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .comment-section-title,.tpgb-post-comment #respond.comment-respond h3#reply-title{color: {{commColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'profilePadding' => [
 				'type' => 'object',
@@ -81,6 +83,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list li.comment>.comment-body img.avatar, {{PLUS_WRAP}}.tpgb-post-comment .comment-list li.pingback>.comment-body img.avatar{ padding: {{profilePadding}}; }',
 					],
 				],
+				'scopy' => true,
 			],
 			'profileBorderRadius' => [
 				'type' => 'object',
@@ -98,6 +101,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list li.comment>.comment-body img.avatar, {{PLUS_WRAP}}.tpgb-post-comment .comment-list li.pingback>.comment-body img.avatar{border-radius: {{profileBorderRadius}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'profileBoxShadow' => [
 				'type' => 'object',
@@ -115,6 +119,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list li.comment>.comment-body img.avatar, {{PLUS_WRAP}}.tpgb-post-comment .comment-list li.pingback>.comment-body img.avatar',
 					],
 				],
+				'scopy' => true,
 			],
 			'userTypo' => [
 				'type' => 'object',
@@ -127,6 +132,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-author.vcard cite.fn .url',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'userColor' => [
@@ -137,6 +143,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-author.vcard cite.fn .url{color: {{userColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'userHoverColor' => [
 				'type' => 'string',
@@ -146,6 +153,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-author.vcard cite.fn .url:hover{color: {{userHoverColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			
 			'metaTypo' => [
@@ -159,6 +167,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-meta.commentmetadata a',
 					],
 				],
+				'scopy' => true,
 			],
 			'metaColor' => [
 				'type' => 'string',
@@ -168,6 +177,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-meta.commentmetadata a{color: {{metaColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'metaHoverColor' => [
 				'type' => 'string',
@@ -177,6 +187,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-meta.commentmetadata a:hover{color: {{metaHoverColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			
 			'replypadding' => [
@@ -195,6 +206,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a{padding: {{replypadding}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyTypo' => [
 				'type' => 'object',
@@ -207,6 +219,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyColor' => [
 				'type' => 'string',
@@ -216,6 +229,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a{color: {{replyColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'replyHoverColor' => [
 				'type' => 'string',
@@ -225,6 +239,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a:hover{border-color: {{replyHoverColor}};color: {{replyHoverColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'replyBorder' => [
 				'type' => 'object',
@@ -236,6 +251,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyBorderHover' => [
 				'type' => 'object',
@@ -255,6 +271,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'replyBorderRadius' => [
@@ -273,6 +290,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a{border-radius: {{replyBorderRadius}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyBorderRadiusHover' => [
 				'type' => 'object',
@@ -290,6 +308,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a:hover{border-radius: {{replyBorderRadiusHover}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyBg' => [
 				'type' => 'object',
@@ -305,6 +324,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyBgHover' => [
 				'type' => 'object',
@@ -320,6 +340,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyBoxShadow' => [
 				'type' => 'object',
@@ -337,6 +358,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a',
 					],
 				],
+				'scopy' => true,
 			],
 			'replyBoxShadowHover' => [
 				'type' => 'object',
@@ -354,6 +376,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'fieldTypo' => [
@@ -367,6 +390,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldColor' => [
 				'type' => 'string',
@@ -376,6 +400,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment{color: {{fieldColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'fieldHoverColor' => [
 				'type' => 'string',
@@ -385,6 +410,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url:focus, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment:focus{color: {{fieldHoverColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			
 			'fieldpadding' => [
@@ -403,6 +429,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment{padding: {{fieldpadding}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBorder' => [
 				'type' => 'object',
@@ -414,6 +441,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBorderHover' => [
 				'type' => 'object',
@@ -433,6 +461,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url:focus, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment:focus',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'fieldBorderRadius' => [
@@ -451,6 +480,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment{border-radius: {{fieldBorderRadius}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBorderRadiusHover' => [
 				'type' => 'object',
@@ -468,6 +498,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url:focus, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment:focus{border-radius: {{fieldBorderRadiusHover}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBg' => [
 				'type' => 'object',
@@ -483,6 +514,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBgHover' => [
 				'type' => 'object',
@@ -498,6 +530,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url:focus, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment:focus',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBoxShadow' => [
 				'type' => 'object',
@@ -515,6 +548,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment',
 					],
 				],
+				'scopy' => true,
 			],
 			'fieldBoxShadowHover' => [
 				'type' => 'object',
@@ -532,6 +566,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #author:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #email:focus, {{PLUS_WRAP}}.tpgb-post-comment #commentform #url:focus, {{PLUS_WRAP}}.tpgb-post-comment form.comment-form textarea#comment:focus',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'btnTypo' => [
@@ -545,6 +580,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnColor' => [
 				'type' => 'string',
@@ -554,6 +590,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit{color: {{btnColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			'btnHoverColor' => [
 				'type' => 'string',
@@ -563,6 +600,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit:hover{color: {{btnHoverColor}};}',
 					],
 				],
+				'scopy' => true,
             ],
 			
 			'btnpadding' => [
@@ -581,6 +619,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit{padding: {{btnpadding}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBorder' => [
 				'type' => 'object',
@@ -592,6 +631,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBorderHover' => [
 				'type' => 'object',
@@ -611,6 +651,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			
 			'btnBorderRadius' => [
@@ -629,6 +670,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit{border-radius: {{btnBorderRadius}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBorderRadiusHover' => [
 				'type' => 'object',
@@ -646,6 +688,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit:hover{border-radius: {{btnBorderRadiusHover}};}',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBg' => [
 				'type' => 'object',
@@ -661,6 +704,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBgHover' => [
 				'type' => 'object',
@@ -676,6 +720,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit:hover',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBoxShadow' => [
 				'type' => 'object',
@@ -693,6 +738,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit',
 					],
 				],
+				'scopy' => true,
 			],
 			'btnBoxShadowHover' => [
 				'type' => 'object',
@@ -710,6 +756,7 @@ function tpgb_post_comment_content() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment #commentform #submit:hover',
 					],
 				],
+				'scopy' => true,
 			],
 		);
 	
