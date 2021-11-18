@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-10-25 18:27+0530\n"
+"POT-Creation-Date: 2021-11-18 12:14+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -126,53 +126,53 @@ msgstr ""
 msgid "The Plus Addons Blocks"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:352
+#: classes/tp-core-init-blocks.php:357
 msgid "The Plus Different sized of featured images"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:366
+#: classes/tp-core-init-blocks.php:371
 msgid "Post Listing of get Post Meta Info."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:380
+#: classes/tp-core-init-blocks.php:385
 msgid "Category list links"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:397
+#: classes/tp-core-init-blocks.php:402
 msgid "Product Data."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:467
+#: classes/tp-core-init-blocks.php:472
 msgid "Settings parameter is missing!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:477
+#: classes/tp-core-init-blocks.php:482
 msgid "ThePlus Global settings updated!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:521 classes/tp-core-init-blocks.php:550
-#: classes/tp-core-init-blocks.php:600
+#: classes/tp-core-init-blocks.php:526 classes/tp-core-init-blocks.php:555
+#: classes/tp-core-init-blocks.php:605
 msgid "CSS can not be load due to permission!!!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:560
+#: classes/tp-core-init-blocks.php:565
 msgid "Plus block css updated."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:562
+#: classes/tp-core-init-blocks.php:567
 msgid "Plus block preview css updated."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:838
+#: classes/tp-core-init-blocks.php:843
 msgid ", "
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:894
+#: classes/tp-core-init-blocks.php:899
 #, php-format
 msgid "%s"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:995
+#: classes/tp-core-init-blocks.php:1000
 msgid "Sale"
 msgstr ""
 
@@ -264,51 +264,30 @@ msgstr ""
 msgid "instagram"
 msgstr ""
 
-#: classes/blocks/tp-post-comment/index.php:24
-#: classes/blocks/tp-post-comment/index.php:786
-msgid "Comment"
-msgstr ""
-
-#: classes/blocks/tp-post-comment/index.php:781
-msgid "Leave Your Comment"
-msgstr ""
-
-#: classes/blocks/tp-post-comment/index.php:782
+#: classes/blocks/tp-post-comment/index.php:817
 #, php-format
-msgid "Leave a Reply to %s"
+msgid " %s"
 msgstr ""
 
-#: classes/blocks/tp-post-comment/index.php:783
-msgid "Cancel Reply"
-msgstr ""
-
-#: classes/blocks/tp-post-comment/index.php:784
-msgid "Submit Now"
-msgstr ""
-
-#: classes/blocks/tp-post-comment/index.php:790
+#: classes/blocks/tp-post-comment/index.php:825
 #, php-format
 msgid "You must be %1$slogged in%2$s to post a comment."
 msgstr ""
 
-#: classes/blocks/tp-post-comment/index.php:797
+#: classes/blocks/tp-post-comment/index.php:832
 #, php-format
-msgid "Logged in as %1$s%2$s. %3$sLog out?%4$s"
+msgid " %1$s%2$s. %3$s%4$s%5$s"
 msgstr ""
 
-#: classes/blocks/tp-post-comment/index.php:800
-msgid "Log out of this account"
-msgstr ""
-
-#: classes/blocks/tp-post-comment/index.php:824
+#: classes/blocks/tp-post-comment/index.php:860
 msgid "Name"
 msgstr ""
 
-#: classes/blocks/tp-post-comment/index.php:828
+#: classes/blocks/tp-post-comment/index.php:864
 msgid "Email Address *"
 msgstr ""
 
-#: classes/blocks/tp-post-comment/index.php:831
+#: classes/blocks/tp-post-comment/index.php:867
 msgid "Website"
 msgstr ""
 

@@ -170,12 +170,17 @@ class Tp_Core_Init_Blocks {
 				true
 			);
 			
+			$plus_version=get_option( 'tpgb_backend_cache_at' );
+			if(empty($plus_version)){
+				$plus_version = TPGB_VERSION;
+			}
+			
 			// Load Plus Style Editor Block
 			wp_enqueue_style(
 				'tpgb-plus-block-editor-css',
 				tpgb_library()->pathurl_security($css_file),
 				array('wp-edit-blocks'),
-				TPGB_VERSION
+				$plus_version
 			);
 			
 			// Load Plus Script Editor Block
@@ -183,7 +188,7 @@ class Tp_Core_Init_Blocks {
 				'tpgb-plus-block-editor-js',
 				tpgb_library()->pathurl_security($js_file),
 				['jquery'],
-				TPGB_VERSION,
+				$plus_version,
 				false
 			);
 		}else{

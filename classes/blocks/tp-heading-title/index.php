@@ -44,7 +44,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 		$Title = get_the_title();
 	}
 	$getTitle .='<div class="head-title ">';
-		$getTitle .='<'.esc_attr($titleType).' class="heading-title">';
+		$getTitle .='<'.Tp_Blocks_Helper::validate_html_tag($titleType).' class="heading-title">';
 			if($style=='style-1' && $ETPosition=='beforeTitle'){
 				$getTitle .= $getExtraTitle;
 			}
@@ -68,7 +68,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 			if($style=='style-1' && $ETPosition=='afterTitle'){
 				$getTitle .= $getExtraTitle;
 			}
-		$getTitle .='</'.esc_attr($titleType).'>';
+		$getTitle .='</'.Tp_Blocks_Helper::validate_html_tag($titleType).'>';
 	$getTitle .='</div>';
 	
 	$style_8_sep = '';
@@ -98,7 +98,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 	$getSubTitle = '';
 	if(!empty($subTitle)){
 		$getSubTitle .= '<div class="sub-heading ">';
-			$getSubTitle .= '<'.esc_attr($subTitleType).' class="heading-sub-title">';
+			$getSubTitle .= '<'.Tp_Blocks_Helper::validate_html_tag($subTitleType).' class="heading-sub-title">';
 				if(!empty($limitTgl) && !empty($subTitleLimit)){
 					if($subTitleLimitOn=='char'){												
 						$getSubTitle .= substr($subTitle,0,$subTitleCount);
@@ -116,7 +116,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 				}else{
 					$getSubTitle .= wp_kses_post($subTitle);
 				}
-			$getSubTitle .= '</'.esc_attr($subTitleType).'>';
+			$getSubTitle .= '</'.Tp_Blocks_Helper::validate_html_tag($subTitleType).'>';
 			$getSubTitle .= '</div>';
 	}
 	

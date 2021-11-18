@@ -1,6 +1,6 @@
 <?php
 /* Block : Breadcrumbs
- * @since : 1.1.2
+ * @since : 1.2.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -9,6 +9,8 @@ function tpgb_breadcrumbs_callback( $attributes, $content) {
     $uid = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
     $style = (!empty($attributes['style'])) ? $attributes['style'] : '';
     $markupSch = (!empty($attributes['markupSch'])) ? $attributes['markupSch'] : '';
+	$ctmHomeurl = (!empty($attributes['ctmHomeurl'])) ? $attributes['ctmHomeurl'] : '';
+	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
     $icons = $icontype = '';
@@ -80,7 +82,7 @@ function tpgb_breadcrumbs_callback( $attributes, $content) {
     
     $activeColorCurrent = ($attributes['activeColorCurrent'] == true) ? "default_active" : "";
 
-    $breadcrumbs_bar .= Tp_Blocks_Helper::theplus_breadcrumbs($icontype,$sepIconType,$icons,$homeTitle,$sepIcons,$activeColorCurrent,$breadcrumbs_last_sec_tri_normal,$bdToggleHome,$bdToggleParent,$bdToggleCurrent,$letterLimitParent,$letterLimitCurrent,$markupSch);
+    $breadcrumbs_bar .= Tp_Blocks_Helper::theplus_breadcrumbs($icontype, $sepIconType, $icons, $homeTitle, $sepIcons, $activeColorCurrent, $breadcrumbs_last_sec_tri_normal, $bdToggleHome, $bdToggleParent, $bdToggleCurrent, $letterLimitParent, $letterLimitCurrent, $markupSch, $ctmHomeurl);
     $breadcrumbs_bar .= '</div>';
     $breadcrumbs_bar .= '</div></div>';
     
@@ -138,6 +140,14 @@ function tpgb_tp_breadcrumbs_render() {
             'default' => [
                 'url' => '',
                 'Id' => '',
+            ],
+        ],
+		'ctmHomeurl' => [
+            'type'=> 'object',
+            'default'=> [
+                'url' => '',
+                'target' => '',
+                'nofollow' => ''
             ],
         ],
 		'markupSch' => [

@@ -51,12 +51,10 @@ class Tpgb_Display_Conditions_Rules {
 		$display_rules_options = self::tpgb_display_option();
 		
 		foreach ( $registered_blocks as $name => $block ) {
-			if (!preg_match('/\btpgb\/\b/', $name)) {
-				
+			if (!preg_match('/\btpgb\/\b/', $name) && !preg_match('/\bstackable\/\b/', $name)) {
 				foreach( $display_rules_options as $key => $attr){
 					$block->attributes[$key] = $attr;
 				}
-				
 			}
 		}
 		

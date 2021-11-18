@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Meta
- * @since	: 1.1.3
+ * @since	: 1.2.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -50,7 +50,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	$outputAuthor='';
 	if($showAuthor){
 		global $post;
-		$author_id = $post->post_author;
+		$author_id = (!empty($post) && isset($post->post_author)) ? $post->post_author : '';
 		$authorPrefix = (!empty($attr['authorPrefix'])) ? '<span class="tpgb-meta-author-label">'.esc_attr($attr['authorPrefix']).'</span>' : '';
 		$authorIcon = (!empty($attr['authorIcon'])) ? $attr['authorIcon'] : '';
 		$iconauthor = '';
@@ -547,6 +547,25 @@ function tpgb_post_meta_content() {
 			'authorIcon' => [
                 'type' => 'string',
 				'default' => '',
+				'scopy' => true,
+			],
+			'proBradius' => [
+				'type' => 'object',
+				'default' => (object) [
+					'md' => [
+						"top" => '',
+						"right" => '',
+						"bottom" => '',
+						"left" => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'authorIcon', 'relation' => '==', 'value' => 'profile']],
+						'selector' => '{{PLUS_WRAP}} .tpgb-meta-author img{ border-radius : {{proBradius}} }',
+					],
+				],
 				'scopy' => true,
 			],
 			'authorIconSpace' => [

@@ -420,7 +420,7 @@ class Tp_Blocks_Helper {
 	/*-wpforms end-*/
 	
 	/* Generate HTML of Breadcrumbs */
-	public static function theplus_breadcrumbs( $icontype='', $sepIconType='', $icons='', $homeTitle='', $sepIcons='', $activeTextDefault='',$breadcrumbs_last_sec_tri_normal='', $bdToggleHome='', $bdToggleParent='', $bdToggleCurrent='', $letterLimitParent='', $letterLimitCurrent='', $markupSch =false) {
+	public static function theplus_breadcrumbs( $icontype='', $sepIconType='', $icons='', $homeTitle='', $sepIcons='', $activeTextDefault='',$breadcrumbs_last_sec_tri_normal='', $bdToggleHome='', $bdToggleParent='', $bdToggleCurrent='', $letterLimitParent='', $letterLimitCurrent='', $markupSch =false, $ctmHomeurl=[]) {
 		
         if($homeTitle != '') {
             $text['home'] = $homeTitle;
@@ -490,12 +490,12 @@ class Tp_Blocks_Helper {
         }
         
         global $post;
-        $homeLink = home_url() . '/';
+        $homeLink = ( !empty($ctmHomeurl) && !empty($ctmHomeurl['url']) ) ? $ctmHomeurl['url'] : home_url().'/';
         $linkBefore = '<span>';
         $linkAfter = '</span>';
         if($icons_content != '' || $icons_sep_content != '' ||  $text['home'] != ''){
             if($bdToggleHome != '' && $bdToggleHome == true) {
-                $home_link = '<span class="bc_home"><a class="home_bread_tab" href="%1$s">'.$icons_content.'%2$s'.$icons_sep_content.'</a>' . $linkAfter;
+                $home_link = '<span class="bc_home"><a class="home_bread_tab" href="%1$s" target="'.((!empty($ctmHomeurl) && !empty($ctmHomeurl['target'])) ? '_blank' : '').'">'.$icons_content.'%2$s'.$icons_sep_content.'</a>' . $linkAfter;
             } else {
                 $home_link = '';
             }
@@ -1152,6 +1152,42 @@ class Tp_Blocks_Helper {
 			return wp_json_encode($custom_fonts);
 		}
 		return false;
+	}
+	
+	/*
+	 * Check Html Tag
+	 * @since 1.2.1
+	 */
+	public static function tpgb_html_tag_check(){
+		return [ 'div',
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'a',
+			'span',
+			'p',
+			'header',
+			'footer',
+			'article',
+			'aside',
+			'main',
+			'nav',
+			'section',
+			'tr',
+			'th',
+			'td'
+		];
+	}
+	
+	/*
+	 * Validate Html Tag
+	 * @since 1.2.1
+	 */
+	public static function validate_html_tag( $check_tag ) {
+		return in_array( strtolower( $check_tag ), self::tpgb_html_tag_check() ) ? $check_tag : 'div';
 	}
 }
 

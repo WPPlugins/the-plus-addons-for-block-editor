@@ -71,7 +71,7 @@ function tpgb_tp_video_callback( $settings, $content) {
     if( ! empty ( $settings[ "OverlayIconImg" ][ "url" ] ) ) {
         $OverlayIconImg_src = $settings[ 'OverlayIconImg' ][ 'id' ];
         $img             = wp_get_attachment_image_src ( $OverlayIconImg_src, $settings[ 'OverlayIconImgSize' ] );
-        $OverlayIconImg     = $img[ 0 ];
+		$OverlayIconImg = (!empty($img) && isset($img[0])) ? $img[ 0 ] : '';
 
         $image_id  = $settings[ "OverlayIconImg" ][ "id" ];
         $image_alt = get_post_meta ( $image_id, '_wp_attachment_image_alt', TRUE );
@@ -86,7 +86,7 @@ function tpgb_tp_video_callback( $settings, $content) {
         if ( isset($settings[ 'BannerImg' ][ 'id' ] ) ) {
             $BannerImg = $settings[ 'BannerImg' ][ 'id' ];
             $img          = wp_get_attachment_image_src ( $BannerImg, $settings[ 'BannerImgSize' ] );
-            $BannerImg = $img[ 0 ];
+			$BannerImg = (!empty($img) && isset($img[0])) ? $img[ 0 ] : '';
         } else {
             $BannerImg = $settings[ "BannerImg" ][ "url" ];
         }

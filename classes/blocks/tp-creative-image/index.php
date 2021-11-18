@@ -68,7 +68,7 @@ function tpgb_tp_creative_image_callback( $settings, $content) {
 		$tag = !empty($fancyBox) && empty($settings['ScrollParallax']) ? 'a' : 'div';
 		$fancyAttr =  !empty($fancyBox) ? 'href= "'.esc_url($fancyImg).'" data-fancybox="fancyImg-'.esc_attr($block_id).'"' : '';
 		
-		$html = '<'.$tag.' class="' . esc_attr($wrapperClass) . '" '.$fancyAttr.'>' .$contentImage. '</'.$tag.'>';
+		$html = '<'.Tp_Blocks_Helper::validate_html_tag($tag).' class="' . esc_attr($wrapperClass) . '" '.$fancyAttr.'>' .$contentImage. '</'.Tp_Blocks_Helper::validate_html_tag($tag).'>';
 	}
 
 	$uid=uniqid('bg-image');

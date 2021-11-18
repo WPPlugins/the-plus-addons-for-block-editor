@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Comment
- * @since	: 1.1.3
+ * @since	: 1.2.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -9,7 +9,8 @@ function tpgb_tp_post_comment_render_callback( $attr, $content) {
 	$post_id = get_queried_object_id();
     $post = get_queried_object();
     $block_id = (!empty($attr['block_id'])) ? $attr['block_id'] : uniqid("title");
-	$comment_args = tpgb_comment_args();
+    $commentTitle = (!empty($attr['commentTitle'])) ? $attr['commentTitle'] : 'Comment';
+	$comment_args = tpgb_comment_args($attr);
     $comment = get_comments($post);
     $list_args = array('style' => 'ul', 'short_ping' => true, 'avatar_size' => 100, 'page' => $post_id );
 	
@@ -21,7 +22,7 @@ function tpgb_tp_post_comment_render_callback( $attr, $content) {
 			if(get_comments_number($post_id) > 0) {
 				echo '<ul class="comment-list">';
 					echo '<li>';
-						echo '<div class="comment-section-title">'.esc_html__('Comment', 'tpgb').' ('. esc_html(get_comments_number($post_id)) . ')</div>';
+						echo '<div class="comment-section-title">'.wp_kses_post($commentTitle).' ('. esc_html(get_comments_number($post_id)) . ')</div>';
 					echo '<li>'; 
 					wp_list_comments($list_args, $comment);
 				echo "</ul>";
@@ -48,6 +49,34 @@ function tpgb_post_comment_content() {
 			'block_id' => [
                 'type' => 'string',
 				'default' => '',
+			],
+			'commentTitle' => [
+                'type' => 'string',
+				'default' => 'Comment',
+			],
+			'commentFormTitle' => [
+                'type' => 'string',
+				'default' => 'Leave Your Comment',
+			],
+			'loggedInAsText' => [
+                'type' => 'string',
+				'default' => 'Logged in as',
+			],
+			'logOutText' => [
+                'type' => 'string',
+				'default' => 'Log out?',
+			],
+			'cancelReplyText' => [
+                'type' => 'string',
+				'default' => 'Cancel Reply',
+			],
+			'commentField' => [
+                'type' => 'string',
+				'default' => 'Comment',
+			],
+			'submitBtnText' => [
+                'type' => 'string',
+				'default' => 'Submit Now',
 			],
 			'commTypo' => [
 				'type' => 'object',
@@ -771,19 +800,25 @@ function tpgb_post_comment_content() {
 }
 add_action( 'init', 'tpgb_post_comment_content' );
 
-function tpgb_comment_args(){
+function tpgb_comment_args( $attr = []){
+	$commentFormTitle = (!empty($attr) && !empty($attr['commentFormTitle'])) ? $attr['commentFormTitle'] : '';
+	$loggedInAsText = (!empty($attr) && !empty($attr['loggedInAsText'])) ? $attr['loggedInAsText'] : '';
+	$logOutText = (!empty($attr) && !empty($attr['logOutText'])) ? $attr['logOutText'] : '';
+	$cancelReplyText = (!empty($attr) && !empty($attr['cancelReplyText'])) ? $attr['cancelReplyText'] : '';
+	$submitBtnText = (!empty($attr) && !empty($attr['submitBtnText'])) ? $attr['submitBtnText'] : '';
+	$commentField = (!empty($attr) && !empty($attr['commentField'])) ? $attr['commentField'] : '';
 	$user          = wp_get_current_user();
 	$user_identity = $user->exists() ? $user->display_name : '';
 	$args = array(
 	  'id_form'           => 'commentform',
 	  'class_form' => 'comment-form',
 	  'id_submit'         => 'submit',
-	  'title_reply'       => esc_html__( 'Leave Your Comment', 'tpgb' ),
-	  'title_reply_to'    => esc_html__( 'Leave a Reply to %s', 'tpgb' ),
-	  'cancel_reply_link' => esc_html__( 'Cancel Reply', 'tpgb' ),
-	  'label_submit'      => esc_html__( 'Submit Now', 'tpgb' ),
+	  'title_reply'       => $commentFormTitle,
+	  'title_reply_to'    => $commentFormTitle . esc_html__( ' %s', 'tpgb' ),
+	  'cancel_reply_link' => $cancelReplyText,
+	  'label_submit'      => $submitBtnText,
 
-	  'comment_field' =>  '<div class="tpgb-row"><div class="tpgb-col-md-12 tpgb-col"><label><textarea id="comment" name="comment" cols="45" rows="6" placeholder="'.esc_attr__('Comment','tpgb').'" aria-required="true"></textarea></label></div></div>',
+	  'comment_field' =>  '<div class="tpgb-row"><div class="tpgb-col-md-12 tpgb-col"><label><textarea id="comment" name="comment" cols="45" rows="6" placeholder="'.esc_attr($commentField).'" aria-required="true"></textarea></label></div></div>',
 
 	  'must_log_in' => '<p class="must-log-in">' .
 		sprintf(
@@ -794,10 +829,11 @@ function tpgb_comment_args(){
 
 	  'logged_in_as' => '<p class="logged-in-as">' .
 		sprintf(
-		esc_html__( 'Logged in as %1$s%2$s. %3$sLog out?%4$s', 'tpgb' ),
+		$loggedInAsText.esc_html__( ' %1$s%2$s. %3$s%4$s%5$s', 'tpgb' ),
 		  '<a href="'.admin_url( "profile.php" ).'">'.$user_identity,
 		  '</a>',
-		  '<a href="'.wp_logout_url( apply_filters( 'the_permalink', get_permalink( ) ) ).'" title="'.esc_attr__("Log out of this account","tpgb").'">',
+		  '<a href="'.wp_logout_url( apply_filters( 'the_permalink', get_permalink( ) ) ).'" title="'.esc_attr($logOutText).'">',
+		  wp_kses_post($logOutText),
 		  '</a>'
 		) . '</p>',
 

@@ -165,7 +165,7 @@ function tpgb_tp_pricing_list() {
 			'default' => 'Small|Medium|Large',	
 		],
 		'price' => [
-			'type' => 'number',
+			'type' => 'string',
 			'default' => '$4.99',	
 		],
 		'description' => [

@@ -1,6 +1,6 @@
 <?php
 /* Block : Pricing Table
- * @since : 1.1.7
+ * @since : 1.2.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -67,7 +67,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 			$getPriceIcon .= $imgSrc;
 		}
 		if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
-			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 			$getPriceIcon .= '</object>';
 		}
 	$getPriceIcon .= '</div>';
@@ -103,9 +103,9 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	$getPriceContent .= '<div class="pricing-price-wrap '.esc_attr($priceStyle).'">';
 		if(!empty($disPrePrice)){
 			$getPriceContent .= '<span class="pricing-previous-price-wrap">';
-				$getPriceContent .= $prevPreText;
-				$getPriceContent .= $prevPriceValue;
-				$getPriceContent .= $prevPostText;
+				$getPriceContent .= wp_kses_post($prevPreText);
+				$getPriceContent .= wp_kses_post($prevPriceValue);
+				$getPriceContent .= wp_kses_post($prevPostText);
 			$getPriceContent .='</span>';
 		}
 		if(!empty($preText)){

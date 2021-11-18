@@ -64,7 +64,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 								}
 							$loop_content .= '</span>';
 						}
-						$loop_content .= '<'.esc_attr($titleTag).' class="accordion-title"> '.wp_kses_post($item['title']).'</'.esc_attr($titleTag).'>';
+						$loop_content .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="accordion-title"> '.wp_kses_post($item['title']).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
 					$loop_content .= '</span>';
 
 					if($iconAlign == 'end'){

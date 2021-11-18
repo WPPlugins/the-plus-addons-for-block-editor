@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Title
- * @since	: 1.1.3
+ * @since	: 1.2.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -76,9 +76,9 @@ function tpgb_tp_post_title_render_callback( $attr, $content) {
 		if(!empty($postLink)){
 			$output .= '<a href="'.esc_url(get_the_permalink()).'" >'; 
 		}
-			$output .= '<'.$titleTag.' class="tpgb-entry-title" >';
-				$output .= $prefixOutput . $title . $postfixOutput;	
-			$output .= '</'.$titleTag.'>';
+			$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="tpgb-entry-title" >';
+				$output .= $prefixOutput . wp_kses_post($title) . $postfixOutput;	
+			$output .= '</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
 		if(!empty($postLink)){
 			$output .= '</a>';
 		}

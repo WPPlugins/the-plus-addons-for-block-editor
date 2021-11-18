@@ -149,7 +149,7 @@ class Tpgb_Gutenberg_Settings_Options {
 							esc_html__( 'Reusable Blocks', 'tpgb' ),
 							'edit_posts',
 							'edit.php?post_type=wp_block',
-							'',
+							''
 						);
 					}
 				}else{

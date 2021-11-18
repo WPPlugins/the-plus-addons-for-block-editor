@@ -28,7 +28,7 @@ function tpgb_external_form_styler_render_callback( $attributes, $content) {
 		if($contactForm==''){
 			$output .= '<div class="tpgb-select-form-alert">Please select Form</div>';
 		} else {
-			$sc = "id = ".$contactForm;
+			$sc = 'id="'.$contactForm.'"';
 			$shortcode   = [];
 			if($formType=='contact-form-7'){
 				$shortcode[] = sprintf( '[contact-form-7 %s]', $sc );
@@ -59,17 +59,17 @@ function tpgb_get_form_rendered(){
     $form_type = isset($_POST['form_type']) ? sanitize_text_field(wp_unslash($_POST['form_type'])) : '';
 	
 	if (!empty($form_id) && $form_type=='contact-form-7'){
-		echo do_shortcode ( "[contact-form-7 id=".$form_id."]" );
+		echo do_shortcode ( "[contact-form-7 id=".esc_attr($form_id)."]" );
 	} else if(!empty($form_id) && $form_type=='caldera-form'){
-		echo do_shortcode ( "[caldera_form id=".$form_id."]" );
+		echo do_shortcode ( "[caldera_form id=".esc_attr($form_id)."]" );
 	} else if(!empty($form_id) && $form_type=='everest-form'){
-		echo do_shortcode ( "[everest_form id=".$form_id."]" );
+		echo do_shortcode ( "[everest_form id=".esc_attr($form_id)."]" );
 	} else if(!empty($form_id) && $form_type=='gravity-form'){
-		echo do_shortcode ( "[gravityform id=".$form_id." title=false description=false]" );
+		echo do_shortcode ( "[gravityform id=".esc_attr($form_id)." title=false description=false]" );
 	} else if(!empty($form_id) && $form_type=='ninja-form'){
-		echo do_shortcode ( "[ninja_form id=".$form_id."]" );
+		echo do_shortcode ( "[ninja_form id=".esc_attr($form_id)."]" );
 	} else if(!empty($form_id) && $form_type=='wp-form'){
-		echo do_shortcode ( "[wpforms id=".$form_id."]" );
+		echo do_shortcode ( "[wpforms id=".esc_attr($form_id)."]" );
 	}
     exit();
 }

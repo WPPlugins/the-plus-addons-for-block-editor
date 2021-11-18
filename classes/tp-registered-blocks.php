@@ -1175,7 +1175,11 @@ Class Tpgb_Library {
         if (!is_dir($path_url) || !file_exists($path_url)) {
             return;
         }
-
+		if(get_option('tpgb_backend_cache_at') === false){
+			add_option('tpgb_backend_cache_at', strtotime('now'),false);
+		}else{
+			update_option('tpgb_backend_cache_at', strtotime('now'),false);
+		}
         foreach (scandir($path_url) as $item) {
             if ($item == '.' || $item == '..') {
                 continue;
@@ -1199,6 +1203,11 @@ Class Tpgb_Library {
 		}
 		if(file_exists(TPGB_ASSET_PATH . '/theplus.min.js')){
 			unlink($this->secure_path_url(TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . '/theplus.min.js'));
+		}
+		if(get_option('tpgb_backend_cache_at') === false){
+			add_option('tpgb_backend_cache_at', strtotime('now'),false);
+		}else{
+			update_option('tpgb_backend_cache_at', strtotime('now'),false);
 		}
     }
 	
@@ -1240,6 +1249,12 @@ Class Tpgb_Library {
 			if( version_compare( TPGB_VERSION, '1.1.3', '==' ) && !in_array( '1.1.3', $get_version ) ){
 				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$this->remove_dir_dynamic_style_files( TPGB_ASSET_PATH );
+				$versions = array_unique( array_merge( $get_version, $versions ) );
+				update_option( $option_name, $versions );
+			}
+			//1.2.1
+			if( version_compare( TPGB_VERSION, '1.2.1', '==' ) && !in_array( '1.2.1', $get_version ) ){
+				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$versions = array_unique( array_merge( $get_version, $versions ) );
 				update_option( $option_name, $versions );
 			}

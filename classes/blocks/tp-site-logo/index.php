@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Site Logo
- * @since	: 1.2.0
+ * @since	: 1.2.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -38,7 +38,7 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 	
 	$imgSrc ='';
 	if(!empty($imageStore) && !empty($imageStore['id'])){
-		$imgSrc = wp_get_attachment_image($imageStore['id'] , $imageSize, false, ['class' => 'image-logo-wrap normal-image'.esc_attr($sticky_class) ] );
+		$imgSrc = wp_get_attachment_image($imageStore['id'] , $imageSize, false, ['class' => 'image-logo-wrap normal-image '.esc_attr($sticky_class) ] );
 		$imgSrc = (!empty($imgSrc)) ? $imgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap normal-image '.esc_attr($sticky_class).'"/>';
 	}else if(!empty($imageStore['url'])){
 		$imgSrc = '<img src="'.esc_url($imageStore['url']).'" class="image-logo-wrap normal-image '.esc_attr($sticky_class).'"/>';

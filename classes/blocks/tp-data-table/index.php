@@ -121,7 +121,7 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
                                     $TRImgurl = wp_get_attachment_image( $TRDrimgid,$TRimagesize, false, ['class' => 'tpgb-col-img--'.esc_attr($IconPosition).$checkText ] );
                                     $TRImg = $TRImgurl;
                                 }
-                                $DTBody .= '<'.esc_attr($Tag).' class="tpgb-table-col tp-repeater-item-'.esc_attr($item['_key']).'"  colspan="'.esc_attr($TrColumnSpan).'" rowspan="'.esc_attr($TrRowSpan).'">';
+                                $DTBody .= '<'.Tp_Blocks_Helper::validate_html_tag($Tag).' class="tpgb-table-col tp-repeater-item-'.esc_attr($item['_key']).'"  colspan="'.esc_attr($TrColumnSpan).'" rowspan="'.esc_attr($TrRowSpan).'">';
                                     
                                     if( !empty($item['TrLink']) && !empty($item['TrLink']['url']) ){
 										$target1 = ( !empty ($item['TrLink']['target'])) ? 'target="_blank"' : '';
@@ -144,7 +144,7 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
                                         $DTBody .='</div>';
                                     }
                                  
-                                $DTBody .= '</'.esc_attr($Tag).'>';
+                                $DTBody .= '</'.Tp_Blocks_Helper::validate_html_tag($Tag).'>';
                                 
                                 $Mob_trc++;
                             }else{

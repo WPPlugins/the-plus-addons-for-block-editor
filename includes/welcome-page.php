@@ -99,6 +99,18 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 				
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('18 Nov 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.1','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Update : Dark Mode Compatibility With Global Palettes of Astra, Kadence, Blocksy Theme and Many More.','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : Breadcrumbs Block : Custom Home URL Option','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : Security Update','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Pricing List : Price Option Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Kadence Compatibility : Custom Font : Undefined Variable Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Rank Math : Accordion, TP Image, InfoBox, TP Heading, Stylist List, TP Button, FlipBox Blocks compatibility for Words Counts','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+				
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('25 Oct 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.0','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Added : Block : Dark Mode','tpgb').'</li>';
