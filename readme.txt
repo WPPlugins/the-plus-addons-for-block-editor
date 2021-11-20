@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, gutenberg block, gutenberg addons,
 Requires at least: 4.0
 Tested up to: 5.8
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -176,6 +176,10 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.2.2 = 20 Nov 2021
+- Fix : Stylish List : Edit Page Error Bug
+- Fix : Global Spacing : Save Bug 
+
 = 1.2.1 = 18 Nov 2021
 - Update : Dark Mode Compatibility With Global Palettes of Astra, Kadence, Blocksy Theme and Many More.
 - Update : Breadcrumbs Block : Custom Home URL Option
