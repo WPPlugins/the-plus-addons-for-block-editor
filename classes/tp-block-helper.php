@@ -866,6 +866,10 @@ class Tp_Blocks_Helper {
 			'perMove' => isset( $attr['slideScroll']['md'] ) ? (int)$attr['slideScroll']['md']  : 1,
 			'perPage' => isset( $attr['slideColumns']['md'] ) ? (int)$attr['slideColumns']['md'] : 1,
 			'padding' =>  isset( $cenpadding['md'] ) ? (int) $cenpadding['md'] : '',
+			'wheel'   => isset( $attr['slidewheel'] ) ? $attr['slidewheel'] : false,
+			'releaseWheel' => isset( $attr['slidewheel'] ) ? $attr['slidewheel'] : false,
+			'waitForTransition' => isset( $attr['waitfortras'] ) ? $attr['waitfortras'] : false,
+			'keyboard' => isset( $attr['slidekeyNav'] ) ? $attr['slidekeyNav'] : false,
 			'breakpoints' => [
 				'1024' => [
 					'pagination' => ( !isset($attr['showDots']['sm']) ) ? $attr['showDots']['md'] : ( isset($attr['showDots']['sm'])  ? $attr['showDots']['sm'] : false ) ,

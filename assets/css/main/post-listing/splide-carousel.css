@@ -28,6 +28,10 @@
 .splide--ttb > .splide__arrows .splide__arrow--next.style-3, .splide--ttb > .splide__track > .splide__arrows .splide__arrow--next.style-3,.splide--ttb > .splide__arrows .splide__arrow--next.style-4, .splide--ttb > .splide__track > .splide__arrows .splide__arrow--next.style-4{
     transform: rotate(360deg);
 }
+.tpgb-post-listing .splide__slide, .tpgb-product-listing .splide__slide, .tpgb-team-member-list .splide__slide, .tpgb-testimonials .splide__slide{
+	padding-left:15px;
+	padding-right:15px;
+}
 
 /* .splide__arrows{
     display: none;

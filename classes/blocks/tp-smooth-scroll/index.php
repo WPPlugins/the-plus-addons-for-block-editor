@@ -73,6 +73,10 @@ function tpgb_tp_smooth_scroll() {
                 'type' => 'string',
 				'default' => '',
 			],
+			'className' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'editorOff' => [
 				'type' => 'boolean',
 				'default' => false,	

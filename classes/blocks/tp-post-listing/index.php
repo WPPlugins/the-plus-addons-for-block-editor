@@ -54,11 +54,10 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 	//Columns
 	$column_class = '';
 	if($layout!='carousel' && !empty($attributes['columns']) && is_array($attributes['columns'])){
-		$column_class .= ' tpgb-col-12';
-		$column_class .= isset($attributes['columns']['md']) ? " tpgb-col-lg-".$attributes['columns']['md'] : 'tpgb-col-lg-3';
-		$column_class .= isset($attributes['columns']['sm']) ? " tpgb-col-md-".$attributes['columns']['sm'] : 'tpgb-col-md-4';
-		$column_class .= isset($attributes['columns']['xs']) ? " tpgb-col-sm-".$attributes['columns']['xs'] : 'tpgb-col-sm-6';
-		$column_class .= isset($attributes['columns']['xs']) ? " tpgb-col-xs-".$attributes['columns']['xs'] : 'tpgb-col-xs-6';
+		$column_class .= isset($attributes['columns']['md']) ? " tpgb-col-lg-".$attributes['columns']['md'] : ' tpgb-col-lg-3';
+		$column_class .= isset($attributes['columns']['sm']) ? " tpgb-col-md-".$attributes['columns']['sm'] : ' tpgb-col-md-4';
+		$column_class .= isset($attributes['columns']['xs']) ? " tpgb-col-sm-".$attributes['columns']['xs'] : ' tpgb-col-sm-6';
+		$column_class .= isset($attributes['columns']['xs']) ? " tpgb-col-".$attributes['columns']['xs'] : ' tpgb-col-6';
 	}
 	
 	//Classes

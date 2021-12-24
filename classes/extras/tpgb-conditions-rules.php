@@ -41,23 +41,6 @@ class Tpgb_Display_Conditions_Rules {
 	public function __construct() {
 		/*Display Rules Options*/
 		add_filter( 'tpgb_display_option', [ $this, 'tpgb_display_option'], 10 );
-		
-		// make sure all blocks set attributes
-		add_action( 'wp_loaded', array( $this, 'register_block_for_server_side_attr' ), 999 );
-	}
-	
-	public function register_block_for_server_side_attr(){
-		$registered_blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
-		$display_rules_options = self::tpgb_display_option();
-		
-		foreach ( $registered_blocks as $name => $block ) {
-			if (!preg_match('/\btpgb\/\b/', $name) && !preg_match('/\bstackable\/\b/', $name)) {
-				foreach( $display_rules_options as $key => $attr){
-					$block->attributes[$key] = $attr;
-				}
-			}
-		}
-		
 	}
 	
 	/*

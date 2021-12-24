@@ -44,6 +44,10 @@ function tpgb_tp_section_column() {
                 'type' => 'string',
 				'default' => '',
 			],
+			'className' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'Width' => [
                 'type' => 'object',
 				'default' => [ 'md' => 50, 'sm' => 50, 'xs' => 100, 'unit' => '%', 'device' => 'md' ],

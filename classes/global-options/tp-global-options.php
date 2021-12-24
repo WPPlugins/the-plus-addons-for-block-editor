@@ -237,6 +237,21 @@ class Tpgb_Blocks_Global_Options {
 				'default' => [ 'md' => false ],
 				'scopy' => true,
 			],
+			'slidewheel' => [
+				'type' => 'boolean',
+				'default' => false,
+				'scopy' => true,
+			],
+			'waitfortras' => [
+				'type' => 'boolean',
+				'default' => false,
+				'scopy' => true,
+			],
+			'slidekeyNav' => [
+				'type' => 'boolean',
+				'default' => false,
+				'scopy' => true,
+			],
 		];
 		
 		if(has_filter('tpgb_carousel_options')) {
@@ -652,6 +667,10 @@ class Tpgb_Blocks_Global_Options {
 			return;
 		}
 		$options = [
+			'className' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'contentHoverEffect' => [
 				'type' => 'boolean',
 				'default' => false,	
@@ -1182,6 +1201,8 @@ class Tpgb_Blocks_Global_Options {
 			if( (!empty($attributes['globalClasses'])) ){
 				$wrapClass .= $attributes['globalClasses'];
 			}
+			$wrapClass .= (!empty($attributes['align'])) ? ' align'.$attributes['align'] : '';
+			
 			$wrapID = '';
 			if( (!empty($attributes['globalId'])) ){
 				$wrapID .= 'id="'.esc_attr($attributes['globalId']).'"';

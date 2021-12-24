@@ -196,9 +196,9 @@ html {
 }
 
 .tpgb-col-5 {
-  -ms-flex: 0 0 41.666667%;
-  flex: 0 0 41.666667%;
-  max-width: 41.666667%;
+  -ms-flex: 0 0 20%;
+  flex: 0 0 20%;
+  max-width: 20%;
 }
 
 .tpgb-col-6 {
@@ -427,9 +427,9 @@ html {
     max-width: 33.333333%;
   }
   .tpgb-col-sm-5 {
-    -ms-flex: 0 0 41.666667%;
-    flex: 0 0 41.666667%;
-    max-width: 41.666667%;
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
   }
   .tpgb-col-sm-6 {
     -ms-flex: 0 0 50%;
@@ -629,9 +629,9 @@ html {
     max-width: 33.333333%;
   }
   .tpgb-col-md-5 {
-    -ms-flex: 0 0 41.666667%;
-    flex: 0 0 41.666667%;
-    max-width: 41.666667%;
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
   }
   .tpgb-col-md-6 {
     -ms-flex: 0 0 50%;
@@ -831,9 +831,9 @@ html {
     max-width: 33.333333%;
   }
   .tpgb-col-lg-5 {
-    -ms-flex: 0 0 41.666667%;
-    flex: 0 0 41.666667%;
-    max-width: 41.666667%;
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
   }
   .tpgb-col-lg-6 {
     -ms-flex: 0 0 50%;
@@ -1033,9 +1033,9 @@ html {
     max-width: 33.333333%;
   }
   .tpgb-col-xl-5 {
-    -ms-flex: 0 0 41.666667%;
-    flex: 0 0 41.666667%;
-    max-width: 41.666667%;
+    -ms-flex: 0 0 20%;
+    flex: 0 0 20%;
+    max-width: 20%;
   }
   .tpgb-col-xl-6 {
     -ms-flex: 0 0 50%;

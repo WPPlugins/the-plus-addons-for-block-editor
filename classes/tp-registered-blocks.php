@@ -1294,6 +1294,14 @@ Class Tpgb_Library {
 				$options = array_merge($global_blocks::render_block_default_attributes(), $options);
 				$block_content = $global_blocks::block_row_conditional_render($options,$block_content);
 			}
+			
+			// Get Dynamic Content
+			// if(class_exists('Tpgbp_Pro_Blocks_Helper')){
+				// $blocks_helper = Tpgbp_Pro_Blocks_Helper::get_instance();
+				// if ( !empty($blocks_helper) && is_callable( array( $blocks_helper, 'tpgb_dynamic_val' ) ) ) {
+					// $block_content = $blocks_helper::tpgb_dynamic_val($block_content, $block);
+				// }
+			// }
 		}
 		return $block_content;
 	}

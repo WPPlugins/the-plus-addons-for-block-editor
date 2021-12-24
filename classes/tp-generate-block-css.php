@@ -49,7 +49,7 @@ class Tp_Generate_Blocks_Css {
 	/*
 	 * Generate Dynamic Css
  	 */
-	public function generate_dynamic_css( $post_id = ''){
+	public function generate_dynamic_css( $post_id = '', $dynamic = false ){
 		
 		self::$all_attributes = [];
 		$post_id = (!empty($post_id)) ? $post_id : $this->is_post_id();
@@ -58,7 +58,7 @@ class Tp_Generate_Blocks_Css {
 		$parse_blocks = parse_blocks( $content );
 		
 		foreach ($parse_blocks as $block) {
-			$this->parse_block_settings( $block );
+			$this->parse_block_settings( $block, $dynamic );
 		}
 		
 		$css_render = $this->tpgb_cssGenerator();
@@ -76,11 +76,13 @@ class Tp_Generate_Blocks_Css {
 			$csstidy->parse($css_render);
 			$css_render = $csstidy->print->plain();
 		}
+		
 		return $this->minify_css($css_render);
 	}
 	
-	public function parse_block_settings( $block = []){
+	public function parse_block_settings( $block = [], $dynamic = false){
 		$settings = [];
+		
 		if(!empty($block)){
 			$context = array();
 			
@@ -149,12 +151,79 @@ class Tp_Generate_Blocks_Css {
 			}
 			
 			if(!empty($attributes)){
-				$settings[ $block['blockName'] ] = $attributes;
-				self::$all_attributes[] = $settings;
+				
+				//Dynamic Value Attr List
+				$dynamicAttr = [];
+				
+				if( !empty($dynamic) ){
+					foreach ( $attributes as $key => $val ) {
+						$dynamicpara = [];
+						if($key =='block_id'){
+							$dynamicAttr[$key] = $val;
+						}else if( isset($val['value']) && !empty($val['value']) && gettype($val['value']) == 'string' && preg_match_all( '/<span data-tpgb-dynamic=(.*?)>(.*?)<\/span>/' , $val['value'], $matches ) ){
+							//Color Dynamic
+							if( isset($matches[1]) && !empty($matches[1]) ){
+								$jsonString = "[".str_replace("'", "", $matches[1][0]). "]";
+								$array = json_decode($jsonString, true);
+								$dynamicpara['field'] = (isset($array[0]) && !empty($array[0])) ? (array) $array[0] : [];
+								$dynamicpara['id'] = get_the_ID();
+								
+								$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
+								$dynamicAttr[$key] = $val;
+								$dynamicAttr[$key]['value'] = $dynamicVal;
+							}
+						}else if( isset($val['value']) && !empty($val['value']) && gettype($val['value']) == 'array'  ){
+							if( isset($val['value']['openBg']) && $val['value']['openBg'] === 1 && $val['value']['bgType']=='color' && isset($val['value']['bgDefaultColor']) && preg_match_all( '/<span data-tpgb-dynamic=(.*?)>(.*?)<\/span>/' , $val['value']['bgDefaultColor'], $matches ) ){
+								//Bg Dynamic Color
+								if( isset($matches[1]) && !empty($matches[1]) ){
+									$jsonString = "[".str_replace("'", "", $matches[1][0]). "]";
+									$array = json_decode($jsonString, true);
+									$dynamicpara['field'] = (isset($array[0]) && !empty($array[0])) ? (array) $array[0] : [];
+									$dynamicpara['id'] = get_the_ID();
+									
+									$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
+									$dynamicAttr[$key] = $val;
+									$dynamicAttr[$key]['value']['bgDefaultColor'] = $dynamicVal;
+								}
+							}else if( isset($val['value']['openBg']) && $val['value']['openBg'] === 1 && $val['value']['bgType']=='image' && isset($val['value']['bgImage']) && isset($val['value']['bgImage']['dynamic']) && isset($val['value']['bgImage']['dynamic']['dynamicUrl']) ){
+								//Bg Dynamic Image
+								$dynamicpara['field'] = ( !empty($val['value']['bgImage']['dynamic']) ) ? (array) $val['value']['bgImage']['dynamic'] : [];
+								$dynamicpara['id'] = get_the_ID();
+								
+								$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
+								
+								$dynamicAttr[$key] = $val;
+								
+								$dynamicAttr[$key]['value']['bgImage']['id'] = isset($dynamicVal['id']) ? $dynamicVal['id'] : '';
+								$dynamicAttr[$key]['value']['bgImage']['url'] = isset($dynamicVal['url']) ? $dynamicVal['url'] : '';
+							
+							}else if( ((isset($val['value']['openBorder']) && $val['value']['openBorder'] === 1) || (isset($val['value']['openShadow']) && $val['value']['openShadow'] === true)) && isset($val['value']['color']) && preg_match_all( '/<span data-tpgb-dynamic=(.*?)>(.*?)<\/span>/' , $val['value']['color'], $matches ) ){
+								//Border/BoxShadow Dynamic Color
+								if( isset($matches[1]) && !empty($matches[1]) ){
+									$jsonString = "[".str_replace("'", "", $matches[1][0]). "]";
+									$array = json_decode($jsonString, true);
+									$dynamicpara['field'] = (isset($array[0]) && !empty($array[0])) ? (array) $array[0] : [];
+									$dynamicpara['id'] = get_the_ID();
+									
+									$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
+									$dynamicAttr[$key] = $val;
+									$dynamicAttr[$key]['value']['color'] = $dynamicVal;
+								}
+							}
+						}
+					}
+					$attributes = $dynamicAttr;
+				}
+				
+				//Tpgb Block 
+				if(preg_match('/\btpgb\/\b/', $block['blockName'])){
+					$settings[ $block['blockName'] ] = $attributes;
+					self::$all_attributes[] = $settings;
+				}
 				
 				if ( !empty( $block['innerBlocks'] ) ) {
 					foreach ( $block['innerBlocks'] as $inner_block ) {
-						self::$all_attributes = $this->parse_block_settings($inner_block);
+						self::$all_attributes = $this->parse_block_settings($inner_block, $dynamic);
 					}
 				}
 			}
@@ -180,10 +249,11 @@ class Tp_Generate_Blocks_Css {
 					foreach($value as $block_key => $block_value) {
 						$blockID='';
 						foreach($block_value as $attr_key => $attr_value) {
+						
 							$blockID = ( $attr_key==='block_id' && isset($attr_value['value'])) ? $attr_value['value'] : $blockID;
 							
 							if( isset( $attr_value['style'] ) && !empty( $attr_value['style'] ) ){
-									
+							
 								foreach($attr_value['style'] as $indexStyle => $selectData) {
 									$selectData = (array)$selectData;
 									$cssSelecor = isset($selectData['selector']) ? $selectData['selector'] : '';
@@ -326,7 +396,6 @@ class Tp_Generate_Blocks_Css {
 														if (isset($objectCss['data']['font'])) {
 															array_unshift($notResponsiveCss, $objectCss['data']['font']);
 														}
-														
 													}
 												} else if ($objectCss['data'] && !strpos($objectCss['data'], '{{') ) {
 													if ($objectCss['action'] == 'append') {
@@ -347,7 +416,15 @@ class Tp_Generate_Blocks_Css {
 												}
 											} else {
 												if ($block_value[$attr_key]['value']) {
-													$notResponsiveCss = array_merge($notResponsiveCss, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
+													$isDynamic = false;
+													if( gettype($block_value[$attr_key]['value']) == 'string' && preg_match_all( '/<span data-tpgb-dynamic=(.*?)>(.*?)<\/span>/' , $block_value[$attr_key]['value'], $matches )){
+														if( isset($matches[1]) && !empty($matches[1]) ){
+															$isDynamic = true;
+														}
+													}
+													if(!$isDynamic){
+														$notResponsiveCss = array_merge($notResponsiveCss, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
+													}
 												}
 											}
 										}
@@ -576,10 +653,12 @@ class Tp_Generate_Blocks_Css {
 								
 							} else {
 								$select = false;
-								foreach( $objData['value'] as $arrData ) {
-									
-									if ( isset($settings[ $objData['key'] ]['value']) && $settings[ $objData['key'] ]['value'] == $arrData) {
-										$select = true;
+								if(!empty($objData['value'])){
+									foreach( $objData['value'] as $arrData ) {
+										
+										if ( isset($settings[ $objData['key'] ]['value']) && $settings[ $objData['key'] ]['value'] == $arrData) {
+											$select = true;
+										}
 									}
 								}
 								
@@ -1065,6 +1144,7 @@ class Tp_Generate_Blocks_Css {
 	 * Devices
 	 */
 	public function _device( $val, $selector ){
+		$val = (array) $val;
 		$data = [];
 		if ($val && isset($val['md']) && $val['md']!='') {
 			$data['md'] =  str_replace('{{key}}', $val['md'] . (!empty($val['unit']) ? $val['unit'] : ''), $selector);

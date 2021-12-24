@@ -7,8 +7,6 @@ scope.forEach(function(obj){
 });
 
 function splide_init(ele){
-    var setting = JSON.parse(ele.getAttribute('data-carousel-option')),
-    connId = ele.getAttribute('data-connection'),
-    slide = new Splide( ele, setting ).mount();
+    var slide = new Splide( ele ).mount();
 	slideStore.set( ele, slide);
 }

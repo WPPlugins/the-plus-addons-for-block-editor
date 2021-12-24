@@ -55,6 +55,10 @@ function tpgb_tp_section_row() {
                 'type' => 'string',
 				'default' => '',
 			],
+			'className' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'stretchRow' => [
                 'type' => 'boolean',
 				'default' => false,
@@ -224,7 +228,7 @@ function tpgb_tp_section_row() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}{ border-radius: {{NormalBradius}}; }',
+						'selector' => '{{PLUS_WRAP}},{{PLUS_WRAP}} .tpgb-row-background{ border-radius: {{NormalBradius}}; }',
 					],
 				],
 				'scopy' => true,
@@ -242,7 +246,7 @@ function tpgb_tp_section_row() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}:hover{ border-radius: {{HoverBradius}}; }',
+						'selector' => '{{PLUS_WRAP}}:hover,{{PLUS_WRAP}}:hover .tpgb-row-background{ border-radius: {{HoverBradius}}; }',
 					],
 				],
 				'scopy' => true,

@@ -1,6 +1,6 @@
 <?php
 /* Block : Number Counter
- * @since : 1.1.7
+ * @since : 1.2.2
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +25,7 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	$target = (!empty($attributes['linkURL']['target'])) ? '_blank' : '';
 	$nofollow = (!empty($attributes['linkURL']['nofollow'])) ? 'nofollow' : '';
 	$verticalCenter = (!empty($attributes['verticalCenter'])) ? $attributes['verticalCenter'] : false;
+	$preSymbol = (!empty($attributes['preSymbol'])) ? $attributes['preSymbol'] : '';
 	
 	$svgIcon = (!empty($attributes['svgIcon'])) ? $attributes['svgIcon'] : '';
 	$svgDraw = (!empty($attributes['svgDraw'])) ? $attributes['svgDraw'] : 'delayed';
@@ -57,13 +58,13 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 		
 	$getCounterNo = '';
 	$getCounterNo .= '<h5 class="nc-counter-number">';
-		if(!empty($symbol) && $symbolPos=='before'){
-			$getCounterNo .= '<span class="counter-symbol-text">'.esc_html($symbol).'</span>';
+		if( (!empty($symbol) && $symbolPos=='before') || (!empty($preSymbol) && $symbolPos=='both') ){
+			$getCounterNo .= '<span class="counter-symbol-text">'.( (!empty($preSymbol) && $symbolPos=='both') ? wp_kses_post($preSymbol) : wp_kses_post($symbol)).'</span>';
 		}
 		$getCounterNo .= '<span class="counter-number-inner numscroller" data-min="'.esc_attr($startValue).'" data-max="'.esc_attr($numValue).'" data-delay="'.esc_attr($timeDelay).'" data-increment="'.esc_attr($numGap).'">';
 			$getCounterNo .= $startValue;
 		$getCounterNo .= '</span>';
-		if(!empty($symbol) && $symbolPos=='after'){
+		if( (!empty($symbol) && $symbolPos=='after') || $symbolPos=='both' ){
 			$getCounterNo .= '<span class="counter-symbol-text">'.esc_html($symbol).'</span>';
 		}
 	$getCounterNo .= '</h5>';
@@ -222,6 +223,10 @@ function tpgb_number_counter() {
 		'symbolPos' => [
 			'type' => 'string',
 			'default' => 'after',	
+		],
+		'preSymbol' => [
+			'type' => 'string',
+			'default' => '',
 		],
 		'iconType' => [
 			'type' => 'string',

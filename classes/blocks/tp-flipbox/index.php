@@ -21,6 +21,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	$backCarouselBtn = (!empty($attributes['backCarouselBtn'])) ? $attributes['backCarouselBtn'] : false;
 	
 	$flipcarousel = (!empty($attributes['flipcarousel'])) ? $attributes['flipcarousel'] : [];
+	$backAlign = (!empty($attributes['backAlign'])) ? $attributes['backAlign'] : 'center';
 	
 	$svgDraw = (!empty($attributes['svgDraw'])) ? $attributes['svgDraw'] : 'delayed';
 	$svgstroColor = (!empty($attributes['svgstroColor'])) ? $attributes['svgstroColor'] : '';
@@ -60,7 +61,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	}
 			
 	$output = '';
-    $output .= '<div class="tpgb-flipbox '.esc_attr($Sliderclass).' list-'.esc_attr($layoutType).' flip-box-style-1 tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-carousel-option=\'' . json_encode($carousel_settings) . '\'>';
+    $output .= '<div class="tpgb-flipbox '.esc_attr($Sliderclass).' list-'.esc_attr($layoutType).' flip-box-style-1 tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-splide=\'' . json_encode($carousel_settings) . '\'>';
 		if($layoutType=='listing'){
 			$output .= '<div class="flip-box-inner content_hover_effect ">';
 				$output .= '<div class="flip-box-bg-box">';
@@ -78,7 +79,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 									}
 									if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url']) ){
 										$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 											$output .= '</object>';
 										$output .= '</div>';
 									}
@@ -88,7 +89,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 								$output .= '</div>';
 								$output .= '<div class="flipbox-front-overlay"></div>';
 							$output .= '</div>';
-							$output .= '<div class="service-flipbox-back fold-back-'.esc_attr($flipType).' no-backface bezier-1 origin-center">';
+							$output .= '<div class="service-flipbox-back fold-back-'.esc_attr($flipType).' no-backface bezier-1 origin-center text-'.esc_attr($backAlign).'">';
 								$output .= '<div class="service-flipbox-content width-full">';
 									$output .= '<div class="service-desc">'.wp_kses_post($description).'</div>';
 									if(!empty($backBtn)){
@@ -144,7 +145,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 										$output .= '</div>';
 										$output .= '<div class="flipbox-front-overlay"></div>';
 									$output .= '</div>';
-									$output .= '<div class="service-flipbox-back fold-back-'.esc_attr($flipType).' no-backface bezier-1 origin-center">';
+									$output .= '<div class="service-flipbox-back fold-back-'.esc_attr($flipType).' no-backface bezier-1 origin-center text-'.esc_attr($backAlign).'">';
 										$output .= '<div class="service-flipbox-content width-full">';
 											$output .= '<div class="service-desc">'.wp_kses_post($item['description']).'</div>';
 											if(!empty($backCarouselBtn)){
@@ -267,6 +268,10 @@ function tpgb_flipbox() {
 				],
 			],
 			'scopy' => true,
+		],
+		'backAlign' => [
+			'type' => 'string',
+			'default' => 'center',
 		],
 		'backCarouselBtn' => [
 			'type' => 'boolean',

@@ -26,6 +26,10 @@ function tpgb_tp_empty_space() {
                 'type' => 'string',
 				'default' => '',
 			),
+			'className' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'toggle' => [
 				'type' => 'string',
 				'default' => 'normal',

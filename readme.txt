@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, gutenberg block, gutenberg addons,
 Requires at least: 4.0
 Tested up to: 5.8
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -176,6 +176,13 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.2.3 = 24 Dec 2021
+- Update : Number Counter : Update Option of Prefix & Postfix Both Together
+- Update : Latest version of Splide JS for Carousels- Update : Carousel Slider added Option : MouseWheel & Keyboard Accessibility
+- Update : FlipBox Block : Back Side Alignment option Added
+- Fix : Post Listing Block : Select Child Terms Fix
+- Fix : Blocks Frontend CSS Bug
+
 = 1.2.2 = 20 Nov 2021
 - Fix : Stylish List : Edit Page Error Bug
 - Fix : Global Spacing : Save Bug 

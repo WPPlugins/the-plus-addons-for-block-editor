@@ -312,6 +312,12 @@
     box-shadow: 0 5px 30px -5px #8072fc;
     color: #fff;
 }
+@media (max-width:767px) {
+	.tpgb-post-listing .tpgb-row {
+		margin-left:0;
+		margin-right:0;
+	}
+}
 @media (max-width:575px) {
     .dynamic-style-3.content-align-right .post-content-image, .dynamic-style-3.content-align-left-right .grid-item:nth-child(even) .post-content-image,    .dynamic-style-3.content-align-right .post-content-image, .dynamic-style-3.content-align-left-right .grid-item:nth-child(odd) .post-content-image{
         -webkit-box-ordinal-group: 1;

@@ -32,7 +32,7 @@ class Tp_Core_Init_Blocks {
 	
 	protected $tpgb_global = 'tpgb_global_options';
 
-	protected $template_ids = array();
+	public $template_ids = array();
 	/**
 	 *  Initiator
 	 */
@@ -252,6 +252,8 @@ class Tp_Core_Init_Blocks {
 			$googleFonts = apply_filters( 'tpgb_google_font_load', $googleFonts );
 		}
 		
+		$googleFonts_list = apply_filters( 'tpgb_custom_fonts_list', [] );
+		
 		$wp_localize_tpgb = array(
 			'activeTheme' => esc_html( get_template() ),
 			'category' => TPGB_CATEGORY,
@@ -266,6 +268,7 @@ class Tp_Core_Init_Blocks {
 			'image_sizes' => Tp_Blocks_Helper::get_image_sizes(),
 			'googlemap_api' => $GoogleMap_Api,
 			'googlefont_load' => $googleFonts,
+			'googlefont_list' => $googleFonts_list,
 			'fontawesome' => false,
 			'contactform_list' => Tp_Blocks_Helper::get_contact_form_post(),
 			'calderaform_list' => Tp_Blocks_Helper::get_caldera_forms_post(),
@@ -404,8 +407,61 @@ class Tp_Core_Init_Blocks {
 				),
 			)
 		);
+		
+		//Get Terms List
+		register_rest_route(
+			'tpgb/v1',
+			'/tpgb_get_taxolist/',
+			array(
+				array(
+					'methods'  => 'POST',
+					'callback' => array($this, 'tpgb_get_taxonomy_list'),
+					'permission_callback' => function () {
+                        return true;
+                    },
+					'args' => array()
+				),
+			)
+		);
 	}
 	
+	/**
+	 * Build Category Tree
+	 * @since 1.2.3
+	 */
+	public static function tpgb_build_category_tree($items) {
+		$childs = array();
+		foreach($items as &$item){
+			$childs[$item->parent][] = &$item;
+			unset($item);
+		}
+		foreach($items as &$item){
+			if (isset($childs[$item->term_id])){
+				$item->child = $childs[$item->term_id];
+			}
+		}
+		return $childs[0];
+	}
+
+	/**
+	 * API call Get Terms Hierarchy
+	 * @since 1.2.3
+	 */
+	public function tpgb_get_taxonomy_list($params){
+		$cat_data = array();
+		if(!empty($params) && !empty($params['texonomy'])){
+			$cat_args   = array(
+				'taxonomy' => $params['texonomy'],
+				'hide_empty' => true,
+				'hierarchical' => true,
+			);
+			$categories = get_terms( $cat_args );
+			if ( $categories ) {
+				$cat_data = self::tpgb_build_category_tree( (array) $categories);
+			}
+		}
+		return $cat_data;
+	}
 	
 	/**
 	 * Add post meta tpgb

@@ -22,10 +22,10 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 	
 	$Sliderclass ='';
 	if( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) ) ){
-		$Sliderclass .= 'dots-'.esc_attr($dotsStyle);
+		$Sliderclass .= ' dots-'.esc_attr($dotsStyle);
 	}
 	
-    $output .= '<div class="tpgb-testimonials tpgb-carousel splide testimonial-'.esc_attr($style).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($Sliderclass).'" data-carousel-option=\'' . json_encode($carousel_settings) . '\' >';
+    $output .= '<div class="tpgb-testimonials tpgb-carousel splide testimonial-'.esc_attr($style).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($Sliderclass).'" data-splide=\'' . json_encode($carousel_settings) . '\' >';
 		if( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ){
 			$output .= Tp_Blocks_Helper::tpgb_carousel_arrow($arrowsStyle,'');
 		}
@@ -66,7 +66,7 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 								$imgUrl ='<img src="'.esc_url(TPGB_URL.'assets/images/tpgb-placeholder-grid.jpg').'" alt="'.esc_html__('author avatar','tpgb').'"/>';
 							}
 							
-							$output .= '<div class="grid-item splide__slide tpgb-col tp-repeater-item-'.esc_attr($item['_key']).'" >';
+							$output .= '<div class="grid-item splide__slide tp-repeater-item-'.esc_attr($item['_key']).'" >';
 								$output .= '<div class="testimonial-list-content" >';
 									
 									if($style!='style-4'){
