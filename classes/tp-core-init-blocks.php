@@ -253,7 +253,9 @@ class Tp_Core_Init_Blocks {
 		}
 		
 		$googleFonts_list = apply_filters( 'tpgb_custom_fonts_list', [] );
-		
+		if(empty($googleFonts_list)){
+			$googleFonts_list = false;
+		}
 		$wp_localize_tpgb = array(
 			'activeTheme' => esc_html( get_template() ),
 			'category' => TPGB_CATEGORY,
