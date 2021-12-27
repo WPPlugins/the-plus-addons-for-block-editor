@@ -1276,7 +1276,7 @@ Class Tpgb_Library {
 	/**
 	 * Filters the content of a single block.
 	 *
-	 * @since 1.0.2
+	 * @since 1.2.4
 	 * @access public
 	 * @param string $block_content The block content about to be appended.
 	 * @param array  $block         The full block, including name and attributes.
@@ -1296,12 +1296,12 @@ Class Tpgb_Library {
 			}
 			
 			// Get Dynamic Content
-			// if(class_exists('Tpgbp_Pro_Blocks_Helper')){
-				// $blocks_helper = Tpgbp_Pro_Blocks_Helper::get_instance();
-				// if ( !empty($blocks_helper) && is_callable( array( $blocks_helper, 'tpgb_dynamic_val' ) ) ) {
-					// $block_content = $blocks_helper::tpgb_dynamic_val($block_content, $block);
-				// }
-			// }
+			if(class_exists('Tpgbp_Pro_Blocks_Helper')){
+				$blocks_helper = Tpgbp_Pro_Blocks_Helper::get_instance();
+				if ( !empty($blocks_helper) && is_callable( array( $blocks_helper, 'tpgb_dynamic_val' ) ) ) {
+					$block_content = $blocks_helper::tpgb_dynamic_val($block_content, $block);
+				}
+			}
 		}
 		return $block_content;
 	}

@@ -99,6 +99,13 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 				
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('27 Dec 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.4','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Fix : Core/Calender Block : Display Rules Attribute bug fix','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+				
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('24 Dec 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.3','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Update : Number Counter : Update Option of Prefix & Postfix Both Together','tpgb').'</li>';
