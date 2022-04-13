@@ -1,6 +1,6 @@
 <?php
 /* Block : Progress Bar
- * @since : 1.1.3
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -39,7 +39,8 @@ function tpgb_tp_progress_bar_render_callback( $attributes, $content) {
 	if(!empty($imageName) && !empty($imageName['id'])){
 		$imgSrc = wp_get_attachment_image($imageName['id'] , $imageSize, false, ['class' => 'progress-bar-img']);
 	}else if(!empty($imageName['url'])){
-		$imgSrc = '<img src="'.esc_url($imageName['url']).'" class="progress-bar-img" />';
+		$imgUrl = (isset($imageName['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($imageName) : $imageName['url'];
+		$imgSrc = '<img src="'.esc_url($imgUrl).'" class="progress-bar-img" />';
 	}
 	
 	$data_fill_color='';
@@ -79,7 +80,7 @@ function tpgb_tp_progress_bar_render_callback( $attributes, $content) {
 	
 	$getCounterNo=$SymbolGet=$NumberGet='';
 	if(!empty($prepostSymbol)){
-		$SymbolGet .= '<span class="theserivce-milestone-symbol">'.esc_html($prepostSymbol).'</span>';
+		$SymbolGet .= '<span class="theserivce-milestone-symbol">'.wp_kses_post($prepostSymbol).'</span>';
 	}
 	if(!empty($dynamicValue) || !empty($dynamicPieValue)){
 		$Number ='';

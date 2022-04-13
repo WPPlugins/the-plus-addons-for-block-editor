@@ -132,7 +132,6 @@
     color: #fff;
     background: 0 0;
     padding: 5px 5%;
-    line-height: 16px;
     font-size: 12px;
     text-align: center;
     z-index: 1;
@@ -183,7 +182,6 @@
 .ts-video-wrapper.embed-container {
     position: relative;
     padding-bottom: 56.25%;
-    height: 0;
     overflow: hidden;
     max-width: 100%;
     height: auto
@@ -256,7 +254,6 @@ img.tpgb-video-thumb {
     -o-transition-duration: .7s;
     transition-duration: .7s;
     transition-property: -webkit-transform;
-    transition-property: transform;
     transition-property: transform, -webkit-transform
 }
 
@@ -265,9 +262,6 @@ button.tpgb-video-play-btn.ts-video-blay-btn-youtube {
     background-image: none;
     background-position: center;
     background-repeat: no-repeat;
-    border: none;
-    padding: 0;
-    margin: 0;
     -moz-border-radius: 0;
     -webkit-border-radius: 0;
     border-radius: 0;

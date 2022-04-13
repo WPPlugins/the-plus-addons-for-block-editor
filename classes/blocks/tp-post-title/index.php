@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Title
- * @since	: 1.2.1
+ * @since	: 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -22,12 +22,14 @@ function tpgb_tp_post_title_render_callback( $attr, $content) {
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attr );
 	
 	if( $types == 'archive' ){
+		
 		$is_archive = is_archive();
-		if ( ! $is_archive ) {
+		if ( ! $is_archive && !is_search()) {
 			return '';
 		}
+
 		$title = '';
-		if ( $is_archive ) {
+		if ( $is_archive || is_search()) {
 			add_filter( 'get_the_archive_title', function ($title) {    
 				if ( is_category() ) {    
 					$title = single_cat_title( '', false );    

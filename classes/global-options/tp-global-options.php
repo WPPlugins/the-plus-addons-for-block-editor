@@ -143,7 +143,7 @@ class Tpgb_Blocks_Global_Options {
 						'condition' => [ 
 							(object) [ 'key' => 'showDots', 'relation' => '==', 'value' => true ]
 						],
-						'selector' => '{{PLUS_WRAP}} .splide__pagination{ margin-top: {{dotsTopSpace}};}',
+						'selector' => '{{PLUS_WRAP}} .splide__pagination{ margin-top: {{dotsTopSpace}} !important; ;}',
 					],
 				],
 				'scopy' => true,
@@ -1245,6 +1245,7 @@ class Tpgb_Blocks_Global_Options {
 			if( isset($attributes[ 'tpgbDisrule' ]) && !empty($attributes[ 'tpgbDisrule' ]) && class_exists('Tpgb_Display_Conditions_Rules') ){
 				$tpgb_condition_rules = Tpgb_Display_Conditions_Rules::get_instance();
 				if(!empty($tpgb_condition_rules)){
+				
 					$checkDis = $tpgb_condition_rules::tpgb_rules_actions($attributes['block_id'],$attributes);
 					
 					if($checkDis === false){
@@ -1261,9 +1262,7 @@ class Tpgb_Blocks_Global_Options {
 	 * @since 1.2.0
 	 */
 	public static function block_row_conditional_render($attributes,$output){
-		
 		if( isset($attributes[ 'tpgbDisrule' ]) && !empty($attributes[ 'tpgbDisrule' ]) && class_exists('Tpgb_Display_Conditions_Rules') ){
-		
 			$tpgb_condition_rules = Tpgb_Display_Conditions_Rules::get_instance();
 			if(!empty($tpgb_condition_rules)){
 				$uid = (isset($attributes['block_id']) && !empty($attributes['block_id']) ) ? $attributes['block_id'] : uniqid('block');
@@ -1282,7 +1281,7 @@ class Tpgb_Blocks_Global_Options {
 			'tpgbDisrule' => false,
 			'disRule' => 'all',
 			'displayRules' => [ 
-				(object)[ "_key" => '0','displayKey' => 'authentication', 'tpgb_authentication_value' => 'authenticated', 'tpgb_role_value' => 'administrator', 'tpgb_os_value' => 'iphone', 'tpgb_browser_value' => 'ie', 'assigOpr' => 'is', 'tpgb_startdate_value' => '2021-10-13', 'tpgb_enddate_value' => '2021-10-15', 'tpgb_time_value' => '12:00', 'tpgb_day_value' => '[]' ,'tpgb_post_type_value' => '[]','tpgb_page_value' => '[]' ,'tpgb_post_value' => '[]' ,'tpgb_taxonomy_archive_value' => '[]', 'tpgb_author_archive_value' => '[]', 'tpgb_post_type_archive_value' => '[]', 'tpgb_static_page_value' => 'home', 'tpgb_date_archive_value' => 'day', 'tpgb_search_results_value' => '' ]
+				(object)[ "_key" => '0','displayKey' => 'authentication', 'tpgb_authentication_value' => 'authenticated', 'tpgb_role_value' => 'administrator', 'tpgb_os_value' => 'iphone', 'tpgb_browser_value' => 'ie', 'assigOpr' => 'is', 'tpgb_startdate_value' => '2021-10-13', 'tpgb_enddate_value' => '2021-10-15', 'tpgb_time_value' => '12:00', 'tpgb_day_value' => '[]' ,'tpgb_post_type_value' => '[]','tpgb_page_value' => '[]' ,'tpgb_post_value' => '[]' ,'tpgb_taxonomy_archive_value' => '[]', 'tpgb_author_archive_value' => '[]', 'tpgb_post_type_archive_value' => '[]', 'tpgb_static_page_value' => 'home', 'tpgb_date_archive_value' => 'day', 'tpgb_search_results_value' => '' , 'tpgb_single_terms_value' => '[]' , 'tpgb_single_archive_value' => '[]' ]
 			],
 		];
 	}

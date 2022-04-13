@@ -1,6 +1,6 @@
 <?php
 /* Block : Tp Video
- * @since : 1.1.3
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -24,14 +24,16 @@ function tpgb_tp_video_callback( $settings, $content) {
 
     $VideoType = $settings[ 'VideoType' ];
     $YoutubeID = $VimeoID   = $mp4Url   = '';
-    if( ! empty ( $settings[ "YoutubeID" ] ) ) {
-        $YoutubeID = $settings[ "YoutubeID" ];
+    if(!empty ( $settings[ "YoutubeID" ])) {
+        $YoutubeID = (class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($settings[ "YoutubeID" ]) : $settings[ "YoutubeID" ];
+		
     }
-    if( ! empty ( $settings[ "VimeoID" ] ) ) {
-        $VimeoID = $settings[ "VimeoID" ];
+    if( !empty( $settings["VimeoID"])) {
+        $VimeoID = (class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($settings[ "VimeoID" ]) : $settings[ "VimeoID" ];
     }
-    if( ! empty ( $settings[ "mp4Url" ][ 'url' ] ) ) {
-        $mp4Url = $settings[ "mp4Url" ][ 'url' ];
+	
+    if( !empty($settings["mp4Url"]['url'])) {
+        $mp4Url = (isset($settings[ "mp4Url" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings["mp4Url"]) : $settings[ "mp4Url" ]['url'];
     }
     $icon_effect = '';
     if( ! empty ( $settings[ "ContinueAnim" ] ) && $settings[ "ContinueAnim" ] === true ) {
@@ -45,13 +47,12 @@ function tpgb_tp_video_callback( $settings, $content) {
     $video_content   = $banner_url      = $video_space     = $OverlayIconImg_url = $OverlayIconImg     = $image_alt       = $only_image      = $title           = $BannerImg    = '';
 
     $IconAlign_video = '';
-
-    if( ! empty ( $settings[ "VideoTitle" ] ) || ! empty ( $settings[ "VideoDesc" ] )  ) {
+    if( !empty( $settings[ "VideoTitle" ]) || !empty($settings[ "VideoDesc" ])) {
         $title .= '<div class="ts-video-caption-text">';
-			$title .=  esc_html ( $settings[ "VideoTitle" ] ); 
+			$title .=  wp_kses_post($settings["VideoTitle"]); 
 			if(! empty ( $settings[ "VideoDesc" ] )){
 				$title .= '<div class="tpgb-video-desc" '.$descsch.' >';
-					$title .= esc_html ( $settings[ "VideoDesc" ] ) ;
+					$title .= wp_kses_post($settings["VideoDesc"]) ;
 				$title .= '</div>';
 			}
 		$title .= '</div>';
@@ -60,18 +61,20 @@ function tpgb_tp_video_callback( $settings, $content) {
     if( ! empty ( $settings[ "VideoIcon" ][ "url" ] ) ) {
          if ( isset($settings[ 'VideoIcon' ][ 'id' ] ) ) {
             $VideoIcon      = $settings[ 'VideoIcon' ][ 'id' ];
-            $img           = wp_get_attachment_image_src ( $VideoIcon, $settings[ 'VideoIconSize' ] );
-            $VideoIcon_icon = isset($img[ 0 ]) ? $img[ 0 ] : TPGB_ASSETS_URL. 'assets/images/tpgb-placeholder.jpg';
+            $img           = wp_get_attachment_image_src( $VideoIcon, $settings[ 'VideoIconSize' ] );
+			$img = ( isset($img[0]) && !empty($img[0]) ) ? $img[0] : TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg' ;
+            $VideoIcon_icon = (isset($settings[ "VideoIcon" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "VideoIcon" ]) : $img;
         } else {
-            $VideoIcon_icon = $settings[ "BannerImg" ][ "url" ];
+            $VideoIcon_icon = (isset($settings[ "BannerImg" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "BannerImg" ]) : $settings[ "BannerImg" ][ "url" ];
         }
-        $only_image    .= '<img class="ts-video-only-icon" src="' . esc_url ( $VideoIcon_icon ) . '" alt="' . esc_attr__( "play-icon", "tpgb" ) . '" />';
+        $only_image    .= '<img class="ts-video-only-icon" src="'.esc_url($VideoIcon_icon). '" alt="' . esc_attr__( "play-icon", "tpgb" ) . '" />';
     }
 
     if( ! empty ( $settings[ "OverlayIconImg" ][ "url" ] ) ) {
         $OverlayIconImg_src = $settings[ 'OverlayIconImg' ][ 'id' ];
         $img             = wp_get_attachment_image_src ( $OverlayIconImg_src, $settings[ 'OverlayIconImgSize' ] );
-		$OverlayIconImg = (!empty($img) && isset($img[0])) ? $img[ 0 ] : '';
+		$img = ( isset($img[0]) && !empty($img[0]) ) ? $img[0] : TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg' ;
+		$OverlayIconImg = (isset($settings[ "OverlayIconImg" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "OverlayIconImg" ]) : $img;
 
         $image_id  = $settings[ "OverlayIconImg" ][ "id" ];
         $image_alt = get_post_meta ( $image_id, '_wp_attachment_image_alt', TRUE );
@@ -82,13 +85,13 @@ function tpgb_tp_video_callback( $settings, $content) {
         }
         $OverlayIconImg_url .= '<div class="tp-video-icon-inner ' . esc_attr ( $icon_effect ) . '"><img class="ts-video-icon" src="' . esc_url ( $OverlayIconImg ) . '"  alt="' . esc_attr ( $image_alt ) . '" /></div>';
     }
-    if( ! empty ( $settings[ "BannerImg" ][ "url" ] ) ) {
-        if ( isset($settings[ 'BannerImg' ][ 'id' ] ) ) {
+    if( !empty ( $settings[ "BannerImg" ][ "url" ] ) ) {
+        if ( !empty($settings[ 'BannerImg' ][ 'id' ] ) && isset($settings[ 'BannerImg' ][ 'id' ] ) ) {
             $BannerImg = $settings[ 'BannerImg' ][ 'id' ];
-            $img          = wp_get_attachment_image_src ( $BannerImg, $settings[ 'BannerImgSize' ] );
+            $img          = wp_get_attachment_image_src( $BannerImg, $settings[ 'BannerImgSize' ] );
 			$BannerImg = (!empty($img) && isset($img[0])) ? $img[ 0 ] : '';
         } else {
-            $BannerImg = $settings[ "BannerImg" ][ "url" ];
+			$BannerImg = (isset($settings['BannerImg']['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "BannerImg" ]) :  $settings[ "BannerImg" ][ "url" ];
         }
         $banner_url   .= '<img class="ts-video-image-zoom set-image" src="' . esc_url ( $BannerImg ) . '" alt="'.esc_attr__('video','tpgb').'" /><div class="tp-video-popup-icon"> <div class="tp-video-icon ' . esc_attr ( $icon_effect ) . '"><img class="ts-video-caption" src="' . esc_url ( $OverlayIconImg ) . '" alt="' . esc_attr ( $image_alt ) . '" /></div></div>' . $title;
     }

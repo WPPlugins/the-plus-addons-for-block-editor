@@ -9,7 +9,7 @@
 }
 .tpgb-infobox, .tpgb-infobox .info-box-inner {
     -webkit-transition: all 0.3s linear;
-    moz-transition: all 0.3s linear;
+    -moz-transition: all 0.3s linear;
     -o-transition: all 0.3s linear;
     -ms-transition: all 0.3s linear;
     transition: all 0.3s linear;
@@ -20,13 +20,7 @@
 .m-l-16 {
     margin-left: 16px
 }
-.text-left {
-    text-align: left;
-}
-.text-right{
-	text-align: right;
-}
-.text-center, .text-alignment{
+.text-alignment{
 	text-align: center;
 }
 
@@ -198,7 +192,10 @@
 .tpgb-infobox .infobox-btn-block {
     margin-top: 10px;
 }
-
+.infobox-btn-block .tpgb-adv-button.button-style-7 .button-link-wrap {
+    display: inline-block;
+    position: relative;
+}
 .tpgb-jstilt {
     -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;

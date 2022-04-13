@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Comment
- * @since	: 1.2.1
+ * @since	: 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -813,12 +813,12 @@ function tpgb_comment_args( $attr = []){
 	  'id_form'           => 'commentform',
 	  'class_form' => 'comment-form',
 	  'id_submit'         => 'submit',
-	  'title_reply'       => $commentFormTitle,
-	  'title_reply_to'    => $commentFormTitle . esc_html__( ' %s', 'tpgb' ),
-	  'cancel_reply_link' => $cancelReplyText,
-	  'label_submit'      => $submitBtnText,
+	  'title_reply'       => wp_kses_post($commentFormTitle),
+	  'title_reply_to'    => wp_kses_post($commentFormTitle) . esc_html__( ' %s', 'tpgb' ),
+	  'cancel_reply_link' => wp_kses_post($cancelReplyText),
+	  'label_submit'      => wp_kses_post($submitBtnText),
 
-	  'comment_field' =>  '<div class="tpgb-row"><div class="tpgb-col-md-12 tpgb-col"><label><textarea id="comment" name="comment" cols="45" rows="6" placeholder="'.esc_attr($commentField).'" aria-required="true"></textarea></label></div></div>',
+	  'comment_field' =>  '<div class="tpgb-row"><div class="tpgb-col-md-12 tpgb-col"><label><textarea id="comment" name="comment" cols="45" rows="6" placeholder="'.wp_kses_post($commentField).'" aria-required="true"></textarea></label></div></div>',
 
 	  'must_log_in' => '<p class="must-log-in">' .
 		sprintf(
@@ -829,10 +829,10 @@ function tpgb_comment_args( $attr = []){
 
 	  'logged_in_as' => '<p class="logged-in-as">' .
 		sprintf(
-		$loggedInAsText.esc_html__( ' %1$s%2$s. %3$s%4$s%5$s', 'tpgb' ),
+			wp_kses_post($loggedInAsText).esc_html__( ' %1$s%2$s. %3$s%4$s%5$s', 'tpgb' ),
 		  '<a href="'.admin_url( "profile.php" ).'">'.$user_identity,
 		  '</a>',
-		  '<a href="'.wp_logout_url( apply_filters( 'the_permalink', get_permalink( ) ) ).'" title="'.esc_attr($logOutText).'">',
+		  '<a href="'.wp_logout_url( apply_filters( 'the_permalink', get_permalink( ) ) ).'" title="'.wp_kses_post($logOutText).'">',
 		  wp_kses_post($logOutText),
 		  '</a>'
 		) . '</p>',

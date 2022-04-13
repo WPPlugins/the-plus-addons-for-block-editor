@@ -1,6 +1,6 @@
 <?php
 /* Block : Flip Box
- * @since : 1.1.7
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -14,6 +14,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	$svgIcon = (!empty($attributes['svgIcon'])) ? $attributes['svgIcon'] : '';
 	$imagestore = (!empty($attributes['imagestore'])) ? $attributes['imagestore'] : '';
 	$imageSize = (!empty($attributes['imageSize'])) ? $attributes['imageSize'] : 'thumbnail';
+	$titleTag = (!empty($attributes['titleTag'])) ? $attributes['titleTag'] : 'div';
 	$title = (!empty($attributes['title'])) ? $attributes['title'] : '';
 	$description = (!empty($attributes['description'])) ? $attributes['description'] : '';
 	
@@ -84,7 +85,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 										$output .= '</div>';
 									}
 									$output .= '<div class="service-content">';
-										$output .= '<div class="service-title">'.wp_kses_post($title).'</div>';
+										$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="service-title">'.wp_kses_post($title).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
 									$output .= '</div>';
 								$output .= '</div>';
 								$output .= '<div class="flipbox-front-overlay"></div>';
@@ -140,7 +141,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 												$output .= '</div>';
 											}
 											$output .= '<div class="service-content">';
-												$output .= '<div class="service-title">'.wp_kses_post($item['title']).'</div>';
+												$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="service-title">'.wp_kses_post($item['title']).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
 											$output .= '</div>';
 										$output .= '</div>';
 										$output .= '<div class="flipbox-front-overlay"></div>';
@@ -798,6 +799,10 @@ function tpgb_flipbox() {
 				],
 			],
 			'scopy' => true,
+		],
+		'titleTag' => [
+			'type' => 'string',
+			'default' => 'div',
 		],
 		'titleTypo' => [
 			'type'=> 'object',

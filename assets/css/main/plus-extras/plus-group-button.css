@@ -57,12 +57,12 @@
 .tpgb-adv-button.button-style-7 .button-link-wrap .button-arrow:after {
     position: absolute;
     content: '';
-    border-bottom: 1px solid;
+    border-bottom: 2px solid;
     height: 1px;
     width: 22px;
     right: 12px;
     top: 50%;
-    margin-top: -1.5px;
+    margin-top: -1px;
     -ms-transform: scale(0,1) translateX(0px);
     -webkit-transform: scale(0,1) translateX(0px);
    -moz-transform:scale(0,1) translateX(0px);

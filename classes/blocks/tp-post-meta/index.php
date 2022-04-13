@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Meta
- * @since	: 1.2.1
+ * @since	: 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -21,14 +21,14 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	
 	$outputDate='';
 	if($showDate){
-		$datePrefix = (!empty($attr['datePrefix'])) ? '<span class="tpgb-meta-date-label">'.esc_html($attr['datePrefix']).'</span>' : '';
+		$datePrefix = (!empty($attr['datePrefix'])) ? '<span class="tpgb-meta-date-label">'.wp_kses_post($attr['datePrefix']).'</span>' : '';
 		$dateIcon = (!empty($attr['dateIcon'])) ? '<i class="meta-date-icon '.esc_attr($attr['dateIcon']).'"></i>' : '';
 		$outputDate .='<span class="tpgb-meta-date" >'.$datePrefix.'<a href="'.esc_url(get_the_permalink()).'">'.$dateIcon.esc_html(get_the_date()).'</a></span>';
 	}
 	
 	$outputCategory='';
 	if($showCategory && ! empty(get_the_category()) ){
-		$catePrefix = (!empty($attr['catePrefix'])) ? '<span class="tpgb-meta-category-label">'.esc_html($attr['catePrefix']).'</span>' : '';
+		$catePrefix = (!empty($attr['catePrefix'])) ? '<span class="tpgb-meta-category-label">'.wp_kses_post($attr['catePrefix']).'</span>' : '';
 		$cateDisplayNo = (!empty($attr['cateDisplayNo'])) ? $attr['cateDisplayNo'] : 0;
 		$cateStyle = (!empty($attr['cateStyle'])) ? $attr['cateStyle'] : 'style-1';
 		$terms = get_the_terms( $post_id, $taxonomySlug, array("hide_empty" => true) );
@@ -51,7 +51,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	if($showAuthor){
 		global $post;
 		$author_id = (!empty($post) && isset($post->post_author)) ? $post->post_author : '';
-		$authorPrefix = (!empty($attr['authorPrefix'])) ? '<span class="tpgb-meta-author-label">'.esc_attr($attr['authorPrefix']).'</span>' : '';
+		$authorPrefix = (!empty($attr['authorPrefix'])) ? '<span class="tpgb-meta-author-label">'.wp_kses_post($attr['authorPrefix']).'</span>' : '';
 		$authorIcon = (!empty($attr['authorIcon'])) ? $attr['authorIcon'] : '';
 		$iconauthor = '';
 		if(!empty($authorIcon) && $authorIcon=='profile'){
@@ -64,7 +64,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	
 	$outputComment='';
 	if($showComment){
-		$commentIcon =(!empty($attr['commentIcon'])) ? '<i class="meta-comment-icon '.esc_attr($attr['commentIcon']).'"></i>' : '';
+		$commentIcon =(!empty($attr['commentIcon'])) ? '<i class="meta-comment-icon '.wp_kses_post($attr['commentIcon']).'"></i>' : '';
 		$comments_count = wp_count_comments($post_id);
 		$count=0;
 		if(!empty($comments_count)){
@@ -75,7 +75,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 		}else if($count > 0){
 			$comment_text = 'Comments('.$count.')';
 		}
-		$commentPrefix = (!empty($attr['commentPrefix'])) ? '<span class="tpgb-meta-comment-label">'.esc_html($attr['commentPrefix']).'</span>' : '';
+		$commentPrefix = (!empty($attr['commentPrefix'])) ? '<span class="tpgb-meta-comment-label">'.wp_kses_post($attr['commentPrefix']).'</span>' : '';
 		$outputComment .='<span class="tpgb-meta-comment" >'.$commentPrefix.'<a href="'.esc_url(get_the_permalink()).'#respond" rel="'.esc_attr__('comment','tpgb').'">'.$commentIcon.$comment_text.'</a></span>';
 	}
 	

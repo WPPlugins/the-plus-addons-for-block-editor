@@ -8,12 +8,17 @@
 		b.windowWidth = b.window.width();	
 		b.tpgb_isotope_Posts = function() {
 			var c = function(c) {
+				var rtlVal = true;
+				if(document.dir== 'rtl'){
+					rtlVal = false;
+				}
 				$('.tpgb-isotope').each(function() {
 					
 					var e, c = $(this), d = c.data("layout"),f = {
 						itemSelector: ".grid-item",
 						resizable: !0,
-						sortBy: "original-order"
+						sortBy: "original-order",
+						originLeft : rtlVal
 					};
 					var uid=c.data("id");
 					var inner_c=$('.tpgb-block-'+uid).find(".post-loop-inner");

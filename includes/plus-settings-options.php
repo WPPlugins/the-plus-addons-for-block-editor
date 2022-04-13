@@ -33,6 +33,44 @@ function tpgb_activate_content(){
 }
 add_action('tpgb_notice_activate', 'tpgb_activate_content' );
 
+/**
+ * Rollback Content
+ *  @since 1.3.0
+ */
+function tpgb_rollback_render_content_func(){
+	$dropdown_version = '<select class="tpgb-rollback-list">';
+
+	foreach ( Tpgb_Rollback::get_rollback_versions() as $version ) {
+		$dropdown_version .= '<option value="'.esc_attr($version).'">'.esc_html($version).'</option>';
+	}
+	$dropdown_version .= '</select>';
+
+	echo '<div class="tpgb-rollback-wrapper">';
+		echo '<div class="tpgb-rollback-inner">';
+			echo '<h2>'.esc_html__('Rollback to Previous Version','tpgb').'</h2>';
+			echo '<table class="form-table">
+			<tbody>
+				<tr class="tpgb_rb_tr">
+					<th scope="row">'.esc_html__('Rollback Free Version','tpgb').'</th>
+					<td>
+						<div id="tpgb-rb-id">
+						<div class="tpgb-rb-content">
+						'.sprintf(
+							$dropdown_version . '<a  data-rv-text="' . esc_html__( 'Reinstall', 'tpgb' ) . ' v{TPGB_VERSION}" href="#" data-rv-url="%s" class="button tpgb-rollback-button">%s</a>',
+							wp_nonce_url( admin_url( 'admin-post.php?action=tpgb_rollback&version=TPGB_VERSION' ), 'tpgb_rollback' ),
+							__( 'Reinstall', 'tpgb' )
+						).'</div>
+							<p class="rollback-description" style="color:red">'. esc_html__( 'Note : Please take a backup of your Database and/or Complete Website before rollback.', 'tpgb' ) .'</p>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+			</table>';
+		echo '</div>';
+	echo '</div>';
+}
+add_action('tpgb_rollback_render_content', 'tpgb_rollback_render_content_func');
+
 class Tpgb_Gutenberg_Settings_Options {
 	
 	/**
@@ -309,6 +347,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="draw-circle" class="svg-inline--fa fa-draw-circle fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M39.9 196.71A224.68 224.68 0 0 1 196.71 39.9a64 64 0 0 0 9.34 64.1A160.73 160.73 0 0 0 104 206.06a64 64 0 0 0-64.1-9.35zM320 64a63.76 63.76 0 0 1-14 40 160.73 160.73 0 0 1 102 102.06 64 64 0 0 1 64.1-9.35A224.68 224.68 0 0 0 315.29 39.9 63.73 63.73 0 0 1 320 64zm128 256a63.76 63.76 0 0 1-40-14 160.73 160.73 0 0 1-102 102 64 64 0 0 1 9.34 64.1A224.68 224.68 0 0 0 472.1 315.29 63.73 63.73 0 0 1 448 320zM192 448a63.76 63.76 0 0 1 14.05-40A160.73 160.73 0 0 1 104 306a64 64 0 0 1-64.1 9.34A224.68 224.68 0 0 0 196.71 472.1 63.73 63.73 0 0 1 192 448z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M256 384a64 64 0 1 0 64 64 64 64 0 0 0-64-64zm0 80a16 16 0 1 1 16-16 16 16 0 0 1-16 16zm0-464a64 64 0 1 0 64 64 64 64 0 0 0-64-64zm0 80a16 16 0 1 1 16-16 16 16 0 0 1-16 16zM64 192a64 64 0 1 0 64 64 64 64 0 0 0-64-64zm0 80a16 16 0 1 1 16-16 16 16 0 0 1-16 16zm384-80a64 64 0 1 0 64 64 64 64 0 0 0-64-64zm0 80a16 16 0 1 1 16-16 16 16 0 0 1-16 16z"></path></g></svg>',
 					'keyword' => ['circle menu', 'compact menu', 'mobile menu']
 				],
+				'tp-code-highlighter' => [
+					'label' => esc_html__('Code Highlighter', 'tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/source-code-syntax-highlighter',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="brackets-curly" class="svg-inline--fa fa-brackets-curly fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M566.64 233.37a32 32 0 0 1 0 45.25l-45.25 45.25a32 32 0 0 0-9.39 22.64V384a96 96 0 0 1-96 96h-48a16 16 0 0 1-16-16v-32a16 16 0 0 1 16-16h48a32 32 0 0 0 32-32v-37.48a96 96 0 0 1 28.13-67.89L498.76 256l-22.62-22.62A96 96 0 0 1 448 165.47V128a32 32 0 0 0-32-32h-48a16 16 0 0 1-16-16V48a16 16 0 0 1 16-16h48a96 96 0 0 1 96 96v37.48a32 32 0 0 0 9.38 22.65l45.25 45.24z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M208 32h-48a96 96 0 0 0-96 96v37.48a32.12 32.12 0 0 1-9.38 22.65L9.38 233.37a32 32 0 0 0 0 45.25l45.25 45.25A32.05 32.05 0 0 1 64 346.51V384a96 96 0 0 0 96 96h48a16 16 0 0 0 16-16v-32a16 16 0 0 0-16-16h-48a32 32 0 0 1-32-32v-37.48a96 96 0 0 0-28.13-67.89L77.26 256l22.63-22.63A96 96 0 0 0 128 165.48V128a32 32 0 0 1 32-32h48a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16z"></path></g></svg>',
+					'keyword' => ['prism', 'Source code beautifier', 'code Highlighter',  'syntax Highlighter', 'Custom Code', 'CSS', 'JS', 'PHP', 'HTML', 'React']
+				],
 				'tp-countdown' => [
 					'label' => esc_html__('Countdown','tpgb'),
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/countdown/',
@@ -317,6 +364,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'tag' => 'freemium',
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="clock" class="svg-inline--fa fa-clock fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M256,8C119,8,8,119,8,256S119,504,256,504,504,393,504,256,393,8,256,8Zm92.49,313h0l-20,25a16,16,0,0,1-22.49,2.5h0l-67-49.72a40,40,0,0,1-15-31.23V112a16,16,0,0,1,16-16h32a16,16,0,0,1,16,16V256l58,42.5A16,16,0,0,1,348.49,321Z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M348.49,321h0l-20,25a16,16,0,0,1-22.49,2.5h0l-67-49.72a40,40,0,0,1-15-31.23V112a16,16,0,0,1,16-16h32a16,16,0,0,1,16,16V256l58,42.5A16,16,0,0,1,348.49,321Z"></path></g></svg>',
 					'keyword' => ['Countdown', 'countdown timer', 'timer', 'Scarcity Countdown', 'Urgency Countdown', 'Event countdown', 'Sale Countdown', 'chronometer', 'stopwatch']
+				],
+				'tp-coupon-code' => [
+					'label' => esc_html__('Coupon Code', 'tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/coupon-code/',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="tags" class="svg-inline--fa fa-tags fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M497.94 225.94L286.06 14.06A48 48 0 0 0 252.12 0H48A48 48 0 0 0 0 48v204.12a48 48 0 0 0 14.06 33.94l211.88 211.88a48 48 0 0 0 67.88 0l204.12-204.12a48 48 0 0 0 0-67.88zM112 160a48 48 0 1 1 48-48 48 48 0 0 1-48 48z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M625.94 293.82L421.82 497.94a48 48 0 0 1-67.88 0l-.36-.36 174.06-174.06a90 90 0 0 0 0-127.28L331.4 0h48.72a48 48 0 0 1 33.94 14.06l211.88 211.88a48 48 0 0 1 0 67.88z"></path></g></svg>',
+					'keyword' => ['Coupon Code', 'Promo Code', 'Offers' , 'Discounts', 'Sales', 'Copy Coupon Code']
 				],
 				'tp-creative-image' => [
 					'label' => esc_html__('TP Image','tpgb'),
@@ -387,7 +443,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'docUrl' => '',
 					'videoUrl' => '',
 					'tag' => 'pro',
-					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="arrows-alt-v" class="svg-inline--fa fa-arrows-alt-v fa-w-8" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M88 378V134.08h80V378z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M42 134.08h171.94c21.4 0 32.09-25.87 17-41L145 7a24 24 0 0 0-33.89 0L25 93.09c-15 15.15-4.32 40.99 17 40.99zM213.94 378H42.14c-21.4 0-32.09 25.88-17 41l86 86a24 24 0 0 0 33.86 0l85.93-86c15.07-15.23 4.4-41-16.99-41z"></path></g></svg>',
+					'icon' => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" xmlns:v="https://vecta.io/nano"><g clip-path="url(#A)" fill="#000"><path opacity=".4" d="M221.344 363.227V148.844h70.312v214.383h-70.312z"/><path d="M180.914 148.843h151.119c18.809 0 28.204-22.737 14.942-36.035l-75.534-75.656c-3.954-3.942-9.309-6.156-14.893-6.156s-10.939 2.214-14.893 6.156l-75.682 75.665c-13.184 13.315-3.797 36.026 14.941 36.026zm151.119 214.383H181.037c-18.809 0-28.204 22.746-14.941 36.035l75.586 75.586a21.09 21.09 0 0 0 14.879 6.143c5.577 0 10.927-2.209 14.88-6.143l75.525-75.586c13.245-13.385 3.867-36.035-14.933-36.035z"/></g><defs><clipPath id="A"><path fill="#fff" transform="translate(144 31)" d="M0 0h225v450H0z"/></clipPath></defs></svg>',
 					'keyword' => ['Expand', 'read more', 'show hide content', 'Expand tabs', 'show more', 'toggle', 'Excerpt']
 				],
 				'tp-flipbox' => [
@@ -497,6 +553,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'tag' => 'pro',
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="mobile" class="svg-inline--fa fa-mobile fa-w-10" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M0 384v80a48 48 0 0 0 48 48h224a48 48 0 0 0 48-48v-80zm160 96a32 32 0 1 1 32-32 32 32 0 0 1-32 32z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M0 384V48A48 48 0 0 1 48 0h224a48 48 0 0 1 48 48v336z"></path></g></svg>',
 					'keyword' => ['mobile menu', 'menu']
+				],
+				'tp-mouse-cursor' => [
+					'label' => esc_html__('Mouse Cursor','tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/mouse-cursor-icon-block/',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg"><path opacity="0.4" d="M380.593 320.272H287.351L336.428 439.801C338.044 443.708 338.081 448.09 336.532 452.024C334.983 455.958 331.968 459.138 328.123 460.895L284.916 479.721C276.857 483.236 267.822 479.22 264.403 471.186L217.778 357.678L141.613 436.022C131.462 446.463 115 438.413 115 424.746V47.0857C115 32.6718 132.508 25.6407 141.613 35.7831L391.579 292.912C401.66 302.72 394.224 320.272 380.593 320.272Z" fill="black"/></svg>',
+					'keyword' => ['mouse', 'cursor', 'animated cursor', 'mouse cursor', 'pointer']
 				],
 				'tp-navigation-builder' => [
 					'label' => esc_html__('Navigation Menu','tpgb'),
@@ -615,6 +680,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="money-bill-alt" class="svg-inline--fa fa-money-bill-alt fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M101.22 112A112.5 112.5 0 0 1 48 165.22v181.56A112.5 112.5 0 0 1 101.22 400h437.56A112.5 112.5 0 0 1 592 346.78V165.22A112.5 112.5 0 0 1 538.78 112zM320 368c-53 0-96-50.16-96-112s43-112 96-112 96 50.14 96 112-43 112-96 112z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M616 64H24A24 24 0 0 0 0 88v336a24 24 0 0 0 24 24h592a24 24 0 0 0 24-24V88a24 24 0 0 0-24-24zm-24 282.78A112.5 112.5 0 0 0 538.78 400H101.22A112.5 112.5 0 0 0 48 346.78V165.22A112.5 112.5 0 0 0 101.22 112h437.56A112.5 112.5 0 0 0 592 165.22zM352 288h-16v-88a8 8 0 0 0-8-8h-13.58a24 24 0 0 0-13.31 4l-15.33 10.22a8 8 0 0 0-2.22 11.08l8.88 13.31a8 8 0 0 0 11.08 2.22l.47-.31V288H288a8 8 0 0 0-8 8v16a8 8 0 0 0 8 8h64a8 8 0 0 0 8-8v-16a8 8 0 0 0-8-8z"></path></g></svg>',
 					'keyword' => ['Pricing table', 'pricing list', 'price table', 'plans table', 'pricing plans', 'dynamic pricing', 'price comparison', 'Plans & Pricing Table', 'Price Chart']
 				],
+				'tp-preloader' => [
+					'label' => esc_html__('Pre Loader','tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/preloader',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="spinner" class="svg-inline--fa fa-spinner fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M108.92 355.08a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM256 416a48 48 0 1 0 48 48 48 48 0 0 0-48-48zm208-208a48 48 0 1 0 48 48 48 48 0 0 0-48-48zm-60.92 147.08a48 48 0 1 0 48 48 48 48 0 0 0-48-48zm0-198.16a48 48 0 1 0-48-48 48 48 0 0 0 48 48z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M108.92 60.92a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM48 208a48 48 0 1 0 48 48 48 48 0 0 0-48-48zM256 0a48 48 0 1 0 48 48 48 48 0 0 0-48-48z"></path></g></svg>',
+					'keyword' => [ 'pre loader', 'loader', 'loading' ],
+				],
 				'tp-pro-paragraph' => [
 					'label' => esc_html__('TP Paragraph','tpgb'),
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/advance-text-block/',
@@ -687,6 +761,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="sort-up" class="svg-inline--fa fa-sort-up fa-w-10" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M41.05 288.05h238c21.4 0 32.1 25.9 17 41l-119 119a23.9 23.9 0 0 1-33.8.1l-.1-.1-119.1-119c-15.05-15.05-4.4-41 17-41z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M24.05 183.05l119.1-119A23.9 23.9 0 0 1 177 64a.94.94 0 0 1 .1.1l119 119c15.1 15.1 4.4 41-17 41h-238c-21.45-.05-32.1-25.95-17.05-41.05z"></path></g></svg>',
 					'keyword' => ['Scroll navigation', 'slide show', 'slideshow', 'vertical slider'],
 				],
+				'tp-search-bar' => [
+					'label' => esc_html__('Search Bar', 'tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/advanced-wp-ajax-searchbar/',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'free',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="search" class="svg-inline--fa fa-search fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M208 80a128 128 0 1 1-90.51 37.49A127.15 127.15 0 0 1 208 80m0-80C93.12 0 0 93.12 0 208s93.12 208 208 208 208-93.12 208-208S322.88 0 208 0z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M504.9 476.7L476.6 505a23.9 23.9 0 0 1-33.9 0L343 405.3a24 24 0 0 1-7-17V372l36-36h16.3a24 24 0 0 1 17 7l99.7 99.7a24.11 24.11 0 0 1-.1 34z"></path></g></svg>',
+					'keyword' => ['search', 'post search','WordPress Search Bar', 'Find', 'Search Tool', 'SearchWP'],
+				],
 				'tp-social-icons' => [
 					'label' => esc_html__('Social Icon','tpgb'),
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-icon/',
@@ -696,6 +779,24 @@ class Tpgb_Gutenberg_Settings_Options {
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="facebook-square" class="svg-inline--fa fa-facebook-square fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h137.25V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.27c-30.81 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V480H400a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48z"></path></svg>',
 					'keyword' => ['Social Icon', 'Icon', 'link']
 				],
+				'tp-social-embed' => [
+					'label' => esc_html__('Social Embed','tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-embed',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="code" class="svg-inline--fa fa-code fa-w-20" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M422.12 18.16a12 12 0 0 1 8.2 14.9l-136.5 470.2a12 12 0 0 1-14.89 8.2l-61-17.7a12 12 0 0 1-8.2-14.9l136.5-470.2a12 12 0 0 1 14.89-8.2z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M636.23 247.26l-144.11-135.2a12.11 12.11 0 0 0-17 .5L431.62 159a12 12 0 0 0 .81 17.2L523 256l-90.59 79.7a11.92 11.92 0 0 0-.81 17.2l43.5 46.4a12 12 0 0 0 17 .6l144.11-135.1a11.94 11.94 0 0 0 .02-17.54zm-427.8-88.2l-43.5-46.4a12 12 0 0 0-17-.5l-144.11 135a11.94 11.94 0 0 0 0 17.5l144.11 135.1a11.92 11.92 0 0 0 17-.5l43.5-46.4a12 12 0 0 0-.81-17.2L117 256l90.6-79.7a11.92 11.92 0 0 0 .83-17.24z"></path></g></svg>',
+					'keyword' => ['iframe', 'facebook feed', 'facebook comments', 'facebook like', 'facebook share', 'facebook page' ]
+				],
+				'tp-social-feed' => [
+					'label' => esc_html__('Social Feed','tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-feed/',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="rss" class="svg-inline--fa fa-rss fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M303.74 463.21c-8.35-154.6-132.18-278.59-286.95-286.95A16 16 0 0 0 0 192.25v48.07a16 16 0 0 0 14.89 16c111.83 7.28 201.47 96.7 208.77 208.77a16 16 0 0 0 16 14.89h48.07a16 16 0 0 0 16-16.79zM16.5 32A16 16 0 0 0 0 48v48.08a16 16 0 0 0 15.45 16c191.18 7.84 344.63 161.32 352.47 352.47a16 16 0 0 0 16 15.45H432a16 16 0 0 0 16-16.5C439.6 229.68 251.46 40.45 16.5 32z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M0 416a64 64 0 1 1 64 64 64 64 0 0 1-64-64z"></path></g></svg>',
+					'keyword' => ['feed', 'facebook', 'google', 'youtube', 'social', 'posts', 'instagram','vimeo']
+				],
 				'tp-social-sharing' => [
 					'label' => esc_html__('Social Sharing','tpgb'),
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-sharing/',
@@ -704,6 +805,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'tag' => 'pro',
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="share-alt-square" class="svg-inline--fa fa-share-alt-square fa-w-14" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h352a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48zm-96 376a56 56 0 0 1-54.26-69.9l-68-40.77a56 56 0 1 1 0-82.66l68-40.77a56 56 0 1 1 16.48 27.43l-68 40.77a56.39 56.39 0 0 1 0 27.8l68 40.77A56 56 0 1 1 304 408z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M360 352a56 56 0 1 1-110.26-13.9l-68-40.77a56 56 0 1 1 0-82.66l68-40.77a56 56 0 1 1 16.48 27.43l-68 40.77a56.39 56.39 0 0 1 0 27.8l68 40.77A56 56 0 0 1 360 352z"></path></g></svg>',
 					'keyword' => ['Social Sharing', 'Social Media Sharing']
+				],
+				'tp-social-reviews' => [
+					'label' => esc_html__('Social Reviews','tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-reviews/',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fad" data-icon="star" class="svg-inline--fa fa-star fa-w-18" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><g class="fa-group"><path class="fa-secondary" fill="currentColor" d="M528.53 171.5l-146.36-21.3-65.43-132.39c-11.71-23.59-45.68-23.89-57.48 0L193.83 150.2 47.47 171.5c-26.27 3.79-36.79 36.08-17.75 54.58l105.91 103-25 145.49c-4.52 26.3 23.22 46 46.48 33.69L288 439.56l130.93 68.69c23.26 12.21 51-7.39 46.48-33.69l-25-145.49 105.91-103c19-18.49 8.48-50.78-17.79-54.57zm-90.89 71l-66.05 64.23 15.63 90.86a12 12 0 0 1-17.4 12.66L288 367.27l-81.82 42.94a12 12 0 0 1-17.4-12.66l15.63-90.86-66-64.23A12 12 0 0 1 145 222l91.34-13.28 40.9-82.81a12 12 0 0 1 21.52 0l40.9 82.81L431 222a12 12 0 0 1 6.64 20.46z" opacity="0.4"></path><path class="fa-primary" fill="currentColor" d="M437.64 242.46l-66.05 64.23 15.63 90.86a12 12 0 0 1-17.4 12.66L288 367.27l-81.82 42.94a12 12 0 0 1-17.4-12.66l15.63-90.86-66-64.23A12 12 0 0 1 145 222l91.34-13.28 40.9-82.81a12 12 0 0 1 21.52 0l40.9 82.81L431 222a12 12 0 0 1 6.64 20.46z"></path></g></svg>',
+					'keyword' => ['social', 'reviews', 'rating', 'stars', 'badges']
 				],
 				'tp-smooth-scroll' => [
 					'label' => esc_html__('Smooth Scroll','tpgb'),
@@ -1064,6 +1174,9 @@ class Tpgb_Gutenberg_Settings_Options {
 								cmb2_metabox_form($tab_form, $tab_form['id']);
 							}else if($tab_form['id']!='tpgb_welcome_page' && $tab_form['id']!='tpgb_normal_blocks_opts' && $tab_form['id']!='tpgb_activate' && $tab_form['id']!='tpgb_white_label'){
 								cmb2_metabox_form($tab_form, $tab_form['id']);
+								if($tab_form['id']=='tpgb_connection_data'){
+									do_action('tpgb_rollback_render_content');
+								}
 							}else if($tab_form['id']=='tpgb_welcome_page'){
 								include_once TPGB_INCLUDES_URL.'welcome-page.php';
 							}
@@ -1167,6 +1280,18 @@ class Tpgb_Gutenberg_Settings_Options {
 				'options' => array(
 					'enable' => esc_html__('Enable', 'tpgb'),
 					'disable' => esc_html__('Disable', 'tpgb'),
+				),
+			),
+			array(
+				'name' => esc_html__('Beta Version','tpgb'),
+				'desc' => esc_html__('Note : If you enable, You will be considered as a beta user and You will get beta update notice directly in your plugins update area. This works only for Pro Version of plugin, It will available in Free version soon.','tpgb'),
+				'id'   => 'beta_version',
+				'type' => 'select',
+				'show_option_none' => false,
+				'default' => 'disable',
+				'options' => array(
+					'disable' => esc_html__('Disable', 'tpgb'),
+					'enable' => esc_html__('Enable', 'tpgb'),
 				),
 			),
 			array(

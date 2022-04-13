@@ -1,6 +1,6 @@
 <?php
 /* Block : BlockQuote
- * @since : 1.1.1
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -9,7 +9,6 @@ function tpgb_tp_blockquote_callback($attributes, $content) {
     $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
-	
     $output ='<div class="tp-blockquote tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
         $output .='<div class="tpgb-blockquote-inner tpgb-quote-'.esc_attr($attributes['style']).'">';
             if($attributes['style'] == 'style-2') {
@@ -18,7 +17,7 @@ function tpgb_tp_blockquote_callback($attributes, $content) {
             $output .= '<blockquote class="tpgb-quote-text">';
             $output .= '<div class="quote-text-wrap">'.wp_kses_post($content).'</div>';
             if($attributes['style'] == 'style-2' && !empty($attributes['authorName'])) {
-                $output .= '<div class="tpgb-quote-author">'.esc_html($attributes['authorName']).'</div>';
+                $output .= '<div class="tpgb-quote-author">'.wp_kses_post($attributes['authorName']).'</div>';
             }
             $output .= '</blockquote>';
         $output .='</div>';
@@ -44,8 +43,6 @@ function tpgb_tp_blockquote_render() {
         ],
         'content' => [
             'type' => 'string',
-            'source' => 'html',
-            'selector' => 'span',
             'default' => 'Do everything you have to do, but not with ego, not with lust, not with envy but with love, compassion, humility, and devotion.'
         ],
         'authorName' => [

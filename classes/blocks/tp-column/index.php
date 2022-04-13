@@ -1,6 +1,6 @@
 <?php
 /* Block : Tp Column
- * @since : 1.1.5
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -8,9 +8,14 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 	$output = '';
     $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("column");
     $Width = (!empty($attributes['Width'])) ? $attributes['Width'] : [ 'md' => 100, 'sm' => 100, 'xs' => 100 ];
-    
+	$customClasses = (!empty($attributes['customClasses'])) ? $attributes['customClasses'] : '';
+	$wrapLink = (!empty($attributes['wrapLink'])) ? $attributes['wrapLink'] : false;
+
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
+	if(!empty($customClasses)){
+		$blockClass .= ' '.esc_attr($customClasses);
+	}
 	if(!empty($Width)){
 		if(!empty($Width['md'])){
 			$blockClass .= ' tpgb-md-col-'.intval($Width['md']);
@@ -23,12 +28,51 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 		}
 	}
 	
-    $output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+	// Set Link Data
+	$colLink = '';
+	if(!empty($wrapLink)){
+		$colUrl = (!empty($attributes['colUrl'])) ? $attributes['colUrl'] : '';
+		$blockClass .= ' tpgb-col-link';
+		
+		if( !empty($colUrl) && isset($colUrl['url']) && !empty($colUrl['url']) ){
+			$colLink .= ' data-tpgb-col-link= "'.esc_url($colUrl['url']).'" ';
+		}
+		if(!empty($colUrl) && isset($colUrl['target']) && !empty($colUrl['target'])){
+			$colLink .= ' data-target="_blank"';
+		}else{
+			$colLink .= ' data-target="_self"';
+		}
+	}
+
+    $output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-id="'.esc_attr($block_id).'" '.$colLink.' >';
 		$output .= '<div class="tpgb-column-wrap">';
 			$output .= '<div class="tpgb-column-inner">';
 				$output .= $content;
 			$output .= "</div>";
 		$output .= "</div>";
+		if(!empty($attributes['horizontalPos'])){
+			$colStyle = '';
+			$horizontal = $attributes['horizontalPos'];
+			$selector = '.tpgb-block-'.esc_attr($block_id).' > .tpgb-column-wrap > .tpgb-column-inner';
+			if(isset($horizontal['md']) && !empty($horizontal['md'])){
+				$colStyle .= ($horizontal['md']=='flex-start') ? $selector.'{text-align:left}' : '';
+				$colStyle .= ($horizontal['md']=='center') ? $selector.'{text-align:center}' : '';
+				$colStyle .= ($horizontal['md']=='flex-end') ? $selector.'{text-align:right}' : '';
+			}
+			if(isset($horizontal['sm']) && !empty($horizontal['sm'])){
+				$colStyleSm = ($horizontal['sm']=='flex-start') ? $selector.'{text-align:left}' : '';
+				$colStyleSm .= ($horizontal['sm']=='center') ? $selector.'{text-align:center}' : '';
+				$colStyleSm .= ($horizontal['sm']=='flex-end') ? $selector.'{text-align:right}' : '';
+				$colStyle .= !empty($colStyleSm) ? '@media (max-width: 1024px) {'.$colStyleSm.'}' : '';
+			}
+			if(isset($horizontal['xs']) && !empty($horizontal['xs'])){
+				$colStyleXs .= ($horizontal['xs']=='flex-start') ? $selector.'{text-align:left}' : '';
+				$colStyleXs .= ($horizontal['xs']=='center') ? $selector.'{text-align:center}' : '';
+				$colStyleXs .= ($horizontal['xs']=='flex-end') ? $selector.'{text-align:right}' : '';
+				$colStyle .= !empty($colStyleXs) ? '@media (max-width: 767px) {'.$colStyleXs.'}' : '';
+			}
+			$output .= !empty($colStyle) ? '<style>'.$colStyle.'</style>' : '';
+		}
     $output .= "</div>";
 
     return $output;
@@ -57,12 +101,30 @@ function tpgb_tp_section_column() {
 					],
 				],
 			],
+			'verticalPos' => [
+                'type' => 'object',
+				'default' => [ 'md' => '','sm' => '','xs' => '' ],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner{ align-content:{{verticalPos}} !important; align-items:{{verticalPos}} !important; }',
+					],
+				],
+			],
 			'verticalPosition' => [
                 'type' => 'string',
 				'default' => '',
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner{ align-content:{{verticalPosition}} !important; align-items:{{verticalPosition}} !important; }',
+					],
+				],
+			],
+			'horizontalPos' => [
+                'type' => 'object',
+				'default' => [ 'md' => '','sm' => '','xs' => '' ],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner,{{PLUS_WRAP}} > .tpgb-column-wrap > .tpgb-column-inner > .block-editor-inner-blocks > .block-editor-block-list__layout{ justify-content:{{horizontalPos}}; }{{PLUS_WRAP}}.tpgb-column-editor > .tpgb-column-wrap > .tpgb-column-inner > .block-editor-inner-blocks > .block-editor-block-list__layout { display: -ms-flexbox;display: flex;-ms-flex-wrap: wrap;flex-wrap: wrap;}',
 					],
 				],
 			],
@@ -274,6 +336,20 @@ function tpgb_tp_section_column() {
 				],
 				'scopy' => true,
 			],
+			'customClasses' => [
+				'type' => 'string',
+				'default' => '',
+				'scopy' => true,
+			],
+			'customCss' => [
+				'type' => 'string',
+				'default' => '',
+				'style' => [
+					(object) [
+						'selector' => '',
+					],
+				],
+			],
 			'hideDesktop' => [
 				'type' => 'boolean',
 				'default' => false,
@@ -303,6 +379,19 @@ function tpgb_tp_section_column() {
 					],
 				],
 				'scopy' => true,
+			],
+
+			'wrapLink' => [
+				'type' => 'boolean',
+				'default' => false,
+			],
+			'colUrl' => [
+				'type'=> 'object',
+				'default'=> [
+					'url' => '',
+					'target' => '',
+					'nofollow' => ''
+				],
 			],
 		];
 		

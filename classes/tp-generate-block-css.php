@@ -65,6 +65,7 @@ class Tp_Generate_Blocks_Css {
 		
 		if( !empty($css_render) ){
 			$csstidy = new csstidy();
+			
 			$csstidy->set_cfg('optimise_shorthands', 1);
 			$csstidy->set_cfg('merge_selectors', 2);
 			$csstidy->set_cfg('remove_bslash',false);
@@ -74,12 +75,16 @@ class Tp_Generate_Blocks_Css {
 			$csstidy->set_cfg('template', 'high');
 			
 			$csstidy->parse($css_render);
+			
 			$css_render = $csstidy->print->plain();
 		}
 		
 		return $this->minify_css($css_render);
 	}
 	
+	/*
+	 * @since 1.3.0
+	 */
 	public function parse_block_settings( $block = [], $dynamic = false){
 		$settings = [];
 		
@@ -96,7 +101,7 @@ class Tp_Generate_Blocks_Css {
 			$wpblock = new WP_Block( $block, $context );
 			
 			$attributes = isset( $wpblock->parsed_block['attrs'] ) ? $wpblock->parsed_block['attrs'] : array();
- 
+			
 			if ( ! is_null( $wpblock->block_type ) ) {
 				if ( ! isset( $wpblock->block_type->attributes ) ) {
 					return $attributes;
@@ -118,12 +123,13 @@ class Tp_Generate_Blocks_Css {
 				
 				foreach ( $block_attribute as $attribute_name => $schema ) {
 					
-					if ( isset( $schema['default'] ) && !isset($schema['repeaterField'])) {
+					if ( isset( $schema['default'] ) && !isset($schema['repeaterField']) && !isset($schema['groupField'])) {
 						$attributes[ $attribute_name ] = ( isset( $attributes[ $attribute_name ] ) ) ? [ 'value' => $attributes[ $attribute_name ], ] : [ 'value' => $schema['default'], ];
 						
 						if( isset($schema['style']) ){
 							$attributes[ $attribute_name ]['style'] = $schema['style'];
 						}
+						
 					}else if( isset($schema['repeaterField']) ){
 						$repeatField = [];
 						if(isset($attributes[ $attribute_name ])){
@@ -146,6 +152,24 @@ class Tp_Generate_Blocks_Css {
 							}
 						}
 						$attributes[ $attribute_name ]['repeaterField']= $repeatField;
+					}else if( isset($schema['groupField']) ){
+						$repeatField = [];
+						if(isset($attributes[ $attribute_name ])){
+							foreach($attributes[ $attribute_name ] as $repeatKey => $repeat){
+								$repeatField[$repeatKey] = [ 'value' => $repeat ];
+								if( isset($schema['groupField'][0]->$repeatKey['style']) ){
+									$repeatField[$repeatKey]['style'] = $schema['groupField'][0]->$repeatKey['style'];
+								}
+							}
+						}else if(isset($schema['groupField']) && isset($schema['default'])){
+							foreach($schema['default'] as $repeatKey => $repeat){
+								$repeatField[$repeatKey] = [ 'value' => $repeat ];
+								if( isset($schema['groupField'][0]->$repeatKey['style']) ){
+									$repeatField[$repeatKey]['style'] = $schema['groupField'][0]->$repeatKey['style'];
+								}
+							}
+						}
+						$attributes[ $attribute_name ]['groupField']= $repeatField;
 					}
 				}
 			}
@@ -154,7 +178,6 @@ class Tp_Generate_Blocks_Css {
 				
 				//Dynamic Value Attr List
 				$dynamicAttr = [];
-				
 				if( !empty($dynamic) ){
 					foreach ( $attributes as $key => $val ) {
 						$dynamicpara = [];
@@ -166,7 +189,7 @@ class Tp_Generate_Blocks_Css {
 								$jsonString = "[".str_replace("'", "", $matches[1][0]). "]";
 								$array = json_decode($jsonString, true);
 								$dynamicpara['field'] = (isset($array[0]) && !empty($array[0])) ? (array) $array[0] : [];
-								$dynamicpara['id'] = get_the_ID();
+								$dynamicpara['id'] = get_queried_object_id();
 								
 								$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
 								$dynamicAttr[$key] = $val;
@@ -179,7 +202,7 @@ class Tp_Generate_Blocks_Css {
 									$jsonString = "[".str_replace("'", "", $matches[1][0]). "]";
 									$array = json_decode($jsonString, true);
 									$dynamicpara['field'] = (isset($array[0]) && !empty($array[0])) ? (array) $array[0] : [];
-									$dynamicpara['id'] = get_the_ID();
+									$dynamicpara['id'] = get_queried_object_id();
 									
 									$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
 									$dynamicAttr[$key] = $val;
@@ -188,7 +211,7 @@ class Tp_Generate_Blocks_Css {
 							}else if( isset($val['value']['openBg']) && $val['value']['openBg'] === 1 && $val['value']['bgType']=='image' && isset($val['value']['bgImage']) && isset($val['value']['bgImage']['dynamic']) && isset($val['value']['bgImage']['dynamic']['dynamicUrl']) ){
 								//Bg Dynamic Image
 								$dynamicpara['field'] = ( !empty($val['value']['bgImage']['dynamic']) ) ? (array) $val['value']['bgImage']['dynamic'] : [];
-								$dynamicpara['id'] = get_the_ID();
+								$dynamicpara['id'] = get_queried_object_id();
 								
 								$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
 								
@@ -203,13 +226,15 @@ class Tp_Generate_Blocks_Css {
 									$jsonString = "[".str_replace("'", "", $matches[1][0]). "]";
 									$array = json_decode($jsonString, true);
 									$dynamicpara['field'] = (isset($array[0]) && !empty($array[0])) ? (array) $array[0] : [];
-									$dynamicpara['id'] = get_the_ID();
+									$dynamicpara['id'] = get_queried_object_id();
 									
 									$dynamicVal = TPGBP_Pro_Init_Blocks::tpgb_get_dynamic_content($dynamicpara);
 									$dynamicAttr[$key] = $val;
 									$dynamicAttr[$key]['value']['color'] = $dynamicVal;
 								}
 							}
+						}else if( isset($val['value']) && !isset($val['style']) ){
+							$dynamicAttr[$key] = $val;
 						}
 					}
 					$attributes = $dynamicAttr;
@@ -219,16 +244,16 @@ class Tp_Generate_Blocks_Css {
 				if(preg_match('/\btpgb\/\b/', $block['blockName'])){
 					$settings[ $block['blockName'] ] = $attributes;
 					self::$all_attributes[] = $settings;
-				}
-				
-				if ( !empty( $block['innerBlocks'] ) ) {
-					foreach ( $block['innerBlocks'] as $inner_block ) {
-						self::$all_attributes = $this->parse_block_settings($inner_block, $dynamic);
-					}
+					
 				}
 			}
-			
+			if ( !empty( $block['innerBlocks'] ) ) {
+				foreach ( $block['innerBlocks'] as $inner_block ) {
+					self::$all_attributes = $this->parse_block_settings($inner_block, $dynamic);
+				}
+			}
 		}
+
 		return self::$all_attributes;
 	}
 	
@@ -242,6 +267,7 @@ class Tp_Generate_Blocks_Css {
 		$sm = [];
 		$xs = [];
 		$notResponsiveCss = [];
+		
 		if(!empty(self::$all_attributes)){
 			foreach(self::$all_attributes as $key => $value){
 				
@@ -572,6 +598,144 @@ class Tp_Generate_Blocks_Css {
 										}
 									}
 								}
+							}else if( isset( $attr_value['groupField'] ) && !empty( $attr_value['groupField'] ) ){
+							
+								foreach($attr_value['groupField'] as $itemIndex => $itemData) {
+									$itemData = (array)$itemData;
+										if( isset( $itemData['style'] ) && !empty( $itemData['style'] ) ){
+												
+											foreach($itemData['style'] as $indexStyle => $selectData) {
+												$selectData = (array)$selectData;
+												$cssSelecor = isset($selectData['selector']) ? $selectData['selector'] : '';
+												
+												
+												if ($this->conditions_styling($itemData, $selectData, $itemIndex, $indexStyle)) {
+													
+													if ( isset( $itemData['value'] ) && (gettype( $itemData['value'] ) == 'array' || gettype( $itemData['value'] ) == 'object') ) {
+														$values = $itemData['value'];
+														$device = false;
+														$dimension = '';
+														
+														//Desktop
+														$values = (array)$values;
+														
+														// Desktop Responsive
+														if (isset($values['md'])) {
+															$device = true;
+
+															if(gettype($values['md']) == 'object' || gettype($values['md']) == 'array'){
+																$dimension = $this->tp_objectField($values['md'])['data'];
+															}else{
+																$dimension = (!empty($values['md']) || $values['md']==='0') ? $values['md'] . (isset($values['unit']) ? $values['unit'] : '') : '';
+															}
+															if( $dimension!='' ){
+																$SelectorData = $this->singleField($cssSelecor, $blockID, $itemIndex, $dimension, 'tpgb');
+																$md = array_merge($md,$SelectorData);
+															}
+														}
+														// Tablet Responsive
+														if (isset($values['sm'])) {
+															$device = true;
+
+															if(gettype($values['sm']) == 'object' || gettype($values['sm']) == 'array'){
+																$dimension = $this->tp_objectField($values['sm'])['data'];
+															}else{
+																$dimension = (!empty($values['sm']) || $values['sm']==='0') ? $values['sm'] . (isset($values['unit']) ? $values['unit'] : '') : '';
+															}
+															if( $dimension!='' ){
+																$SelectorData = $this->singleField($cssSelecor, $blockID, $itemIndex, $dimension, 'tpgb');
+																$sm = array_merge($sm,$SelectorData);
+															}
+														}
+														// Mobile Responsive
+														if (isset($values['xs'])) {
+															$device = true;
+
+															if(gettype($values['xs']) == 'object' || gettype($values['xs']) == 'array'){
+																$dimension = $this->tp_objectField($values['xs'])['data'];
+															}else{
+																$dimension = (!empty($values['xs']) || $values['xs']==='0') ? $values['xs'] . (isset($values['unit']) ? $values['unit'] : '') : '';
+															}
+															if( $dimension!='' ){
+																$SelectorData = $this->singleField($cssSelecor, $blockID, $itemIndex, $dimension, 'tpgb');
+																$xs = array_merge($xs,$SelectorData);
+															}
+														}
+														if ( !$device ) {
+															$objectCss = $this->tp_objectField($itemData['value']);
+															
+															$repWarp = $this->replaceWarp($cssSelecor, $blockID, 'tpgb');
+															if (gettype($objectCss['data']) == 'array') {
+													
+																if (count($objectCss['data']) > 0) {
+																	if (isset($objectCss['data']['background'])) {
+																		array_push($notResponsiveCss, $repWarp . $objectCss['data']['background']);
+																	}
+																}
+																
+																//Typography
+																if ($objectCss['data']['md']) {
+																	if(gettype($objectCss['data']['md']) == 'array' && $objectCss['data']['md'] != '' ){
+																		array_push( $md, $this->objectReplace($repWarp, $objectCss['data']['md']) );
+																	}else if( $objectCss['data']['md'] != '' ){
+																		array_push( $notResponsiveCss, $repWarp . '{' . $objectCss['data']['md'] . '}');
+																	}
+																}
+																if ($objectCss['data']['sm']) {
+																	if(gettype($objectCss['data']['sm']) == 'array' && $objectCss['data']['sm'] != '' ){
+																		array_push( $sm, $this->objectReplace($repWarp, $objectCss['data']['sm']) );
+																	}else if( $objectCss['data']['sm'] != '' ){
+																		array_push( $sm, $repWarp . '{' . $objectCss['data']['sm'] . '}');
+																	}
+																}
+																if ($objectCss['data']['xs']) {
+																	if(gettype($objectCss['data']['xs']) == 'array' && $objectCss['data']['xs'] != '' ){
+																		array_push($xs, $this->objectReplace($repWarp, $objectCss['data']['xs']) );
+																	}else if( $objectCss['data']['xs'] != '' ){
+																		array_push( $xs, $repWarp . '{' . $objectCss['data']['xs'] . '}' );
+																	}
+																}
+																if (isset($objectCss['data']['simple'])) {
+																	array_push($notResponsiveCss, $repWarp . '{' . $objectCss['data']['simple'] . '}');
+																}
+																if (isset($objectCss['data']['font'])) {
+																	array_unshift($notResponsiveCss, $objectCss['data']['font']);
+																}
+															} else if ($objectCss['data'] && !strpos($objectCss['data'], '{{') ) {
+																if ($objectCss['action'] == 'append') {
+																	array_push( $notResponsiveCss, $repWarp . '{' . $objectCss['data'] . '}' );
+																} else {
+																	array_push( $notResponsiveCss, $this->singleField( $cssSelecor, $blockID, $itemIndex, $objectCss['data'], 'tpgb' ) );
+																}
+															}
+														}
+													}else{
+														if ($itemData['value']) {
+															$objectCss = $this->singleField($cssSelecor, $blockID, $itemIndex, $itemData['value'], 'tpgb' );
+															if(strpos($objectCss[0], '{{')){
+																$matches = preg_match_all('/\{{(.*?)\}}/', $objectCss[0], $output_array);
+																if($matches){
+																	if( !empty($output_array[1]) ){
+																		foreach( $output_array[1] as $newKey ){
+																			if(gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array'){
+																			
+																				$dimension = $this->tp_objectField($block_value[$newKey]['value'])['data'];
+																			}else{
+																				$dimension = $block_value[$newKey]['value'];
+																			}
+																			$objectCss = $this->singleField($objectCss[0], $blockID, $newKey, $dimension,'tpgb');
+																		}
+																	}
+																}
+															}
+															$notResponsiveCss = array_merge($notResponsiveCss, $objectCss);
+														}
+													}
+												}
+												
+											}
+										}
+								}
 							}
 						}
 					}
@@ -615,7 +779,7 @@ class Tp_Generate_Blocks_Css {
 	/*
 	 * Condition attribute Style
 	 */
-	public function conditions_styling( $settings = [], $selectData, $key='', $indexStyle='' ){
+	public function conditions_styling( $settings = [], $selectData= [], $key='', $indexStyle='' ){
 		$check = true;
 			
 			$selectData = (array)$selectData;
@@ -907,7 +1071,7 @@ class Tp_Generate_Blocks_Css {
 	/*
 	 * Css Background Style
 	 */
-	public function split_bg($type, $image = [], $imgPosition, $imgAttachment, $imgRepeat, $imgSize, $DefaultColor, $bgGradient, $bgimgPositionTablet, $bgimgPositionMobile, $bgimgRepeatTablet, $bgimgRepeatMobile, $bgimgSizeTablet, $bgimgSizeMobile) {
+	public function split_bg($type, $image = [], $imgPosition= '', $imgAttachment ='', $imgRepeat='', $imgSize='', $DefaultColor='', $bgGradient='', $bgimgPositionTablet='', $bgimgPositionMobile='', $bgimgRepeatTablet='', $bgimgRepeatMobile='', $bgimgSizeTablet='', $bgimgSizeMobile='') {
 
 		$dk_selectors = $DefaultColor ? 'background-color:' . $DefaultColor . ';' : '';
 		
@@ -1197,7 +1361,7 @@ class Tp_Generate_Blocks_Css {
 				'#(\/\*(?>.*?\*\/))|(?<!content\:)([\'"])([a-z_][a-z0-9\-_]*?)\2(?=[\s\{\}\];,])#si',
 				'#(\/\*(?>.*?\*\/))|(\burl\()([\'"])([^\s]+?)\3(\))#si',
 				// Minify HEX color code
-				'#(?<=[\s:,\-]\#)([a-f0-6]+)\1([a-f0-6]+)\2([a-f0-6]+)\3#i',
+				//'#(?<=[\s:,\-]\#)([a-f0-6]+)\1([a-f0-6]+)\2([a-f0-6]+)\3#i',
 				// Replace `(border|outline):none` with `(border|outline):0`
 				'#(?<=[\{;])(border|outline):none(?=[;\}\!])#',
 				// Remove empty selector(s)

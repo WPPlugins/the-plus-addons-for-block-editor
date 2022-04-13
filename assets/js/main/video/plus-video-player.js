@@ -2,7 +2,7 @@
 
 function initFluidVids(){
 	"use strict";
-	fluidvids.init({ selector: ['iframe:not(.pt-plus-bg-video)'],players: ['www.youtube.com', 'player.vimeo.com']});	
+	fluidvids.init({ selector: ['iframe:not(.pt-plus-bg-video):not(.tpgb-social-vimeo):not(.wp-block-embed-youtube iframe):not(.wp-block-embed-vimeo iframe)'],players: ['www.youtube.com', 'player.vimeo.com']});	
 }
 ( function( $ ) {
 	'use strict';

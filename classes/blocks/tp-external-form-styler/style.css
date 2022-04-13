@@ -483,16 +483,9 @@ body #primary .gallery-list .entry-content {
 .tpgb-caldera-form label .caldera_checkbox_label,
 .tpgb-caldera-form .radio label .caldera_radio_label {
     position: absolute;
-    display: block;
-    transition: 0.2s ease-out;
-    -webkit-transition: 0.2s ease-out;
-    -moz-transition: 0.2s ease-out;
-    -o-transition: 0.2s ease-out;
-    -ms-transition: 0.2s ease-out;
     display: inline-block;
     font: normal normal normal 14px/1 "Font Awesome 5 Free";
     font-weight: 600;
-    font-size: inherit;
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -589,17 +582,10 @@ span.caldera_radio_label {
 }
 .tpgb-everest-form .evf-field-checkbox .everest-forms-field-label-inline .tpgb-everest-check,
 .tpgb-everest-form .evf-field-radio .everest-forms-field-label-inline .tpgb-everest-radio {
-    display: block;
     position: relative;
-    transition: 0.2s ease-out;
-    -webkit-transition: 0.2s ease-out;
-    -moz-transition: 0.2s ease-out;
-    -o-transition: 0.2s ease-out;
-    -ms-transition: 0.2s ease-out;
     display: inline-block;
     font: normal normal normal 14px/1 "Font Awesome 5 Free";
     font-weight: 600;
-    font-size: inherit;
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -699,15 +685,9 @@ span.caldera_radio_label {
 .tpgb-gravity-form .ginput_container_checkbox .tpgb-gravity-check,
 .tpgb-gravity-form .ginput_container_radio .tpgb-gravity-radio {
     position: absolute;
-    transition: 0.2s ease-out;
-    -webkit-transition: 0.2s ease-out;
-    -moz-transition: 0.2s ease-out;
-    -o-transition: 0.2s ease-out;
-    -ms-transition: 0.2s ease-out;
     display: block;
     font: normal normal normal 14px/1 "Font Awesome 5 Free";
     font-weight: 600;
-    font-size: inherit;
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -877,16 +857,9 @@ div.wpforms-container .wpforms-form .wpforms-field-checkbox,
 .wpforms-field.wpforms-field-radio li label .tpgb-wp-radio {
     content: "\f00c";
     position: absolute;
-    display: block;
-    transition: 0.2s ease-out;
-    -webkit-transition: 0.2s ease-out;
-    -moz-transition: 0.2s ease-out;
-    -o-transition: 0.2s ease-out;
-    -ms-transition: 0.2s ease-out;
     display: inline-block;
     font: normal normal normal 14px/1 "Font Awesome 5 Free";
     font-weight: 600;
-    font-size: inherit;
     text-rendering: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

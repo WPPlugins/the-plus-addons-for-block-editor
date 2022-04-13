@@ -1,6 +1,6 @@
 <?php
 /* Block : Heading Title
- * @since : 1.1.3
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -49,6 +49,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 				$getTitle .= $getExtraTitle;
 			}
 				if(!empty($limitTgl) && !empty($titleLimit)){
+					$Title = (class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($Title) : $Title;
 					if($titleLimitOn=='char'){												
 						$getTitle .= substr($Title,0,$titleCount);
 						if(!empty($titleDots)){
@@ -100,6 +101,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 		$getSubTitle .= '<div class="sub-heading ">';
 			$getSubTitle .= '<'.Tp_Blocks_Helper::validate_html_tag($subTitleType).' class="heading-sub-title">';
 				if(!empty($limitTgl) && !empty($subTitleLimit)){
+					$subTitle = (class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($subTitle) : $subTitle;
 					if($subTitleLimitOn=='char'){												
 						$getSubTitle .= substr($subTitle,0,$subTitleCount);
 						if(!empty($subTitleDots)){
@@ -402,7 +404,7 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title',
+						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title,{{PLUS_WRAP}}.heading_style .heading-title>a',
 					],
 				],
 				'scopy' => true,
@@ -413,7 +415,7 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title{ color: {{titleColor}}; }',
+						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title,{{PLUS_WRAP}}.heading_style .heading-title>a{ color: {{titleColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -539,7 +541,7 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'subTitle', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.heading_style .heading-sub-title',
+						'selector' => '{{PLUS_WRAP}}.heading_style .heading-sub-title,{{PLUS_WRAP}}.heading_style .heading-sub-title>a',
 					],
 				],
 				'scopy' => true,
@@ -550,7 +552,7 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'subTitle', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.heading_style .heading-sub-title{ color: {{subTitleColor}}; }',
+						'selector' => '{{PLUS_WRAP}}.heading_style .heading-sub-title,{{PLUS_WRAP}}.heading_style .heading-sub-title>a{ color: {{subTitleColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -582,7 +584,7 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'extraTitle', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.heading_style .title-s',
+						'selector' => '{{PLUS_WRAP}}.heading_style .title-s,{{PLUS_WRAP}}.heading_style .title-s>a',
 					],
 				],
 				'scopy' => true,
@@ -593,7 +595,7 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'extraTitle', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.heading_style .title-s{ color: {{extraTitleColor}}; }',
+						'selector' => '{{PLUS_WRAP}}.heading_style .title-s,{{PLUS_WRAP}}.heading_style .title-s>a{ color: {{extraTitleColor}}; }',
 					],
 				],
 				'scopy' => true,

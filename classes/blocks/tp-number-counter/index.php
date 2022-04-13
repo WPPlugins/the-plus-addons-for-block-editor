@@ -1,6 +1,6 @@
 <?php
 /* Block : Number Counter
- * @since : 1.2.2
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -38,7 +38,9 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	if(!empty($imagestore) && !empty($imagestore['id'])){
 		$imgSrc = wp_get_attachment_image($imagestore['id'] , $imageSize, false, ['class' => 'counter-icon-image']);
 	}else if(!empty($imagestore['url'])){
-		$imgSrc = '<img class="counter-icon-image" src='.esc_url($imagestore['url']).' alt="'.esc_attr__('Counter Number','tpgb').'"/>';
+
+		$imgUrl = (isset($imagestore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($imagestore) : $imagestore['url'];
+		$imgSrc = '<img class="counter-icon-image" src='.esc_url($imgUrl).' alt="'.esc_attr__('Counter Number','tpgb').'"/>';
 	}else{
 		$imgSrc = '<img class="counter-icon-image" src='.esc_url($imagestore).' alt="'.esc_attr__('Counter Number','tpgb').'"/>';
 	}
@@ -61,11 +63,16 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 		if( (!empty($symbol) && $symbolPos=='before') || (!empty($preSymbol) && $symbolPos=='both') ){
 			$getCounterNo .= '<span class="counter-symbol-text">'.( (!empty($preSymbol) && $symbolPos=='both') ? wp_kses_post($preSymbol) : wp_kses_post($symbol)).'</span>';
 		}
+
+		//Get Dynamic Value
+		$numValue = (!empty($numValue) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($numValue) : $numValue;
+		$startValue = (!empty($startValue) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($startValue) : $startValue;
+
 		$getCounterNo .= '<span class="counter-number-inner numscroller" data-min="'.esc_attr($startValue).'" data-max="'.esc_attr($numValue).'" data-delay="'.esc_attr($timeDelay).'" data-increment="'.esc_attr($numGap).'">';
 			$getCounterNo .= $startValue;
 		$getCounterNo .= '</span>';
 		if( (!empty($symbol) && $symbolPos=='after') || $symbolPos=='both' ){
-			$getCounterNo .= '<span class="counter-symbol-text">'.esc_html($symbol).'</span>';
+			$getCounterNo .= '<span class="counter-symbol-text">'.wp_kses_post($symbol).'</span>';
 		}
 	$getCounterNo .= '</h5>';
 	

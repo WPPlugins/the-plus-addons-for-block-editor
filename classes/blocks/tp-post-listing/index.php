@@ -83,9 +83,9 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 
 	if($query->found_posts !=''){
 		$total_posts=$query->found_posts;
-		$post_offset = (isset($offsetPosts)) ? $offsetPosts : 0;
-		$display_posts = (isset($displayPosts)) ? $displayPosts : 0;
-		$offset_posts=intval($display_posts + $post_offset);
+		$post_offset = (isset($offsetPosts)) ? (int)$offsetPosts : 0;
+		$display_posts = (isset($displayPosts)) ? (int)$displayPosts : 0;
+		$offset_posts= intval($display_posts + $post_offset);
 		$total_posts= intval($total_posts - $offset_posts);	
 		
 		$load_page=1;
@@ -167,6 +167,10 @@ function tpgb_tp_post_listing() {
 			'blockTemplate' => [
 				'type' => 'string',
 				'default' => '',
+			],
+			'backendVisi' => [
+				'type' => 'boolean',
+				'default' => false,
 			],
 			'layout' => [
 				'type' => 'string',
@@ -1094,7 +1098,7 @@ function tpgb_post_query($attr){
 		}
 		if($attr['postType'] == 'post'){
 			$query_args['category__in'] = $cat_arr;
-		}else if(!empty($attr['taxonomySlug'])){
+		}else if(!empty($attr['taxonomySlug']) && !empty($cat_arr)){
 			$query_args['tax_query'] = array(
 				array(
 					'taxonomy' => $attr['taxonomySlug'],

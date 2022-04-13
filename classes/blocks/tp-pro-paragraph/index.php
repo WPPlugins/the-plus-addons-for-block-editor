@@ -1,7 +1,7 @@
 <?php
 /**
  * Block : TP Pro Paragraph
- * @since : 1.2.1
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -167,7 +167,7 @@ function tpgb_tp_pro_paragraph() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'Showtitle', 'relation' => '==', 'value' => true ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner',
+						'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner,{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner>a',
 					],
 				],
 				'scopy' => true,
@@ -179,7 +179,7 @@ function tpgb_tp_pro_paragraph() {
 				'style' => [
 						(object) [
 							'condition' => [(object) ['key' => 'Showtitle', 'relation' => '==', 'value' => true ]],
-							'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner{ color: {{titleColor}}; }',
+							'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner,{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-heading-inner>a{ color: {{titleColor}}; }',
 					],
 				],
 				'scopy' => true,

@@ -1,6 +1,6 @@
 <?php
 /* Block : Draw Svg
- * @since : 1.1.3
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,7 @@ function tpgb_tp_draw_svg_render_callback( $attributes, $content) {
 	}
 	$svgsrc = '';
 	if($selectSvg=='custom'){
-		$svgsrc = (!empty($attributes['customSVG']) && !empty($attributes['customSVG']['url'])) ? $attributes['customSVG']['url'] : '';
+		$svgsrc = (isset($attributes['customSVG']['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($attributes['customSVG']) : (!empty($attributes['customSVG']['url']) ? $attributes['customSVG']['url'] : '');
 	}else{
 		$svgsrc = TPGB_URL.'assets/images/svg/'.esc_attr($svgList).'.svg';
 	}

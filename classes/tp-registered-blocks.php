@@ -374,6 +374,18 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		TPGB_CATEGORY.'/tp-search-bar' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/css/extra/bootstrap-grid.min.css',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/css/main/post-listing/tpgb-post-load.css',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-search-bar/style.css',
+				],
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/search-bar/tpgb-search-bar.min.js', 
+				],
+			],
+		],
 		TPGB_CATEGORY.'/tp-site-logo' => [
 			'dependency' => [
 				'css' => [
@@ -455,6 +467,13 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		'tpgb-row-column-link' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/tp-row/tpgb-link.min.js'
+				],
+			],
+		],
 	];
 	
 	if(has_filter('tpgb_blocks_register')) {
@@ -525,6 +544,7 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-pro-paragraph' => TPGB_CATEGORY.'/tp-pro-paragraph',
 			TPGB_CATEGORY.'/tp-progress-bar' => TPGB_CATEGORY.'/tp-progress-bar',
 			TPGB_CATEGORY.'/tp-row' => TPGB_CATEGORY.'/tp-row',
+			TPGB_CATEGORY.'/tp-search-bar' => TPGB_CATEGORY.'/tp-search-bar',
 			TPGB_CATEGORY.'/tp-stylist-list' => TPGB_CATEGORY.'/tp-stylist-list',
 			TPGB_CATEGORY.'/tp-social-icons' => TPGB_CATEGORY.'/tp-social-icons',
 			TPGB_CATEGORY.'/tp-tabs-tours' => TPGB_CATEGORY.'/tp-tabs-tours',
@@ -548,7 +568,7 @@ Class Tpgb_Library {
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 		
 		//Plus Extras Options Array
-		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg', 'tpgb-fancy-box');
+		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg', 'tpgb-fancy-box','tpgb-row-column-link');
 		
 		if(has_filter('tpgb_exrta_conditions_blocks_register')) {
 			$plus_extras = apply_filters('tpgb_exrta_conditions_blocks_register', $plus_extras);
@@ -939,11 +959,17 @@ Class Tpgb_Library {
 				wp_enqueue_style("plus-global", $global_url, false, $plus_version);
 			}
 			
-			wp_enqueue_style('tpgb-plus-block-front-css',tpgb_library()->pathurl_security($css_file),false,$plus_version);
+			$load_comp = ['jquery'];
+			if(has_block( 'tpgb/tp-coupon-code' )){
+				wp_enqueue_script('jquery-ui-draggable');
+				wp_enqueue_script('jquery-touch-punch');
+				array_push($load_comp,"jquery-ui-draggable");
+			}
+			
+			wp_enqueue_style('tpgb-plus-block-front-css', tpgb_library()->pathurl_security($css_file), false, $plus_version);
 
-			wp_enqueue_script('tpgb-plus-block-front-js',tpgb_library()->pathurl_security($js_file),['jquery'],$plus_version,true);
-			
-			
+			wp_enqueue_script('tpgb-plus-block-front-js', tpgb_library()->pathurl_security($js_file), $load_comp, $plus_version, true);
+
 			wp_localize_script(
 				'tpgb-plus-block-front-js', 'tpgb_config', array(
 					'ajax_url' => esc_url( admin_url('admin-ajax.php') ),
@@ -1043,7 +1069,7 @@ Class Tpgb_Library {
 				foreach( $args as $each_arg) {
 					$wp_admin_bar->add_node($each_arg);
 				}
-				
+
 				if(!defined('NEXTER_EXT')){
 					//Parent
 					$wp_admin_bar->add_node( [
@@ -1258,6 +1284,12 @@ Class Tpgb_Library {
 				$versions = array_unique( array_merge( $get_version, $versions ) );
 				update_option( $option_name, $versions );
 			}
+			//1.3.0
+			if( version_compare( TPGB_VERSION, '1.3.0', '==' ) && !in_array( '1.3.0', $get_version ) ){
+				$this->remove_dir_files(TPGB_ASSET_PATH);
+				$versions = array_unique( array_merge( $get_version, $versions ) );
+				update_option( $option_name, $versions );
+			}
 		}
 	}
 	
@@ -1276,7 +1308,7 @@ Class Tpgb_Library {
 	/**
 	 * Filters the content of a single block.
 	 *
-	 * @since 1.2.4
+	 * @since 1.3.0
 	 * @access public
 	 * @param string $block_content The block content about to be appended.
 	 * @param array  $block         The full block, including name and attributes.
@@ -1295,6 +1327,21 @@ Class Tpgb_Library {
 				$block_content = $global_blocks::block_row_conditional_render($options,$block_content);
 			}
 			
+			//check content shortcode
+			if (  !empty($block_content) && preg_match_all( '/'. get_shortcode_regex() .'/s', $block_content, $matches ) ) {
+				if(!empty($matches) && array_key_exists( 2, $matches ) && has_shortcode( $block_content, $matches[2][0] )){
+					$attrs=shortcode_parse_atts($matches[3][0]);
+					if(!empty($attrs) && isset($attrs['id']) && !empty($attrs['id'])){
+						if ( class_exists( 'Tp_Core_Init_Blocks' ) ) {
+							$css_file = Tp_Core_Init_Blocks::get_instance();
+							if ( !empty($css_file) && is_callable( array( $css_file, 'enqueue_post_css' ) ) ) {
+								$css_file->enqueue_post_css( $attrs['id'] );
+							}
+						}
+					}
+				}
+			}
+
 			// Get Dynamic Content
 			if(class_exists('Tpgbp_Pro_Blocks_Helper')){
 				$blocks_helper = Tpgbp_Pro_Blocks_Helper::get_instance();
@@ -1320,6 +1367,11 @@ Class Tpgb_Library {
 			$this->transient_blocks[] = 'tpgb-animation';
 		}
 		
+		// Row Column Link Js
+        if(($blockname=='tpgb/tp-row' || $blockname=='tpgb/tp-column') && !empty($options) && !empty($options['wrapLink']) && $options['wrapLink'] == true ) {
+            $this->transient_blocks[] = 'tpgb-row-column-link';
+        }
+
 		if(!empty($options) && !empty($options['layoutType']) && $options['layoutType']=='carousel'){	//infobox / flipbox
 			$this->transient_blocks[] = 'carouselSlider';
 		}

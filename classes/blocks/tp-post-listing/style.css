@@ -160,8 +160,6 @@
     -ms-transform: scaleX(0);
     -webkit-transform: scaleX(0);
     transform-origin: left;
-    -webkit-transform: scaleX(0);
-    transform-origin: left;
     background: #ff124f;
     -webkit-transition: transform 0.3s cubic-bezier(.52,.01,.16,1);
     transition: transform 0.3s cubic-bezier(.52,.01,.16,1)

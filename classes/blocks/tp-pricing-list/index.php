@@ -1,6 +1,6 @@
 <?php
 /* Block : Price List
- * @since : 1.1.3
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -24,10 +24,12 @@ function tpgb_pricing_list( $attributes, $content) {
 	if(!empty($imageField) && !empty($imageField['id'])){
 		$imgSrc = wp_get_attachment_image($imageField['id'] , $imageSize);
 	}else if(!empty($imageField['url'])){
-		$imgSrc = '<img src="'.esc_url($imageField['url']).'" alt="'.esc_attr__('food icon','tpgb').'" />';
+		$imgUrl = (isset($imageField['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($imageField) : $imageField['url'];
+		$imgSrc = '<img src="'.esc_url($imgUrl).'" alt="'.esc_attr__('food icon','tpgb').'" />';
 	}
 	
 	$getMenuTag = '';
+	$tagField = (class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($tagField) : $tagField;
 	$array=explode("|",$tagField);
 	if(!empty($array[1])){
 		foreach($array as $value){
@@ -48,7 +50,7 @@ function tpgb_pricing_list( $attributes, $content) {
 	}
 	$getPrice = '';
 	if(!empty($price)){
-		$getPrice .='<h4 class="food-menu-price">'.esc_html($price).'</h4>';
+		$getPrice .='<h4 class="food-menu-price">'.wp_kses_post($price).'</h4>';
 	}
 	$box_Align='';
 	$hover_effect='';

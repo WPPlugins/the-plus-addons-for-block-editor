@@ -14,7 +14,7 @@
 }
 .tpgb-flipbox .flip-box-inner {
     -webkit-transition: all 0.3s;
-    moz-transition: all 0.3s;
+    -moz-transition: all 0.3s;
     -o-transition: all 0.3s;
     -ms-transition: all 0.3s;
     transition: all 0.3s;
@@ -39,8 +39,10 @@
     -ms-perspective: 1000;
     perspective: 1000;
     -ms-transform: perspective(1000px);
+    transform: perspective(1000px);
     -moz-transform-style: preserve-3d;
     -ms-transform-style: preserve-3d;
+    transform-style: preserve-3d;
 }
 .tpgb-flipbox .flip-box-inner .service-flipbox, .tpgb-flipbox .flip-box-inner .service-flipbox-front, .tpgb-flipbox .flip-box-inner .service-flipbox-back {
     min-height: 300px;
@@ -74,9 +76,6 @@
 }
 .height-full {
     height: 100%;
-}
-.text-center {
-    text-align: center;
 }
 .tpgb-flipbox .flip-box-inner .service-flipbox-front {
     background: #fff;

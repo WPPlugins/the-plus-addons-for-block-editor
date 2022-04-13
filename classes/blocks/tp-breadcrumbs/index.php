@@ -1,6 +1,6 @@
 <?php
 /* Block : Breadcrumbs
- * @since : 1.2.1
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -19,10 +19,15 @@ function tpgb_breadcrumbs_callback( $attributes, $content) {
             $icons = (!empty($attributes["iconFawesome"])) ? $attributes["iconFawesome"] : '';
             $icontype = 'icon';
         } else if(!empty($attributes["iconFontStyle"]) && $attributes["iconFontStyle"] == 'icon_image') {
-            $iconsImg = $attributes['iconsImg']['id'];
-            $img = wp_get_attachment_image_src($iconsImg);
-            $icons = $img[0];
-            $icontype = 'image';
+            $iconsImg = (!empty($attributes['iconsImg']['id'])) ? $attributes['iconsImg']['id'] : '';
+            if(!empty($iconsImg)){
+                $img = wp_get_attachment_image_src($iconsImg);
+                $icons = $img[0];
+                $icontype = 'image';
+            }else if(!empty($attributes['iconsImg']['url'])){
+                $icons = $attributes['iconsImg']['url'];
+                $icontype = 'image';
+            }
         }
     }
     
@@ -32,10 +37,15 @@ function tpgb_breadcrumbs_callback( $attributes, $content) {
             $sepIcons= (!empty($attributes["sepIconFawesome"])) ? $attributes["sepIconFawesome"] : '';
             $sepIconType='sep_icon';
         } else if(!empty($attributes["sepIconFontStyle"]) && $attributes["sepIconFontStyle"]=='sep_icon_image') {
-            $sepIconImg = $attributes['sepIconImg']['id'];
-            $img = wp_get_attachment_image_src($sepIconImg);
-            $sepIcons = $img[0];
-            $sepIconType = 'sep_image';
+            $sepIconImg = (!empty($attributes['sepIconImg']['id'])) ? $attributes['sepIconImg']['id'] : '';
+            if(!empty($sepIconImg)){
+                $img = wp_get_attachment_image_src($sepIconImg);
+                $sepIcons = $img[0];
+                $sepIconType = 'sep_image';
+            }else if(!empty($attributes['sepIconImg']['url'])){
+                $sepIcons = $attributes['sepIconImg']['url'];
+                $sepIconType = 'sep_image';
+            }
         }
     }
     
@@ -232,7 +242,7 @@ function tpgb_tp_breadcrumbs_render() {
             ],
             'style' => [
                 (object) [
-                    'selector' => '{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1 nav#breadcrumbs a,{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1 nav#breadcrumbs span.current,{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1 nav#breadcrumbs .current_active,
+                    'selector' => '{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1 nav#breadcrumbs a,{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1 nav#breadcrumbs span.current .current_tab_sec,{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1 nav#breadcrumbs .current_active,
                     {{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_2 nav#breadcrumbs a,{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_2 nav#breadcrumbs span.current .current_tab_sec,{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_2 nav#breadcrumbs .current_active .current_tab_sec',
                 ],
             ],
@@ -518,6 +528,22 @@ function tpgb_tp_breadcrumbs_render() {
             ],
 			'scopy' => true,
         ],
+        'contentBgH' => [
+            'type' => 'object',
+            'default' => (object) [
+                'openBg'=> 0,
+                'bgType' => 'color',
+                'videoSource' => 'local',
+                'bgDefaultColor' => '',
+                'bgGradient' => (object) [ 'color1' => '#16d03e', 'color2' => '#1f91f3', 'type' => 'linear', 'direction' => '90', 'start' => 5, 'stop' => 80, 'radial' => 'center', 'clip' => false ],
+            ],
+            'style' => [
+                (object) [
+                    'selector' => '{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1:hover',
+                ],
+            ],
+			'scopy' => true,
+        ],
         'contentBorder' => [
             'type' => 'object',
             'default' => (object) [
@@ -526,6 +552,18 @@ function tpgb_tp_breadcrumbs_render() {
             'style' => [
                 (object) [
                     'selector' => '{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1',
+                ],
+            ],
+			'scopy' => true,
+        ],
+        'contentBorderH' => [
+            'type' => 'object',
+            'default' => (object) [
+                'openBorder' => 0,
+            ],
+            'style' => [
+                (object) [
+                    'selector' => '{{PLUS_WRAP}} .pt_plus_breadcrumbs_bar .pt_plus_breadcrumbs_bar_inner.bred_style_1:hover',
                 ],
             ],
 			'scopy' => true,

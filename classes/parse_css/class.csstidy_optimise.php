@@ -189,6 +189,7 @@ class csstidy_optimise {
 	public function subvalue() {
 		$replace_colors = & $this->parser->data['csstidy']['replace_colors'];
 
+		
 		$this->sub_value = trim($this->sub_value);
 		if ($this->sub_value == '') { // caution : '0'
 			return;
@@ -199,7 +200,7 @@ class csstidy_optimise {
 			$important = '!important';
 		}
 		$this->sub_value = $this->parser->gvw_important($this->sub_value);
-
+		
 		// Compress font-weight
 		if ($this->property === 'font-weight' && $this->parser->get_cfg('compress_font-weight')) {
 			if ($this->sub_value === 'bold') {
@@ -222,6 +223,7 @@ class csstidy_optimise {
 		}
 		if ($this->parser->get_cfg('compress_colors')) {
 			$temp = $this->cut_color($this->sub_value);
+			
 			if ($temp !== $this->sub_value) {
 				if (isset($replace_colors[$this->sub_value])) {
 					$this->parser->log('Fixed invalid color name: Changed "' . $this->sub_value . '" to "' . $temp . '"', 'Warning');
@@ -231,6 +233,7 @@ class csstidy_optimise {
 				$this->sub_value = $temp;
 			}
 		}
+		
 		$this->sub_value .= $important;
 	}
 
@@ -327,29 +330,33 @@ class csstidy_optimise {
 			}
 			return $color;
 		}
-
+		
 		// rgb(0,0,0) -> #000000 (or #000 in this case later)
 		if (strncasecmp($color, 'rgb(', 4)==0) {
 			$color_tmp = substr($color, 4, strlen($color) - 5);
-			$color_tmp = explode(',', $color_tmp);
-			for ($i = 0; $i < count($color_tmp); $i++) {
-				$color_tmp[$i] = trim($color_tmp[$i]);
-				if (substr($color_tmp[$i], -1) === '%') {
-					$color_tmp[$i] = round((255 * $color_tmp[$i]) / 100);
+			if(strpos($color_tmp, ',') !== false){
+				$color_tmp = explode(',', $color_tmp);
+				for ($i = 0; $i < count($color_tmp); $i++) {
+					$color_tmp[$i] = trim($color_tmp[$i]);
+					
+					if (substr($color_tmp[$i], -1) === '%') {
+						
+						$color_tmp[$i] = round((255 * $color_tmp[$i]) / 100);
+					}
+					if ($color_tmp[$i] > 255)
+						$color_tmp[$i] = 255;
 				}
-				if ($color_tmp[$i] > 255)
-					$color_tmp[$i] = 255;
-			}
-			$color = '#';
-			for ($i = 0; $i < 3; $i++) {
-				if ($color_tmp[$i] < 16) {
-					$color .= '0' . dechex($color_tmp[$i]);
-				} else {
-					$color .= dechex($color_tmp[$i]);
+				$color = '#';
+				for ($i = 0; $i < 3; $i++) {
+					if ($color_tmp[$i] < 16) {
+						$color .= '0' . dechex($color_tmp[$i]);
+					} else {
+						$color .= dechex($color_tmp[$i]);
+					}
 				}
 			}
 		}
-
+		
 		// Fix bad color names
 		if (isset($replace_colors[strtolower($color)])) {
 			$color = $replace_colors[strtolower($color)];
@@ -362,7 +369,7 @@ class csstidy_optimise {
 				$color = '#' . $color[1] . $color[3] . $color[5];
 			}
 		}
-
+		
 		switch (strtolower($color)) {
 			/* color name -> hex code */
 			case 'black': return '#000';
@@ -382,7 +389,7 @@ class csstidy_optimise {
 			case '#808080': return 'gray';
 			case '#f00': return 'red';
 		}
-
+		
 		return $color;
 	}
 

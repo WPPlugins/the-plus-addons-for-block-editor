@@ -6,6 +6,7 @@ Front End + Back End CSS
 	position: relative;
 	display: block;
 	width: 100%;
+	line-height: 1;
 }
 .tpgb-dark-mode .tpgb-dark-mode-wrap {
 	position: relative;

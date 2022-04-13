@@ -1104,14 +1104,14 @@ a.tpgb-panel-social {
 }
 #cmb2-metabox-tpgb_connection_data .cmb-th, #cmb2-metabox-tpgb_custom_css_js .cmb-th, #cmb2-metabox-tpgb_white_label .cmb-th {
     padding: 0;
-	width: auto;
+    width: auto;
     text-align: left;
     float: none;
-    font-size: 20px;
-	line-height:30px;
+    font-size: 15px;
+    line-height: 17px;
     color: #313131;
     white-space: nowrap;
-    margin-bottom: 10px;
+    margin-bottom: 0px;
     font-weight: 500;
     transition: all .3s linear;
 }
@@ -1141,11 +1141,11 @@ a.tpgb-panel-social {
 	background: #FBFAFF url(data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%236f14f1%22%2F%3E%3C%2Fsvg%3E) no-repeat right 5px top 55%;
 }
 #cmb2-metabox-tpgb_connection_data p.cmb2-metabox-description, #cmb2-metabox-tpgb_custom_css_js p.cmb2-metabox-description, #cmb2-metabox-tpgb_white_label p.cmb2-metabox-description {
-   color: #888888;
-    font-size: 15px;
+    color: #888888;
+    font-size: 13px;
     margin-top: 5px;
     font-style: normal;
-    line-height: 26px;
+    line-height: 20px;
     font-weight: 400;
 }
 #cmb2-metabox-tpgb_custom_css_js .cmb-td .CodeMirror {
@@ -1265,11 +1265,14 @@ a.tpgb-panel-social {
     opacity: 1;
   }
 }
+.cmb-row.cmb-type-select.cmb2-id-beta-version .cmb2-metabox-description {
+    color: red !important;
+}
 /*extra option page Custom page White Label Page*/
 /*tpgb-form performance*/
 #cmb2-metabox-tpgb_performance .cmb-row {
     width: calc(45% - 78px);
-    justify-content: center;
+	justify-content: center;
 }
 #tpgb_performance input.button-primary {
     display: none;
@@ -1312,7 +1315,6 @@ a.tpgb-panel-social {
 }
 #cmb2-metabox-tpgb_performance p.cmb2-metabox-description {
     color: #888;
-    margin: 0;
     font-size: 15px;
     text-align: center;
     line-height: 26px;
@@ -1340,6 +1342,7 @@ a.tpgb-panel-social {
     flex-wrap: wrap;
     justify-content: center;
 }
+
 /*Dyanmic Style Remove*/
 .tpgb-remove-dynamic-style .tpgb-tooltip-dynamic {
     width: 25px;
@@ -1483,7 +1486,6 @@ a.tpgb-panel-social {
     border-radius: 5px;
     text-decoration: none;
     -webkit-transition: all 0.3s;
-    moz-transition: all 0.3s;
     -o-transition: all 0.3s;
     -ms-transition: all 0.3s;
     transition: all 0.3s;
@@ -1497,7 +1499,6 @@ a.tpgb-panel-social {
 .tpgb-activate-support-list li a svg * {
     fill: #6f14f1;
 	-webkit-transition: all 0.3s;
-    moz-transition: all 0.3s;
     -o-transition: all 0.3s;
     -ms-transition: all 0.3s;
     transition: all 0.3s;
@@ -1513,7 +1514,6 @@ a.tpgb-panel-social {
     color: #313131;
 	margin-top: 5px;
 	-webkit-transition: all 0.3s;
-    moz-transition: all 0.3s;
     -o-transition: all 0.3s;
     -ms-transition: all 0.3s;
     transition: all 0.3s;
@@ -1604,7 +1604,23 @@ form#tpgb_activate input.button-primary.tpgb-deactivate-btn:hover, form#tpgb_act
     margin: 10px 0 10px 0px;
 }
 /*Activate*/
-
+/*Extra option rollback*/
+.tpgb-rollback-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    border-top: 1px solid #c3c3c3;
+}
+.tpgb-rollback-inner .tpgb-rollback-button,.tpgb-rollback-inner .tpgb-pro-rollback-button {
+    margin-left: 5px;
+    border-color: #6f14f1;
+    color: #6f14f1;
+}
+.tpgb-rollback-pro-wrapper {
+    border-top: 1px solid #ddd;
+}
+/*Extra option rollback*/
 /*tpgb pro notice*/
 .tpgb-pro-features {
     position: relative;
@@ -1779,7 +1795,7 @@ form#tpgb_activate input.button-primary.tpgb-deactivate-btn:hover, form#tpgb_act
 	.tpgb-changelog-list ul.changelog-list,#cmb2-metabox-tpgb_performance p.cmb2-metabox-description,#tpgb_performance .smart-performace-desc-btn {
 		font-size: 12px;
 	}
-	.tpgb-sec-subtitle, .tpgb-sec-desc,.tpgb-more-video,.support-point,#cmb2-metabox-tpgb_white_label .cmb-td .cmb2-metabox-description, #cmb2-metabox-tpgb_white_label input, #cmb2-metabox-tpgb_white_label textarea, .tpgb-settings-form-wrapper.form-tpgb_connection_data input,.plus-block-list-inner,#tpgb-remove-smart-cache, #tpgb-remove-dynamic-style{
+	.tpgb-sec-subtitle, .tpgb-sec-desc,.tpgb-more-video,.support-point,#cmb2-metabox-tpgb_white_label .cmb-td .cmb2-metabox-description, #cmb2-metabox-tpgb_white_label input, #cmb2-metabox-tpgb_white_label textarea, .tpgb-settings-form-wrapper.form-tpgb_connection_data input,.plus-block-list-inner,#tpgb-remove-smart-cache,#tpgb-remove-dynamic-style{
 		font-size: 13px;
 	}
 	.tpgb-faq-section .faq-content,.sys-req-label{

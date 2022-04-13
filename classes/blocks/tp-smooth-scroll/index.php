@@ -39,11 +39,9 @@ function tpgb_tp_smooth_scroll_render_callback( $attributes ) {
 		'touchpadSupport' => $touchSupp,
 		'fixedBackground' => $fixSupp,
 		'responsive' => $responsive,
-		'browsers' => $browsers,
 	];
-	
+	$bro_arr = array();
 	if ( is_string($browsers )) {
-		$bro_arr = array();
 		$browsers = json_decode($browsers);
 		if (is_array($browsers) || is_object($browsers)) {
 			foreach ($browsers as $value) {
@@ -51,11 +49,14 @@ function tpgb_tp_smooth_scroll_render_callback( $attributes ) {
 			}
 		}
 	}
-	$dataAttr['browsers'] = $bro_arr;
+	$bro_arr = !empty($bro_arr) ? $bro_arr : ["ieWin7","chrome","firefox","safari"];
+	$bro_arr = json_encode($bro_arr);
 	
 	$dataAttr = json_encode($dataAttr);
 
-    $output .= '<div class="tpgb-smooth-scroll tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-scrollAttr= \'' . $dataAttr . '\' ></div>';
+    $output .= '<div class="tpgb-smooth-scroll tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-scrollAttr= \'' . $dataAttr . '\' >';
+		$output .= "<script>var smoothAllowedBrowsers = ".($bro_arr)."</script>";
+	$output .= '</div>';
 	
 	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
 	

@@ -1,4 +1,4 @@
 <?php defined( 'ABSPATH' ) || exit; ?>
-<<?php echo esc_attr($titleTag); ?> class="tpgb-post-title tpgb-dynamic-tran">
-	<a href="<?php echo esc_url(get_the_permalink()); ?>"><?php echo esc_html(get_the_title()); ?></a>
-</<?php echo esc_attr($titleTag); ?>>
+<<?php echo Tp_Blocks_Helper::validate_html_tag($titleTag); ?> class="tpgb-post-title tpgb-dynamic-tran">
+	<a href="<?php echo esc_url(get_the_permalink()); ?>"><?php echo wp_kses_post(get_the_title()); ?></a>
+</<?php echo Tp_Blocks_Helper::validate_html_tag($titleTag); ?>>

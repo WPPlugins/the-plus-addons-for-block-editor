@@ -60,6 +60,9 @@
 .tpgb-section.tpgb-section-stretch-row.alignfull {
     max-width: initial;
 }
+.tpgb-section.tpgb-row-link{
+    cursor: pointer;
+}
 @media (min-width: 576px) {
     .tpgb-container {
         max-width:540px
@@ -68,18 +71,18 @@
 
 @media (min-width: 768px) {
     .tpgb-container {
-        max-width:720px
+        max-width: var(--tpgb-container-xs)
     }
 }
 
 @media (min-width: 992px) {
     .tpgb-container {
-        max-width:960px
+        max-width: var(--tpgb-container-sm)
     }
 }
 
 @media (min-width: 1200px) {
     .tpgb-container {
-        max-width:1140px
+        max-width: var(--tpgb-container-md)
     }
 }

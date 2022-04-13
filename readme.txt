@@ -1,28 +1,28 @@
 === Gutenberg Blocks - The Plus Addons for Gutenberg Block Editor ===
-Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
+Contributors: posimyththemes, nirmalkavaiya, sagarpatel124, ankitposimyth
 Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, gutenberg block, gutenberg addons,
 Requires at least: 4.0
-Tested up to: 5.8
-Stable tag: 1.2.4.1
+Tested up to: 5.9
+Stable tag: 1.3.0
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-Extend your Gutenberg Editor with Powerful Extra 70+ Blocks, 300+ Prebuild Templates including Blog Builder, Mega Menu, On-Scroll Animations etc.
+Extend your Gutenberg Editor with Powerful Extra 80+ Blocks, 300+ Prebuild Templates including Blog Builder, Mega Menu, On-Scroll Animations etc.
 
 == Description ==
 
-In the Vision to Make Gutenberg for WordPress limitless, we step into the new era of WordPress Block Editor with The Plus Addons for Gutenberg. Get more than <strong>70+ Dynamic Blocks, 300+ Prebuild UI Blocks</strong>, along with some of the most advanced functionalities like Blog builder, Woo Builder, Mega Menu, Filtered Gallery and much more to supercharge your Gutenberg Editor like never before. Whether you're working on your Perfect blog, creating a sale generating online store or building a website for your next big idea, you can do it all with Gutenberg when you have [The Plus Addons for Gutenberg](https://theplusblocks.com/).
+In the Vision to Make Gutenberg for WordPress limitless, we step into the new era of WordPress Block Editor with The Plus Addons for Gutenberg. Get more than <strong>80+ Dynamic Blocks, 300+ Prebuild UI Blocks</strong>, along with some of the most advanced functionalities like Blog builder, Woo Builder, Mega Menu, Filtered Gallery and much more to supercharge your Gutenberg Editor like never before. Whether you're working on your Perfect blog, creating a sale generating online store or building a website for your next big idea, you can do it all with Gutenberg when you have [The Plus Addons for Gutenberg](https://theplusblocks.com/).
 
 Enjoy a Complete<strong> No-Code experience</strong> and build everything with your simple mouse clicks. <strong>No Technical knowledge</strong> required, just plug-in and get started. Crafted with care and love to seamlessly integrate for smooth & happy workflow to impress your clients. Perfect for <strong>Bloggers, Freelancers, Marketers, Agency Owners, Designers</strong> and anyone who loves using Gutenberg giving you the freedom to innovate.
 
-| <strong> [ ⚡ SUPERCHARGE MY SITE NOW ](https://theplusblocks.com/pricing)</strong> |
+| <strong> [ ⚡ CHECK 80+ BLOCKS LIVE DEMO](https://theplusblocks.com/pricing)</strong> |
 
 ~~~~~~~~~~~~~~~~
 
 <strong> Quick Navigation Links</strong>
-[ 🌐 Visit Website](https://theplusblocks.com/) | [ 📹 Video Guides](https://www.youtube.com/c/POSIMYTHInnovations)| [ 📑 Documentations](https://docs.posimyth.com/tpag/) | [ 🛣️ Roadmap](https://roadmap.theplusblocks.com/) | [ 👥 Join Community](https://www.facebook.com/groups/theplus4gutenberg) |[ 🤝 Free Support](https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/) | [ ⭐ Premium Support](https://store.posimyth.com)
+[ 🌐 Visit Website](https://theplusblocks.com/) | [ 📹 Gutenberg Video Tutorials ](https://www.youtube.com/c/POSIMYTHInnovations/?sub_confirmation=1)| [ 📑 Documentations](https://docs.posimyth.com/tpag/) | [ 🛣️ Roadmap](https://roadmap.theplusblocks.com/) | [ 👥 Join Community](https://www.facebook.com/groups/theplus4gutenberg) |[ 🤝 Free Support](https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/) | [ ⭐ Premium Support](https://store.posimyth.com/helpdesk/)
 
 ### 💪 Glimpse of The Plus Addons for Gutenberg under 60 Sec <a href="https://www.youtube.com/watch?v=UGVlqN9VjIQ"> Watch Now</a>
 
@@ -35,8 +35,12 @@ https://www.youtube.com/watch?v=UGVlqN9VjIQ
 * <strong>Regular Updates & Extended Support</strong> We are always refining the products so that our users have the greatest experience with new trends of web designing🚀<br><br><br>
 * <strong>Cross Domain Live Copy Pasting</strong> to easily copy any section with images between different domains<br><br><br>
 * <strong>Minimal Use of Tags with latest HTML5 & CSS3 markup</strong> Developed with standard lightweight code practices with reduced server load<br><br><br>
+* <strong>FREE Ajax Search Bar for Gutenberg</strong> with dropdown filters and many powerful features<br><br><br>
 * Vertical and Horizontal <strong>Mega Menu Builder</strong> for Gutenberg🔥<br><br><br>
 * <strong>Carousel Anything</strong> converts any sections with blocks into beautiful carousel 🔥<br><br><br>
+* <strong>Plus Social Review</strong> Add Google and Facebook Reviews in Gutenberg<br><br><br>
+* <strong>Plus Social Feeds</strong> show your YouTube Feed, Vimeo Feed, Instagram Feed, Facebook Feed and Twitter Feeds in Grid,Sliders etc<br><br><br>
+* <strong>Dynamic Content Support </strong> for Gutenberg WordPress. Integrated with ACF, Toolset, Pods and Metabox for dynamic text, link, image etc meta fields. Using this you can also create Custom Loop Skin for Blogs, Custom Post Types and Blogs with Listing<br><br><br>
 * High converting <strong>Popup Builder</strong> for Gutenberg Sites<br><br><br>
 * <strong>Dark Mode</strong> for Gutenberg <br><br><br>
 * Copy & Paste <strong>Blocks CSS Style</strong> in one click<br><br><br>
@@ -73,23 +77,23 @@ and much more, keep scrolling to explore more
 20. <strong>[Stylish List](https://theplusblocks.com/plus-blocks/stylish-list/)</strong> - Sequence of connected items in a stylish way.
 21. <strong>[Tabs Tours](https://theplusblocks.com/plus-blocks/tabs-tours/)</strong> - Display multiple portions of content concurrently.
 22. <strong>[Testimonials](https://theplusblocks.com/plus-listing/testimonials/)</strong> - Testimonials for your service by your clients in a slider form.
-23. <strong>[Video](https://theplusblocks.com/plus-blocks/video/)</strong> - Youtube / Vimeo / Custom video.
+23. <strong>[Video](https://theplusblocks.com/plus-blocks/video/)</strong> - YouTube / Vimeo / Custom video.
 24. <strong>[Data Table](https://theplusblocks.com/plus-blocks/data-table/)</strong> - Display information in tabular form with rows and columns.
 25. <strong>[Column](https://theplusblocks.com/column/)</strong> - Vertical section.
 26. <strong>[Pro Paragraph](https://theplusblocks.com/plus-blocks/advance-text-block/)</strong> - A WYSIWYG text editor with some extra features. 
 27. <strong>[Section / Row](https://theplusblocks.com/row/)</strong> - Horizontal Section.
-28. <strong>[Blog Builder](https://theplusblocks.com/blog-builder/)</strong> - Post Title, Post Content, Post Image, Post Meta info, Post Author, Post Navigation, Post Comments.
+28. <strong>[Blog Builder](https://theplusblocks.com/blog-builder/)</strong> - Post Title, Post Content, Post Image, Post Meta info, Post Author, Post Navigation, Post Comments and Reaction Blocks.
 29. <strong>[Post Listing](https://theplusblocks.com/plus-listing/)</strong> - Any type of Post Listing (Related Posts and Archive Posts).
 30. <strong>Spacer</strong> - Add space between components.
 31. <strong>[On Scroll Animation ](https://theplusblocks.com/plus-extras/on-scroll-animations/)</strong> - Amazing On Scroll Animations for all your individual Blocks of Gutenberg, You can set up one-time scroll animation in Gutenberg or dual scroll animation It has more than 30 Animation styles.
 32. <strong>[Live Copy Paste](https://theplusblocks.com/plus-extras/live-copy-paste/)</strong> - Use "Plus Copy" to transfer your Gutenberg Sections, Widgets & Columns from One site to another with simple method. It will change the way you are using Plus Design Templates, You just need to Live Copy from our demo pages and Paste it on your website directly.
 33. <strong>[Smooth Scroll](https://theplusblocks.com/plus-blocks/smooth-scroll/)</strong> - Some pages of your site needs amazing smooth experience. You can do it using this plugin to have a smooth scroll effect for amazing UX on your website.
-34. Display(Conditional) Rules All Blocks Compatibility Free (Login Status) \
+34.  <strong>[Display Condition Rules](https://theplusblocks.com/plus-extras/display-rules/) - Compatible with all  Gutenberg Blocks like Kadence Blocks, Premium Blocks, Essential Blocks, Stackable Blocks, Spectra Blocks or Ultimate Gutenberg Blocks
 35. <strong>[Dark Mode](https://theplusblocks.com/plus-blocks/dark-mode/)</strong> - for Gutenberg Block Editor, works across all devices and is fully responsive. Instantly make your website more appealing to your audience.
- 
+36. <strong>[Ajax Search Bar](https://theplusblocks.com/plus-blocks/advanced-wp-ajax-searchbar/)</strong> - for WordPress Gutenberg. Using this Free Block you create Search Bar for WooCommerce Products, Blogs or any Custom Post Types with dropdown filters.
 
 
-### 🏆 30+ Premium Blocks & Extensions
+### 🏆 40+ Premium Blocks & Extensions
 
 1.  <strong>[Anything Carousel Remote](https://theplusblocks.com/plus-blocks/carousel-remote/)</strong> - Connect any carousel using unique id to trigger carousel motion
 2. <strong>[Anything Carousel ](https://theplusblocks.com/plus-blocks/carousel-anything/)</strong> - An effective way to display different images, videos, and other media in a sequence of slides like Carousel
@@ -104,29 +108,37 @@ and much more, keep scrolling to explore more
 11.  <strong>[Switcher](https://theplusblocks.com/plus-blocks/switcher/)</strong> - Change content or layouts with one click switcher button
 12.  <strong>[Shape Divider](https://theplusblocks.com/plus-blocks/row-shape-dividers/)</strong> - Separates content into multiple sections with unique design styles
 13.  <strong>[Global Tooltip](https://theplusblocks.com/plus-extras/global-tooltips)</strong> - Tooltips are popular and increase interactiveness on your website. Best Global tooltip option available in Gutenberg. 
-14.  <strong>[White Label](https://theplusblocks.com/plus-extras/white-label-branding/)</strong> - You may change each and every details of plugin to your own or your client’s. It will give personalisation to your client projects.
-15.  <strong>[Mouse Hover Parallax](https://theplusblocks.com/plus-extras/special-effects)</strong> - Looking for some amazing effects for each block? Now, You can use mouse move based parallax in Gutenberg Blocks, Special Scroll Overlay dual color effects, Tilt 3D Hover Effects, and Continuous animation effects in widgets.
-16.  <strong>[Timeline](https://theplusblocks.com/plus-blocks/timeline/)</strong> - Create attractive roadmap or event series in a sequence
-17.  <strong>[Mailchimp](https://theplusblocks.com/plus-blocks/mailchimp/)</strong> - Directly integrate your mailchimp singup forms with unique designs
-18.  <strong>[Audio Player](https://theplusblocks.com/plus-blocks/audio-player/)</strong> - Stream your audio, create playlists directly from your site
-19.  <strong>[Shape Divider](https://docs.posimyth.com/tpag/row-shape-dividers/)</strong> -
-20.  <strong>[CTA Banner](https://theplusblocks.com/plus-blocks/cta-banner/)</strong> - Display eye-popping banners and advertisements to gain attention and conversions.
-21.  <strong>[Table of Content](https://theplusblocks.com/plus-blocks/table-of-contents)</strong> -List of the main headings of your blogs or page for easy navigation and readability.
-22.  <strong>[Social Sharing](https://theplusblocks.com/plus-blocks/social-sharing/)</strong> - Let users share your web content on Facebook, Twitter, LinkedIn, Reddit, and more!
-23.  <strong>[Media Gallery (Image Gallery)](https://theplusblocks.com/plus-image-gallery/)</strong> - Showcase your Images in the best way.
-24.  <strong>[Media Gallery (Video Gallery)](https://theplusblocks.com/video-gallery/)</strong> - A simple and intuitive block that enables you to quickly create beautiful galleries of your videos,
-25.  <strong>[Team member](https://theplusblocks.com/plus-listing/team-members/)</strong> - List your team members on your website with intuitive design
-26.  <strong>[Lottie Animations](https://theplusblocks.com/plus-blocks/lottiefiles-animations/)</strong> - Embed JSON or Lottie animation with complete freedom of customization
-27.  <strong>[Row Background](https://theplusblocks.com/plus-blocks/row-background/)</strong> - Create premium, multiple layered and uniquely advanced section backgrounds
-28.  <strong>[Circle Menu](https://theplusblocks.com/plus-blocks/circle-menu/)</strong> - Display eye-catching dynamic site navigation in circular style
-29.  <strong>[Advanced Charts](https://theplusblocks.com/plus-blocks/advanced-charts/)</strong> - Show your complex data with detailed charts and analytics for better understanding
-30.  <strong>[Advanced Buttons](https://theplusblocks.com/plus-blocks/advanced-button/)</strong> - Appealing A/B Tested buttons build for better conversion
-31.  <strong>[Animated Service Boxes](https://theplusblocks.com/plus-blocks/animated-service-boxes)</strong> - Showcase your best features & services through interactive design.
-32.  <strong>[Mobile Menu](https://theplusblocks.com/plus-blocks/mobile-menu/)</strong> - Special responsive and mobile-friendly menu designs crafted for easier navigation
-33.  <strong>[Before After](https://theplusblocks.com/plus-blocks/before-after/)</strong> - Display two different versions of a webpage or product for comparison, measurement, and decision-making
-34.  <strong>[Product listing](https://theplusblocks.com/plus-listing/product-grid/)</strong> - List your WooCommerce Store Products on your website with intuitive filters and categories.
-35.  Display (Conditional) Rules for Gutenberg  Rules All Blocks Compatibility 
- 
+14.  <strong>[White Label](https://theplusblocks.com/plus-extras/white-label-branding/)</strong> - You may change every detail of plugin icon, Image, name with 'your agency blocks' to your own or your client’s. It will give personalization to your client projects.
+15.  <strong>[Mouse Hover Parallax](https://theplusblocks.com/plus-extras/special-effects)</strong> - Looking for some wonderful effects for each block? Now, You can use mouse move-based parallax in Gutenberg Blocks, Special Scroll Overlay dual color effects, Tilt 3D Hover Effects, and Continuous animation effects in widgets.
+16.  <strong>[Social Reviews](https://theplusblocks.com/plus-blocks/social-reviews)</strong> - Dynamically show Reviews & Badges in Grid, Carousel, masonry layouts. Completely GDPR-compliant with Secure API. Check [Google Reviews & Badge for WordPress](https://theplusblocks.com/plus-blocks/social-reviews/google-reviews/) | [Facebook Reviews & Badge for WordPress](https://theplusblocks.com/plus-blocks/social-reviews/facebook-reviews/)
+17.  <strong>[Social Feeds](https://theplusblocks.com/plus-blocks/social-reviews)</strong> - Show Live Social Media Feed for YouTube, Facebook, Instagram, Vimeo, Twitter in multiple Grid, Carousel Layouts for WordPress Gutenberg. See Live Demo [YouTube Feed](https://theplusblocks.com/plus-blocks/social-feed/youtube-feed/) | [Vimeo Feed](https://.theplusblocks.com/plus-blocks/social-feed/vimeo-feed/) | [Twitter Feed]() | [Facebook Feed](https://.theplusblocks.com/plus-blocks/social-feed/facebook-feed/) | [Instagram Feed](https://theplusblocks.com/plus-blocks/social-feed/instagram-feed/)
+18.  <strong>[Social Embed](https://theplusblocks.com/plus-blocks/social-embed/)</strong> - Directly embed any social media Post from Facebook, Instagram, Twitter, YouTube, Vimeo easily without any 3rd Party API connection.
+19.  <strong>[Dynamic Meta Fields Support for Gutenberg](https://theplusblocks.com/dynamic-content/)</strong> - Create Advanced Dynamic WordPress website with our Dynamic Support in all our Blocks, using this you can also create Custom Loop Skin for WordPress site for Blog Post, Custom Post Types or WooCommerce Product Skin
+20.  <strong>[Preloader Animations & Page Transitions](https://theplusblocks.com/plus-blocks/preloader/)</strong> - Add Page Loading Screen Animation for WordPress with using Custom Image, Text, Lottie Files, CSS, or shortcodes. That's not all you also get to choose from our multiple predefine preloading page animations and page transitions
+21.  <strong>[Custom Mouse Cursor Icons](https://theplusblocks.com/plus-blocks/mouse-cursor-icon-block/)</strong> - Create Custom Mouse Cursor Icons on WordPress. Upload custom PNG, JPEG or even GIF with Follow Text and Circle.
+22.  <strong>[Coupon Codes for WordPress](https://theplusblocks.com/plus-blocks/coupon-code/)</strong> - The one and only Gutenberg Block required to create coupons codes website in Gutenberg. choose from multiple types of button with popup, slider, peel and scratch coupon card effects.
+23.  <strong>[Code Syntax Highlighter](https://theplusblocks.com/plus-blocks/source-code-syntax-highlighter/)</strong> - Make your boring codes stylist. Using this 22+ Code Highlighter Gutenberg block, you can show code with copy button in 8 stylish designs.
+24.  <strong>[Timeline](https://theplusblocks.com/plus-blocks/timeline/)</strong> - Create attractive roadmap or event series in a sequence
+25.  <strong>[Mailchimp](https://theplusblocks.com/plus-blocks/mailchimp/)</strong> - Directly integrate your MailChimp signup forms with unique designs
+26.  <strong>[Audio Player](https://theplusblocks.com/plus-blocks/audio-player/)</strong> - Stream your audio, create playlists directly from your site
+27.  <strong>[Shape Divider](https://docs.posimyth.com/tpag/row-shape-dividers/)</strong> -
+28.  <strong>[CTA Banner](https://theplusblocks.com/plus-blocks/cta-banner/)</strong> - Display eye-popping banners and advertisements to gain attention and conversions.
+29.  <strong>[Table of Content](https://theplusblocks.com/plus-blocks/table-of-contents)</strong> -List of the main headings of your blogs or page for easy navigation and readability.
+30.  <strong>[Social Sharing](https://theplusblocks.com/plus-blocks/social-sharing/)</strong> - Let users share your web content on Facebook, Twitter, LinkedIn, Reddit, and more!
+31.  <strong>[Media Gallery (Image Gallery)](https://theplusblocks.com/plus-image-gallery/)</strong> - Showcase your Images in the best way.
+32.  <strong>[Media Gallery (Video Gallery)](https://theplusblocks.com/video-gallery/)</strong> - A simple and intuitive block that enables you to quickly create beautiful galleries of your videos,
+33.  <strong>[Team member](https://theplusblocks.com/plus-listing/team-members/)</strong> - List your team members on your website with intuitive design
+34.  <strong>[Lottie Animations](https://theplusblocks.com/plus-blocks/lottiefiles-animations/)</strong> - Embed JSON or Lottie animation with complete freedom of customization
+35.  <strong>[Row Background](https://theplusblocks.com/plus-blocks/row-background/)</strong> - Create premium, multiple layered and uniquely advanced section backgrounds
+36.  <strong>[Circle Menu](https://theplusblocks.com/plus-blocks/circle-menu/)</strong> - Display eye-catching dynamic site navigation in circular style
+37.  <strong>[Advanced Charts](https://theplusblocks.com/plus-blocks/advanced-charts/)</strong> - Show your complex data with detailed charts and analytics for better understanding
+38.  <strong>[Advanced Buttons](https://theplusblocks.com/plus-blocks/advanced-button/)</strong> - Appealing A/B Tested buttons build for better conversion
+39.  <strong>[Animated Service Boxes](https://theplusblocks.com/plus-blocks/animated-service-boxes)</strong> - Showcase your best features & services through interactive design.
+40.  <strong>[Mobile Menu](https://theplusblocks.com/plus-blocks/mobile-menu/)</strong> - Special responsive and mobile-friendly menu designs crafted for easier navigation
+41.  <strong>[Before After](https://theplusblocks.com/plus-blocks/before-after/)</strong> - Display two different versions of a webpage or product for comparison, measurement, and decision-making
+42.  <strong>[Product listing](https://theplusblocks.com/plus-listing/product-grid/)</strong> - List your WooCommerce Store Products on your website with intuitive filters and categories.
+43.  Display (Conditional) Rules for Gutenberg  Rules All Blocks Compatibility 
+
 
 
 <p><strong>If this Plugin adds value to your business, please share your valuable review ⭐️ ⭐️ ⭐️ ⭐️ ⭐️ to encourage for future improvement.<br>❤️Thank you <a href="https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/reviews/?filter=5">👉 ADD 5 STAR</a> </strong></p>
@@ -176,6 +188,32 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.3.0 = 13 APRIL 2022
+- New : Post Search bar : New block Added [View Demo](https://theplusblocks.com/plus-blocks/advanced-wp-ajax-searchbar/)
+- New : TP Row : New Feature Added : Wrapper Link
+- New : TP Column : New Feature Added : Wrapper Link
+- Compatibility : Blocksy Pro : Content Blocks CSS Load
+- Compatibility : GeneratePress Theme : GP Premium Content Blocks CSS Load
+- Compatibility : Jet Engine Gutenberg Block Plugin :  Display Rules Bug
+- Compatibility : Canvas Block Plugin : Display Rules Bug
+- Compatibility : Lordicon Animated Icons Plugin : Display Rules Bug
+- Compatibility : Kadence Pro Elements Blocks : CSS Load
+- Update : Pro Paragraph : "a" tag CSS Bug
+- Update : Heading Title : "a" tag CSS Bug
+- Update : Post Listing : OrderBy Added Random option
+- Fix : Dark Mode : JS Bug
+- Fix : Breadcrumb : Parent Off Bug
+- Fix : Posts Listing : PHP Bug
+- Fix : Google Map : Map JS load in GeneratePress Bug
+- Fix : Post Listing : Post Title HTML Tag Frontend Encapsulation Bug
+- Fix : Post Listing : No Of Category List Backend Bug
+- Fix : Tp Row -> Column : Vertical/Horizontal Bug issue and Update Field Devices
+- Fix : Embed Block : Youtube and Vimeo Video Frontend Iframe Height Bug
+- Fix : SVG Icon Duration Option Bug
+- Fix : Smooth Scroll : Allowed Browser Bug
+- Fix : Post title : Archive page title Bug
+- Fix : More Bug Fixes and Improvements
+
 = 1.2.4.1 = 27 Dec 2021
 - Fix : Typography : Font Family bug fix
 

@@ -7,7 +7,6 @@
 					c = $(this).find('input[type="checkbox"]').attr("id"),
 					d = $(this).find('input[type="radio"]').attr("id");
 					c != null && $(this).append('<span class="caldera_checkbox_label" for="' + c + '"><i class="fa fa-check" aria-hidden="true"></i></span>'), d != null && $(this).append('<span class="caldera_radio_label" for="' + d + '"><i class="fa fa-check" aria-hidden="true"></i></span>');
-					console.log(b);
 			});
 		});
 })(jQuery);

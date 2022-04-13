@@ -1,3 +1,8 @@
+:root{
+    --tpgb-container-md:1140px;
+    --tpgb-container-sm:960px;
+    --tpgb-container-xs:720px;
+}
 .tpgb-cssfilters {
     transition: all .3s linear
 }
@@ -9,7 +14,15 @@
 .tpgb-view-animation-out {
     visibility: visible
 }
-
+.text-left{
+	text-align: left;
+}
+.text-center{
+	text-align: center;
+}
+.text-right{
+	text-align: right;
+}
 @keyframes tpgb-pulse {
     0%,to {
         transform: scale(.95);

@@ -147,5 +147,30 @@
 			//var search = $(this).val();
 		});
 		/*Plus block Listing*/
-		
+		/* Rollback */
+		if($('.tpgb-rollback-inner').length){
+			$('.tpgb-rollback-inner').each(function(){
+				var $this = $(this),
+				rb_btn = $this.find('.tpgb-rollback-button'),
+				data_btn_text = rb_btn.data('rv-text'),
+				data_btn_url = rb_btn.data('rv-url'),
+				rb_select = $this.find('.tpgb-rollback-list').val();
+				if(rb_select){
+					rb_btn.html(data_btn_text.replace('{TPGB_VERSION}', rb_select));
+					rb_btn.attr('href', data_btn_url.replace('TPGB_VERSION', rb_select));
+				}
+				$this.find('.tpgb-rollback-list').on("change",function(){
+					rb_btn.html(data_btn_text.replace('{TPGB_VERSION}', $(this).val()));
+					rb_btn.attr('href', data_btn_url.replace('TPGB_VERSION', $(this).val()));
+				});
+				rb_btn.on('click', function (e) {
+					e.preventDefault();
+					var $btn_this = $(this);
+					if(confirm("Are you sure you want to reinstall previous version?")){
+						location.href = $btn_this.attr('href');
+					}
+				});
+			});
+		}
+		/* Rollback */
 })(window.jQuery);

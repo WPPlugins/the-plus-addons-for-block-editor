@@ -74,7 +74,9 @@
 .tpgb-md-col-16{
 	width : 16.66%;
 }
-
+.tpgb-column.tpgb-col-link{
+	cursor: pointer;
+}
 @media (max-width: 1024px) {
     .tpgb-sm-col-100{
 		width : 100%;

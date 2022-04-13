@@ -66,6 +66,9 @@ class Tp_Core_Init_Blocks {
 		add_action('wp_enqueue_scripts', array($this, 'enqueue_post_css'));
 		add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_css_js'));
 		
+		//Blocksy Compatibility
+		add_action('blocksy:pro:content-blocks:pre-output', array($this, 'tpgb_blocksy_content_blocks'), 10, 1);
+		
 		if(!defined('NEXTER_EXT')){
 			//admin bar enqueue scripts
 			add_action( 'wp_footer', [ $this, 'admin_bar_enqueue_scripts' ] );
@@ -126,16 +129,6 @@ class Tp_Core_Init_Blocks {
 	 */
 	public function tp_block_assets(){
 	
-
-		$GoogleMap_Enable = Tp_Blocks_Helper::get_extra_option('gmap_api_switch');
-		$GoogleMap_Api = '';
-		if(!empty($GoogleMap_Enable) && $GoogleMap_Enable=='enable' && has_block( 'tpgb/tp-google-map' )){
-			$GoogleMap_Api = Tp_Blocks_Helper::get_extra_option('googlemap_api');
-			if(!empty($GoogleMap_Api)){
-				wp_enqueue_script( 'gmaps-js','//maps.googleapis.com/maps/api/js?key='.esc_attr($GoogleMap_Api).'&sensor=false', array('jquery'), null, false, true);
-			}
-		}
-		
 		// Generate Block Editor Style and Scripts
 		if (tpgb_library()->is_preview_mode()) {
 
@@ -184,13 +177,13 @@ class Tp_Core_Init_Blocks {
 			);
 			
 			// Load Plus Script Editor Block
-			wp_enqueue_script(
+			/* wp_enqueue_script(
 				'tpgb-plus-block-editor-js',
 				tpgb_library()->pathurl_security($js_file),
 				['jquery'],
 				$plus_version,
 				false
-			);
+			); */
 		}else{
 		
 			global $wp_query;
@@ -215,6 +208,9 @@ class Tp_Core_Init_Blocks {
 				'ajaxUrl' => admin_url('admin-ajax.php'),
 			)
 		);
+		wp_localize_script(
+			'jquery', 'smoothAllowedBrowsers', array()
+		);
 	}
 	
 	
@@ -233,7 +229,12 @@ class Tp_Core_Init_Blocks {
 		wp_enqueue_script( 'tpgb-cp-js', TPGB_ASSETS_URL . 'assets/js/extra/tpgb-cp.js', array( 'jquery', 'tpgb-xdlocalstorage-js' ), TPGB_VERSION, false );
 		
 		if (!defined('TPGBP_VERSION')) {
-			wp_enqueue_script('tpgb-block-editor-js', TPGB_ASSETS_URL.'assets/js/admin/tpgb-blocks-editor.min.js', array( 'wp-blocks', 'wp-i18n','wp-plugins','wp-edit-post', 'wp-element', 'wp-editor'),TPGB_VERSION, false);
+			global $pagenow;
+			$scripts_dep = array( 'wp-blocks', 'wp-i18n','wp-plugins', 'wp-element','wp-components');
+			if ( 'widgets.php' !== $pagenow ) {
+				$scripts_dep = array_merge($scripts_dep, array('wp-editor', 'wp-edit-post'));
+			}
+			wp_enqueue_script('tpgb-block-editor-js', TPGB_ASSETS_URL.'assets/js/admin/tpgb-blocks-editor.min.js', $scripts_dep,TPGB_VERSION, false);
 		}
 		
 		wp_enqueue_script( 'tpgb-deactivate-block-js', TPGB_ASSETS_URL . 'assets/js/admin/blocks.deactivate.min.js', array( 'wp-blocks' ), TPGB_VERSION, true );
@@ -434,15 +435,17 @@ class Tp_Core_Init_Blocks {
 	public static function tpgb_build_category_tree($items) {
 		$childs = array();
 		foreach($items as &$item){
-			$childs[$item->parent][] = &$item;
+			if( isset($item->parent) ){
+				$childs[$item->parent][] = &$item;
+			}
 			unset($item);
 		}
 		foreach($items as &$item){
-			if (isset($childs[$item->term_id])){
+			if (isset($item->term_id) && isset($childs[$item->term_id]) ){
 				$item->child = $childs[$item->term_id];
 			}
 		}
-		return $childs[0];
+		return (isset($childs[0])) ? $childs[0] : [];
 	}
 
 	/**
@@ -676,9 +679,18 @@ class Tp_Core_Init_Blocks {
 	
 	/*
 	 * Frontend Enqueue Scripts
-	 * @since 1.1.3
+	 * @since 1.3.0
 	 **/
 	public function enqueue_load_block_css_js(){
+		$GoogleMap_Enable = Tp_Blocks_Helper::get_extra_option('gmap_api_switch');
+		$GoogleMap_Api = '';
+		if(!empty($GoogleMap_Enable) && (($GoogleMap_Enable=='enable' && has_block( 'tpgb/tp-google-map' )) || ($GoogleMap_Enable=='enable' && class_exists( 'GeneratePress_Elements_Helper' )))){
+			$GoogleMap_Api = Tp_Blocks_Helper::get_extra_option('googlemap_api');
+			if(!empty($GoogleMap_Api)){
+				wp_enqueue_script( 'gmaps-js','//maps.googleapis.com/maps/api/js?key='.esc_attr($GoogleMap_Api).'&sensor=false', array('jquery'), null, false, true);
+			}
+		}
+		
 		$post_id			= $this->is_tpgb_post_id();
 		$upload_dir			= wp_get_upload_dir();
 		$upload_base_dir 	= trailingslashit($upload_dir['basedir']);
@@ -745,6 +757,46 @@ class Tp_Core_Init_Blocks {
 					if (!$this->is_editor_screen()) {
 						wp_enqueue_style("plus-post-{$template_id}", $css_url, false, $plus_version);
 					}
+				}
+			}
+		}
+		
+		//GeneratePress GP Premium Templates Compatibility
+		global $generate_elements;
+		if ( class_exists( 'GeneratePress_Elements_Helper' ) && ! empty( $generate_elements ) ) {
+			foreach ( (array) $generate_elements as $key => $data ) {
+				$this->enqueue_post_css( $key );
+			}
+		}
+
+		//Kadence Theme Pro
+		if ( is_admin() || is_singular( 'kadence_element' ) ) {
+			return;
+		}
+
+		if(!class_exists('Kadence_Pro') && !class_exists('Kadence_Pro\Elements_Post_Type_Controller')){
+			return;
+		}
+
+		$kadence_element = Kadence_Pro\Elements_Post_Type_Controller::get_instance();
+		$kadence_args = array(
+			'post_type'              => 'kadence_element',
+			'no_found_rows'          => true,
+			'update_post_term_cache' => false,
+			'post_status'            => 'publish',
+			'numberposts'            => 333,
+			'order'                  => 'ASC',
+			'orderby'                => 'menu_order',
+			'suppress_filters'       => false,
+		);
+
+		$kadence_posts = get_posts( $kadence_args );
+
+		if( !empty($kadence_posts) ){
+			foreach ( $kadence_posts as $post ) {
+				$meta = $kadence_element->get_post_meta_array( $post );
+				if ( apply_filters( 'kadence_element_display', $kadence_element->check_element_conditionals( $post, $meta ), $post, $meta ) ) {
+					$this->enqueue_post_css( $post->ID );
 				}
 			}
 		}
@@ -1224,6 +1276,16 @@ class Tp_Core_Init_Blocks {
 		$scripts = 'var TpgbAdminbar = '. wp_json_encode($tpgb_template);
 
 		wp_add_inline_script( 'tpgb-admin-bar', $scripts, 'before' );
+	}
+	
+	/*
+	 * Blocksy Content Blocks Compatibility
+	 * @since 1.3.0
+	 */
+	public function tpgb_blocksy_content_blocks( $id ){
+		if( !empty($id) ){
+			$this->enqueue_post_css( $id );
+		}
 	}
 }
 

@@ -1,6 +1,6 @@
 <?php
 /* Block : TP Row(Section)
- * @since : 1.1.6
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -13,6 +13,8 @@ function tpgb_tp_section_row_render_callback( $attributes, $content) {
     $sectionWidth = (!empty($attributes['sectionWidth'])) ? $attributes['sectionWidth'] : '';
     $customClass = (!empty($attributes['customClass'])) ? $attributes['customClass'] : '';
     $customId = (!empty($attributes['customId'])) ? 'id="'.esc_attr($attributes['customId']).'"' : '';
+
+	$wrapLink = (!empty($attributes['wrapLink'])) ? $attributes['wrapLink'] : false;
     
 	$sectionClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	if( !empty( $height ) ){
@@ -20,8 +22,25 @@ function tpgb_tp_section_row_render_callback( $attributes, $content) {
 	}
 	if( !empty( $stretchRow ) ){
 		$sectionClass .= ' tpgb-section-stretch-row alignfull';
-	}
+	}	
 	
+	// Toogle Class For wrapper Link
+
+	$linkdata = '';
+	if(!empty($wrapLink)){
+		$rowUrl = (!empty($attributes['rowUrl'])) ? $attributes['rowUrl'] : '';
+		$sectionClass .= ' tpgb-row-link';
+		
+		if( !empty($rowUrl) && isset($rowUrl['url']) && !empty($rowUrl['url']) ){
+			$linkdata .= 'data-tpgb-row-link="'.esc_url($rowUrl['url']).'" ';
+		}
+		if(!empty($rowUrl) && isset($rowUrl['target']) && !empty($rowUrl['target'])){
+			$linkdata .= 'data-target="_blank"';
+		}else{
+			$linkdata .= 'data-target="_self"';
+		}
+	}
+
 	$containerClass ='';
 	if($columnPosition!='' && !empty( $height )){
 		$containerClass .= ' tpgb-align-items-'.esc_attr($columnPosition);
@@ -32,7 +51,7 @@ function tpgb_tp_section_row_render_callback( $attributes, $content) {
 		$containerClass .= ' tpgb-container';
 	}
 	
-    $output .= '<div '.$customId.' class="tpgb-section tpgb-block-'.esc_attr($block_id).' '.esc_attr($sectionClass).' '.esc_attr($customClass).' " data-id="'.esc_attr($block_id).'">';
+    $output .= '<div '.$customId.' class="tpgb-section tpgb-block-'.esc_attr($block_id).' '.esc_attr($sectionClass).' '.esc_attr($customClass).' " data-id="'.esc_attr($block_id).'" '.$linkdata.' >';
 		$output .= '<div class="tpgb-section-wrap '.esc_attr($containerClass).'">';
 				$output .= $content;
 		$output .= "</div>";
@@ -130,7 +149,15 @@ function tpgb_tp_section_row() {
 				'type' => 'string',
 				'default' => '',	
 			],
-			
+			'customCss' => [
+				'type' => 'string',
+				'default' => '',
+				'style' => [
+					(object) [
+						'selector' => '',
+					],
+				],
+			],
 			
 			'shapeTop' => [
                 'type' => 'string',
@@ -363,6 +390,18 @@ function tpgb_tp_section_row() {
 					],
 				],
 				'scopy' => true,
+			],
+			'wrapLink' => [
+				'type' => 'boolean',
+				'default' => false,
+			],
+			'rowUrl' => [
+				'type'=> 'object',
+				'default'=> [
+					'url' => '',
+					'target' => '',
+					'nofollow' => ''
+				],
 			],
 		];
 		

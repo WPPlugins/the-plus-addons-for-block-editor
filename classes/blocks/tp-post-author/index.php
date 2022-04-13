@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Author
- * @since	: 1.1.3
+ * @since	: 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -27,7 +27,7 @@ function tpgb_tp_post_author_render_callback( $attr, $content) {
 		$author_bio =  get_the_author_meta('user_description',$post->post_author);
 		if( !empty( $ShowName ) ){
 			$author_name = get_the_author_meta('display_name', $post->post_author);
-			$outputname .='<a href="'.esc_url($author_page_url).'" class="author-name tpgb-author-trans" rel="'.esc_attr__('author','tpgb').'" >'.esc_html($titleLabel).esc_html($author_name).'</a>';
+			$outputname .='<a href="'.esc_url($author_page_url).'" class="author-name tpgb-author-trans" rel="'.esc_attr__('author','tpgb').'" >'.wp_kses_post($titleLabel).esc_html($author_name).'</a>';
 		}
 		if(!empty($ShowAvatar)){
 			$outputavatar .= '<a href="'.esc_url($author_page_url).'" rel="'.esc_attr__('author','tpgb').'" class="author-avatar tpgb-author-trans">'.get_avatar( get_the_author_meta('email',$post->post_author), 130 ).'</a>';
@@ -39,7 +39,7 @@ function tpgb_tp_post_author_render_callback( $attr, $content) {
 		$user_meta=get_the_author_meta('roles',$post->post_author);
 		if(!empty($ShowRole) && !empty($user_meta)){
 			$author_role = $user_meta[0];
-			$outputrole .= '<span class="author-role">'.esc_html( $roleLabel ).esc_html($author_role).'</span>';
+			$outputrole .= '<span class="author-role">'.wp_kses_post( $roleLabel ).esc_html($author_role).'</span>';
 		}
 
 		if(!empty($ShowSocial)){

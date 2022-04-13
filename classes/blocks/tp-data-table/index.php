@@ -128,7 +128,7 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
                                         $nofollow1= ( !empty($item['TrLink']['nofollow']) ) ? 'rel="nofollow"' : '';
                                         $DTBody.='<a href="'.esc_url($item['TrLink']['url']).'" class="tb-col-link" '.$target1.'  '.$nofollow1.'>';
                                     }
-                                    if($item['trtext'] != '' || $TRIcon != '' || $TRImg != '' ){
+                                    if((isset($item['trtext']) && $item['trtext'] != '') || $TRIcon != '' || $TRImg != '' ){
                                         $DTBody .= '<span class="tpgb-table__text">';
                                             $DTBody .= ( $IconPosition == 'left') ? $TRIcon : '';
                                             $DTBody .= ( $ImgPosition == 'left') ? $TRImg : '';
@@ -692,7 +692,7 @@ function tpgb_tp_datatable_render() {
             'style' => [
                 (object) [
                     'condition' => [(object) ['key' => 'ContentTable', 'relation' => '==', 'value' => 'custom']],
-                    'selector' =>'{{PLUS_WRAP}} .button-style-8{width:{{Btnwidth}};}',
+                    'selector' =>'{{PLUS_WRAP}} .button-style-8 .button-link-wrap{min-width:{{Btnwidth}};display:inline-block;text-align:center;}',
                 ],
             ],
 			'scopy' => true,
@@ -832,7 +832,7 @@ function tpgb_tp_datatable_render() {
             'style' => [
                 (object) [
                     'condition' => [(object) ['key' => 'ContentTable', 'relation' => '==', 'value' => 'custom']],
-                    'selector' => '{{PLUS_WRAP}} .tpgb-align-icon--left .tableicon,{{PLUS_WRAP}} .tpgb-align-icon--right tableicon{font-size:{{IconSize}};}',
+                    'selector' => '{{PLUS_WRAP}} .tpgb-align-icon--left .tableicon,{{PLUS_WRAP}} .tpgb-align-icon--right .tableicon{font-size:{{IconSize}};}',
                 ],
             ],
 			'scopy' => true,
@@ -851,7 +851,7 @@ function tpgb_tp_datatable_render() {
             'style' => [
                 (object) [
                     'condition' => [(object) ['key' => 'ContentTable', 'relation' => '==', 'value' => 'custom']],
-                    'selector' => '{{PLUS_WRAP}} .tpgb-align-icon--left{margin-right:{{IconSpacing}};},{{PLUS_WRAP}} .tpgb-align-icon--right{margin-left:{{IconSpacing}};}',
+                    'selector' => '{{PLUS_WRAP}} .tpgb-align-icon--left{margin-right:{{IconSpacing}};}{{PLUS_WRAP}} .tpgb-align-icon--right{margin-left:{{IconSpacing}};}',
                 ],
             ],
 			'scopy' => true,
@@ -884,7 +884,7 @@ function tpgb_tp_datatable_render() {
             'style' => [
                 (object) [
                     'condition' => [(object) ['key' => 'ContentTable', 'relation' => '==', 'value' => 'custom']],
-                    'selector' => '{{PLUS_WRAP}} .tpgb-col-img--left{margin-right:{{ImgSpacing}};},{{PLUS_WRAP}} .tpgb-col-img--right{margin-left:{{ImgSpacing}};}',
+                    'selector' => '{{PLUS_WRAP}} .tpgb-col-img--left{margin-right:{{ImgSpacing}};}{{PLUS_WRAP}} .tpgb-col-img--right{margin-left:{{ImgSpacing}};}',
                 ],
             ],
 			'scopy' => true,
@@ -898,7 +898,7 @@ function tpgb_tp_datatable_render() {
             'style' => [
                 (object) [
                     'condition' => [(object) ['key' => 'ContentTable', 'relation' => '==', 'value' => 'custom']],
-                    'selector' => '{{PLUS_WRAP}} .tpgb-col-img--left{border-radius:{{ImgBRs}}}',
+                    'selector' => '{{PLUS_WRAP}} .tpgb-col-img--left,{{PLUS_WRAP}} .tpgb-col-img--right{border-radius:{{ImgBRs}}}',
                 ],
             ],
 			'scopy' => true,

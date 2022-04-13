@@ -1,5 +1,6 @@
-"use strict";
-document.addEventListener("DOMContentLoaded", function() {
+(function() {
+    "use strict";
+//document.addEventListener("DOMContentLoaded", function() {
 	document.querySelectorAll('.tpgb-dark-mode').forEach(function(el){
 		if(el.classList.contains('dark-pos-fixed')){
 			document.body.insertAdjacentHTML('afterbegin', el.outerHTML);
@@ -36,4 +37,4 @@ document.addEventListener("DOMContentLoaded", function() {
 			}
 		}
 	}
-});
+})();

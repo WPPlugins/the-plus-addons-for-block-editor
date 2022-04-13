@@ -101,6 +101,10 @@ class Tpgb_Display_Conditions_Rules {
 							'type' => 'string',
 							'default' => '[]',
 						],
+						'tpgb_single_terms_value' => [
+							'type' => 'string',
+							'default' => '[]',
+						],
 						'tpgb_author_archive_value' => [
 							'type' => 'string',
 							'default' => '[]',
@@ -137,10 +141,14 @@ class Tpgb_Display_Conditions_Rules {
 							'type' => 'string',
 							'default' => 'ie',
 						],
+						'tpgb_single_archive_value' => [
+							'type' => 'string',
+							'default' => '[]',
+						],
 					],
 				],
 				'default' => [ 
-					(object)[ "_key" => '0','displayKey' => 'authentication', 'tpgb_authentication_value' => 'authenticated', 'tpgb_role_value' => 'administrator', 'tpgb_os_value' => 'iphone', 'tpgb_browser_value' => 'ie', 'assigOpr' => 'is', 'tpgb_startdate_value' => '2021-10-13', 'tpgb_enddate_value' => '2021-10-15', 'tpgb_time_value' => '12:00', 'tpgb_day_value' => '[]' ,'tpgb_post_type_value' => '[]','tpgb_page_value' => '[]' ,'tpgb_post_value' => '[]' ,'tpgb_taxonomy_archive_value' => '[]', 'tpgb_author_archive_value' => '[]', 'tpgb_post_type_archive_value' => '[]', 'tpgb_static_page_value' => 'home', 'tpgb_date_archive_value' => 'day', 'tpgb_search_results_value' => '' ]
+					(object)[ "_key" => '0','displayKey' => 'authentication', 'tpgb_authentication_value' => 'authenticated', 'tpgb_role_value' => 'administrator', 'tpgb_os_value' => 'iphone', 'tpgb_browser_value' => 'ie', 'assigOpr' => 'is', 'tpgb_startdate_value' => '2021-10-13', 'tpgb_enddate_value' => '2021-10-15', 'tpgb_time_value' => '12:00', 'tpgb_day_value' => '[]' ,'tpgb_post_type_value' => '[]','tpgb_page_value' => '[]' ,'tpgb_post_value' => '[]' ,'tpgb_taxonomy_archive_value' => '[]', 'tpgb_single_terms_value' => '[]' , 'tpgb_author_archive_value' => '[]', 'tpgb_post_type_archive_value' => '[]', 'tpgb_static_page_value' => 'home', 'tpgb_date_archive_value' => 'day', 'tpgb_search_results_value' => '' , 'tpgb_single_archive_value' => '[]' ]
 				],
 			],
 		];
@@ -197,6 +205,7 @@ class Tpgb_Display_Conditions_Rules {
 				$check = call_user_func( ['Tpgb_Display_Conditions_Rules', 'tpgb_check_' . $key], $value, $check_is_not,$key_name );
 				self::$conditions[ $id ][ $key . '_' . $rule['_key'] ] = $check;
 			}else if ( method_exists('Tpgbp_Display_Conditions_Rules', 'tpgb_check_' . $key ) ) {
+
 				$check = call_user_func( ['Tpgbp_Display_Conditions_Rules', 'tpgb_check_' . $key], $value, $check_is_not,$key_name );
 				self::$conditions[ $id ][ $key . '_' . $rule['_key'] ] = $check;
 			}

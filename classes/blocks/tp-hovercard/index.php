@@ -773,7 +773,7 @@ function tpgb_get_html_structure($attr,$load=''){
 				if(isset($cntImg['id']) && !empty($cntImg['id'])){
 					$cntUrl = wp_get_attachment_image( $cntImg['id'], 'full');
 				}else{
-					$cntUrl = '<img src="'.esc_url($item['cntImg']['url']).'" alt="'.esc_attr__('Card-Img','tpgb').'" />';
+					$cntUrl = '<img src="'.esc_url($item['cntImg']['url']).'" alt="'.esc_attr__('card-Img','tpgb').'" />';
 				}
 				$html .= $cntUrl; 
 			}

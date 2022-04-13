@@ -140,6 +140,7 @@ class Tp_Blocks_Helper {
 			'tp-pro-paragraph' => TPGB_CATEGORY.'/tp-pro-paragraph',
 			'tp-progress-bar' => TPGB_CATEGORY.'/tp-progress-bar',
 			'tp-row' => TPGB_CATEGORY.'/tp-row',
+			'tp-search-bar' => TPGB_CATEGORY.'/tp-search-bar',
 			'tp-site-logo' => TPGB_CATEGORY.'/tp-site-logo',
 			'tp-stylist-list' => TPGB_CATEGORY.'/tp-stylist-list',
 			'tp-social-icons' => TPGB_CATEGORY.'/tp-social-icons',
@@ -660,7 +661,9 @@ class Tp_Blocks_Helper {
                 } else if ( get_post_type() != 'post' ) {
                     $post_type = get_post_type_object(get_post_type());
                     $slug = $post_type->rewrite;
-                    $crumbs_output .= $linkBefore . '<a href="'.esc_url($homeLink). '?post_type=' . esc_attr($slug["slug"]) . '">'.esc_html($post_type->labels->singular_name).'</a>' . $linkAfter;
+					if($bdToggleParent != '' && $bdToggleParent = true){
+						$crumbs_output .= $linkBefore . '<a href="'.esc_url($homeLink). '?post_type=' . esc_attr($slug["slug"]) . '">'.esc_html($post_type->labels->singular_name).$icons_sep_content.'</a>' . $linkAfter;
+					}
                     if($letterLimitCurrent != '0'){
                         if ($showCurrent == 1) $crumbs_output .= $delimiter . $before .substr(get_the_title(),0,$letterLimitCurrent). $after;
                     }else{
