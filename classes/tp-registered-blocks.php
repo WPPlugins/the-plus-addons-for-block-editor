@@ -1284,8 +1284,8 @@ Class Tpgb_Library {
 				$versions = array_unique( array_merge( $get_version, $versions ) );
 				update_option( $option_name, $versions );
 			}
-			//1.3.0
-			if( version_compare( TPGB_VERSION, '1.3.0', '==' ) && !in_array( '1.3.0', $get_version ) ){
+			//1.3.0.1
+			if( version_compare( TPGB_VERSION, '1.3.0.1', '==' ) && !in_array( '1.3.0.1', $get_version ) ){
 				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$versions = array_unique( array_merge( $get_version, $versions ) );
 				update_option( $option_name, $versions );
