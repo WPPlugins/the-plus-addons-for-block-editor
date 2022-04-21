@@ -124,7 +124,7 @@ echo '<div class="tpgb-panel-welcome-page">';
 					echo '</ul>';
 				echo '</div>';
 				
-				echo '<a href="https://theplusblocks.com/change-log/" class="tpgb-panel-btn tpgb-mt-8" title="'.esc_attr__('change log','tpgb').'" target="_blank" rel="noopener noreferrer">'.esc_html__('Full Change log','tpgb').'</a>';
+				echo '<a href="https://roadmap.theplusblocks.com/updates" class="tpgb-panel-btn tpgb-mt-8" title="'.esc_attr__('change log','tpgb').'" target="_blank" rel="noopener noreferrer">'.esc_html__('Full Change log','tpgb').'</a>';
 			echo '</div>';
 			/*Welcome Change log*/
 			/*Welcome FAQ*/

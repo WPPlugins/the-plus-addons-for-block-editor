@@ -285,7 +285,7 @@ class Tpgb_Blocks_Global_Options {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}{margin: {{globalMargin}};}',
+						'selector' => '{{PLUS_WRAP}}{margin: {{globalMargin}} !important;}',
 					],
 				],
 				'scopy' => true,

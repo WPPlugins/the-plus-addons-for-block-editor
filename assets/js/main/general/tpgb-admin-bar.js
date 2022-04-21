@@ -19,23 +19,24 @@
 					otherList = '';
 				if(admnBar!=''){
 					var data = admnBar.tpgb_edit_template
-					
-					$.each(data, function(i, item) {
-						var type = (data[i].post_type=='nxt_builder') ? data[i].nexter_type : data[i].post_type_name;
-						if(data[i].post_type=='nxt_builder'){
-							nexterList += '<li id="wp-admin-bar-'+data[i].id+'" class="tpgb-admin-submenu tpgb-admin-'+data[i].id+'">';
-								nexterList += '<a class="ab-item tpgb-admin-sub-item" href="'+data[i].edit_url+'" >';
-								nexterList += '<span class="tpgb-admin-item-title">'+data[i].title+'</span><span class="tpgb-admin-item-type">'+type+'</span>';
-							nexterList += '</a>';
-							nexterList += '</li>';
-						}else{
-							otherList += '<li id="wp-admin-bar-'+data[i].id+'" class="tpgb-admin-submenu tpgb-admin-'+data[i].id+'">';
-								otherList += '<a class="ab-item tpgb-admin-sub-item" href="'+data[i].edit_url+'" >';
-								otherList += '<span class="tpgb-admin-item-title">'+data[i].title+'</span><span class="tpgb-admin-item-type">'+type+'</span>';
-							otherList += '</a>';
-							otherList += '</li>';
-						}
-					});
+					if(data){
+						$.each(data, function(i, item) {
+							var type = (data[i].post_type=='nxt_builder') ? data[i].nexter_type : data[i].post_type_name;
+							if(data[i].post_type=='nxt_builder'){
+								nexterList += '<li id="wp-admin-bar-'+data[i].id+'" class="tpgb-admin-submenu tpgb-admin-'+data[i].id+'">';
+									nexterList += '<a class="ab-item tpgb-admin-sub-item" href="'+data[i].edit_url+'" >';
+									nexterList += '<span class="tpgb-admin-item-title">'+data[i].title+'</span><span class="tpgb-admin-item-type">'+type+'</span>';
+								nexterList += '</a>';
+								nexterList += '</li>';
+							}else{
+								otherList += '<li id="wp-admin-bar-'+data[i].id+'" class="tpgb-admin-submenu tpgb-admin-'+data[i].id+'">';
+									otherList += '<a class="ab-item tpgb-admin-sub-item" href="'+data[i].edit_url+'" >';
+									otherList += '<span class="tpgb-admin-item-title">'+data[i].title+'</span><span class="tpgb-admin-item-type">'+type+'</span>';
+								otherList += '</a>';
+								otherList += '</li>';
+							}
+						});
+					}
 				}
 				var nxtList = '',
 					loopList = '';

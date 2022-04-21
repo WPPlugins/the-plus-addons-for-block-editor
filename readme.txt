@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, gutenberg block, gutenberg addons,
 Requires at least: 4.0
 Tested up to: 5.9
-Stable tag: 1.3.0.1
+Stable tag: 1.3.0.2
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -188,6 +188,11 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.3.0.2 = 21 APRIL 2022
+- Update : Full Site Editing : Compatibility Improvements
+- Fix : Appearance : Widgets : Block Editor Bug
+- Fix : Bug fix and Improvements
+
 = 1.3.0.1 = 13 APRIL 2022
 - Fix : Backend Editor block Textarea component Bug fix
 

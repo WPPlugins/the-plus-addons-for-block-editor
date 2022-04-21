@@ -1308,7 +1308,7 @@ Class Tpgb_Library {
 	/**
 	 * Filters the content of a single block.
 	 *
-	 * @since 1.3.0
+	 * @since 1.3.0.2
 	 * @access public
 	 * @param string $block_content The block content about to be appended.
 	 * @param array  $block         The full block, including name and attributes.
@@ -1347,6 +1347,15 @@ Class Tpgb_Library {
 				$blocks_helper = Tpgbp_Pro_Blocks_Helper::get_instance();
 				if ( !empty($blocks_helper) && is_callable( array( $blocks_helper, 'tpgb_dynamic_val' ) ) ) {
 					$block_content = $blocks_helper::tpgb_dynamic_val($block_content, $block);
+				}
+			}
+
+			//Full site editing compatibility
+			if(preg_match('/\btpgb\/\b/', $block['blockName']) && !empty($block) && !empty($block['innerHTML'])){
+				$styletag = '/<style>(.*?)<\/style>/m';
+				if(preg_match_all( $styletag , $block['innerHTML'], $style_matches )){
+					$style = ($style_matches[0] && $style_matches[0][0]) ? $style_matches[0][0] : '';
+					$block_content = $block_content.$style;
 				}
 			}
 		}
