@@ -85,7 +85,8 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$getTitle = '';
 	if(!empty($Title)){
 		if(!$IBoxLinkTgl && !empty($IBoxLink)){
-			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title " target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'">'.wp_kses_post($Title).'</a>';
+			$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
+			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title " target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>'.wp_kses_post($Title).'</a>';
 		}else{
 			$getTitle .='<div class="service-title ">'.wp_kses_post($Title).'</div>';
 		}
@@ -103,7 +104,8 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$getInfoBox='';
 	$getInfoBox .='<div class="info-box-inner content_hover_effect  tp-info-nc content_hover_'.esc_attr($contenthoverEffect).'">';
 				if(!empty($IBoxLinkTgl) && !empty($IBoxLink)){
-					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box " target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'">';
+					$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
+					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box " target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 				}else{
 					$getInfoBox .='<div class="info-box-bg-box ">';
 				}

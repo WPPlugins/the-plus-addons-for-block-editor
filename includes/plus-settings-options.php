@@ -122,6 +122,10 @@ class Tpgb_Gutenberg_Settings_Options {
 		add_action( 'admin_post_tpgb_blocks_opts_save', array( $this,'tpgb_blocks_opts_save_action') );
 		add_action('wp_ajax_tpgb_block_search', array($this, 'tpgb_block_search'));
 		
+		add_action( 'wp_ajax_tpgb_is_block_used_not', array( $this, 'tpgb_is_block_used_not_fun' ) );
+		add_action( 'wp_ajax_tpgb_unused_disable_block', array( $this, 'tpgb_disable_unsed_block_fun' ) );
+		
+		add_action( 'admin_post_tpgb_default_blocks_opts_save', array( $this,'tpgb_default_blocks_opts_save_action') );
     }
 	
 	/**
@@ -179,7 +183,6 @@ class Tpgb_Gutenberg_Settings_Options {
 						$this,
 						'admin_page_display'
 					));
-					
 					if($option_tab['title'] =='Plus Blocks'){
 						add_submenu_page(
 							$option_tabs[0]['id'],
@@ -203,6 +206,53 @@ class Tpgb_Gutenberg_Settings_Options {
 		}
     }
 	
+	/*
+	 * Save Default gutenberg blocks 
+	 * @since 1.3.1
+	 */
+	public function tpgb_default_blocks_opts_save_action(){
+		$action_page = 'tpgb_default_load_blocks';
+		
+		if(isset($_POST["submit-key"]) && !empty($_POST["submit-key"]) && $_POST["submit-key"]=='Save'){
+			
+			if ( ! isset( $_POST['nonce_tpgb_default_load_blocks'] ) || ! wp_verify_nonce( sanitize_key($_POST['nonce_tpgb_default_load_blocks']), 'nonce_tpgb_default_blocks_action' ) ) {
+			   wp_redirect( esc_url(admin_url('admin.php?page='.$action_page)) );
+			} else {
+				if ( FALSE === get_option($action_page) ){
+					$default_value = ['enable_default_blocks' => ''];
+					if(isset($_POST['enable_default_blocks']) && !empty($_POST['enable_default_blocks'])){
+						if(is_array($_POST['enable_default_blocks'])){
+							$default_value['enable_default_blocks'] = map_deep( wp_unslash( $_POST['enable_default_blocks'] ), 'sanitize_text_field' );
+						}else{
+							$default_value['enable_default_blocks'] = sanitize_text_field($_POST['enable_default_blocks']);
+						}
+					}
+					add_option($action_page,$default_value);
+					wp_redirect( esc_url(admin_url('admin.php?page='.$action_page)) );
+				}else{
+					$gutenberg_block = get_option($action_page);
+					if(isset($_POST['enable_default_blocks']) && !empty($_POST['enable_default_blocks'])){
+						if(is_array($_POST['enable_default_blocks'])){
+							$gutenberg_block = array('enable_default_blocks' => map_deep( wp_unslash( $_POST['enable_default_blocks'] ), 'sanitize_text_field' ));
+						}else{
+							$gutenberg_block = array('enable_default_blocks' => sanitize_text_field($_POST['enable_default_blocks']) );
+						}
+						update_option( $action_page, $gutenberg_block );
+						wp_redirect( esc_url( admin_url('admin.php?page='.$action_page) ) );
+					}else if(empty($_POST['enable_default_blocks'])){
+						$gutenberg_block = array('enable_default_blocks' => '');
+						update_option( $action_page, $gutenberg_block );
+						wp_redirect( esc_url( admin_url('admin.php?page='.$action_page) ) );
+					}else{
+						wp_redirect(esc_url( admin_url('admin.php?page='.$action_page) ) );
+					}
+				}
+			}
+		}else{
+			wp_redirect( esc_url( admin_url('admin.php?page='.$action_page) ) );
+		}
+	}
+
 	public function tpgb_blocks_opts_save_action() {
 		$action_page = 'tpgb_normal_blocks_opts';
 		if(isset($_POST["submit-key"]) && !empty($_POST["submit-key"]) && $_POST["submit-key"]=='Save'){
@@ -534,7 +584,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'videoUrl' => '',
 					'tag' => 'pro',
 					'icon' => '<svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="grav" class="svg-inline--fa fa-grav fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M301.1 212c4.4 4.4 4.4 11.9 0 16.3l-9.7 9.7c-4.4 4.7-11.9 4.7-16.6 0l-10.5-10.5c-4.4-4.7-4.4-11.9 0-16.6l9.7-9.7c4.4-4.4 11.9-4.4 16.6 0l10.5 10.8zm-30.2-19.7c3-3 3-7.8 0-10.5-2.8-3-7.5-3-10.5 0-2.8 2.8-2.8 7.5 0 10.5 3.1 2.8 7.8 2.8 10.5 0zm-26 5.3c-3 2.8-3 7.5 0 10.2 2.8 3 7.5 3 10.5 0 2.8-2.8 2.8-7.5 0-10.2-3-3-7.7-3-10.5 0zm72.5-13.3c-19.9-14.4-33.8-43.2-11.9-68.1 21.6-24.9 40.7-17.2 59.8.8 11.9 11.3 29.3 24.9 17.2 48.2-12.5 23.5-45.1 33.2-65.1 19.1zm47.7-44.5c-8.9-10-23.3 6.9-15.5 16.1 7.4 9 32.1 2.4 15.5-16.1zM504 256c0 137-111 248-248 248S8 393 8 256 119 8 256 8s248 111 248 248zm-66.2 42.6c2.5-16.1-20.2-16.6-25.2-25.7-13.6-24.1-27.7-36.8-54.5-30.4 11.6-8 23.5-6.1 23.5-6.1.3-6.4 0-13-9.4-24.9 3.9-12.5.3-22.4.3-22.4 15.5-8.6 26.8-24.4 29.1-43.2 3.6-31-18.8-59.2-49.8-62.8-22.1-2.5-43.7 7.7-54.3 25.7-23.2 40.1 1.4 70.9 22.4 81.4-14.4-1.4-34.3-11.9-40.1-34.3-6.6-25.7 2.8-49.8 8.9-61.4 0 0-4.4-5.8-8-8.9 0 0-13.8 0-24.6 5.3 11.9-15.2 25.2-14.4 25.2-14.4 0-6.4-.6-14.9-3.6-21.6-5.4-11-23.8-12.9-31.7 2.8.1-.2.3-.4.4-.5-5 11.9-1.1 55.9 16.9 87.2-2.5 1.4-9.1 6.1-13 10-21.6 9.7-56.2 60.3-56.2 60.3-28.2 10.8-77.2 50.9-70.6 79.7.3 3 1.4 5.5 3 7.5-2.8 2.2-5.5 5-8.3 8.3-11.9 13.8-5.3 35.2 17.7 24.4 15.8-7.2 29.6-20.2 36.3-30.4 0 0-5.5-5-16.3-4.4 27.7-6.6 34.3-9.4 46.2-9.1 8 3.9 8-34.3 8-34.3 0-14.7-2.2-31-11.1-41.5 12.5 12.2 29.1 32.7 28 60.6-.8 18.3-15.2 23-15.2 23-9.1 16.6-43.2 65.9-30.4 106 0 0-9.7-14.9-10.2-22.1-17.4 19.4-46.5 52.3-24.6 64.5 26.6 14.7 108.8-88.6 126.2-142.3 34.6-20.8 55.4-47.3 63.9-65 22 43.5 95.3 94.5 101.1 59z"></path></svg>',
-					'keyword' => ['Video Gallery', 'Image Gallery', 'Video Carousel', 'Image Carousel', 'Video Listing', 'Image Listing', 'Youtube', 'Vimeo']
+					'keyword' => ['Video Gallery', 'Image Gallery', 'Video Carousel', 'Image Carousel', 'Video Listing', 'Image Listing', 'Youtube', 'Vimeo','media gallery']
 				],
 				'tp-messagebox' => [
 					'label' => esc_html__('Message box','tpgb'),
@@ -927,6 +977,53 @@ class Tpgb_Gutenberg_Settings_Options {
 		exit();
 	}
 	
+	/*
+	 * Gutenberg default block list
+	 * @since 1.3.1
+	 */
+	private function tpgb_default_block_list_rendered(){
+		$block_types = WP_Block_Type_Registry::get_instance()->get_all_registered();
+		$output = '';
+		$get_blocks_save = get_option( 'tpgb_default_load_blocks' );
+		$save_block ='';
+		if(!empty($get_blocks_save['enable_default_blocks'])){
+			$save_block = $get_blocks_save['enable_default_blocks'];
+		}
+		$deactivate_block_list = [];
+		if( !empty($block_types) ){
+			foreach($block_types as $key => $block){
+				if(str_contains($key, 'core/')){
+					if( $key !='core/missing' && $key !='core/block'&& $key !='core/widget-group' && !empty($block->title)){
+						$pass_key = str_replace( 'core/', 'core-', $key );
+						$output .='<div class="tpgb-panel-col tpgb-panel-col-25">';
+							$output .='<div class="plus-block-list-wrap" data-list-block="'.esc_attr($pass_key).'">';
+								$output .='<div class="plus-block-list-inner">';
+									$output .='<span>'.esc_html($block->title).'</span>';
+								$output .='</div>';
+								$checked = '';
+								if(!empty($save_block) && in_array($key, $save_block)){
+									$checked = 'checked="checked"';
+								}else if(empty($get_blocks_save)){
+									$checked = 'checked="checked"';
+								}else{
+									$deactivate_block_list[] = $key;
+								}
+								$output .='<div class="block-check-wrap"><input type="checkbox" class="block-list-checkbox" name="enable_default_blocks[]" id="'.esc_attr(str_replace("/","-",$key)).'" value="'.esc_attr($key).'" '.$checked.'> <label for="'.esc_attr(str_replace("/","-",$key)).'"></label></div>';
+							$output .='</div>';
+						$output .='</div>';
+					}
+				}
+			}
+			
+			if(!empty($deactivate_block_list) && !empty($get_blocks_save) ){
+				$get_blocks_save['disable_default_blocks'] = $deactivate_block_list;
+				update_option( 'tpgb_default_load_blocks', $get_blocks_save );
+			}
+		}
+
+		return $output;
+	}
+
 	private function tpgb_block_list_rendered(){
 		$block_list = $this->block_lists;
 		$output ='';
@@ -943,7 +1040,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					$filter_class = 'filter-block-'.esc_attr($block['filter']);
 				}
 				$output .='<div class="tpgb-panel-col tpgb-panel-col-25 block-'.esc_attr($block['tag']).' '.esc_attr($filter_class).'">';
-					$output .='<div class="plus-block-list-wrap">';
+					$output .='<div class="plus-block-list-wrap" data-list-block="'.esc_attr($key).'">';
 						$output .='<div class="block-pin-free-pro">'.esc_html($block['tag']).'</div>';
 						$output .='<div class="plus-block-list-inner">';
 							$output .= (!empty($block['icon'])) ? '<span class="block-icon">'.$block['icon'].'</span>' : '';
@@ -1138,6 +1235,10 @@ class Tpgb_Gutenberg_Settings_Options {
 													echo '</div>';
 												echo '</div>';
 												echo '<div class="tpgb-block-filters-search">';
+													echo '<div class="tpgb-scan-unused-blocks">';
+														echo '<div class="tpgb-scanning-blocks">'.esc_html__('Scan Unused Blocks','tpgb').'</div>';
+														echo '<div class="tpgb-unused-disable-blocks">'.esc_html__('Disable Unused Blocks','tpgb').'</div>';
+													echo '</div>';
 													echo '<label class="tpgb-filter-block-search"><input type="text" class="block-search" placeholder="'.esc_attr__("Search Blocks..","tpgb").'" /></label>';
 												echo '</div>';
 											echo '</div>';
@@ -1158,21 +1259,59 @@ class Tpgb_Gutenberg_Settings_Options {
 											echo $this->tpgb_block_list_rendered();
 										echo '</div>';
 										echo '<input type="hidden" name="action" value="tpgb_blocks_opts_save">';
-										echo '<input type="submit" name="submit-key" value="'.esc_attr__('Save','tpgb').'" class="button-primary tpgb-submit-block">';
+										echo '<input type="submit" name="submit-key" value="Save" class="button-primary tpgb-submit-block">';
 									echo '</form>';
 									/*block listing*/
 								echo '</div>';
 							}
-							
+							if($tab_form['id']=='tpgb_default_load_blocks'){
+								echo '<div class="tpgb-panel-plus-block-page">';
+								
+									/*default block filter*/
+									echo '<div class="tpgb-panel-row tpgb-mt-50">';
+										echo '<div class="tpgb-panel-col tpgb-panel-col-100">';
+										echo '<h3 class="tpgb-block-list-title">'.esc_html__('Gutenberg Default Blocks Manager','tpgb').'</h3>
+								<p class="tpgb-block-list-desc">'.esc_html__('You may enable/disable Default Gutenberg Blocks as well as scan blocks to auto disable all at once.','tpgb').'</p>';
+											echo '<div class="panel-plus-block-filter">';
+												echo '<div class="tpgb-block-filters-check">';
+													echo '<label class="panel-block-head panel-block-check-all"><span><svg xmlns="http://www.w3.org/2000/svg" width="23.532" height="20.533" viewBox="0 0 23.532 20.533">
+														  <path d="M6.9,15.626,0,8.73,2.228,6.5,6.9,11.064,17.729,0,20,2.388Z" transform="translate(4.307) rotate(16)"/>
+														</svg></span><input type="checkbox" id="block_check_all" /> '.esc_html__('Enable All','tpgb').'</label>';
+												echo '</div>';
+												echo '<div class="tpgb-block-filters-search">';
+													echo '<div class="tpgb-scan-unused-blocks">';
+														echo '<div class="tpgb-scanning-blocks">'.esc_html__('Scan Unused Blocks','tpgb').'</div>';
+														echo '<div class="tpgb-unused-disable-blocks">'.esc_html__('Disable Unused Blocks','tpgb').'</div>';
+													echo '</div>';
+												echo '</div>';
+											echo '</div>';
+										echo '</div>';
+									echo '</div>';
+									/*default block filter*/
+									
+									/*default block listing*/
+									echo '<form class="cmb-form" action="'.esc_url( admin_url('admin-post.php') ).'" method="post" id="tpgb_default_load_blocks" enctype="multipart/form-data" encoding="multipart/form-data">';
+										wp_nonce_field( 'nonce_tpgb_default_blocks_action', 'nonce_tpgb_default_load_blocks' );
+										
+										echo '<div class="tpgb-panel-row tpgb-mt-50 plus-block-list">';
+											echo $this->tpgb_default_block_list_rendered();
+										echo '</div>';
+										echo '<input type="hidden" name="action" value="tpgb_default_blocks_opts_save">';
+										echo '<input type="submit" name="submit-key" value="Save" class="button-primary tpgb-submit-block">';
+									echo '</form>';
+									/*default block listing*/
+								echo '</div>';
+							}
+
 							if($tab_form['id']=='tpgb_white_label'){
 								do_action('tpgb_free_notice_white_label');
 							}else if($tab_form['id']=='tpgb_activate'){
 								do_action('tpgb_notice_activate');
 							}
 							
-							if(defined('TPGBP_VERSION') && $tab_form['id']=='tpgb_white_label'){								
+							if(defined('TPGBP_VERSION') && $tab_form['id']=='tpgb_white_label'){
 								cmb2_metabox_form($tab_form, $tab_form['id']);
-							}else if($tab_form['id']!='tpgb_welcome_page' && $tab_form['id']!='tpgb_normal_blocks_opts' && $tab_form['id']!='tpgb_activate' && $tab_form['id']!='tpgb_white_label'){
+							}else if($tab_form['id']!='tpgb_welcome_page' && $tab_form['id']!='tpgb_normal_blocks_opts' && $tab_form['id']!='tpgb_activate' && $tab_form['id']!='tpgb_white_label' && $tab_form['id']!='tpgb_default_load_blocks'){
 								cmb2_metabox_form($tab_form, $tab_form['id']);
 								if($tab_form['id']=='tpgb_connection_data'){
 									do_action('tpgb_rollback_render_content');
@@ -1401,7 +1540,20 @@ class Tpgb_Gutenberg_Settings_Options {
 			'show_names' => true,
 			'fields' => $white_label_options,
 		);
-		
+
+		$this->option_metabox[] = array(
+			'id' => 'tpgb_default_load_blocks',
+			'title' => esc_html__('Gutenberg Default Blocks', 'tpgb'),
+			'show_on' => array(
+				'key' => 'options-page',
+				'value' => array(
+					'tpgb_default_load_blocks'
+				)
+			),
+			'show_names' => true,
+			'fields' => '',
+		);
+
 		return $this->option_metabox;
 	}
 	
@@ -1442,6 +1594,122 @@ class Tpgb_Gutenberg_Settings_Options {
         
 		throw new Exception( sprintf( esc_html__( 'Invalid property: %1$s', 'tpgb' ), $field ) );
     }
+
+	public function get_post_statuses_sql(){
+		$statuses = array_map(
+			function( $item ){
+				return esc_sql( $item );
+			},
+			array( 'publish', 'private', 'pending', 'future', 'draft' ),
+		);
+		return "'" . implode( "', '", $statuses ) . "'";
+	}
+
+	/*
+	 * Scan Unused Blocks
+	 * @since 1.3.1
+	 */
+	public function tpgb_is_block_used_not_fun(){
+		if( defined('DOING_AJAX') && DOING_AJAX && isset( $_POST['nonce'] ) && !empty($_POST['nonce']) && wp_verify_nonce( $_POST['nonce'], 'tpgb_scan_nonce_' . get_current_user_id() ) ){
+			global $wpdb;
+			$block_scan =[];
+			
+			if(isset($_POST['default_block']) && $_POST['default_block']=='false'){
+				$this->block_listout();
+				if(!empty($this->block_lists)){
+					foreach($this->block_lists as $key => $block){
+						$found_in_posts = $wpdb->get_var("SELECT ID FROM {$wpdb->posts} WHERE post_status IN ( {$this->get_post_statuses_sql()} ) AND post_content LIKE '%<!-- wp:tpgb/" . $key . "%' LIMIT 1");
+						
+						$block_scan[$key]= $found_in_posts ? 1 : 0;
+						if( ! $found_in_posts ){
+							$found_in_widgets = $wpdb->get_var("SELECT option_id FROM {$wpdb->options} WHERE option_name = 'widget_block' AND option_value LIKE '%<!-- wp:tpgb/" . $key . "%' LIMIT 1");
+							$block_scan[$key]= $found_in_widgets ? 1 : 0;
+						}
+					}
+				}
+			}else if(isset($_POST['default_block']) && $_POST['default_block']!='' && $_POST['default_block']==true){
+				$block_types = WP_Block_Type_Registry::get_instance()->get_all_registered();
+				if( !empty($block_types) ){
+					foreach($block_types as $key => $block){
+						if(str_contains($key, 'core/')){
+							if( $key !='core/missing' && $key !='core/block'&& $key !='core/widget-group' && !empty($block->title) ){
+								$core_key = str_replace( 'core/', '', $key );
+								$core_key = esc_sql( $core_key );
+								$pass_key = str_replace( 'core/', 'core-', $key );
+								$found_in_posts = $wpdb->get_var("SELECT ID FROM {$wpdb->posts} WHERE post_status IN ( {$this->get_post_statuses_sql()} ) AND post_content LIKE '%<!-- wp:" . $core_key . "%' LIMIT 1");
+						
+								$block_scan[$pass_key]= $found_in_posts ? 1 : 0;
+								if( ! $found_in_posts ){
+									$found_in_widgets = $wpdb->get_var("SELECT option_id FROM {$wpdb->options} WHERE option_name = 'widget_block' AND option_value LIKE '%<!-- wp:" . $core_key . "%' LIMIT 1");
+									$block_scan[$pass_key]= $found_in_widgets ? 1 : 0;
+								}
+							}
+						}
+					}
+				}
+			}
+			wp_send_json($block_scan);
+			exit;
+		}
+		exit;
+	}
+
+	/*
+	 * Unused Disable Blocks
+	 * @since 1.3.1
+	 */
+	public function tpgb_disable_unsed_block_fun(){
+		if( defined('DOING_AJAX') && DOING_AJAX && isset( $_POST['nonce'] ) && !empty($_POST['nonce']) && wp_verify_nonce( $_POST['nonce'], 'tpgb_disable_nonce_' . get_current_user_id() ) ){
+			
+			if(!isset($_POST['blocks']) || empty($_POST['blocks'])){
+				echo 0;
+				exit;
+			}
+			if(isset($_POST['default_block']) && $_POST['default_block']!='' && $_POST['default_block']=='false'){
+				$blocks = json_decode(stripslashes($_POST['blocks']),true);
+				$action_page = 'tpgb_normal_blocks_opts';
+				$update_block = [];
+				if(is_array($blocks)){
+					foreach($blocks as $key => $val){
+						if($val===1){
+							$update_block[] = $key;
+						}
+					}
+					$update_value = array( 'enable_normal_blocks' => map_deep( wp_unslash( $update_block ), 'sanitize_text_field' ) );
+					update_option( $action_page, $update_value );
+					Tpgb_Library()->remove_backend_dir_files();
+					echo 1;
+					exit;
+				}
+			}else if(isset($_POST['default_block']) && $_POST['default_block']!='' && $_POST['default_block']==true){
+				$blocks = json_decode(stripslashes($_POST['blocks']),true);
+				$action_page = 'tpgb_default_load_blocks';
+				$update_block = [];
+				$deactive_block = [];
+				if(is_array($blocks)){
+					foreach($blocks as $key => $val){
+						$pass_key = str_replace( 'core-', 'core/', $key );
+						if($val===1){
+							$update_block[] = $pass_key;
+						}else if($val===0){
+							$deactive_block[] = $pass_key;
+						}
+					}
+					
+					$update_value = array( 'enable_default_blocks' => map_deep( wp_unslash( $update_block ), 'sanitize_text_field' ) );
+					if(!empty($deactive_block) ){
+						$update_value['disable_default_blocks'] = $deactive_block;
+					}
+					update_option( $action_page, $update_value );
+					echo 1;
+					exit;
+				}
+			}
+			
+		}
+		echo 0;
+		exit;
+	}
 }
 
 // Get it started

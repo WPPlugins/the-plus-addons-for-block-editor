@@ -63,7 +63,8 @@ function tpgb_tp_creative_image_callback( $settings, $content) {
 	}
 	
 	if ( ! empty( $settings['link']['url'] ) ) {
-		$html = '<a href="'.esc_url($href).'" '.$target.' '.$rel.' class="' . esc_attr($wrapperClass) . ' ">' .$contentImage. '</a>';
+		$link_attr = Tp_Blocks_Helper::add_link_attributes($settings['link']);
+		$html = '<a href="'.esc_url($href).'" '.$target.' '.$rel.' class="'.esc_attr($wrapperClass).'" '.$link_attr.'>' .$contentImage. '</a>';
 	} else {
 		$tag = !empty($fancyBox) && empty($settings['ScrollParallax']) ? 'a' : 'div';
 		$fancyAttr =  !empty($fancyBox) ? 'href= "'.esc_url($fancyImg).'" data-fancybox="fancyImg-'.esc_attr($block_id).'"' : '';

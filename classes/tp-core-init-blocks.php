@@ -227,17 +227,18 @@ class Tp_Core_Init_Blocks {
 		
 		wp_enqueue_script( 'tpgb-xdlocalstorage-js', TPGB_ASSETS_URL . 'assets/js/extra/xdlocalstorage.js', array( 'wp-blocks' ), TPGB_VERSION, false );
 		wp_enqueue_script( 'tpgb-cp-js', TPGB_ASSETS_URL . 'assets/js/extra/tpgb-cp.js', array( 'jquery', 'tpgb-xdlocalstorage-js' ), TPGB_VERSION, false );
-		
+		global $pagenow;
 		if (!defined('TPGBP_VERSION')) {
-			global $pagenow;
 			$scripts_dep = array( 'wp-blocks', 'wp-i18n','wp-plugins', 'wp-element','wp-components');
-			if ( 'widgets.php' !== $pagenow ) {
+			if ( 'widgets.php' !== $pagenow && 'customize.php' !== $pagenow ) {
 				$scripts_dep = array_merge($scripts_dep, array('wp-editor', 'wp-edit-post'));
+				wp_enqueue_script('tpgb-block-editor-js', TPGB_ASSETS_URL.'assets/js/admin/tpgb-blocks-editor.min.js', $scripts_dep,TPGB_VERSION, false);
 			}
-			wp_enqueue_script('tpgb-block-editor-js', TPGB_ASSETS_URL.'assets/js/admin/tpgb-blocks-editor.min.js', $scripts_dep,TPGB_VERSION, false);
 		}
 		
-		wp_enqueue_script( 'tpgb-deactivate-block-js', TPGB_ASSETS_URL . 'assets/js/admin/blocks.deactivate.min.js', array( 'wp-blocks' ), TPGB_VERSION, true );
+		if ( 'widgets.php' !== $pagenow && 'customize.php' !== $pagenow ) {
+			wp_enqueue_script( 'tpgb-deactivate-block-js', TPGB_ASSETS_URL . 'assets/js/admin/blocks.deactivate.min.js', array( 'wp-blocks' ), TPGB_VERSION, true );
+		}
 		//WP Localized globals
 		
 		$GoogleMap_Enable = Tp_Blocks_Helper::get_extra_option('gmap_api_switch');
@@ -670,7 +671,7 @@ class Tp_Core_Init_Blocks {
 						$css_url = trailingslashit($upload_dir['baseurl']) . 'theplus_gutenberg/'. $filename;
 						$plus_version=time();
 						update_post_meta($post_id, '_block_css',$plus_version);
-						wp_enqueue_style("plus-post-{$post_id}", $css_url, false, $plus_version);
+						wp_enqueue_style("plus-post-{$post_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
 					}
 				}
 			}
@@ -721,7 +722,7 @@ class Tp_Core_Init_Blocks {
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$post_id}.css";
 
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-post-{$post_id}", $css_url, false, $plus_version);
+					wp_enqueue_style("plus-post-{$post_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
 				}
 
 				if( !isset($_GET['preview']) && empty($_GET['preview']) ){
@@ -755,7 +756,7 @@ class Tp_Core_Init_Blocks {
 						$plus_version = TPGB_VERSION;
 					}
 					if (!$this->is_editor_screen()) {
-						wp_enqueue_style("plus-post-{$template_id}", $css_url, false, $plus_version);
+						wp_enqueue_style("plus-post-{$template_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
 					}
 				}
 			}
@@ -873,7 +874,7 @@ class Tp_Core_Init_Blocks {
 				$css_file_url = trailingslashit($upload_dir['baseurl']);
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$post_id}.css";
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-post-{$post_id}", $css_url, false, $plus_version);
+					wp_enqueue_style("plus-post-{$post_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
 				}
 			}else if(!file_exists($css_path)){
 				$this->make_block_css_by_post_id($post_id);
@@ -883,6 +884,7 @@ class Tp_Core_Init_Blocks {
 	
 	/*
 	 * Admin Enqueue Scripts
+	 * @since 1.3.0.2
 	 **/
 	public function admin_enqueue_css_js(){
 		wp_enqueue_style( 'tpgb-admin-css', TPGB_URL .'assets/css/admin/tpgb-admin.css', array(),TPGB_VERSION,false );
@@ -893,6 +895,14 @@ class Tp_Core_Init_Blocks {
 				'tpgb_nonce' => wp_create_nonce("tpgb-addons"),
 			)
 		);
+
+		if( get_current_screen()->id != 'the-plus-settings_page_tpgb_normal_blocks_opts' && get_current_screen()->id != 'the-plus-settings_page_tpgb_default_load_blocks' ) return;
+
+		wp_enqueue_script( 'tpgb-disable-block', TPGB_URL . 'assets/js/admin/tpgb-disable-block.js', array( 'jquery', 'wp-blocks', 'wp-element', 'wp-data', 'wp-components', 'wp-block-library' ), 1 );
+		wp_localize_script( 'tpgb-disable-block', 'tpgb_disable_block_data', array(
+			'nonce' => wp_create_nonce( 'tpgb_scan_nonce_' . get_current_user_id() ),
+			'disable_nonce' => wp_create_nonce( 'tpgb_disable_nonce_' . get_current_user_id() ),
+		));
 	}
 	
 	/**
@@ -1006,7 +1016,7 @@ class Tp_Core_Init_Blocks {
 						if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
 							$render_list = '';
 							foreach ( $terms as $term ) {
-								$render_list .= '<a href="' . esc_url( get_term_link( $term ) ) . '" alt="' . esc_attr( sprintf( __( '%s', 'tpgb' ), $term->name ) ) . '">' . $term->name . '</a> ';
+								$render_list .= '<a href="' . esc_url( get_term_link( $term ) ) . '" alt="' . esc_attr( sprintf( __( '%s', 'tpgb' ), $term->name ) ) . '" class="'.esc_attr($value).'-'.esc_attr($term->slug). '">' . $term->name . '</a> ';
 							}
 							$meta_list[$value] = $render_list;
 						}
@@ -1060,6 +1070,7 @@ class Tp_Core_Init_Blocks {
 
 			$terms = get_the_terms( $obj['id'], 'product_cat' );
 			$product_data['category'] = $terms[0]->name;
+			$product_data['procatslug'] = $terms[0]->slug;
 			if($product1->get_rating_count() > 0){
 				$product_data['productRating'] = wc_get_rating_html( $product1->get_average_rating() );
 			}

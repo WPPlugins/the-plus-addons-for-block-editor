@@ -621,7 +621,31 @@ Class Tpgb_Library {
         return false;
     }
 	
-	
+	/**
+     * Check if cache files exists
+     *
+     * @since 1.3.1
+     */
+    public function check_css_js_cache_files($post_type = null, $post_id = null, $type = 'css')
+    {
+		if( empty( $type) ){
+			return false;
+		}
+
+		if($type == 'css'){
+			$css_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . ($post_id ? '-' . $post_id : '') . '.min.css';
+			if ( is_readable($this->secure_path_url($css_url)) ) {
+				return true;
+			}
+		}else if($type == 'js'){
+			$js_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . ($post_id ? '-' . $post_id : '') . '.min.js';
+			if ( is_readable($this->secure_path_url($js_url)) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
     /**
      * Generate scripts and combine minify.
      *
@@ -649,8 +673,12 @@ Class Tpgb_Library {
         $css_url = array_merge($css_url, $this->plus_dependency_widgets($elements, 'css'));
 
         // merge files widgets
-        $this->plus_merge_files($css_url, ($file_name ? $file_name : 'theplus') . '.min.css','css');
-        $this->plus_merge_files($js_url, ($file_name ? $file_name : 'theplus') . '.min.js','js');
+		if( !empty($css_url) ){
+        	$this->plus_merge_files($css_url, ($file_name ? $file_name : 'theplus') . '.min.css','css');
+		}
+		if( !empty($js_url) ){
+        	$this->plus_merge_files($js_url, ($file_name ? $file_name : 'theplus') . '.min.js','js');
+		}
     }
 	
 	
@@ -699,7 +727,10 @@ Class Tpgb_Library {
 			//Remove Last Semi colons
 			$output = preg_replace('/;}/', '}', $output);
 		}
-        return file_put_contents($this->secure_path_url(TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $file), $output);
+		if( !empty( $output ) ){
+        	return file_put_contents($this->secure_path_url(TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $file), $output);
+		}
+		return false;
     }
 	
 	public function plus_template_load_parse_blocks($blocks){
@@ -882,7 +913,7 @@ Class Tpgb_Library {
             } else {
 				$elements = get_option($this->plus_uid . '_blocks');
 				
-				if (!$this->check_cache_files($post_type, $queried_obj) && !empty($elements)) {
+				if (!$this->check_css_js_cache_files($post_type, $queried_obj,'css') && !$this->check_css_js_cache_files($post_type, $queried_obj,'js') && !empty($elements)) {
 					update_post_meta($queried_obj, '_block_css',time());
 					$this->plus_generate_scripts($elements, 'theplus-' . $post_type . '-' . $queried_obj);
 				}
@@ -907,7 +938,7 @@ Class Tpgb_Library {
 					$js_file =  $tpgb_url . 'assets/js/main/general/theplus.min.js';
 				}
 			}else{
-				if ($this->check_cache_files($post_type, $queried_obj)) {
+				if ($this->check_css_js_cache_files($post_type, $queried_obj, 'css') || $this->check_css_js_cache_files($post_type, $queried_obj, 'js')) {
 					$css_file = TPGB_ASSET_URL . '/theplus-' . $post_type . '-' . $queried_obj . '.min.css';
 					$js_file = TPGB_ASSET_URL . '/theplus-' . $post_type . '-' . $queried_obj . '.min.js';
 				} else {
@@ -966,16 +997,21 @@ Class Tpgb_Library {
 				array_push($load_comp,"jquery-ui-draggable");
 			}
 			
-			wp_enqueue_style('tpgb-plus-block-front-css', tpgb_library()->pathurl_security($css_file), false, $plus_version);
+			wp_enqueue_style('tpgb-plus-block-front-css', tpgb_library()->pathurl_security($css_file), false, $plus_version );
 
-			wp_enqueue_script('tpgb-plus-block-front-js', tpgb_library()->pathurl_security($js_file), $load_comp, $plus_version, true);
+			$load_localize = 'tpgb-purge-js';
+			if( $this->check_css_js_cache_files($post_type, $queried_obj, 'js') ){
+				wp_enqueue_script('tpgb-plus-block-front-js', tpgb_library()->pathurl_security($js_file), $load_comp, $plus_version, true);
+				$load_localize = 'tpgb-plus-block-front-js';
+			}
 
 			wp_localize_script(
-				'tpgb-plus-block-front-js', 'tpgb_config', array(
+				$load_localize, 'tpgb_config', array(
 					'ajax_url' => esc_url( admin_url('admin-ajax.php') ),
 					'tpgb_nonce' => wp_create_nonce("tpgb-addons"),
 				)
 			);
+			
 		}
 	}
 	

@@ -36,8 +36,9 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 						if(!empty($network['linkUrl']['url']) && !empty($network['socialNtwk'])){
 							$target = (!empty($network['linkUrl']['target'])) ? '_blank' : '';
 							$nofollow = (!empty($network['linkUrl']['nofollow'])) ? 'nofollow' : '';
+							$link_attr = Tp_Blocks_Helper::add_link_attributes($network['linkUrl']);
 							$output .= '<div class="tpgb-social-loop-inner ">';
-								$output .= '<a class="tpgb-icon-link" href="'.esc_url($network['linkUrl']['url']).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'">';
+								$output .= '<a class="tpgb-icon-link" href="'.esc_url($network['linkUrl']['url']).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 									if($network['socialNtwk']=='custom' && $network['customType']=='icon' && !empty($network['customIcons'])) {
 										$output .= '<span class="tpgb-social-icn">';
 											$output .= '<i class="'.esc_attr($network['customIcons']).'"></i>';

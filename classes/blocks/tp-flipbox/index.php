@@ -198,8 +198,9 @@ function tpgb_getButtonRender($attributes,$itemBtnUrl='',$itemBtnText=''){
 	$NewBtnUrl = ($layoutType=='carousel') ? $itemBtnUrl : $btnUrl;
 	$target = (!empty($NewBtnUrl['target']) ? '_blank' : '' ) ;
 	$nofollow = (!empty($NewBtnUrl['nofollow'])) ? 'nofollow' : '';
+	$btn_attr = Tp_Blocks_Helper::add_link_attributes($NewBtnUrl);
 	$getbutton .= '<div class="tpgb-adv-button button-'.esc_attr($NewBtnStyle).'">';
-		$getbutton .= '<a href="'.esc_url($NewBtnUrl['url']).'" class="button-link-wrap" role="button" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'">';
+		$getbutton .= '<a href="'.esc_url($NewBtnUrl['url']).'" class="button-link-wrap" role="button" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$btn_attr.'>';
 		if($NewBtnStyle == 'style-8'){
 			if($NewBtnIconPosition == 'before'){
 				if($NewBtnType == 'icon'){

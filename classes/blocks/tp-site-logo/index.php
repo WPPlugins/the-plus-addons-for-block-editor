@@ -64,13 +64,14 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 		$sImgSrc = '<img src="'.esc_url($stImgSrc).'" class="image-logo-wrap sticky-image"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}
 	
-	$url_link = $target = $nofollow = '';
+	$url_link = $target = $nofollow = $link_attr = '';
 	if($urlType=='home'){
 		$url_link = get_home_url();
 	}else if($urlType=='custom'){
 		$url_link = (!empty($attributes['customURL']['url'])) ? $attributes['customURL']['url'] : '';
 		$target = (!empty($attributes['customURL']['target'])) ? '_blank' : '';
 		$nofollow = (!empty($attributes['customURL']['nofollow'])) ? 'nofollow' : '';
+		$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['customURL']);
 	}
 	
 	$output = '';
@@ -78,14 +79,15 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 		$output .= '<div class="site-logo-wrap '.esc_attr($normal_hover).'">';
 		if($logoType=='img'){
 			if(!empty($imageStore)){
-				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo">';
+				
+				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo" '.$link_attr.'>';
 					$output .= $imgSrc;
 					if(!empty($stickyLogo)){
 						$output .= $sImgSrc;
 					}
 				$output .= '</a>';
 				if($logoNmlDbl=='double' && !empty($hvrImageStore)){
-					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo hover-logo">';
+					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo hover-logo" '.$link_attr.'>';
 						$output .= $hImgSrc;
 					$output .= '</a>';
 				}
@@ -93,7 +95,7 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 		}
 		if($logoType=='svg'){
 			if(!empty($svgStore)){
-				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo">';
+				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo" '.$link_attr.'>';
 					$svgUrl = (isset($svgStore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($svgStore) : $svgStore['url'];
 					$output .= '<img src="'.esc_url($svgUrl).'" class="image-logo-wrap normal-image '.esc_attr($sticky_class).'"/>';
 					if(!empty($stickyLogo)){
@@ -103,7 +105,7 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 				$output .= '</a>';
 				if($logoNmlDbl=='double' && !empty($hvrSvgStore)){
 					$hvrsvgUrl = (isset($hvrSvgStore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($hvrSvgStore) : $hvrSvgStore['url'];
-					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo hover-logo">';
+					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo hover-logo" '.$link_attr.'>';
 						$output .= '<img src="'.esc_url($hvrsvgUrl).'" class="image-logo-wrap"/>';
 					$output .= '</a>';
 				}

@@ -47,7 +47,8 @@ function tpgb_tp_stylist_list_render_callback( $attributes, $content) {
 					if(!empty($item['descurl']) && !empty($item['descurl']['url'])){
 						$target = ($item['descurl']['target']!='') ? '_blank' : '';
 						$nofollow = ($item['descurl']['nofollow']!='') ? 'nofollow' : '';
-						$descurl_open ='<a href="'.esc_url($item['descurl']['url']).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'">';
+						$link_attr = Tp_Blocks_Helper::add_link_attributes($item['descurl']);
+						$descurl_open ='<a href="'.esc_url($item['descurl']['url']).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 						$descurl_close ='</a>';
 					}
 					

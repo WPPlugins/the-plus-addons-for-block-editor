@@ -32,16 +32,18 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 	$colLink = '';
 	if(!empty($wrapLink)){
 		$colUrl = (!empty($attributes['colUrl'])) ? $attributes['colUrl'] : '';
+		
 		$blockClass .= ' tpgb-col-link';
 		
 		if( !empty($colUrl) && isset($colUrl['url']) && !empty($colUrl['url']) ){
 			$colLink .= ' data-tpgb-col-link= "'.esc_url($colUrl['url']).'" ';
 		}
 		if(!empty($colUrl) && isset($colUrl['target']) && !empty($colUrl['target'])){
-			$colLink .= ' data-target="_blank"';
+			$colLink .= ' data-target="_blank" ';
 		}else{
-			$colLink .= ' data-target="_self"';
+			$colLink .= ' data-target="_self" ';
 		}
+		$colLink .= Tp_Blocks_Helper::add_link_attributes($attributes['colUrl']);
 	}
 
     $output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-id="'.esc_attr($block_id).'" '.$colLink.' >';
@@ -375,7 +377,7 @@ function tpgb_tp_section_column() {
 				'default' => false,
 				'style' => [
 					(object) [
-						'selector' => '@media (max-width: 767px){ .edit-post-visual-editor {{PLUS_WRAP}}{display: block;opacity: .5;} {{PLUS_WRAP}}{ display:none !important; } }',
+						'selector' => '@media (max-width: 1024px){.text-center{text-align: center;}}@media (max-width: 767px){ .edit-post-visual-editor {{PLUS_WRAP}}{display: block;opacity: .5;} {{PLUS_WRAP}}{ display:none !important; } }',
 					],
 				],
 				'scopy' => true,

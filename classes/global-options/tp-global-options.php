@@ -143,7 +143,7 @@ class Tpgb_Blocks_Global_Options {
 						'condition' => [ 
 							(object) [ 'key' => 'showDots', 'relation' => '==', 'value' => true ]
 						],
-						'selector' => '{{PLUS_WRAP}} .splide__pagination{ margin-top: {{dotsTopSpace}} !important; ;}',
+						'selector' => '{{PLUS_WRAP}} .splide__pagination{ margin-top: {{dotsTopSpace}} !important;}',
 					],
 				],
 				'scopy' => true,
@@ -513,7 +513,7 @@ class Tpgb_Blocks_Global_Options {
 				'default' => false,
 				'style' => [
 					(object) [
-						'selector' => '@media (max-width: 767px){ .edit-post-visual-editor {{PLUS_WRAP}}{display: block;opacity: .5;} {{PLUS_WRAP}}{ display:none !important; } }',
+						'selector' => '@media (max-width: 1024px){.text-center{text-align: center;}}@media (max-width: 767px){ .edit-post-visual-editor {{PLUS_WRAP}}{display: block;opacity: .5;} {{PLUS_WRAP}}{ display:none !important; } }',
 					],
 				],
 				'scopy' => true,
@@ -1058,7 +1058,8 @@ class Tpgb_Blocks_Global_Options {
 				if(!empty($IBoxLinkTgl)){
 					$output .= '<div class="button-link-wrap">';
 				}else{
-					$output .= '<a class="button-link-wrap"  href="'.(!empty($extBtnUrl['url']) ? $extBtnUrl['url']  : '').'" target="'.(!empty($extBtnUrl['target']) ? '_blank' : '').'">';
+					$link_attr = Tp_Blocks_Helper::add_link_attributes($extBtnUrl);
+					$output .= '<a class="button-link-wrap"  href="'.(!empty($extBtnUrl['url']) ? $extBtnUrl['url']  : '').'" target="'.(!empty($extBtnUrl['target']) ? '_blank' : '').'" '.$link_attr.'>';
 				}
 					if($extBtnStyle == 'style-8'){
 						if($extBtniconPosition == 'before'){

@@ -126,7 +126,8 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
                                     if( !empty($item['TrLink']) && !empty($item['TrLink']['url']) ){
 										$target1 = ( !empty ($item['TrLink']['target'])) ? 'target="_blank"' : '';
                                         $nofollow1= ( !empty($item['TrLink']['nofollow']) ) ? 'rel="nofollow"' : '';
-                                        $DTBody.='<a href="'.esc_url($item['TrLink']['url']).'" class="tb-col-link" '.$target1.'  '.$nofollow1.'>';
+										$link_attr = Tp_Blocks_Helper::add_link_attributes($item['TrLink']);
+                                        $DTBody.='<a href="'.esc_url($item['TrLink']['url']).'" class="tb-col-link" '.$target1.'  '.$nofollow1.' '.$link_attr.'>';
                                     }
                                     if((isset($item['trtext']) && $item['trtext'] != '') || $TRIcon != '' || $TRImg != '' ){
                                         $DTBody .= '<span class="tpgb-table__text">';
@@ -137,10 +138,15 @@ function tpgb_tp_datatable_callback( $attributes, $content) {
                                             $DTBody .= ( $ImgPosition == 'right') ? $TRImg : '';
                                         $DTBody .= '</span>';   
                                     }
+									
+									if( !empty($item['TrLink']) && !empty($item['TrLink']['url']) ){
+										$DTBody .= '</a>';
+									}
 
                                     if( (!empty($item['Trbtn'])) && $item['Trbtn'] == TRUE ){
+										$btn_attr = Tp_Blocks_Helper::add_link_attributes($item['TrbtnLink']);
                                         $DTBody .='<div class="pt_tpgb_button tp-repeater-item-'.esc_attr($item['_key']).' button-style-8">';
-                                            $DTBody .='<a '.$Btnlink.'  '.$target.' '.$nofollow.' class="button-link-wrap"  >'.wp_kses_post($Btntx).'</a>';
+                                            $DTBody .='<a '.$Btnlink.'  '.$target.' '.$nofollow.' class="button-link-wrap" '.$btn_attr.'>'.wp_kses_post($Btntx).'</a>';
                                         $DTBody .='</div>';
                                     }
                                  

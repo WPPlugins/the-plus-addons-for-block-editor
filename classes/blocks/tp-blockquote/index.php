@@ -43,11 +43,11 @@ function tpgb_tp_blockquote_render() {
         ],
         'content' => [
             'type' => 'string',
-            'default' => 'Do everything you have to do, but not with ego, not with lust, not with envy but with love, compassion, humility, and devotion.'
+            'default' => "You can't connect the dots looking forward; you can only connect them looking backwards. So you have to trust that the dots will somehow connect in your future."
         ],
         'authorName' => [
             'type' => 'string',
-            'default' => 'Lord Krishna',
+            'default' => 'Steve Jobs',
         ],
         'contentAlignment' => [
             'type' => 'string',

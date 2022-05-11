@@ -18,6 +18,8 @@ function tpgb_button_render_callback( $attributes ) {
 	$target = (!empty($attributes['btnLink']['target'])) ? '_blank' : '';
 	$nofollow = (!empty($attributes['btnLink']['nofollow'])) ? 'nofollow' : '';
 	
+	$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['btnLink']);
+	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
 	$iconHover='';
@@ -53,7 +55,7 @@ function tpgb_button_render_callback( $attributes ) {
 
     $output .= '<div class="tpgb-plus-button tpgb-block-'.esc_attr($block_id).' button-'.esc_attr($styleType).' '.esc_attr($iconHover).' '.esc_attr($blockClass).'">';
 		$output .='<div class="animted-content-inner ">';
-			$output .='<a href="'.esc_url($btnLink).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="button-link-wrap '.esc_attr($s23VrtclCntr).'" role="button" data-hover="'.esc_attr($hoverText).'">';
+			$output .='<a href="'.esc_url($btnLink).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="button-link-wrap '.esc_attr($s23VrtclCntr).'" role="button" data-hover="'.esc_attr($hoverText).'" '.$link_attr.'>';
 				if($styleType != 'style-17' && $styleType != 'style-23'){
 					$output .='<span>'.$getButtonSource.'</span>';
 				}

@@ -4,7 +4,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-function tpgb_tp_post_content_render_callback( $attr, $content) {
+function tpgb_tp_post_content_render_callback( $attr, $content, $block) {
 	$output = '';
 	$post_id = get_the_ID();
     $post = get_queried_object();
@@ -25,6 +25,21 @@ function tpgb_tp_post_content_render_callback( $attr, $content) {
 	}else{
 		if($contentType == 'postContent'){
 			
+			static $views_ids = array();
+			if ( ! isset( $post_id ) ) {
+				return '';
+			}
+			if ( isset( $views_ids[ $post_id ] ) ) {
+				$is_debug = defined( 'WP_DEBUG' ) && WP_DEBUG &&
+					defined( 'WP_DEBUG_DISPLAY' ) && WP_DEBUG_DISPLAY;
+
+				return $is_debug ?
+					esc_html__( 'Block Re-rendering halted', 'tpgbp' ) :
+					'';
+			}
+
+			$views_ids[ $post_id ] = true;
+
 			global $current_screen;
 			if ( method_exists($current_screen, 'is_block_editor') && $current_screen->is_block_editor() ) {
 				$content = wp_strip_all_tags(get_the_content( '',true, $post));
@@ -40,6 +55,7 @@ function tpgb_tp_post_content_render_callback( $attr, $content) {
 				
 				$content = apply_filters( 'the_content', $post->post_content );
 			}
+			unset( $views_ids[ $post_id ] );
 		}else{
 			$excerpt = get_post_field('post_excerpt', $post_id, 'display');
 			if( $limitCountType == 'words' && !empty($excerpt) ){
@@ -276,6 +292,7 @@ function tpgb_post_content() {
 	
 	register_block_type( 'tpgb/tp-post-content', array(
 		'attributes' => $attributesOptions,
+		"usesContext" => [ "postId", "postType", "queryId" ],
 		'editor_script' => 'tpgb-block-editor-js',
 		'editor_style'  => 'tpgb-block-editor-css',
         'render_callback' => 'tpgb_tp_post_content_render_callback'

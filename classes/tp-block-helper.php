@@ -238,7 +238,10 @@ class Tp_Blocks_Helper {
 	 */
 	public static function get_block_deactivate(){
 		$load_disable_block = self::$get_block_deactivate;
-		
+		$get_default_blocks = get_option( 'tpgb_default_load_blocks' );
+		if(!empty($get_default_blocks) && !empty($get_default_blocks['disable_default_blocks']) ){
+				$load_disable_block = array_merge($load_disable_block,$get_default_blocks['disable_default_blocks']);
+		}
 		if(!empty($load_disable_block)){
 			return $load_disable_block;
 		}else{
@@ -496,7 +499,8 @@ class Tp_Blocks_Helper {
         $linkAfter = '</span>';
         if($icons_content != '' || $icons_sep_content != '' ||  $text['home'] != ''){
             if($bdToggleHome != '' && $bdToggleHome == true) {
-                $home_link = '<span class="bc_home"><a class="home_bread_tab" href="%1$s" target="'.((!empty($ctmHomeurl) && !empty($ctmHomeurl['target'])) ? '_blank' : '').'">'.$icons_content.'%2$s'.$icons_sep_content.'</a>' . $linkAfter;
+				$link_attr = Tp_Blocks_Helper::add_link_attributes($ctmHomeurl);
+                $home_link = '<span class="bc_home"><a class="home_bread_tab" href="%1$s" target="'.((!empty($ctmHomeurl) && !empty($ctmHomeurl['target'])) ? '_blank' : '').'" '.$link_attr.'>'.$icons_content.'%2$s'.$icons_sep_content.'</a>' . $linkAfter;
             } else {
                 $home_link = '';
             }
@@ -1195,6 +1199,68 @@ class Tp_Blocks_Helper {
 	 */
 	public static function validate_html_tag( $check_tag ) {
 		return in_array( strtolower( $check_tag ), self::tpgb_html_tag_check() ) ? $check_tag : 'div';
+	}
+
+	/*
+	 * Add Link Custom Attribute
+	 * @since 1.3.1
+	 */
+	public static function add_link_attributes( $fieldname=[], $separator = ',' ) {
+		if(!empty($fieldname) && is_array($fieldname) && isset($fieldname['attr']) && !empty($fieldname['attr'])){
+			$output = [];
+			$custom_attr = $fieldname['attr'];
+			
+			$attributes = explode( $separator, $custom_attr );
+			foreach ( $attributes as $attribute ) {
+				$key_val = explode( '|', $attribute );
+
+				$attr_key = mb_strtolower( $key_val[0] );
+
+				// Remove any not allowed characters.
+				preg_match( '/[-_a-z0-9]+/', $attr_key, $key_matches );
+
+				if ( empty( $key_matches[0] ) ) {
+					continue;
+				}
+
+				$attr_key = $key_matches[0];
+
+				// Avoid Javascript events and unescaped href.
+				if ( 'on' === substr( $attr_key, 0, 2 ) || 'href' === $attr_key ) {
+					continue;
+				}
+
+				if ( isset( $key_val[1] ) ) {
+					$attr_value = trim( $key_val[1] );
+				} else {
+					$attr_value = '';
+				}
+
+				$output[ $attr_key ] = $attr_value;
+			}
+
+			return self::link_render_html_attributes($output);
+		}
+
+		return '';
+	}
+
+	/*
+	 * Html Render Attributes
+	 * @since 1.3.1
+	 */
+	public static function link_render_html_attributes( array $attributes ) {
+		$html_attr = [];
+
+		foreach ( $attributes as $key => $values ) {
+			if ( is_array( $values ) ) {
+				$values = implode( ' ', $values );
+			}
+
+			$html_attr[] = sprintf( '%1$s="%2$s"', $key, esc_attr( $values ) );
+		}
+
+		return implode( ' ', $html_attr );
 	}
 }
 

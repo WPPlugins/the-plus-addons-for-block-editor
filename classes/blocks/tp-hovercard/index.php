@@ -752,9 +752,10 @@ function tpgb_get_html_structure($attr,$load=''){
 		$linkattr = ''; 
 		if(!empty($item['openTag']) && $item['openTag']=="a"){
 			if ( !empty( $item['aLink']['url'] ) ) {	
-				$linkattr .= 'href="'.(($item['aLink'] && $item['aLink']['url']) ? esc_url($item['aLink']['url'])   : '#').'"';
-				$linkattr .= 'target = "'.(($item['aLink']['target']!='') ? '_blank' : '').'"';
-				$linkattr .= 'rel = "'.(($item['aLink']['nofollow']!='') ? 'nofollow' : '').'"';
+				$linkattr .= 'href="'.(($item['aLink'] && $item['aLink']['url']) ? esc_url($item['aLink']['url'])   : '#').'" ';
+				$linkattr .= 'target = "'.(($item['aLink']['target']!='') ? '_blank' : '').'" ';
+				$linkattr .= 'rel = "'.(($item['aLink']['nofollow']!='') ? 'nofollow' : '').'" ';
+				$linkattr .= Tp_Blocks_Helper::add_link_attributes($item['aLink']);
 			}									
 		}
 

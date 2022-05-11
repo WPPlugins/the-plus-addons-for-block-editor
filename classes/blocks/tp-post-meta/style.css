@@ -65,7 +65,7 @@
     align-items: center;
 	white-space: pre-wrap;
 }
-.tpgb-meta-author img {
+.tpgb-post-meta .tpgb-meta-author img {
     max-width: 22px;
     border-radius: 2px;
 	height:auto;

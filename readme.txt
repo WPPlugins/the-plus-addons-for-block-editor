@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, gutenberg block, gutenberg addons,
 Requires at least: 4.0
 Tested up to: 5.9
-Stable tag: 1.3.0.3
+Stable tag: 1.3.1
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -188,6 +188,15 @@ Absolutely not. Keeping in mind the development issues, we have tried to add as 
 [Contact Us](http://m.me/tpagutenberg/) if you want some custom / extra features and we will try to deliver a solution as soon as possible.
 
 == Changelog ==
+= 1.3.1 = 11 MAY 2022
+- Added : Settings : Plus Blocks : Scan and Disable Unused Blocks
+- Added : Settings : Performance : WordPress(Gutenberg aka Block Editor) Default Blocks Scan and Disable Unused Blocks
+- Update : URL Component : Added Custom Attribute option.
+- Fix : Blocksy Content template Dynamic CSS load Bug
+- Fix : Appearance : Widgets And Customizer : All The Plus Blocks Hidden in Widgets Area and Customizer Area
+- Fix : Post Listing : Display Category HTML Render add class.
+- Fix : Basic Blocks (TP Button, TP Heading, Pro Paragraph, etc) jQuery won't be loaded bug
+
 = 1.3.0.3 = 21 APRIL 2022
 - Fix : Minor bug fix
 

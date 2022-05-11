@@ -77,8 +77,9 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	$getCounterNo .= '</h5>';
 	
 	$getTitle = '';
+	$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['linkURL']);
 	if(!empty($linkURL)){
-		$getTitle .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).' "  rel="'.esc_attr($nofollow).' ">';
+		$getTitle .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 	}
 	$getTitle .= '<h6 class="counter-title">'.wp_kses_post($title).'</h6>';
 	if(!empty($linkURL)){
@@ -87,7 +88,7 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	
 	$getIcon = '';
 	if(!empty($linkURL)){
-		$getIcon .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).' "  rel="'.esc_attr($nofollow).' ">';
+		$getIcon .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 	}
 			$getIcon .= '<div class="counter-icon-inner shape-icon-'.esc_attr($iconStyle).'">';
 				$getIcon .= '<span class="counter-icon">';
@@ -100,7 +101,7 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	
 	$getImg = '';
 	if(!empty($linkURL)){
-		$getImg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).' "  rel="'.esc_attr($nofollow).' ">';
+		$getImg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 	}
 			$getImg .= '<div class="counter-image-inner">';
 				$getImg .= $imgSrc;
@@ -112,7 +113,7 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	$getsvg = '';
 	$getsvg .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
 	if(!empty($linkURL)){
-		$getsvg .= '<a href="'.esc_url($linkURL).'" target="'.$target.' "  rel="'.$nofollow.' ">';
+		$getsvg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 	}
 		
 		$getsvg .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';

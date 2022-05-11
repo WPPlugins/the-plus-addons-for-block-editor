@@ -262,20 +262,22 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 				
 				if(!empty($searchBtn)) {
 					$GetMedia='';
-					if($searchBtn['sBtnIconType'] == 'fontAwesome' && !empty($searchBtn['sBtnIcon']) ){
-						$GetMedia .= '<span class="tpgb-button-icon"><i class="'.esc_attr($searchBtn['sBtnIcon']).'"></i></span>';
-					}else if($searchBtn['sBtnIconType'] == 'image' && !empty($searchBtn['imgField']['url'])){
-						$GetMedia .= '<span class="tpgb-button-Image"><img src="'.esc_url($searchBtn['imgField']['url']).'" class="tpgb-button-ImageTag"></span>';
+					if(!empty($searchBtn['searchBtnTgl'])){
+						if($searchBtn['sBtnIconType'] == 'fontAwesome' && !empty($searchBtn['sBtnIcon']) ){
+							$GetMedia .= '<span class="tpgb-button-icon"><i class="'.esc_attr($searchBtn['sBtnIcon']).'"></i></span>';
+						}else if($searchBtn['sBtnIconType'] == 'image' && !empty($searchBtn['imgField']['url'])){
+							$GetMedia .= '<span class="tpgb-button-Image"><img src="'.esc_url($searchBtn['imgField']['url']).'" class="tpgb-button-ImageTag"></span>';
+						}
+						$output .= '<div class="tpgb-btn-wrap">';
+							$output .= '<button class="tpgb-search-btn" name="submit" >';
+								$output .= ($searchBtn['sIconPos'] == 'before') ? $GetMedia : '';
+								if(!empty($searchBtn['sBtnText'])){
+									$output .= '<span class="tpgb-search-btn-txt '.esc_attr($searchBtn['sIconPos']).'">'.esc_html__($searchBtn['sBtnText']).'</span>';
+								}
+								$output .= ($searchBtn['sIconPos'] == 'after') ? $GetMedia : '';
+							$output .= '</button>';
+						$output .= '</div>';
 					}
-					$output .= '<div class="tpgb-btn-wrap">';
-						$output .= '<button class="tpgb-search-btn" name="submit" >';
-							$output .= ($searchBtn['sIconPos'] == 'before') ? $GetMedia : '';
-							if(!empty($searchBtn['sBtnText'])){
-								$output .= '<span class="tpgb-search-btn-txt '.esc_attr($searchBtn['sIconPos']).'">'.esc_html__($searchBtn['sBtnText']).'</span>';
-							}
-							$output .= ($searchBtn['sIconPos'] == 'after') ? $GetMedia : '';
-						$output .= '</button>';
-					$output .= '</div>';
 				}
 				if(!empty($SpecialCTP)){
 					$output .= '<input type="hidden" name="post_type" value="'.esc_attr($SpecialCTPType).'" />';
