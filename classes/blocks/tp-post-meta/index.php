@@ -6,7 +6,12 @@ defined( 'ABSPATH' ) || exit;
 
 function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	$output = '';
-    $post_id = get_queried_object_id();
+
+	if( is_archive() ){
+		$post_id = get_queried_object_id();
+	}else{
+		$post_id = get_the_ID();
+	}
 	
     $block_id = (!empty($attr['block_id'])) ? $attr['block_id'] : uniqid("title");
 	$showDate = (!empty($attr['showDate'])) ? $attr['showDate'] : false;
@@ -27,7 +32,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	}
 	
 	$outputCategory='';
-	if($showCategory && ! empty(get_the_category()) ){
+	if($showCategory ){ //&& ! empty(get_the_category())
 		$catePrefix = (!empty($attr['catePrefix'])) ? '<span class="tpgb-meta-category-label">'.wp_kses_post($attr['catePrefix']).'</span>' : '';
 		$cateDisplayNo = (!empty($attr['cateDisplayNo'])) ? $attr['cateDisplayNo'] : 0;
 		$cateStyle = (!empty($attr['cateStyle'])) ? $attr['cateStyle'] : 'style-1';

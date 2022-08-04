@@ -15,14 +15,14 @@ function tpgb_tp_section_row_render_callback( $attributes, $content) {
     $customId = (!empty($attributes['customId'])) ? 'id="'.esc_attr($attributes['customId']).'"' : '';
 
 	$wrapLink = (!empty($attributes['wrapLink'])) ? $attributes['wrapLink'] : false;
-    
+
 	$sectionClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	if( !empty( $height ) ){
 		$sectionClass .= ' tpgb-section-height-'.esc_attr($height);
 	}
 	if( !empty( $stretchRow ) ){
 		$sectionClass .= ' tpgb-section-stretch-row alignfull';
-	}	
+	}
 	
 	// Toogle Class For wrapper Link
 
@@ -51,12 +51,12 @@ function tpgb_tp_section_row_render_callback( $attributes, $content) {
 		$containerClass .= ' tpgb-container';
 	}
 	
-    $output .= '<div '.$customId.' class="tpgb-section tpgb-block-'.esc_attr($block_id).' '.esc_attr($sectionClass).' '.esc_attr($customClass).' " data-id="'.esc_attr($block_id).'" '.$linkdata.' >';
+	$output .= '<div '.$customId.' class="tpgb-section tpgb-block-'.esc_attr($block_id).' '.esc_attr($sectionClass).' '.esc_attr($customClass).' " data-id="'.esc_attr($block_id).'" data-tpcp__live="yes" '.$linkdata.' >';
 		$output .= '<div class="tpgb-section-wrap '.esc_attr($containerClass).'">';
-				$output .= $content;
+			$output .= $content;
 		$output .= "</div>";
-    $output .= "</div>";
-	
+	$output .= "</div>";
+
 	$output = Tpgb_Blocks_Global_Options::block_row_conditional_render($attributes, $output);
 	
     return $output;
@@ -102,7 +102,7 @@ function tpgb_tp_section_row() {
 				],
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'height', 'relation' => '==', 'value' => 'min-height']],
+						'condition' => [ (object) ['key' => 'height', 'relation' => '==', 'value' => 'min-height']],
 						'selector' => '{{PLUS_WRAP}} > .tpgb-section-wrap{ min-height: {{minHeight}}; }',
 					],
 				],
@@ -131,6 +131,10 @@ function tpgb_tp_section_row() {
 						'selector' => '{{PLUS_WRAP}}.tpgb-section-editor > .tpgb-section-wrap > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="tpgb/tp-column"] > .tpgb-column-resizable > .tpgb-column > .tpgb-column-wrap { padding: {{gutterSpace}}; } {{PLUS_WRAP}} > .tpgb-section-wrap > .tpgb-column > .tpgb-column-wrap, {{PLUS_WRAP}} > .tpgb-section-wrap > .tpgb-column > .inner-wrapper-sticky > .tpgb-column-wrap{ padding: {{gutterSpace}}; }',
 					],
 				],
+			],
+			'tagName' => [
+                'type' => 'string',
+				'default' => 'div',
 			],
 			'overflow' => [
                 'type' => 'string',
@@ -351,7 +355,7 @@ function tpgb_tp_section_row() {
 				'scopy' => true,
 			],
 			'ZIndex' => [
-				'type' => 'number',
+				'type' => 'string',
 				'default' => '',
 				'style' => [
 					(object) [

@@ -231,7 +231,42 @@ function tpgb_tp_pro_paragraph() {
 				],
 				'scopy' => true,
 			],
-			
+			'ulMargin' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => [
+						"top" => '',
+						'bottom' => '',
+						'left' => '',
+						'right' => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-paragraph-inner ul,{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-paragraph-inner ol{margin: {{ulMargin}} !important;}',
+					],
+				],
+				'scopy' => true,
+			],
+			'ulPadding' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => [
+						"top" => '',
+						'bottom' => '',
+						'left' => '',
+						'right' => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-paragraph-inner ul,{{PLUS_WRAP}}.tpgb-pro-paragraph .pro-paragraph-inner ol{padding: {{ulPadding}} !important;}',
+					],
+				],
+				'scopy' => true,
+			],
 		];
 	
 	$attributesOptions = array_merge($attributesOptions,$globalBgOption,$globalpositioningOption,$globalPlusExtrasOption);

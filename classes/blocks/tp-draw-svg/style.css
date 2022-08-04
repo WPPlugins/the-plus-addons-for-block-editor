@@ -8,6 +8,6 @@ Front End + Back End CSS
     max-height: 150px;
 }
 .tpgb-draw-svg .svg-inner-block object{
-	max-width: 100%;
+	width: 100%;
 	opacity:0;
 }

@@ -304,7 +304,24 @@ function tpgb_tp_blockquote_render() {
                 ],
             ],
 			'scopy' => true,
-        ]
+        ],
+        'quoteIcon' => [
+            'type'=> 'string',
+	        'default'=> '',
+        ],
+        'qiconSize' => [
+            'type' => 'object',
+            'default' => [ 
+                'md' => '',
+                "unit" => 'px',
+            ],
+            'style' => [
+                (object) [
+                    'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-2']],
+                    'selector' => '{{PLUS_WRAP}} .tpgb-blockquote-inner .tpgb-quote-left{ font-size : {{qiconSize}}; }',
+                ],
+            ],
+        ],
     ];
 
     $attributesOptions = array_merge($attributesOptions	, $globalBgOption, $globalpositioningOption, $globalPlusExtrasOption);

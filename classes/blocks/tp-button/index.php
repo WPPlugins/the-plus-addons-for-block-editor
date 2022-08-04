@@ -559,6 +559,20 @@ function tpgb_tp_button() {
 				],
 				'scopy' => true,
 			],
+			'btnWidth' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'styleType', 'relation' => '!=', 'value' => 'style-12' ]],
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .animted-content-inner { width: 100%; max-width: {{btnWidth}}; }',
+					],
+				],
+				'scopy' => true,
+			],
 			'shakeAnimate' => [
 				'type' => 'boolean',
 				'default' => false,	

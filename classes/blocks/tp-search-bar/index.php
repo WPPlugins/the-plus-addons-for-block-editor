@@ -535,6 +535,16 @@ function tpgb_search_bar() {
 				'default' => 'Totals:',
 			],
 			
+			'serAlign' => [
+				'type' => 'object',
+				'default' => '',
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} .tpgb-search-form .tpgb-form-field{ justify-content: {{serAlign}}; }',
+					],
+				],
+				'scopy' => true,
+			],
 			'ajaxsearch' => [
 				'type' => 'boolean',
 				'default' => false,

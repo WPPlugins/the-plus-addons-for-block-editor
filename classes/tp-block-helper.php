@@ -115,6 +115,7 @@ class Tp_Blocks_Helper {
 			'tp-breadcrumbs' => TPGB_CATEGORY.'/tp-breadcrumbs',
 			'tp-button' => TPGB_CATEGORY.'/tp-button',
 			'tp-countdown' => TPGB_CATEGORY.'/tp-countdown',
+			'tp-container' => TPGB_CATEGORY.'/tp-container',
 			'tp-creative-image' => TPGB_CATEGORY.'/tp-creative-image',
 			'tp-data-table' => TPGB_CATEGORY.'/tp-data-table',
 			'tp-draw-svg' => TPGB_CATEGORY.'/tp-draw-svg',
@@ -126,6 +127,7 @@ class Tp_Blocks_Helper {
 			'tp-heading-title' => TPGB_CATEGORY.'/tp-heading-title',
 			'tp-hovercard' => TPGB_CATEGORY.'/tp-hovercard',
 			'tp-infobox' => TPGB_CATEGORY.'/tp-infobox',
+			'tp-interactive-circle-info' => TPGB_CATEGORY.'/tp-interactive-circle-info',
 			'tp-messagebox' => TPGB_CATEGORY.'/tp-messagebox',
 			'tp-number-counter' => TPGB_CATEGORY.'/tp-number-counter',
 			'tp-post-author' => TPGB_CATEGORY.'/tp-post-author',
@@ -169,6 +171,10 @@ class Tp_Blocks_Helper {
 							self::$get_load_block[] = 'tp-column';
 							$this->include_block( 'tp-column' );
 						}
+						if(!empty($block_id) && $block_id=='tp-container'){
+							self::$get_load_block[] = 'tp-container-inner';
+							$this->include_block( 'tp-container-inner' );
+						}
 					}
 				}
 				
@@ -181,6 +187,9 @@ class Tp_Blocks_Helper {
 				if(!in_array('tp-row',$enable_normal_blocks)){
 					$deactivate_block[] = 'tp-column';
 				}
+				if(!in_array('tp-container',$enable_normal_blocks)){
+					$deactivate_block[] = 'tp-container-inner';
+				}
 				self::$get_block_deactivate = $deactivate_block;
 			}else{
 				foreach ( $load_blocks as $block_id => $block ) {
@@ -189,6 +198,10 @@ class Tp_Blocks_Helper {
 					if(!empty($block_id) && $block_id=='tp-row'){
 						self::$get_load_block[] = 'tp-column';
 						$this->include_block( 'tp-column' );
+					}
+					if(!empty($block_id) && $block_id=='tp-container'){
+						self::$get_load_block[] = 'tp-container-inner';
+						$this->include_block( 'tp-container-inner' );
 					}
 				}
 			}
@@ -849,7 +862,7 @@ class Tp_Blocks_Helper {
 		
 		return $blockClass;
 	}
-	
+
 	/*
 	 * Get Carousel Settings Block Options
 	 * @since 1.1.2
@@ -1139,7 +1152,7 @@ class Tp_Blocks_Helper {
 		$custom_fonts = [ 
 			'id' => 'tpgb-custom-fonts',
 			'title' => __('Custom Fonts', 'tpgb'),
-			'options' => [],
+			'options' => apply_filters('tpgb-custom-fonts-list', []),
 		];
 		/*Custom Fonts*/
 		if(class_exists('Bsf_Custom_Fonts_Taxonomy')){
@@ -1261,6 +1274,99 @@ class Tp_Blocks_Helper {
 		}
 
 		return implode( ' ', $html_attr );
+	}
+
+	/*
+	 * Flex child css
+	 * @since 1.4.0
+	 */
+	public static function tpgb_flex_child_css($flexChild  , $selector){
+		$flexChildCss = '';
+		foreach($flexChild as $index => $item){
+			$childSele = ''.$selector.'('.($index+1).')';
+			
+			$item = (array) $item;
+
+			$flexChildCss .= ( isset($item['flexShrink']['md']) && !empty($item['flexShrink']['md']) ) ? $childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexGrow']['md']) && !empty($item['flexGrow']['md']) ) ? $childSele.'{ flex-grow : '.$item['flexGrow']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexBasis']['md']) && !empty($item['flexBasis']['md']) ) ? $childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexselfAlign']['md']) && !empty($item['flexselfAlign']['md']) ) ? $childSele.'{ align-self : '.$item['flexselfAlign']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexOrder']['md']) && !empty($item['flexOrder']['md']) ) ? $childSele.'{ order : '.$item['flexOrder']['md'].' }' : '' ;
+			
+			//Tablet Css
+			if( isset($item['flexShrink']['sm']) && !empty($item['flexShrink']['sm']) ){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['sm'].' } }';
+			} else if( isset($item['flexShrink']['md']) && !empty($item['flexShrink']['md']) ){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' } }';
+			}
+
+			if(isset($item['flexGrow']['sm']) && !empty($item['flexGrow']['sm'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['sm'].' } }';
+			} else if(isset($item['flexGrow']['md']) && !empty($item['flexGrow']['md'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['md'].' } }';
+			}
+
+			if(isset($item['flexBasis']['sm']) && !empty($item['flexBasis']['sm'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['sm'].$item['flexBasis']['unit'].' } }';
+			}else if(isset($item['flexBasis']['md']) && !empty($item['flexBasis']['md'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' } }';
+			}
+
+			if(isset($item['flexselfAlign']['sm']) && !empty($item['flexselfAlign']['sm'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['sm'].' } }';
+			}else if(isset($item['flexselfAlign']['md']) && !empty($item['flexselfAlign']['md'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['md'].' } }';
+			}
+
+
+			if(isset($item['flexOrder']['sm']) && !empty($item['flexOrder']['sm'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ order : '.$item['flexOrder']['sm'].' } }';
+			}else if(isset($item['flexOrder']['md']) && !empty($item['flexOrder']['md'])){
+				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ order : '.$item['flexOrder']['md'].' } }';
+			}
+
+			// moblie Css
+			if( isset($item['flexShrink']['xs']) && !empty($item['flexShrink']['xs']) ){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['xs'].' } }';
+			}else if( isset($item['flexShrink']['sm']) && !empty($item['flexShrink']['sm']) ){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['sm'].' } }';
+			} else if( isset($item['flexShrink']['md']) && !empty($item['flexShrink']['md']) ){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' } }';
+			}
+
+			if( isset($item['flexGrow']['xs']) && !empty($item['flexGrow']['xs']) ){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['xs'].' } }';
+			}else if(isset($item['flexGrow']['sm']) && !empty($item['flexGrow']['sm'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['sm'].' } }';
+			} else if(isset($item['flexGrow']['md']) && !empty($item['flexGrow']['md'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['md'].' } }';
+			}
+
+			if(isset($item['flexBasis']['xs']) && !empty($item['flexBasis']['xs'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['xs'].$item['flexBasis']['unit'].' } }';
+			}else if(isset($item['flexBasis']['sm']) && !empty($item['flexBasis']['sm'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['sm'].$item['flexBasis']['unit'].' } }';
+			}else if(isset($item['flexBasis']['md']) && !empty($item['flexBasis']['md'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' } }';
+			}
+
+			if(isset($item['flexOrder']['xs']) && !empty($item['flexOrder']['xs'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ order : '.$item['flexOrder']['xs'].' } }';
+			}else if(isset($item['flexOrder']['sm']) && !empty($item['flexOrder']['sm'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ order : '.$item['flexOrder']['sm'].' } }';
+			}else if(isset($item['flexOrder']['md']) && !empty($item['flexOrder']['md'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ order : '.$item['flexOrder']['md'].' } }';
+			}
+
+			if( isset($item['flexselfAlign']['xs']) && !empty($item['flexselfAlign']['xs'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['xs'].' } }';
+			}else if(isset($item['flexselfAlign']['sm']) && !empty($item['flexselfAlign']['sm'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['sm'].' } }';
+			}else if(isset($item['flexselfAlign']['md']) && !empty($item['flexselfAlign']['md'])){
+				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['md'].' } }';
+			}
+		}
+		return $flexChildCss;
 	}
 }
 

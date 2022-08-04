@@ -67,6 +67,7 @@
 }
 .tpgb-draw-svg object {
     opacity: 0;
+    width: 100%;
 }
 .tpgb-infobox .info-box-inner .service-icon, .tpgb-infobox .info-box-inner .tpgb-draw-svg {
 	color: #000;

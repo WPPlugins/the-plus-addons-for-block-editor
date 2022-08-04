@@ -11,8 +11,9 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 	$customClasses = (!empty($attributes['customClasses'])) ? $attributes['customClasses'] : '';
 	$wrapLink = (!empty($attributes['wrapLink'])) ? $attributes['wrapLink'] : false;
 
-	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
+	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
+	
 	if(!empty($customClasses)){
 		$blockClass .= ' '.esc_attr($customClasses);
 	}
@@ -27,12 +28,11 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 			$blockClass .= ' tpgb-xs-col-'.intval($Width['xs']);
 		}
 	}
-	
+
 	// Set Link Data
 	$colLink = '';
 	if(!empty($wrapLink)){
 		$colUrl = (!empty($attributes['colUrl'])) ? $attributes['colUrl'] : '';
-		
 		$blockClass .= ' tpgb-col-link';
 		
 		if( !empty($colUrl) && isset($colUrl['url']) && !empty($colUrl['url']) ){
@@ -46,7 +46,8 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 		$colLink .= Tp_Blocks_Helper::add_link_attributes($attributes['colUrl']);
 	}
 
-    $output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-id="'.esc_attr($block_id).'" '.$colLink.' >';
+	
+	$output .= '<div class="tpgb-column tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-id="'.esc_attr($block_id).'" '.$colLink.' >';
 		$output .= '<div class="tpgb-column-wrap">';
 			$output .= '<div class="tpgb-column-inner">';
 				$output .= $content;
@@ -75,8 +76,9 @@ function tpgb_tp_section_column_render_callback( $attributes, $content) {
 			}
 			$output .= !empty($colStyle) ? '<style>'.$colStyle.'</style>' : '';
 		}
-    $output .= "</div>";
-
+	$output .= "</div>";
+	
+	
     return $output;
 }
 
@@ -99,7 +101,7 @@ function tpgb_tp_section_column() {
 				'default' => [ 'md' => 50, 'sm' => 50, 'xs' => 100, 'unit' => '%', 'device' => 'md' ],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}:not(.tpgb-column-editor){ width:{{Width}}; }',
+						'selector' => '{{PLUS_WRAP}}:not(.tpgb-column-editor):not(.tpgb-container-col-editor){ width:{{Width}}; }',
 					],
 				],
 			],
@@ -156,7 +158,16 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'default']],
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}} > .inner-wrapper-sticky > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col',
 					],
 				],
 				'scopy' => true,
@@ -169,7 +180,16 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'default']],
 						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}}:hover > .inner-wrapper-sticky > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col:hover',
 					],
 				],
 				'scopy' => true,
@@ -194,6 +214,14 @@ function tpgb_tp_section_column() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}} > .inner-wrapper-sticky > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col',
+					],
 				],
 				'scopy' => true,
 			],
@@ -217,6 +245,14 @@ function tpgb_tp_section_column() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}}:hover > .inner-wrapper-sticky > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col:hover',
+					],
 				],
 				'scopy' => true,
 			],
@@ -234,6 +270,14 @@ function tpgb_tp_section_column() {
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap{ border-radius: {{NormalBradius}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}} > .inner-wrapper-sticky > .tpgb-column-wrap{ border-radius: {{NormalBradius}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col{ border-radius: {{NormalBradius}}; }',
 					],
 				],
 				'scopy' => true,
@@ -253,6 +297,15 @@ function tpgb_tp_section_column() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap{ border-radius: {{HoverBradius}}; }',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}}:hover > .inner-wrapper-sticky > .tpgb-column-wrap{ border-radius: {{HoverBradius}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col:hover{ border-radius: {{NormalBradius}}; }',
+					],
+					
 				],
 				'scopy' => true,
 			],
@@ -269,7 +322,16 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'default']],
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}} > .inner-wrapper-sticky > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col',
 					],
 				],
 				'scopy' => true,
@@ -289,6 +351,14 @@ function tpgb_tp_section_column() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}}:hover > .tpgb-column-wrap',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}}:hover > .inner-wrapper-sticky > .tpgb-column-wrap',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col:hover',
+					],
 				],
 				'scopy' => true,
 			],
@@ -305,7 +375,12 @@ function tpgb_tp_section_column() {
 				],
 				'style' => [
 					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'default']],
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap{margin: {{Margin}};}',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col{margin: {{Margin}};}',
 					],
 				],
 				'scopy' => true,
@@ -325,11 +400,19 @@ function tpgb_tp_section_column() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}} > .tpgb-column-wrap{padding: {{Padding}} !important;}',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'stickycol', 'relation' => '==', 'value' => true]],
+						'selector' => '{{PLUS_WRAP}} > .inner-wrapper-sticky > .tpgb-column-wrap{padding: {{Padding}} !important;}',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'columnLay', 'relation' => '==', 'value' => 'flexbox']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-col{padding: {{Padding}};}',
+					],
 				],
 				'scopy' => true,
 			],
 			'ZIndex' => [
-				'type' => 'number',
+				'type' => 'string',
 				'default' => '',
 				'style' => [
 					(object) [

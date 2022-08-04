@@ -191,6 +191,7 @@
 }
 .tpgb-draw-svg object {
     opacity: 0;
+    width: 100%;
 }
 .tpgb-pricing-table .tpgb-draw-svg{
     margin: 0 auto 8px;

@@ -825,6 +825,32 @@ function tpgb_tp_infobox() {
 				],
 				'scopy' => true,
 			],
+			'imgNmlBdr' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openBorder' => 0,
+					'type' => '',
+						'color' => '',
+					'width' => (object) [
+						'md' => (object)[
+							'top' => '1',
+							'left' => '1',
+							'bottom' => '1',
+							'right' => '1',
+						],
+						'sm' => (object)[ ],
+						'xs' => (object)[ ],
+						"unit" => "px",
+					],	
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'image' ]],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner .service-icon',
+					],
+				],
+				'scopy' => true,
+			],
 			'imgBdrNmlRadius' => [
 				'type' => 'object',
 				'default' => (object) [ 
@@ -877,6 +903,32 @@ function tpgb_tp_infobox() {
 					(object) [
 						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'image' ]],
 						'selector' => '{{PLUS_WRAP}} .info-box-inner .service-icon',
+					],
+				],
+				'scopy' => true,
+			],
+			'imgHvrBdr' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openBorder' => 0,
+					'type' => '',
+						'color' => '',
+					'width' => (object) [
+						'md' => (object)[
+							'top' => '1',
+							'left' => '1',
+							'bottom' => '1',
+							'right' => '1',
+						],
+						'sm' => (object)[ ],
+						'xs' => (object)[ ],
+						"unit" => "px",
+					],	
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'image' ]],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .service-icon',
 					],
 				],
 				'scopy' => true,

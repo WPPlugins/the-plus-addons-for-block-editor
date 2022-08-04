@@ -177,7 +177,7 @@ function tpgb_tp_stylist_list() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'listType', 'relation' => '==', 'value' => 'horizontal']],
-						'selector' => '{{PLUS_WRAP}} .tpgb-icon-list-items, {{PLUS_WRAP}} .tpgb-icon-list-items .tpgb-icon-list-item{flex-wrap: wrap;flex-flow: wrap;}',
+						'selector' => '{{PLUS_WRAP}} .tpgb-icon-list-items, {{PLUS_WRAP}} .tpgb-icon-list-items .tpgb-icon-list-item{flex-wrap: wrap;flex-flow: wrap;}  {{PLUS_WRAP}} .tpgb-icon-list-items .tpgb-icon-list-item{ margin : 0px }',
 					],
 				],
 				'scopy' => true,

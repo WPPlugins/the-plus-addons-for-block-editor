@@ -31,6 +31,13 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 	$subTitleLimitOn = (!empty($attributes['subTitleLimitOn'])) ? $attributes['subTitleLimitOn'] : 'char';
 	$subTitleCount = (!empty($attributes['subTitleCount'])) ? $attributes['subTitleCount'] : '3';
 	$subTitleDots = (!empty($attributes['subTitleDots'])) ? $attributes['subTitleDots'] : false;
+
+	$splitType = (!empty($attributes['splitType'])) ? $attributes['splitType'] : 'words';
+	$aniEffect = (!empty($attributes['aniEffect'])) ? $attributes['aniEffect'] : 'default';
+	$aniPosition = (!empty($attributes['aniPosition'])) ? $attributes['aniPosition'] : [];
+	$animationScale = (!empty($attributes['animationScale'])) ? $attributes['animationScale'] : [];
+	$animationRotate = (!empty($attributes['animationRotate'])) ? $attributes['animationRotate'] : [];
+	$extrOpt = (!empty($attributes['extrOpt'])) ? $attributes['extrOpt'] : [];
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
@@ -122,44 +129,72 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 			$getSubTitle .= '</div>';
 	}
 	
-    $output .= '<div class="tpgb-heading-title heading_style  tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' heading-'.esc_attr($style).'">';
-		$output .='<div class="sub-style">';
-			if($style=='style-5'){
-				$output .='<div class="vertical-divider top"></div>';
-			}
-			if($subTitlePosition=='onBottonTitle'){
-				if(!empty($Title)){
-					$output .=$getTitle;
+    $output .= '<div class="tpgb-heading-title heading_style tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' heading-'.esc_attr($style).'">';
+		if($style!='style-9'){
+			$output .='<div class="sub-style">';
+				if($style=='style-5'){
+					$output .='<div class="vertical-divider top"></div>';
 				}
-				if($style=='style-3' && !empty($Title)){
-					$output .=$style_3_sep;
+				if($subTitlePosition=='onBottonTitle'){
+					if(!empty($Title)){
+						$output .=$getTitle;
+					}
+					if($style=='style-3' && !empty($Title)){
+						$output .=$style_3_sep;
+					}
+					if($style=='style-8' && !empty($Title)){
+						$output .=$style_8_sep;
+					}
 				}
-				if($style=='style-8' && !empty($Title)){
-					$output .=$style_8_sep;
+				if($subTitlePosition=='onTopTitle'){
+					$output .=$getSubTitle;
 				}
-			}
-			if($subTitlePosition=='onTopTitle'){
-				$output .=$getSubTitle;
-			}
-			
-			if($subTitlePosition=='onBottonTitle'){
-				$output .=$getSubTitle;
-			}
-			if($subTitlePosition=='onTopTitle'){
-				if(!empty($Title)){
-					$output .=$getTitle;
+				
+				if($subTitlePosition=='onBottonTitle'){
+					$output .=$getSubTitle;
 				}
-				if($style=='style-3' && !empty($Title)){
-					$output .=$style_3_sep;
+				if($subTitlePosition=='onTopTitle'){
+					if(!empty($Title)){
+						$output .=$getTitle;
+					}
+					if($style=='style-3' && !empty($Title)){
+						$output .=$style_3_sep;
+					}
+					if($style=='style-8' && !empty($Title)){
+						$output .=$style_8_sep;
+					}
 				}
-				if($style=='style-8' && !empty($Title)){
-					$output .=$style_8_sep;
+				if($style=='style-5'){
+					$output .='<div class="vertical-divider bottom"></div>';
 				}
-			}
-			if($style=='style-5'){
-				$output .='<div class="vertical-divider bottom"></div>';
-			}
-	$output .= '</div></div>';
+			$output .= '</div>';
+		}else{
+			$splitClass = 'tpgb-split-'.$splitType;
+			$nSplitType = ($splitType=='lines') ? 'lines,chars' : $splitType;
+			$annimtypedtaattr = ' data-animsplit-type="'.$nSplitType.'"';
+			$htaattr =[
+				'effect' => $aniEffect,
+				'x' => (!empty($aniPosition) && !empty($aniPosition['tpgbReset']) && !empty($aniPosition['aniPositionX'])) ? (int)$aniPosition['aniPositionX'] : 0,
+				'y' => (!empty($aniPosition) && !empty($aniPosition['tpgbReset']) && !empty($aniPosition['aniPositionY'])) ? (int)$aniPosition['aniPositionY'] : 0,
+
+				'scaleX' => (!empty($animationScale) && !empty($animationScale['tpgbReset']) && !empty($animationScale['animationScaleX'])) ? (int)$animationScale['animationScaleX'] : 0,
+				'scaleY' => (!empty($animationScale) && !empty($animationScale['tpgbReset']) && !empty($animationScale['animationScaleY'])) ? (int)$animationScale['animationScaleY'] : 0,
+				'scaleZ' => (!empty($animationScale) && !empty($animationScale['tpgbReset']) && !empty($animationScale['animationScaleZ'])) ? (int)$animationScale['animationScaleZ'] : 0,
+				'rotationX' => (!empty($animationRotate) && !empty($animationRotate['tpgbReset']) && !empty($animationRotate['animationRotateX'])) ? (int)$animationRotate['animationRotateX'] : 0,
+				'rotationY' => (!empty($animationRotate) && !empty($animationRotate['tpgbReset']) && !empty($animationRotate['animationRotateY'])) ? (int)$animationRotate['animationRotateY'] : 0,
+				'rotationZ' => (!empty($animationRotate) && !empty($animationRotate['tpgbReset']) && !empty($animationRotate['animationRotateZ'])) ? (int)$animationRotate['animationRotateZ'] : 0,
+
+				'opacity' => (!empty($extrOpt) && !empty($extrOpt['tpgbReset']) && !empty($extrOpt['animationOpacity'])) ? (float)$extrOpt['animationOpacity'] : 0,
+				'speed' => (!empty($extrOpt) && !empty($extrOpt['tpgbReset']) && !empty($extrOpt['animationSpeed'])) ? (float)$extrOpt['animationSpeed'] : 1,
+				'delay' => (!empty($extrOpt) && !empty($extrOpt['tpgbReset']) && !empty($extrOpt['animationDelay'])) ? (float)$extrOpt['animationDelay'] : 0.02,
+			];
+			$htaattrbunch= 'data-aniattrht = '.json_encode($htaattr);
+			$output .='<'.Tp_Blocks_Helper::validate_html_tag($titleType).' class="sub-style '.esc_attr($splitClass).'" '.$annimtypedtaattr.' '.$htaattrbunch.'>';
+				$Title = (class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($Title) : $Title;
+				$output .= wp_kses_post($Title);
+			$output .='</'.Tp_Blocks_Helper::validate_html_tag($titleType).'>';
+		}
+	$output .= '</div>';
 	
 	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
 	
@@ -183,7 +218,10 @@ function tpgb_tp_heading_title() {
 				'type' => 'string',
 				'default' => 'style-1',	
 			],
-			
+			'splitType' => [
+				'type' => 'string',
+				'default' => 'words',
+			],
 			'Title' => [
 				'type' => 'string',
 				'default' => 'Main Heading',
@@ -279,6 +317,41 @@ function tpgb_tp_heading_title() {
 			'subTitlePosition' => [
 				'type' => 'string',
 				'default' => 'onBottonTitle',	
+			],
+			'aniEffect' => [
+				'type' => 'string',
+				'default' => 'default',	
+			],
+			'aniPosition' => [
+				'type' => 'object',
+				'default' => [
+					'aniPositionX' => '',
+					'aniPositionY' => '',
+				],	
+			],
+			'animationScale' => [
+				'type' => 'object',
+				'default' => [
+					'animationScaleX' => '',
+					'animationScaleY' => '',
+					'animationScaleZ' => '',
+				],	
+			],
+			'animationRotate' => [
+				'type' => 'object',
+				'default' => [
+					'animationRotateX' => '',
+					'animationRotateY' => '',
+					'animationRotateZ' => '',
+				],	
+			],
+			'extrOpt' => [
+				'type' => 'object',
+				'default' => [
+					'animationOpacity' => '',
+					'animationSpeed' => '',
+					'animationDelay' => '',
+				],	
 			],
 			
 			'imgName' => [
@@ -403,8 +476,12 @@ function tpgb_tp_heading_title() {
 				],
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ]],
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '!=', 'value' => 'style-9' ]],
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title,{{PLUS_WRAP}}.heading_style .heading-title>a',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style > div',
 					],
 				],
 				'scopy' => true,
@@ -414,8 +491,12 @@ function tpgb_tp_heading_title() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ]],
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '!=', 'value' => 'style-9' ]],
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title,{{PLUS_WRAP}}.heading_style .heading-title>a{ color: {{titleColor}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style > div { color: {{titleColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -435,6 +516,10 @@ function tpgb_tp_heading_title() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title{margin: {{titleMargin}};}',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style { margin: {{titleMargin}}; }',
+					],
 				],
 				'scopy' => true,
 			],
@@ -452,6 +537,10 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title{padding: {{titlePadd}};}',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style { padding: {{titlePadd}}; }',
 					],
 				],
 				'scopy' => true,
@@ -476,6 +565,10 @@ function tpgb_tp_heading_title() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style',
+					],
 				],
 				'scopy' => true,
 			],
@@ -494,6 +587,10 @@ function tpgb_tp_heading_title() {
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title{border-radius: {{titleBRadius}};}',
 					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style { border-radius: {{titleBRadius}}; }',
+					],
 				],
 				'scopy' => true,
 			],
@@ -505,6 +602,10 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style',
 					],
 				],
 				'scopy' => true,
@@ -523,6 +624,10 @@ function tpgb_tp_heading_title() {
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.heading_style .heading-title',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'Title', 'relation' => '!=', 'value' => '' ], ['key' => 'style', 'relation' => '==', 'value' => 'style-9' ]],
+						'selector' => '{{PLUS_WRAP}}.heading-style-9 .sub-style',
 					],
 				],
 				'scopy' => true,

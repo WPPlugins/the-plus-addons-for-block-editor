@@ -276,6 +276,30 @@ function tpgb_tp_creative_image_render() {
 				],
 				'scopy' => true,
 			],
+			'imgNFilter' => [
+				'type' => 'object',
+				'default' =>  [
+					'openFilter' => false,
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} img.hover__img',
+					],
+				],
+				'scopy' => true,
+			],
+			'imgHFilter' => [
+				'type' => 'object',
+				'default' =>  [
+					'openFilter' => false,
+				],
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_WRAP}} img.hover__img:hover',
+					],
+				],
+				'scopy' => true,
+			],
 			
 			'fancyBox' => [
 				'type' => 'boolean',

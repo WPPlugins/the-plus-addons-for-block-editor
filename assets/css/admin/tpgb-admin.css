@@ -1395,7 +1395,44 @@ a.tpgb-panel-social {
     flex-wrap: wrap;
     justify-content: center;
 }
+.tpgb-select-caching-type {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    position: relative;
+}
 
+select#tpgb-cache-opt-performance {
+    border-color: #d4d4d4;
+    font-size: 16px;
+    color: #313131;
+    letter-spacing: .2px;
+    padding: 3px 25px 3px 10px;
+    outline: none;
+    border-radius: 4px;
+    transition: all .3s linear;
+}
+.tpgb-remove-plus-cache .cmb-td {
+    display: none;
+}
+.tpgb-select-caching-type .tpgb-perf-save-msg {
+    position: absolute;
+    right: 8px;
+    top: 10px;
+    background: #6d14ec;
+    padding: 3px 8px;
+    border-radius: 4px;
+    color: #fff;
+    line-height: 1;
+    display: none;
+}
+.tpgb-select-caching-type .tpgb-perf-save-msg.success {
+    background: green;
+}
+.tpgb-select-caching-type .tpgb-perf-save-msg.error {
+    background: red;
+}
 /*Dyanmic Style Remove*/
 .tpgb-remove-dynamic-style .tpgb-tooltip-dynamic {
     width: 25px;

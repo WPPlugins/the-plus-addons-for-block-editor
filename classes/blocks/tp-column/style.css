@@ -1,7 +1,7 @@
 /**
  * CSS for both Frontend+Backend.
  */
-.tpgb-column{
+.tpgb-column,.tpgb-container-col{
 	position: relative;
     min-height: 1px;
     display: -webkit-box;

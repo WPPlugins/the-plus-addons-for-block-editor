@@ -899,6 +899,32 @@ class Tp_Generate_Blocks_Css {
 		}
 	}
 	
+	public function replaceDimension($selector, $value){
+		if( gettype($value) === 'string' && !empty($value) && strpos($value, ' ') !== false ){
+				$dimValue = explode(' ',$value);
+			
+			if(strpos($selector,'--tpgb-padding-left') !== false ){
+				if($dimValue[3] === '0'){
+					$dimValue[3] = '0px';
+				}
+				$selector = str_replace('{{LEFT}}'.$value, $dimValue[3], $selector);
+			}
+			if(strpos($selector,'--tpgb-padding-right') !== false ){
+				if($dimValue[1] === '0'){
+					$dimValue[1] = '0px';
+				}
+				$selector = str_replace('{{RIGHT}}'.$value, $dimValue[1], $selector);
+			}
+			if(strpos($selector,'--tpgb-padding-top') !== false ){
+				$selector = str_replace('{{TOP}}'.$value, $dimValue[0], $selector);
+			}
+			if(strpos($selector,'--tpgb-padding-bottom') !== false ){
+				$selector = str_replace('{{BOTTOM}}'.$value, $dimValue[2], $selector);
+			}
+		}
+		return $selector;
+	}
+
 	/*
 	 * Single Field Check
 	 */
@@ -919,7 +945,7 @@ class Tp_Generate_Blocks_Css {
 						if (strpos($warpData, '{{') == -1 && strpos($warpData, '{') < 0) {
 							return [ $warpData . $value];
 						} else {
-							return [ $this->replaceData($warpData, '{{' . $key . '}}', $value) ];
+							return [ $this->replaceDimension( $this->replaceData($warpData, '{{' . $key . '}}', $value) , $value ) ];
 						}
 					}
 				} else {

@@ -36,15 +36,17 @@ defined( 'ABSPATH' ) || exit;
  * Defines constants
  * @todo //TODO: make them class constants of csstidy
  */
-define('AT_START',         1);
-define('AT_END',           2);
-define('SEL_START',        3);
-define('SEL_END',          4);
-define('PROPERTY',         5);
-define('VALUE',            6);
-define('COMMENT',          7);
-define('IMPORTANT_COMMENT',8);
-define('DEFAULT_AT',      41);
+if(!defined('AT_END')){
+	define('AT_START',         1);
+	define('AT_END',           2);
+	define('SEL_START',        3);
+	define('SEL_END',          4);
+	define('PROPERTY',         5);
+	define('VALUE',            6);
+	define('COMMENT',          7);
+	define('IMPORTANT_COMMENT',8);
+	define('DEFAULT_AT',      41);
+}
 
 /**
  * Contains a class for printing CSS code

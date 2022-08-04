@@ -9,16 +9,69 @@
 			var dynamic_action ='';
 			
 			if(performace_cont.length > 0){
-				
-				performace_cont.append('<div class="cmb-row tpgb-remove-plus-cache"><div class="cmb-th"><label for="plus_smart_performance">Cache Manager</label></div><div class="cmb-td"><p class="cmb2-metabox-description">This is auto enabled functionality of The Plus Addons. In this functionality We use Unity method to combine all JS and CSS of page in two separate files for the best possible performance with less requests. All Cache stored at "SiteURL/wp-content/uploads/theplus_gutenberg/".</p><a href="#" id="'+ids+'" class="tpgb-smart-cache-btn">Purge All Cache</a><div class="smart-performace-desc-btn">* Use above button to delete all cache our plugin have generated. It will start creating cache once some one start visiting your website.</div></div></div>');
+				var selected = false;
+				if($("body").hasClass("perf-separate")){
+					selected = true;
+				}
+				performace_cont.append('<div class="cmb-row tpgb-remove-plus-cache"><div class="cmb-th"><label for="plus_smart_performance">Cache Manager</label></div><div class="tpgb-select-caching-type"><select id="tpgb-cache-opt-performance"><option value="combine" '+(selected ? '' : 'selected="selected"')+'>Smart Optimized Mode</option><option value="separate" '+(selected ? 'selected="selected"' : '')+'>On Demand Assets</option></select><div class="tpgb-perf-save-msg"></div></div><div class="cmb-td performance-combine"><p class="cmb2-metabox-description">In this mode, we scan every individual page where our blocks has been used, then combine & minify them into 1 CSS & 1 JS file. This would lead to only 2 requests from our plugin. The optimized asset is stored at "/wp-content/uploads/theplus_gutenberg"</p><a href="#" id="'+ids+'" class="tpgb-smart-cache-btn">Purge All Cache</a><div class="smart-performace-desc-btn">* Use above button to delete all cache our plugin have generated. It will start creating cache once some one start visiting your website.</div></div><div class="cmb-td performance-separate"><p class="cmb2-metabox-description">In this mode, no optimization is performed from our end, and all the blocks CSS and JS are loaded individually for every page. This results to more no. of requests, therefore having an optimization plugin is important. We would only suggest you to use this method if you have complex cache mechanism and often face frontend and backend design issues on our smart optimized mode.</p></div></div>');
 
 				performace_cont.append('<div class="cmb-row tpgb-default-block-page"><div class="cmb-th"><label>Gutenberg Default Blocks Manager</label></div><div class="cmb-td"><p class="cmb2-metabox-description">You can enable/disable Blocks of Default Gutenberg aka Block Editor. It also having scan feature to auto find used blocks on website and disable rest blocks.</p><a href="'+window.location.pathname+'?page=tpgb_default_load_blocks" class="tpgb-block-manager-btn">Visit Block Manager</a><div class="smart-performace-desc-btn">Note : This is a beta feature. You may enable/disable any blocks as well as scan blocks to auto disable all at once. But, Make sure to have complete backup of site before using this.</div></div></div>');
 
 				smart_action = "tpgb_all_perf_clear_cache";
 				
-				performace_cont.append('<div class="cmb-row tpgb-remove-dynamic-style"><div class="cmb-th"><label for="plus_smart_performance">Regenerate Assets <span class="tpgb-tooltip-dynamic">!</span></label><p class="cmb2-metabox-description">Note : You need to use this option just to remove dynamic Assets only.</p></div><div class="cmb-td"><a href="#" id="'+ids_dynamic+'" class="tpgb-smart-cache-btn">REGENERATE ALL ASSETS</a></div></div>');
+				performace_cont.append('<div class="cmb-row tpgb-remove-dynamic-style"><div class="cmb-th"><label for="plus_smart_performance">Regenerate Assets <span class="tpgb-tooltip-dynamic">!</span></label><p class="cmb2-metabox-description">Note : If you find any discrepancy in frontend and backend design, then we would suggest you to click on above button to regenerate the assets dynamically again based on design changes.</p></div><div class="cmb-td"><a href="#" id="'+ids_dynamic+'" class="tpgb-smart-cache-btn">REGENERATE ALL ASSETS</a></div></div>');
 				
 				dynamic_action = "tpgb_all_dynamic_clear_style";
+				tpgb_perf_opt_change(false, $('#tpgb-cache-opt-performance').val());
+				function tpgb_perf_opt_change(onajax=false, cacheVal){
+					if(cacheVal=='combine'){
+						$('.cmb-td.performance-combine').show(100);
+						$('.cmb-td.performance-separate').hide(100);
+					}else{
+						$('.cmb-td.performance-combine').hide(100);
+						$('.cmb-td.performance-separate').show(100);
+					}
+					var $this = $(".tpgb-perf-save-msg");
+					if(onajax && cacheVal){
+						$this.show(50);
+						$.ajax({
+							url: tpgb_admin.ajax_url,
+							type: "post",
+							data: {
+								action: 'tpgb_performance_opt_cache',
+								security: tpgb_admin.tpgb_nonce,
+								perf_caching: cacheVal
+							},
+							beforeSend: function() {
+								 $this.html(
+									'<svg id="plus-spinner" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48"><circle cx="24" cy="4" r="4" fill="#fff"/><circle cx="12.19" cy="7.86" r="3.7" fill="#fffbf2"/><circle cx="5.02" cy="17.68" r="3.4" fill="#fef7e4"/><circle cx="5.02" cy="30.32" r="3.1" fill="#fef3d7"/><circle cx="12.19" cy="40.14" r="2.8" fill="#feefc9"/><circle cx="24" cy="44" r="2.5" fill="#feebbc"/><circle cx="35.81" cy="40.14" r="2.2" fill="#fde7af"/><circle cx="42.98" cy="30.32" r="1.9" fill="#fde3a1"/><circle cx="42.98" cy="17.68" r="1.6" fill="#fddf94"/><circle cx="35.81" cy="7.86" r="1.3" fill="#fcdb86"/></svg>'
+								);
+							},
+							success: function(response) {
+								if(response && response.success){
+									$this.addClass('success')
+									$this.html("Saved..");
+									setTimeout(function() {
+										$this.hide(100);
+										$this.removeClass('success')
+									}, 2000);
+								}else{
+									$this.addClass('error')
+									$this.html("Server Error..");
+									setTimeout(function() {
+										$this.hide(100);
+										$this.removeClass('error')
+									}, 2000);
+								}
+							},
+							error: function() {
+							}
+						});
+					}
+				}
+    			$("#tpgb-cache-opt-performance").on('change',function(){
+					tpgb_perf_opt_change(true,$(this).val());
+				})
 			}
 			
 			$("#"+ids).on("click", function(e) {

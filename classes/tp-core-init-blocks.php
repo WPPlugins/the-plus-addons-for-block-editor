@@ -671,7 +671,7 @@ class Tp_Core_Init_Blocks {
 						$css_url = trailingslashit($upload_dir['baseurl']) . 'theplus_gutenberg/'. $filename;
 						$plus_version=time();
 						update_post_meta($post_id, '_block_css',$plus_version);
-						wp_enqueue_style("plus-post-{$post_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
+						wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
 					}
 				}
 			}
@@ -713,7 +713,7 @@ class Tp_Core_Init_Blocks {
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-preview-{$post_id}.css";
 				
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-preview-{$post_id}", $css_url, false, $plus_version);
+					wp_enqueue_style("plus-preview-{$post_id}", tpgb_library()->pathurl_security($css_url), false, $plus_version);
 				}
 			}
 
@@ -722,7 +722,7 @@ class Tp_Core_Init_Blocks {
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$post_id}.css";
 
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-post-{$post_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
+					wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
 				}
 
 				if( !isset($_GET['preview']) && empty($_GET['preview']) ){
@@ -756,7 +756,7 @@ class Tp_Core_Init_Blocks {
 						$plus_version = TPGB_VERSION;
 					}
 					if (!$this->is_editor_screen()) {
-						wp_enqueue_style("plus-post-{$template_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
+						wp_enqueue_style("plus-post-{$template_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
 					}
 				}
 			}
@@ -867,14 +867,14 @@ class Tp_Core_Init_Blocks {
 				$css_file_url = trailingslashit($upload_dir['baseurl']);
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-preview-{$post_id}.css";
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-preview-{$post_id}", $css_url, false, $plus_version);
+					wp_enqueue_style("plus-preview-{$post_id}", tpgb_library()->pathurl_security($css_url), false, $plus_version);
 				}
 			}else if (file_exists($css_path)) {
 				
 				$css_file_url = trailingslashit($upload_dir['baseurl']);
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$post_id}.css";
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-post-{$post_id}", $css_url, array('tpgb-plus-block-front-css'), $plus_version);
+					wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
 				}
 			}else if(!file_exists($css_path)){
 				$this->make_block_css_by_post_id($post_id);
@@ -1076,18 +1076,6 @@ class Tp_Core_Init_Blocks {
 			}
 			
 			include_once(ABSPATH.'wp-admin/includes/plugin.php');
-			if( is_plugin_active('yith-woocommerce-compare/init.php') ){
-				$product_data['yithcompare'] = '<a href="'.home_url().'?action=yith-woocompare-add-product&id='.esc_attr( $obj['id']).'" class="compare button" data-product_id="'.esc_attr( $obj['id']).'" rel="nofollow"><svg aria-hidden="true" focusable="false" data-prefix="fas" data-icon="exchange-alt" class="tpgb-yith-icon svg-inline--fa fa-exchange-alt fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M0 168v-16c0-13.255 10.745-24 24-24h360V80c0-21.367 25.899-32.042 40.971-16.971l80 80c9.372 9.373 9.372 24.569 0 33.941l-80 80C409.956 271.982 384 261.456 384 240v-48H24c-13.255 0-24-10.745-24-24zm488 152H128v-48c0-21.314-25.862-32.08-40.971-16.971l-80 80c-9.372 9.373-9.372 24.569 0 33.941l80 80C102.057 463.997 128 453.437 128 432v-48h360c13.255 0 24-10.745 24-24v-16c0-13.255-10.745-24-24-24z"></path></svg></a>';
-			}
-
-			
-			if( shortcode_exists( 'yith_wcwl_add_to_wishlist' ) ){
-				$product_data['yithwishlist'] = do_shortcode('[yith_wcwl_add_to_wishlist icon="fas fa-heart" label="" already_in_wishslist_text="" browse_wishlist_text=""]' );
-			}
-			
-			if( is_plugin_active('yith-woocommerce-quick-view/init.php') ){
-				$product_data['yithquickView'] = do_shortcode('[yith_quick_view product_id='.esc_attr($obj['id']).' icons="fas fa-eye"]');
-			}
 			
 			$status = get_post_meta($obj['id'], '_stock_status',true);
 

@@ -30,6 +30,20 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		TPGB_CATEGORY.'/tp-container' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-container/style.css',
+				],
+			],
+		],
+		TPGB_CATEGORY.'/tp-container-inner' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-container-inner/style.css',
+				],
+			],
+		],
 		TPGB_CATEGORY.'/tp-pro-paragraph' => [
 			'dependency' => [
 				'css' => [
@@ -201,6 +215,17 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		'tp-heading-title-split' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/jquery.waypoints.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/splittext.min.js',					
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/tweenmax/tweenmax.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/main/heading-title/tpgb-heading-title.min.js',
+				],
+			],
+		],
+
 		TPGB_CATEGORY.'/tp-progress-bar' => [
 			'dependency' => [
 				'css' => [
@@ -234,6 +259,16 @@ function tpgb_registered_blocks(){
 			'dependency' => [
 				'css' => [
 					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-infobox/style.css',
+				],
+			],
+		],
+		TPGB_CATEGORY.'/tp-interactive-circle-info' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-interactive-circle-info/style.css',
+				],
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/interactive-circle-info/tpgb-interactive-circle-info.min.js',
 				],
 			],
 		],
@@ -512,6 +547,20 @@ Class Tpgb_Library {
         return $this->tpgb_registered_blocks = tpgb_registered_blocks();
     }
 
+	/*
+	 * Get Caching System Load TPAG
+	 * @since 1.4.0
+	 */
+	public function get_caching_option(){
+		$caching_opt = get_option( 'tpgb_performance_cache' );
+		
+		if(!empty($caching_opt) && $caching_opt=='separate'){
+			return true;
+		}else{
+			return false;
+		}
+	}
+
     /**
      * Return saved settings
      *
@@ -537,6 +586,7 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-heading-title' => TPGB_CATEGORY.'/tp-heading-title',
 			TPGB_CATEGORY.'/tp-hovercard' => TPGB_CATEGORY.'/tp-hovercard',
 			TPGB_CATEGORY.'/tp-infobox' => TPGB_CATEGORY.'/tp-infobox',
+			TPGB_CATEGORY.'/tp-interactive-circle-info' => TPGB_CATEGORY.'/tp-interactive-circle-info',
 			TPGB_CATEGORY.'/tp-messagebox' => TPGB_CATEGORY.'/tp-messagebox',
 			TPGB_CATEGORY.'/tp-number-counter' => TPGB_CATEGORY.'/tp-number-counter',
 			TPGB_CATEGORY.'/tp-pricing-list' => TPGB_CATEGORY.'/tp-pricing-list',
@@ -559,6 +609,8 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-post-comment' => TPGB_CATEGORY.'/tp-post-comment',
 			TPGB_CATEGORY.'/tp-site-logo' => TPGB_CATEGORY.'/tp-site-logo',
 			TPGB_CATEGORY.'/tp-smooth-scroll' => TPGB_CATEGORY.'/tp-smooth-scroll',
+			TPGB_CATEGORY.'/tp-container' => TPGB_CATEGORY.'/tp-container',
+			TPGB_CATEGORY.'/tp-container-inner' => TPGB_CATEGORY.'/tp-container-inner',
 		];
 		
 		if(has_filter('tpgb_blocks_register_render')) {
@@ -568,7 +620,7 @@ Class Tpgb_Library {
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 		
 		//Plus Extras Options Array
-		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg', 'tpgb-fancy-box','tpgb-row-column-link');
+		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg', 'tpgb-fancy-box', 'tpgb-row-column-link','tp-heading-title-split');
 		
 		if(has_filter('tpgb_exrta_conditions_blocks_register')) {
 			$plus_extras = apply_filters('tpgb_exrta_conditions_blocks_register', $plus_extras);
@@ -615,7 +667,7 @@ Class Tpgb_Library {
         $css_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . ($post_id ? '-' . $post_id : '') . '.min.css';
         $js_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . ($post_id ? '-' . $post_id : '') . '.min.js';
 
-        if (is_readable($this->secure_path_url($css_url)) && is_readable($this->secure_path_url($js_url))) {
+        if (is_readable( $this->secure_path_url($css_url) ) && is_readable( $this->secure_path_url($js_url) )) {
 			return true;
         }
         return false;
@@ -633,18 +685,42 @@ Class Tpgb_Library {
 		}
 
 		if($type == 'css'){
-			$css_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . ($post_id ? '-' . $post_id : '') . '.min.css';
-			if ( is_readable($this->secure_path_url($css_url)) ) {
+			$css_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . (isset($post_id) ? '-' . $post_id : '') . '.min.css';
+			if ( is_readable( $this->secure_path_url($css_url) ) ) {
 				return true;
 			}
 		}else if($type == 'js'){
-			$js_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . ($post_id ? '-' . $post_id : '') . '.min.js';
-			if ( is_readable($this->secure_path_url($js_url)) ) {
+			$js_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . (isset($post_id) ? '-' . $post_id : '') . '.min.js';
+			if ( is_readable( $this->secure_path_url($js_url) ) ) {
 				return true;
 			}
 		}
 		return false;
 	}
+
+	/**
+     * Generate Separate style and scripts.
+     *
+     * @since 1.4.0
+     */
+    public function load_separate_file($elements, $file_name = null) {
+		
+        if (empty($elements)) {
+            return;
+        }
+		
+        // default load js and css
+        $js_url = array();
+        $css_url = array(
+			TPGB_PATH . DIRECTORY_SEPARATOR . "/assets/css/main/general/tpgb-common.css",
+		);
+		
+        // collect library scripts & styles
+        $js_url = array_merge($js_url, $this->plus_dependency_widgets($elements, 'js'));
+        $css_url = array_merge($css_url, $this->plus_dependency_widgets($elements, 'css'));
+		
+		return ['css' => $css_url, 'js' => $js_url ];
+    }
 
     /**
      * Generate scripts and combine minify.
@@ -717,7 +793,6 @@ Class Tpgb_Library {
             }
         }
 		if(!empty($type) && $type=='css'){
-			
 			// Remove comments
 			$output = preg_replace('!/\*[^*]*\*+([^/][^*]*\*+)*/!', '', $output);
 			// Remove space after colons
@@ -728,7 +803,7 @@ Class Tpgb_Library {
 			$output = preg_replace('/;}/', '}', $output);
 		}
 		if( !empty( $output ) ){
-        	return file_put_contents($this->secure_path_url(TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $file), $output);
+        	return file_put_contents( $this->secure_path_url(TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . $file), $output);
 		}
 		return false;
     }
@@ -778,6 +853,9 @@ Class Tpgb_Library {
 		}
 	}
 	
+	/*
+	 * Load Template Post Id Dynamic Enqueue Css
+	 */
 	public function wp_footer(){
 		if(empty($this->plus_template_blocks)){
 			return;
@@ -823,7 +901,7 @@ Class Tpgb_Library {
 			if (file_exists($css_path)) {
 				$css_file_url = trailingslashit($upload_dir['baseurl']);
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$post_id}.css";
-				wp_enqueue_style("plus-post-{$post_id}", $css_url, false, $plus_version);
+				wp_enqueue_style("plus-post-{$post_id}", $this->pathurl_security($css_url), false, $plus_version);
 			}else if(!file_exists($css_path)){
 				$tp_core = new Tp_Core_Init_Blocks();
 				$tp_core->make_block_css_by_post_id($post_id);
@@ -831,13 +909,13 @@ Class Tpgb_Library {
 		}
 		
 	}
+
 	/**
      * Generate single post scripts
      *
      * @since 1.0.0
      */
-    public function generate_scripts_frontend()
-    {
+    public function generate_scripts_frontend() {
 		if ($this->is_background_running()) {
             return;
         }
@@ -855,7 +933,7 @@ Class Tpgb_Library {
         }
 		
 		if(get_option('tpgb_save_updated_at') === false){
-			update_option('tpgb_save_updated_at', strtotime('now'), false);
+			update_option('tpgb_save_updated_at', strtotime('now'),false);
 		}
 		
 		if (get_option('tpgb_save_updated_at') == get_option($this->plus_uid . '_updated_at')) {
@@ -877,7 +955,7 @@ Class Tpgb_Library {
         $elements = array_intersect(array_keys($this->tpgb_registered_blocks), $elements);
 		
         $elements = array_unique($elements);
-		
+
 		sort($elements);
 		
 		global $wp_query;
@@ -898,24 +976,75 @@ Class Tpgb_Library {
             $this->remove_files_unlink($post_type, $queried_object);
 			
 			// if no cache files, generate new
-            if (!$this->check_cache_files($post_type, $queried_object)) {
+            if (!$this->check_cache_files($post_type, $queried_object) && !$this->get_caching_option()) {
                 $this->plus_generate_scripts($elements, 'theplus-' . $post_type . '-' . $queried_object);
             }
+			
+			//First time load footer css and js
+			$tpgb_path = TPGB_PATH . DIRECTORY_SEPARATOR;
+			$tpgb_url = TPGB_URL;
+			$plus_version=get_post_meta( $queried_object, '_block_css', true );
+			if(empty($plus_version)){
+				$plus_version=time();
+			}
+			
+			if($this->get_caching_option() && !empty($elements)){
+				$separate_path = $this->load_separate_file($elements);
+				
+				if(isset($separate_path['css']) && !empty($separate_path['css'])){
+					$iji = 1;
+					$total_eng = count($separate_path['css']);
+					foreach( $separate_path['css'] as $key => $path ){
+						if(is_readable($this->secure_path_url($path))){
+							$css_sep_url = str_replace( $tpgb_path, $tpgb_url, $path);
+							if(defined('TPGBP_VERSION') && defined('TPGBP_URL')){
+								$css_sep_url = str_replace( TPGBP_PATH . DIRECTORY_SEPARATOR, TPGBP_URL, $css_sep_url);
+							}
+							$css_file_key = basename($css_sep_url, ".css");
+							$css_file_key = basename($css_file_key, ".min");
+							$enq_name = 'theplus-'.$css_file_key.'-'.$iji;
+							if($iji === $total_eng){
+								$enq_name = 'tpgb-plus-block-front-css';
+							}
+							wp_enqueue_style( $enq_name ,$this->pathurl_security($css_sep_url), false,$plus_version);
+							$iji++;
+						}
+					}
+				}
+				if(isset($separate_path['js']) && !empty($separate_path['js'])){
+					foreach( $separate_path['js'] as $key => $path ){
+						if(is_readable($this->secure_path_url($path))){
+							$js_sep_url = str_replace( $tpgb_path, $tpgb_url, $path);
+							if(defined('TPGBP_VERSION') && defined('TPGBP_URL')){
+								$js_sep_url = str_replace( TPGBP_PATH . DIRECTORY_SEPARATOR, TPGBP_URL, $js_sep_url);
+							}
+							$js_file_key = basename($js_sep_url, ".js");
+							$js_file_key = basename($js_file_key, ".min");
+							wp_enqueue_script('theplus-'.$js_file_key,$this->pathurl_security($js_sep_url), ['jquery'], $plus_version,true);
+						}
+					}
+				}
+			}
         }
     }
 	
 	//Frontend Load Plus Styles and Scripts
 	public function enqueue_frontend_load($post_type, $queried_obj) {
+		$separate_path = [];
 		if (!$this->is_preview_mode()) {
 		
 			if ($this->requires_update) {
 				$elements = array_keys($this->tpgb_registered_blocks);
             } else {
 				$elements = get_option($this->plus_uid . '_blocks');
-				
-				if (!$this->check_css_js_cache_files($post_type, $queried_obj,'css') && !$this->check_css_js_cache_files($post_type, $queried_obj,'js') && !empty($elements)) {
-					update_post_meta($queried_obj, '_block_css',time());
-					$this->plus_generate_scripts($elements, 'theplus-' . $post_type . '-' . $queried_obj);
+				if($this->get_caching_option()){ //separate file			
+					$separate_path = $this->load_separate_file($elements);				
+					$this->remove_files_unlink($post_type, $queried_obj);
+				}else{ //combine
+					if (!$this->check_css_js_cache_files($post_type, $queried_obj,'css') && !$this->check_css_js_cache_files($post_type, $queried_obj,'js') && !empty($elements)) {
+						update_post_meta($queried_obj, '_block_css',time());
+						$this->plus_generate_scripts($elements, 'theplus-' . $post_type . '-' . $queried_obj);
+					}
 				}
             }
 
@@ -958,7 +1087,7 @@ Class Tpgb_Library {
 			if((empty($fontawesome_load) || $fontawesome_load=='enable' || empty($fontawesome_pro) || !defined('TPGBP_VERSION')) && $fontawesome_load!='disable'){
 				wp_enqueue_style('tpgb-fontawesome', TPGB_URL.'assets/css/extra/fontawesome.min.css', array());
 			}
-			if ( is_admin_bar_showing() ) {
+			if ( is_admin_bar_showing() && !$this->get_caching_option()) {
 				wp_enqueue_script(
 					'tpgb-purge-js',
 					TPGB_URL."assets/js/main/general/tpgb-purge.js",
@@ -980,14 +1109,14 @@ Class Tpgb_Library {
 				$global_path = $upload_base_dir . "theplus_gutenberg/plus-global-preview.css";
 				if (file_exists($global_path) && !$this->is_editor_screen()) {
 					$global_url	= $css_file_url . "theplus_gutenberg/plus-global-preview.css";
-					wp_enqueue_style("plus-global-preview", $global_url, false, $plus_version);
+					wp_enqueue_style("plus-global-preview", $this->pathurl_security($global_url), false, $plus_version);
 				}else if (file_exists($upload_base_dir . "theplus_gutenberg/plus-global.css") && !$this->is_editor_screen()) {
 					$global_url	= $css_file_url . "theplus_gutenberg/plus-global.css";
-					wp_enqueue_style("plus-global", $global_url, false, $plus_version);
+					wp_enqueue_style("plus-global", $this->pathurl_security($global_url), false, $plus_version);
 				}
 			}else if (file_exists($global_path) && !$this->is_editor_screen()) {
 				$global_url	= $css_file_url . "theplus_gutenberg/plus-global.css";
-				wp_enqueue_style("plus-global", $global_url, false, $plus_version);
+				wp_enqueue_style("plus-global", $this->pathurl_security($global_url), false, $plus_version);
 			}
 			
 			$load_comp = ['jquery'];
@@ -997,14 +1126,58 @@ Class Tpgb_Library {
 				array_push($load_comp,"jquery-ui-draggable");
 			}
 			
-			wp_enqueue_style('tpgb-plus-block-front-css', tpgb_library()->pathurl_security($css_file), false, $plus_version );
+			$tpgb_path = TPGB_PATH . DIRECTORY_SEPARATOR;
+			$tpgb_url = TPGB_URL;
+			$load_localize ='jquery';
+			if($this->get_caching_option() && !empty($separate_path)){
+				if(isset($separate_path['css']) && !empty($separate_path['css'])){
+					$iji = 1;
+					$total_eng = count($separate_path['css']);
+					foreach( $separate_path['css'] as $key => $path ){
+						if(is_readable($this->secure_path_url($path))){
+							$css_sep_url = str_replace( $tpgb_path, $tpgb_url, $path);
+							if(defined('TPGBP_VERSION') && defined('TPGBP_URL')){
+								$css_sep_url = str_replace( TPGBP_PATH . DIRECTORY_SEPARATOR, TPGBP_URL, $css_sep_url);
+							}
+							$css_file_key = basename($css_sep_url, ".css");
+							$css_file_key = basename($css_file_key, ".min");
+							$enq_name = 'theplus-'.$css_file_key.'-'.$iji;
+							if($iji === $total_eng){
+								$enq_name = 'tpgb-plus-block-front-css';
+							}
+							wp_enqueue_style( $enq_name ,$this->pathurl_security($css_sep_url), false, $plus_version);
+							$iji++;
+						}
+					}
+				}
+				if(isset($separate_path['js']) && !empty($separate_path['js'])){
+					$iji = 0;
+					foreach( $separate_path['js'] as $key => $path ){
+						if(is_readable($this->secure_path_url($path))){
+							$js_sep_url = str_replace( $tpgb_path, $tpgb_url, $path);
+							if(defined('TPGBP_VERSION') && defined('TPGBP_URL')){
+								$js_sep_url = str_replace( TPGBP_PATH . DIRECTORY_SEPARATOR, TPGBP_URL, $js_sep_url);
+							}
+							$js_file_key = basename($js_sep_url, ".js");
+							$js_file_key = basename($js_file_key, ".min");
+							if($iji === 0){
+								$load_localize = 'theplus-'.$js_file_key;
+							}
+							wp_enqueue_script('theplus-'.$js_file_key,$this->pathurl_security($js_sep_url), $load_comp, $plus_version,true);
+							$iji++;
+						}
+					}
+				}
+				
+			}else if(!$this->get_caching_option()){
+				wp_enqueue_style('tpgb-plus-block-front-css', $this->pathurl_security($css_file), false, $plus_version );
 
-			$load_localize = 'tpgb-purge-js';
-			if( $this->check_css_js_cache_files($post_type, $queried_obj, 'js') ){
-				wp_enqueue_script('tpgb-plus-block-front-js', tpgb_library()->pathurl_security($js_file), $load_comp, $plus_version, true);
-				$load_localize = 'tpgb-plus-block-front-js';
+				$load_localize = 'tpgb-purge-js';
+				if( $this->check_css_js_cache_files($post_type, $queried_obj, 'js') ){
+					wp_enqueue_script('tpgb-plus-block-front-js', $this->pathurl_security($js_file), $load_comp, $plus_version, true);
+					$load_localize = 'tpgb-plus-block-front-js';
+				}
 			}
-
 			wp_localize_script(
 				$load_localize, 'tpgb_config', array(
 					'ajax_url' => esc_url( admin_url('admin-ajax.php') ),
@@ -1039,11 +1212,11 @@ Class Tpgb_Library {
 	 * @since 1.0.0
 	 */
 	public function pathurl_security($url) {
-        return preg_replace(['/^http:/', '/^https:/', '/(?!^)\/\//'], ['', '', '/'], $url);
+		return preg_replace(['/^http:/', '/^https:/', '/(?!^)\/\//'], ['', '', '/'], $url);
     }
-	
+
 	/**
-		* Add menu in admin bar.
+	 * Add menu in admin bar.
 	 *
 	 * Adds "Plus Clear Cache" items to the WordPress admin bar.
 	 *
@@ -1124,8 +1297,7 @@ Class Tpgb_Library {
      *
      * @since 1.0.0
      */
-    public function tpgb_smart_perf_clear_cache()
-    {
+    public function tpgb_smart_perf_clear_cache() {
 		check_ajax_referer('tpgb-addons', 'security');
 
         // clear cache files
@@ -1326,6 +1498,20 @@ Class Tpgb_Library {
 				$versions = array_unique( array_merge( $get_version, $versions ) );
 				update_option( $option_name, $versions );
 			}
+			//1.4.0
+			if( version_compare( TPGB_VERSION, '1.4.0', '==' ) && !in_array( '1.4.0', $get_version ) ){
+				$this->remove_dir_files(TPGB_ASSET_PATH);
+				$versions = array_unique( array_merge( $get_version, $versions ) );
+				update_option( $option_name, $versions );
+
+				$get_blocks_list = get_option('tpgb_normal_blocks_opts');
+				if(isset($get_blocks_list) && !empty($get_blocks_list)){
+					if(isset($get_blocks_list['enable_normal_blocks']) && !empty($get_blocks_list['enable_normal_blocks']) && !in_array('tp-container', $get_blocks_list['enable_normal_blocks'])){
+						$get_blocks_list['enable_normal_blocks'] = array_merge($get_blocks_list['enable_normal_blocks'],['tp-container']);
+						update_option( 'tpgb_normal_blocks_opts', $get_blocks_list );
+					}
+				}
+			}
 		}
 	}
 	
@@ -1429,6 +1615,9 @@ Class Tpgb_Library {
 		}
 		if($blockname=='tpgb/tp-flipbox' && !empty($options) && (!empty($options['backBtn']) || !empty($options['backCarouselBtn']))){
 			$this->transient_blocks[] = 'tpgb-group-button';
+		}
+		if($blockname=='tpgb/tp-heading-title' && !empty($options) && (!empty($options['style']) && $options['style']=='style-9')){
+			$this->transient_blocks[] = 'tp-heading-title-split';
 		}
 		
 		//Post Listing
@@ -1566,15 +1755,15 @@ Class Tpgb_Library {
 		
 		add_filter( 'render_block', [ $this, 'render_block' ], 1000, 2 );
 		add_filter('plus_template_parse_blocks', [ $this, 'plus_template_load_parse_blocks']);
-		add_action('wp_print_footer_scripts', array($this, 'generate_scripts_frontend'));
+		add_action('wp_footer', array($this, 'generate_scripts_frontend')); //wp_print_footer_scripts
 
 		add_action( 'save_post', array($this,'plus_post_save_transient'), 10,3 );
 		
 		add_action('wp', [$this, 'init_post_request_data']);
-		
-		add_action( 'admin_bar_menu', [ $this, 'add_tpgb_clear_cache_admin_bar' ], 300 );
-		add_action('wp_ajax_tpda_purge_current_clear', array($this, 'tpgb_current_page_clear_cache'));
-		
+		if(!$this->get_caching_option()){
+			add_action( 'admin_bar_menu', [ $this, 'add_tpgb_clear_cache_admin_bar' ], 300 );
+			add_action('wp_ajax_tpda_purge_current_clear', array($this, 'tpgb_current_page_clear_cache'));
+		}
 		add_action( 'wp_footer', [ $this, 'wp_footer' ] );
 		
 		if (is_admin()) {

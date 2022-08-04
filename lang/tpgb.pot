@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-05-11 11:52+0530\n"
+"POT-Creation-Date: 2022-08-04 10:30+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,72 +53,72 @@ msgid ""
 "are using an earlier version, the plugin is currently NOT RUNNING."
 msgstr ""
 
-#: classes/tp-block-helper.php:280
+#: classes/tp-block-helper.php:293
 msgid "Full"
 msgstr ""
 
-#: classes/tp-block-helper.php:336 classes/tp-block-helper.php:356
-#: classes/tp-block-helper.php:371
+#: classes/tp-block-helper.php:349 classes/tp-block-helper.php:369
+#: classes/tp-block-helper.php:384
 msgid "Select Form"
 msgstr ""
 
-#: classes/tp-block-helper.php:345 classes/tp-block-helper.php:378
+#: classes/tp-block-helper.php:358 classes/tp-block-helper.php:391
 msgid "Form Not Found!"
 msgstr ""
 
-#: classes/tp-block-helper.php:361
+#: classes/tp-block-helper.php:374
 msgid "No everest forms found"
 msgstr ""
 
-#: classes/tp-block-helper.php:390
+#: classes/tp-block-helper.php:403
 msgid "Select Ninja Form"
 msgstr ""
 
-#: classes/tp-block-helper.php:397 classes/tp-block-helper.php:420
+#: classes/tp-block-helper.php:410 classes/tp-block-helper.php:433
 msgid "Create a Form First"
 msgstr ""
 
-#: classes/tp-block-helper.php:413
+#: classes/tp-block-helper.php:426
 msgid "Select a WPForm"
 msgstr ""
 
-#: classes/tp-block-helper.php:434
+#: classes/tp-block-helper.php:447
 #, php-format
 msgid "Archive by \"%s\""
 msgstr ""
 
-#: classes/tp-block-helper.php:435
+#: classes/tp-block-helper.php:448
 #, php-format
 msgid "Search Results for \"%s\""
 msgstr ""
 
-#: classes/tp-block-helper.php:436
+#: classes/tp-block-helper.php:449
 #, php-format
 msgid "Posts Tagged \"%s\""
 msgstr ""
 
-#: classes/tp-block-helper.php:437
+#: classes/tp-block-helper.php:450
 #, php-format
 msgid "Articles Posted by %s"
 msgstr ""
 
-#: classes/tp-block-helper.php:438
+#: classes/tp-block-helper.php:451
 msgid "Error 404"
 msgstr ""
 
-#: classes/tp-block-helper.php:799
+#: classes/tp-block-helper.php:812
 msgid "Page"
 msgstr ""
 
-#: classes/tp-block-helper.php:1022
+#: classes/tp-block-helper.php:1035
 msgid "Not a Valid"
 msgstr ""
 
-#: classes/tp-block-helper.php:1030
+#: classes/tp-block-helper.php:1043
 msgid "Empty Content."
 msgstr ""
 
-#: classes/tp-block-helper.php:1141
+#: classes/tp-block-helper.php:1154
 msgid "Custom Fonts"
 msgstr ""
 
@@ -172,23 +172,23 @@ msgstr ""
 msgid "%s"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1121
+#: classes/tp-core-init-blocks.php:1109
 msgid "Sale"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1082
+#: classes/tp-registered-blocks.php:1255
 msgid "TPAG Performance"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1090
+#: classes/tp-registered-blocks.php:1263
 msgid "Purge All Pages"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1098
+#: classes/tp-registered-blocks.php:1271
 msgid "Purge Current Page"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1116
+#: classes/tp-registered-blocks.php:1289
 msgid "Edit Template"
 msgstr ""
 
@@ -224,7 +224,7 @@ msgstr ""
 msgid "FlipBox"
 msgstr ""
 
-#: classes/blocks/tp-heading-title/index.php:90
+#: classes/blocks/tp-heading-title/index.php:97
 msgid "image seprator"
 msgstr ""
 
@@ -239,7 +239,7 @@ msgstr ""
 
 #: classes/blocks/tp-post-author/index.php:30
 #: classes/blocks/tp-post-author/index.php:33
-#: classes/blocks/tp-post-meta/index.php:62
+#: classes/blocks/tp-post-meta/index.php:67
 #: includes/blog/post-meta-style-3.php:5 includes/blog/post-meta-style-3.php:9
 msgid "author"
 msgstr ""
@@ -299,11 +299,11 @@ msgstr ""
 msgid "No Posts found"
 msgstr ""
 
-#: classes/blocks/tp-post-meta/index.php:74
+#: classes/blocks/tp-post-meta/index.php:79
 msgid "No Comments"
 msgstr ""
 
-#: classes/blocks/tp-post-meta/index.php:79
+#: classes/blocks/tp-post-meta/index.php:84
 msgid "comment"
 msgstr ""
 
@@ -319,7 +319,7 @@ msgstr ""
 #: classes/blocks/tp-site-logo/index.php:54
 #: classes/blocks/tp-site-logo/index.php:61
 #: classes/blocks/tp-site-logo/index.php:64
-#: includes/plus-settings-options.php:788
+#: includes/plus-settings-options.php:868
 msgid "Site Logo"
 msgstr ""
 
@@ -364,7 +364,7 @@ msgid "Upgrade to Pro version to get lots more Features and Lot more."
 msgstr ""
 
 #: includes/plus-settings-options.php:30
-#: includes/plus-settings-options.php:1515
+#: includes/plus-settings-options.php:1595
 msgid "Activate"
 msgstr ""
 
@@ -392,468 +392,484 @@ msgstr ""
 msgid "The Plus Settings"
 msgstr ""
 
-#: includes/plus-settings-options.php:190
+#: includes/plus-settings-options.php:213
 msgid "Reusable Blocks"
 msgstr ""
 
-#: includes/plus-settings-options.php:296
+#: includes/plus-settings-options.php:340
 msgid "Accordion"
 msgstr ""
 
-#: includes/plus-settings-options.php:305
+#: includes/plus-settings-options.php:349
 msgid "Advanced Buttons"
 msgstr ""
 
-#: includes/plus-settings-options.php:314
+#: includes/plus-settings-options.php:358
 msgid "Advanced Chart"
 msgstr ""
 
-#: includes/plus-settings-options.php:322
+#: includes/plus-settings-options.php:366
+msgid "Advanced Typography"
+msgstr ""
+
+#: includes/plus-settings-options.php:375
 msgid "Animated Service Boxes"
 msgstr ""
 
-#: includes/plus-settings-options.php:330
+#: includes/plus-settings-options.php:383
 msgid "Audio Player"
 msgstr ""
 
-#: includes/plus-settings-options.php:339
+#: includes/plus-settings-options.php:392
 msgid "Before After"
 msgstr ""
 
-#: includes/plus-settings-options.php:347
+#: includes/plus-settings-options.php:400
 msgid "Blockquote"
 msgstr ""
 
-#: includes/plus-settings-options.php:356
+#: includes/plus-settings-options.php:409
 msgid "Breadcrumbs"
 msgstr ""
 
-#: includes/plus-settings-options.php:365
+#: includes/plus-settings-options.php:418
 msgid "Tp Button"
 msgstr ""
 
-#: includes/plus-settings-options.php:374
+#: includes/plus-settings-options.php:427
 msgid "Carousel Anything"
 msgstr ""
 
-#: includes/plus-settings-options.php:383
+#: includes/plus-settings-options.php:436
 msgid "Carousel Remote"
 msgstr ""
 
-#: includes/plus-settings-options.php:392
+#: includes/plus-settings-options.php:445
 msgid "Circle Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:401
+#: includes/plus-settings-options.php:454
 msgid "Code Highlighter"
 msgstr ""
 
-#: includes/plus-settings-options.php:410
+#: includes/plus-settings-options.php:463
 msgid "Countdown"
 msgstr ""
 
-#: includes/plus-settings-options.php:419
+#: includes/plus-settings-options.php:472
+msgid "TP Container"
+msgstr ""
+
+#: includes/plus-settings-options.php:481
 msgid "Coupon Code"
 msgstr ""
 
-#: includes/plus-settings-options.php:428
+#: includes/plus-settings-options.php:490
 msgid "TP Image"
 msgstr ""
 
-#: includes/plus-settings-options.php:437
+#: includes/plus-settings-options.php:499
 msgid "CTA Banner"
 msgstr ""
 
-#: includes/plus-settings-options.php:446
+#: includes/plus-settings-options.php:508
 msgid "Data Table"
 msgstr ""
 
-#: includes/plus-settings-options.php:455
+#: includes/plus-settings-options.php:517
 msgid "Dark Mode"
 msgstr ""
 
-#: includes/plus-settings-options.php:464
+#: includes/plus-settings-options.php:526
+msgid "Design Tool"
+msgstr ""
+
+#: includes/plus-settings-options.php:535
 msgid "Draw SVG"
 msgstr ""
 
-#: includes/plus-settings-options.php:473
+#: includes/plus-settings-options.php:544
 msgid "TP Spacer"
 msgstr ""
 
-#: includes/plus-settings-options.php:482
+#: includes/plus-settings-options.php:553
 msgid "External Form Styler"
 msgstr ""
 
-#: includes/plus-settings-options.php:491
+#: includes/plus-settings-options.php:562
 msgid "Expand"
 msgstr ""
 
-#: includes/plus-settings-options.php:500
+#: includes/plus-settings-options.php:571
 msgid "Flipbox"
 msgstr ""
 
-#: includes/plus-settings-options.php:509
+#: includes/plus-settings-options.php:580
 msgid "Google Map"
 msgstr ""
 
-#: includes/plus-settings-options.php:518
+#: includes/plus-settings-options.php:589
 msgid "Heading Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:527
+#: includes/plus-settings-options.php:598
 msgid "TP Heading"
 msgstr ""
 
-#: includes/plus-settings-options.php:536
+#: includes/plus-settings-options.php:607
 msgid "Hotspot"
 msgstr ""
 
-#: includes/plus-settings-options.php:545
+#: includes/plus-settings-options.php:616
 msgid "Hover Card"
 msgstr ""
 
-#: includes/plus-settings-options.php:554
+#: includes/plus-settings-options.php:625
 msgid "Infobox"
 msgstr ""
 
-#: includes/plus-settings-options.php:563
+#: includes/plus-settings-options.php:634
+msgid "Interactive Circle Info"
+msgstr ""
+
+#: includes/plus-settings-options.php:643
 msgid "LottieFiles Animation"
 msgstr ""
 
-#: includes/plus-settings-options.php:572
+#: includes/plus-settings-options.php:652
 msgid "Mailchimp"
 msgstr ""
 
-#: includes/plus-settings-options.php:581
+#: includes/plus-settings-options.php:661
 msgid "Media Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:590
+#: includes/plus-settings-options.php:670
 msgid "Message box"
 msgstr ""
 
-#: includes/plus-settings-options.php:599
+#: includes/plus-settings-options.php:679
 msgid "Mobile Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:608
+#: includes/plus-settings-options.php:688
 msgid "Mouse Cursor"
 msgstr ""
 
-#: includes/plus-settings-options.php:617
+#: includes/plus-settings-options.php:697
 msgid "Navigation Menu"
 msgstr ""
 
-#: includes/plus-settings-options.php:626
+#: includes/plus-settings-options.php:706
 msgid "Number Counter"
 msgstr ""
 
-#: includes/plus-settings-options.php:635
+#: includes/plus-settings-options.php:715
 msgid "Popup Builder"
 msgstr ""
 
-#: includes/plus-settings-options.php:644
+#: includes/plus-settings-options.php:724
 msgid "Post Author"
 msgstr ""
 
-#: includes/plus-settings-options.php:653
+#: includes/plus-settings-options.php:733
 msgid "Post Comments"
 msgstr ""
 
-#: includes/plus-settings-options.php:662
+#: includes/plus-settings-options.php:742
 msgid "Post Content"
 msgstr ""
 
-#: includes/plus-settings-options.php:671
+#: includes/plus-settings-options.php:751
 msgid "Post Image"
 msgstr ""
 
-#: includes/plus-settings-options.php:680
+#: includes/plus-settings-options.php:760
 msgid "Post Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:689
+#: includes/plus-settings-options.php:769
 msgid "Post Meta Info"
 msgstr ""
 
-#: includes/plus-settings-options.php:698
+#: includes/plus-settings-options.php:778
 msgid "Post Navigation"
 msgstr ""
 
-#: includes/plus-settings-options.php:707
+#: includes/plus-settings-options.php:787
 msgid "Post Title"
 msgstr ""
 
-#: includes/plus-settings-options.php:716
+#: includes/plus-settings-options.php:796
 msgid "Pricing List"
 msgstr ""
 
-#: includes/plus-settings-options.php:725
+#: includes/plus-settings-options.php:805
 msgid "Pricing Table"
 msgstr ""
 
-#: includes/plus-settings-options.php:734
+#: includes/plus-settings-options.php:814
 msgid "Pre Loader"
 msgstr ""
 
-#: includes/plus-settings-options.php:743
+#: includes/plus-settings-options.php:823
 msgid "TP Paragraph"
 msgstr ""
 
-#: includes/plus-settings-options.php:752
+#: includes/plus-settings-options.php:832
 msgid "Process Steps"
 msgstr ""
 
-#: includes/plus-settings-options.php:761
+#: includes/plus-settings-options.php:841
 msgid "Product Listing"
 msgstr ""
 
-#: includes/plus-settings-options.php:770
+#: includes/plus-settings-options.php:850
 msgid "Progress Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:779
+#: includes/plus-settings-options.php:859
 msgid "TP Row"
 msgstr ""
 
-#: includes/plus-settings-options.php:797
+#: includes/plus-settings-options.php:877
 msgid "Stylish List"
 msgstr ""
 
-#: includes/plus-settings-options.php:806
+#: includes/plus-settings-options.php:886
 msgid "Scroll Navigation"
 msgstr ""
 
-#: includes/plus-settings-options.php:815
+#: includes/plus-settings-options.php:895
 msgid "Search Bar"
 msgstr ""
 
-#: includes/plus-settings-options.php:824
+#: includes/plus-settings-options.php:904
 msgid "Social Icon"
 msgstr ""
 
-#: includes/plus-settings-options.php:833
+#: includes/plus-settings-options.php:913
 msgid "Social Embed"
 msgstr ""
 
-#: includes/plus-settings-options.php:842
+#: includes/plus-settings-options.php:922
 msgid "Social Feed"
 msgstr ""
 
-#: includes/plus-settings-options.php:851
+#: includes/plus-settings-options.php:931
 msgid "Social Sharing"
 msgstr ""
 
-#: includes/plus-settings-options.php:860
+#: includes/plus-settings-options.php:940
 msgid "Social Reviews"
 msgstr ""
 
-#: includes/plus-settings-options.php:869
+#: includes/plus-settings-options.php:949
 msgid "Smooth Scroll"
 msgstr ""
 
-#: includes/plus-settings-options.php:877
+#: includes/plus-settings-options.php:957
 msgid "Switcher"
 msgstr ""
 
-#: includes/plus-settings-options.php:886
+#: includes/plus-settings-options.php:966
 msgid "Table of Contents"
 msgstr ""
 
-#: includes/plus-settings-options.php:895
+#: includes/plus-settings-options.php:975
 msgid "Tabs Tours"
 msgstr ""
 
-#: includes/plus-settings-options.php:904
+#: includes/plus-settings-options.php:984
 msgid "Team Member"
 msgstr ""
 
-#: includes/plus-settings-options.php:913
+#: includes/plus-settings-options.php:993
 msgid "Testimonials"
 msgstr ""
 
-#: includes/plus-settings-options.php:922
+#: includes/plus-settings-options.php:1002
 msgid "Timeline"
 msgstr ""
 
-#: includes/plus-settings-options.php:931
+#: includes/plus-settings-options.php:1011
 msgid "TP Video"
 msgstr ""
 
-#: includes/plus-settings-options.php:1116
+#: includes/plus-settings-options.php:1196
 msgid "Setting Panel"
 msgstr ""
 
-#: includes/plus-settings-options.php:1117
+#: includes/plus-settings-options.php:1197
 msgid "Version"
 msgstr ""
 
-#: includes/plus-settings-options.php:1227
-#: includes/plus-settings-options.php:1279
+#: includes/plus-settings-options.php:1307
+#: includes/plus-settings-options.php:1359
 msgid "Enable All"
 msgstr ""
 
-#: includes/plus-settings-options.php:1230
+#: includes/plus-settings-options.php:1310
 msgid "All"
 msgstr ""
 
-#: includes/plus-settings-options.php:1231
+#: includes/plus-settings-options.php:1311
 msgid "Free"
 msgstr ""
 
-#: includes/plus-settings-options.php:1232
+#: includes/plus-settings-options.php:1312
 msgid "Freemium"
 msgstr ""
 
-#: includes/plus-settings-options.php:1233
+#: includes/plus-settings-options.php:1313
 msgid "Pro"
 msgstr ""
 
-#: includes/plus-settings-options.php:1239
-#: includes/plus-settings-options.php:1283
+#: includes/plus-settings-options.php:1319
+#: includes/plus-settings-options.php:1363
 msgid "Scan Unused Blocks"
 msgstr ""
 
-#: includes/plus-settings-options.php:1240
-#: includes/plus-settings-options.php:1284
+#: includes/plus-settings-options.php:1320
+#: includes/plus-settings-options.php:1364
 msgid "Disable Unused Blocks"
 msgstr ""
 
-#: includes/plus-settings-options.php:1242
+#: includes/plus-settings-options.php:1322
 msgid "Search Blocks.."
 msgstr ""
 
-#: includes/plus-settings-options.php:1273
-msgid "Default Gutenberg Blocks Manager"
+#: includes/plus-settings-options.php:1353
+msgid "Gutenberg Default Blocks Manager"
 msgstr ""
 
-#: includes/plus-settings-options.php:1274
+#: includes/plus-settings-options.php:1354
 msgid ""
 "You may enable/disable Default Gutenberg Blocks as well as scan blocks to "
 "auto disable all at once."
 msgstr ""
 
-#: includes/plus-settings-options.php:1362
+#: includes/plus-settings-options.php:1442
 msgid "Welcome"
 msgstr ""
 
-#: includes/plus-settings-options.php:1375
+#: includes/plus-settings-options.php:1455
 msgid "Plus Blocks"
 msgstr ""
 
-#: includes/plus-settings-options.php:1388
-#: includes/plus-settings-options.php:1402
+#: includes/plus-settings-options.php:1468
+#: includes/plus-settings-options.php:1482
 msgid "Google Map API Key"
 msgstr ""
 
-#: includes/plus-settings-options.php:1389
+#: includes/plus-settings-options.php:1469
 msgid ""
 "NOTE : Turn Off this key If you theme already have google key option. So, It "
 "will not generate error in console for multiple google map keys."
 msgstr ""
 
-#: includes/plus-settings-options.php:1396
+#: includes/plus-settings-options.php:1476
 #: includes/metabox/includes/CMB2_Field.php:1471
 #: includes/metabox/includes/CMB2_Field.php:1475
 msgid "None"
 msgstr ""
 
-#: includes/plus-settings-options.php:1397
+#: includes/plus-settings-options.php:1477
 msgid "Show"
 msgstr ""
 
-#: includes/plus-settings-options.php:1398
+#: includes/plus-settings-options.php:1478
 msgid "Hide"
 msgstr ""
 
-#: includes/plus-settings-options.php:1403
+#: includes/plus-settings-options.php:1483
 msgid ""
 "This field is required if you want to use Advance Google Map element. You "
 "can obtain your own Google Maps Key here: (<a href=\"https://developers."
-"google.com/maps/documentation/javascript/get-api-key\" target=\"_blank"
-"\">Click Here</a>)"
+"google.com/maps/documentation/javascript/get-api-key\" target=\"_blank\" rel="
+"\"noopener noreferrer\" >Click Here</a>)"
 msgstr ""
 
-#: includes/plus-settings-options.php:1413
+#: includes/plus-settings-options.php:1493
 msgid "Google Fonts"
 msgstr ""
 
-#: includes/plus-settings-options.php:1414
+#: includes/plus-settings-options.php:1494
 msgid ""
 "Note : If you disable this, It will not load Google Font on site as well as "
 "stop showing values in Font Family Selection."
 msgstr ""
 
-#: includes/plus-settings-options.php:1420
-#: includes/plus-settings-options.php:1433
-#: includes/plus-settings-options.php:1444
+#: includes/plus-settings-options.php:1500
+#: includes/plus-settings-options.php:1513
+#: includes/plus-settings-options.php:1524
 msgid "Enable"
 msgstr ""
 
-#: includes/plus-settings-options.php:1421
-#: includes/plus-settings-options.php:1432
-#: includes/plus-settings-options.php:1445
+#: includes/plus-settings-options.php:1501
+#: includes/plus-settings-options.php:1512
+#: includes/plus-settings-options.php:1525
 msgid "Disable"
 msgstr ""
 
-#: includes/plus-settings-options.php:1425
+#: includes/plus-settings-options.php:1505
 msgid "Beta Version"
 msgstr ""
 
-#: includes/plus-settings-options.php:1426
+#: includes/plus-settings-options.php:1506
 msgid ""
 "Note : If you enable, You will be considered as a beta user and You will get "
 "beta update notice directly in your plugins update area. This works only for "
 "Pro Version of plugin, It will available in Free version soon."
 msgstr ""
 
-#: includes/plus-settings-options.php:1437
+#: includes/plus-settings-options.php:1517
 msgid "Font Awesome Loading"
 msgstr ""
 
-#: includes/plus-settings-options.php:1438
+#: includes/plus-settings-options.php:1518
 msgid ""
 "Note : If you disable this, It will stop loading at frontend throughout your "
 "website."
 msgstr ""
 
-#: includes/plus-settings-options.php:1456
+#: includes/plus-settings-options.php:1536
 msgid "Extra Options"
 msgstr ""
 
-#: includes/plus-settings-options.php:1469
+#: includes/plus-settings-options.php:1549
 msgid "Performance"
 msgstr ""
 
-#: includes/plus-settings-options.php:1482
+#: includes/plus-settings-options.php:1562
 msgid "Custom"
 msgstr ""
 
-#: includes/plus-settings-options.php:1492
+#: includes/plus-settings-options.php:1572
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/plus-settings-options.php:1493
+#: includes/plus-settings-options.php:1573
 msgid "Add Your Custom CSS Styles"
 msgstr ""
 
-#: includes/plus-settings-options.php:1499
+#: includes/plus-settings-options.php:1579
 msgid "Custom JS"
 msgstr ""
 
-#: includes/plus-settings-options.php:1500
+#: includes/plus-settings-options.php:1580
 msgid "Add Your Custom JS Scripts"
 msgstr ""
 
-#: includes/plus-settings-options.php:1533
+#: includes/plus-settings-options.php:1613
 msgid "White Label"
 msgstr ""
 
-#: includes/plus-settings-options.php:1546
+#: includes/plus-settings-options.php:1626
 msgid "Gutenberg Default Blocks"
 msgstr ""
 
-#: includes/plus-settings-options.php:1595
+#: includes/plus-settings-options.php:1675
 #, php-format
 msgid "Invalid property: %1$s"
 msgstr ""

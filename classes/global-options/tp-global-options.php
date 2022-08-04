@@ -457,6 +457,19 @@ class Tpgb_Blocks_Global_Options {
 				],
 				'scopy' => true,
 			],
+			'customWidth' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'globalWidth', 'relation' => '==', 'value' => 'custom']],
+						'selector' => '{{PLUS_BLOCK}},{{PLUS_WRAP}}{ max-width: {{customWidth}}; width: 100% !important;}',
+					],
+				],
+			],
 			'globalZindex' => [
 				'type' => 'string',
 				'default' => '',
@@ -651,6 +664,41 @@ class Tpgb_Blocks_Global_Options {
 				],
 				'scopy' => true,
 			],
+			'globalPosition' => [
+				'type' => 'object',
+				'default' => [ 'md' => '','sm' => '','xs' => '' ],	
+			],
+			'gloabhorizoOri' => [
+				'type' => 'object',
+				'default' => [ 'md' => 'left', 'sm' =>  'left', 'xs' =>  'left' ]
+			],
+			'glohoriOffset' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '0',
+					"unit" => 'px',
+				],
+			],
+			'gloabverticalOri' => [
+				'type' => 'object',
+				'default' => [ 'md' => 'top', 'sm' =>  'top', 'xs' =>  'top' ]
+			],
+			'gloverticalOffset' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '0',
+					"unit" => 'px',
+				],
+			],
+			'globalOverflow' => [
+				'type' => 'string',
+				'default' => '',
+				'style' => [
+					(object) [
+						'selector' => '{{PLUS_BLOCK}} { overflow: {{globalOverflow}}; }',
+					],
+				],
+			],
 		];
 		
 		return $options;
@@ -704,16 +752,6 @@ class Tpgb_Blocks_Global_Options {
 				],
 				'scopy' => true,
 			],
-			'Plus3DTilt' => [
-				'type' => 'object',
-				'default' => [],
-				'scopy' => true,
-			],
-			'PlusMouseParallax' => [
-				'type' => 'object',
-				'default' => [],	
-				'scopy' => true,
-			],
 		];
 		
 		if(has_filter('tpgb_display_option')) {
@@ -722,7 +760,7 @@ class Tpgb_Blocks_Global_Options {
 		
 		return $options;
 	}
-	
+
 	/**
 	 * Load Global Background Options
 	 *
@@ -1210,21 +1248,91 @@ class Tpgb_Blocks_Global_Options {
 			}
 			
 			$hasWrapper =false;
-			if(!empty($wrapID) || !empty($wrapClass) || !empty($attributes['globalCustomCss']) || !empty($animationEffect) || !empty($animationOutEffect['check']) ){
+			if(!empty($wrapID) || !empty($wrapClass) || !empty($attributes['globalCustomCss']) || !empty($animationEffect) || !empty($animationOutEffect['check']) || ( !empty($attributes['globalPosition']) && ( ( isset($attributes['globalPosition']['md']) && !empty($attributes['globalPosition']['md']) ) || ( isset($attributes['globalPosition']['sm']) && !empty($attributes['globalPosition']['sm']) ) || ( isset($attributes['globalPosition']['xs']) && !empty($attributes['globalPosition']['xs']) ) ) ) ){
 				$hasWrapper = true;
 			}
 			
+			$positionCss = ''; 
+			$target = '.tpgb-wrap-'.esc_attr($attributes['block_id']);
+		
+			// Global Postion Css
+			if( ( isset($attributes['gloabhorizoOri']) && !empty($attributes['gloabhorizoOri']) ) && ( isset($attributes['glohoriOffset']) ) && ( isset($attributes['glohoriOffset']['unit']) ) ){
+
+				if(( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) )){
+					$positionCss .= ''.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' }';
+				}
+
+				if( isset($attributes['gloabhorizoOri']['sm']) && isset($attributes['glohoriOffset']['sm']) ){
+					$positionCss .= ' @media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['sm'].' : '.$attributes['glohoriOffset']['sm'].$attributes['glohoriOffset']['unit'].' } }';
+				}else if( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) ){
+					$positionCss .= '@media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' } }';
+				}
+
+				if( isset($attributes['gloabhorizoOri']['xs']) && isset($attributes['glohoriOffset']['xs']) ){
+					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['xs'].' : '.$attributes['glohoriOffset']['xs'].$attributes['glohoriOffset']['unit'].' } }';
+				}else if( isset($attributes['gloabhorizoOri']['sm']) && isset($attributes['glohoriOffset']['sm']) ){
+					$positionCss .= ' @media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['sm'].' : '.$attributes['glohoriOffset']['sm'].$attributes['glohoriOffset']['unit'].' } }';
+				}else if( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) ){
+					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' } }';
+				}
+
+			}
+
+			if( ( isset($attributes['gloabverticalOri']) && !empty($attributes['gloabverticalOri']) ) && ( isset($attributes['gloverticalOffset']) ) && ( isset($attributes['gloverticalOffset']['unit']) ) ){
+
+				if(( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) )){
+					$positionCss .= ''.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' }';
+				}
+
+				if( isset($attributes['gloabverticalOri']['sm']) && isset($attributes['gloverticalOffset']['sm']) ){
+					$positionCss .= ' @media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['sm'].' : '.$attributes['gloverticalOffset']['sm'].$attributes['gloverticalOffset']['unit'].' } }';
+				}else if( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) ){
+					$positionCss .= '@media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' } }';
+				}
+
+				if( isset($attributes['gloabverticalOri']['xs']) && isset($attributes['gloverticalOffset']['xs']) ){
+					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['xs'].' : '.$attributes['gloverticalOffset']['xs'].$attributes['gloverticalOffset']['unit'].' } }';
+				}else if( isset($attributes['gloabverticalOri']['sm']) && isset($attributes['gloverticalOffset']['sm']) ){
+					$positionCss .= ' @media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['sm'].' : '.$attributes['gloverticalOffset']['sm'].$attributes['gloverticalOffset']['unit'].' } }';
+				}else if( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) ){
+					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' } }';
+				}
+
+			}
+
 			if(has_filter('tpgb_hasWrapper')) {
 				$hasWrapper = apply_filters('tpgb_hasWrapper', $hasWrapper, $attributes);
 			}
 			
+			$wrapperAttr = '';
+			if(has_filter('tpgb_globalWrapAttr')){
+				$wrapperAttr = apply_filters('tpgb_globalWrapAttr', $wrapperAttr, $attributes);
+			}
+
 			if( !empty($hasWrapper) ){
-			
+				
 				if(has_filter('tpgb_globalWrapClass')){
 					$wrapClass = apply_filters('tpgb_globalWrapClass', $wrapClass, $attributes);
 				}
 				
-				$outputWrap .= '<div '.$wrapID.' class="tpgb-wrap-'.esc_attr($attributes['block_id']).' '.esc_attr($wrapClass).' '.esc_attr($animClass).'" '.$animAttr.' >';
+				if( isset($attributes['globalPosition']['md']) && !empty($attributes['globalPosition']['md']) ){
+					$wrapClass .= ' tpgb-position-'.esc_attr($attributes['globalPosition']['md']);
+				} 
+				if( isset($attributes['globalPosition']['sm']) && !empty($attributes['globalPosition']['sm']) ){
+					$wrapClass .= ' tpgb-tab-position-'.esc_attr($attributes['globalPosition']['sm']);
+				}else if( isset($attributes['globalPosition']['md']) && !empty($attributes['globalPosition']['md']) ) {
+					$wrapClass .= ' tpgb-tab-position-'.esc_attr($attributes['globalPosition']['md']);
+				}
+	
+				if( isset($attributes['globalPosition']['xs']) && !empty($attributes['globalPosition']['xs']) ){
+					$wrapClass .= ' tpgb-mobile-position-'.esc_attr($attributes['globalPosition']['xs']);
+				}else if( isset($attributes['globalPosition']['sm']) && !empty($attributes['globalPosition']['sm']) ){
+					$wrapClass .= ' tpgb-mobile-position-'.esc_attr($attributes['globalPosition']['sm']);
+				}else if( isset($attributes['globalPosition']['md']) && !empty($attributes['globalPosition']['md']) ) {
+					$wrapClass .= ' tpgb-mobile-position-'.esc_attr($attributes['globalPosition']['md']);
+				}
+
+				$outputWrap .= '<div '.$wrapID.' class="tpgb-wrap-'.esc_attr($attributes['block_id']).' '.esc_attr($wrapClass).' '.esc_attr($animClass).'" '.$animAttr.' '.$wrapperAttr.' >';
 					ob_start();
 					do_action('tpgb_wrapper_inner_before', $attributes );
 					$outputWrap .= ob_get_contents();
@@ -1243,6 +1351,10 @@ class Tpgb_Blocks_Global_Options {
 				$outputWrap .= $content;
 			}
 			
+			if(!empty($positionCss)){
+				$outputWrap .= '<style>'.esc_html($positionCss).'</style>';
+			}
+
 			if( isset($attributes[ 'tpgbDisrule' ]) && !empty($attributes[ 'tpgbDisrule' ]) && class_exists('Tpgb_Display_Conditions_Rules') ){
 				$tpgb_condition_rules = Tpgb_Display_Conditions_Rules::get_instance();
 				if(!empty($tpgb_condition_rules)){

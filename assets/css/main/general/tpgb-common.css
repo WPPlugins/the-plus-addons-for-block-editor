@@ -334,3 +334,69 @@ h3.tpgb-posts-not-found{
 }
 /* Neve Theme */
 /* Theme Compatibility Css */
+
+/* Global Position Css */
+
+/* Global Position Css */
+
+@media (min-width: 1024px) {
+    .tpgb-position-relative{
+        position: relative !important;
+        left: unset !important;
+        top: unset !important;
+        right: unset !important;
+        bottom: unset !important;
+    }
+}
+@media (max-width:1024px) and (min-width:767px) {
+    .tpgb-tab-position-relative{
+        position: relative;
+        left: unset !important;
+        top: unset !important;
+        right: unset !important;
+        bottom: unset !important;
+    }
+}
+@media (max-width:767px) {
+    .tpgb-mobile-position-relative{
+        position: relative;
+        left: unset !important;
+        top: unset !important;
+        right: unset !important;
+        bottom: unset !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .tpgb-position-absolute{
+        position: absolute !important;
+    }
+}
+@media (max-width:1024px) and (min-width:767px) {
+    .tpgb-tab-position-absolute{
+        position: absolute !important;
+    }
+}
+@media (max-width:767px) {
+    .tpgb-mobile-position-absolute{
+        position: absolute !important;
+    }
+}
+
+@media (min-width: 1024px) {
+    .tpgb-position-fixed{
+        position: fixed !important;
+    }
+}
+@media (max-width:1024px) and (min-width:767px) {
+    .tpgb-tab-position-fixed{
+        position: fixed !important;
+    }
+}
+@media (max-width:767px) {
+    .tpgb-mobile-position-fixed{
+        position: fixed !important;
+    }
+}
+
+/* Global Position Css */
