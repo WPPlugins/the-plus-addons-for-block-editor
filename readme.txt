@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.0
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -147,7 +147,6 @@ https://www.youtube.com/watch?v=tBMkpew1Uew&list=PLFRO-irWzXaLLiwxYWM0-FbzAKFHhx
 - <strong>[Anything Carousel ](https://theplusblocks.com/plus-blocks/carousel-anything/)</strong> - An effective way to display different images, videos, and other media in a sequence of slides like Carousel
 - <strong>[Expand](https://theplusblocks.com/plus-blocks/expand/)</strong> - Show or Hide complete info on the page, when it cannot be viewed fully on the initial screen using Expand or Read More options
 - <strong>[Heading Animation](https://theplusblocks.com/plus-blocks/heading-animation/)</strong> - Create Heading text animation based on each word or individual letters
-- <strong>[Scroll Sequence](https://theplusblocks.com/plus-blocks/scroll-sequence/)</strong> - On scroll trigger interacting scrolling animations with image or video series. Change image /video frame with every scroll.
 - <strong>[Hotspot/Pin Point](https://theplusblocks.com/plus-blocks/hotspot-pin-point/)</strong> - Make your images interactive, and display more details for your viewers.
 - <strong>[Mega Menu](https://theplusblocks.com/plus-blocks/mega-menu/)</strong> - Display expandable sections of menu with rich media content 
 -  <strong>[Navigation Menu](https://theplusblocks.com/plus-blocks/navigation-menu/)</strong> - Make navigating through all the pages of your site easier for your visitors
@@ -335,6 +334,10 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 == Changelog ==
+= 1.4.1 = 04 AUGUST 2022
+- Fix : Readme Update
+- Fix : TP Container Bug
+
 = 1.4.0 = 04 AUGUST 2022
 - Added : TP Row : Convert to Container Option for Better Performance and Easy Migration
 - Added : TP Container Block
