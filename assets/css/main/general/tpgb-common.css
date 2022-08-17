@@ -6,13 +6,18 @@
 .tpgb-cssfilters {
     transition: all .3s linear
 }
-
 .tpgb-view-animation {
     visibility: hidden
 }
-
 .tpgb-view-animation-out {
     visibility: visible
+}
+.tpgb_magic_scroll {
+    width: 100%;
+    visibility: hidden;
+}
+.tpgb_magic_scroll.tpgb-ms-loaded {
+    visibility: visible;
 }
 .text-left{
 	text-align: left;

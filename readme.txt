@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.0
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -334,6 +334,11 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 == Changelog ==
+= 1.4.2 = 17 AUGUST 2022
+- Compatibility : Rank Math : Filter for TOC List
+- Fix : TP Breadcrumbs : WooCommerce Product Category, Product Tag, Shop Page compatibility and more
+- Fix : Performance : Cache Manager Improvement
+
 = 1.4.1 = 04 AUGUST 2022
 - Fix : Readme Update
 - Fix : TP Container Bug

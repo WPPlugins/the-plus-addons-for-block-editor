@@ -842,6 +842,8 @@ class Tp_Generate_Blocks_Css {
 									}else{
 										$attr_key_value = $settings[$attr_key[0]]['value'];
 									}
+								}else if(isset($settings[$attr_key[0]]['value'])){
+									$attr_key_value = $settings[$attr_key[0]]['value'];
 								}else{
 									$attr_key_value = $attr_key[0];
 								}

@@ -437,7 +437,7 @@ class Tp_Blocks_Helper {
 	/*-wpforms end-*/
 	
 	/* Generate HTML of Breadcrumbs */
-	public static function theplus_breadcrumbs( $icontype='', $sepIconType='', $icons='', $homeTitle='', $sepIcons='', $activeTextDefault='',$breadcrumbs_last_sec_tri_normal='', $bdToggleHome='', $bdToggleParent='', $bdToggleCurrent='', $letterLimitParent='', $letterLimitCurrent='', $markupSch =false, $ctmHomeurl=[]) {
+	public static function theplus_breadcrumbs( $icontype='', $sepIconType='', $icons='', $homeTitle='', $sepIcons='', $activeTextDefault='',$breadcrumbs_last_sec_tri_normal='', $bdToggleHome='', $bdToggleParent='', $bdToggleCurrent='', $letterLimitParent='', $letterLimitCurrent='', $markupSch =false, $ctmHomeurl=[] ) {
 		
         if($homeTitle != '') {
             $text['home'] = $homeTitle;
@@ -507,13 +507,13 @@ class Tp_Blocks_Helper {
         }
         
         global $post;
-        $homeLink = ( !empty($ctmHomeurl) && !empty($ctmHomeurl['url']) ) ? $ctmHomeurl['url'] : home_url().'/';
+		$homeLink = ( !empty($ctmHomeurl) && !empty($ctmHomeurl['url']) ) ? $ctmHomeurl['url'] : home_url().'/';
         $linkBefore = '<span>';
         $linkAfter = '</span>';
         if($icons_content != '' || $icons_sep_content != '' ||  $text['home'] != ''){
             if($bdToggleHome != '' && $bdToggleHome == true) {
 				$link_attr = Tp_Blocks_Helper::add_link_attributes($ctmHomeurl);
-                $home_link = '<span class="bc_home"><a class="home_bread_tab" href="%1$s" target="'.((!empty($ctmHomeurl) && !empty($ctmHomeurl['target'])) ? '_blank' : '').'" '.$link_attr.'>'.$icons_content.'%2$s'.$icons_sep_content.'</a>' . $linkAfter;
+                $home_link = '<span class="bc_home"><a class="home_bread_tab" href="%1$s" target="'.((!empty($ctmHomeurl) && !empty($ctmHomeurl['target'])) ? '_blank' : '').'" '.$link_attr.' >'.$icons_content.'%2$s'.$icons_sep_content.'</a>' . $linkAfter;
             } else {
                 $home_link = '';
             }
@@ -521,7 +521,7 @@ class Tp_Blocks_Helper {
         } else {
             $home_link = $home_delimiter = '';
         }
-        if($bdToggleParent != '' && $bdToggleParent = true) {			
+        if($bdToggleParent != '' && $bdToggleParent = true) {
                 $link = '<span class="bc_parent"><a class="parent_sub_bread_tab" href="%1$s">%2$s'.$icons_sep_content.'</a>' . $linkAfter;
         } else {			
                 $link = '';
@@ -618,7 +618,8 @@ class Tp_Blocks_Helper {
 					"position"=> ++$breadposi,
 					"name" => get_the_time('d'),
 				);
-            } elseif ( is_single() && !is_attachment() ) {
+            } elseif ( (is_single() && !is_attachment()) ) {
+				
                 if ( 'product' === get_post_type( $post ) ) {
                     
                     $terms_cate = wc_get_product_terms(
@@ -637,11 +638,12 @@ class Tp_Blocks_Helper {
                         $first_term = apply_filters( 'woocommerce_breadcrumb_main_term', $terms_cate[0], $terms_cate );
                         $ancestors = get_ancestors( $first_term->term_id, 'product_cat' );
                         $ancestors = array_reverse( $ancestors );
-    
+						
                         foreach ( $ancestors as $ancestor ) {
                             $ancestor = get_term( $ancestor, 'product_cat' );
     
                             if ( ! is_wp_error( $ancestor ) && $ancestor ) {
+								
                                 $crumbs_output .= sprintf($link, get_term_link( $ancestor ), $ancestor->name);
 								$schemaArr['itemListElement'][] = array(
 									"@type" => "ListItem",
@@ -719,7 +721,76 @@ class Tp_Blocks_Helper {
                         }
                     }
                 }
-            } elseif ( !is_single() && !is_page() && get_post_type() != 'post' && !is_404() ) {
+            } elseif ( class_exists('WooCommerce') && is_product_category() ){
+				
+				$current_term = $GLOBALS['wp_query']->get_queried_object();
+				
+				$permalinks   = wc_get_permalink_structure();
+				$shop_page_id = wc_get_page_id( 'shop' );
+				$shop_page    = get_post( $shop_page_id );
+
+				// If permalinks contain the shop page in the URI prepend the breadcrumb with shop.
+				if ( $shop_page_id && $shop_page && isset( $permalinks['product_base'] ) && strstr( $permalinks['product_base'], '/' . $shop_page->post_name ) && intval( get_option( 'page_on_front' ) ) !== $shop_page_id ) {
+					$crumbs_output .= sprintf($link, get_permalink( $shop_page ), get_the_title( $shop_page ));
+				}
+
+				if($bdToggleParent != '' && $bdToggleParent = true) {
+
+					$ancestors = get_ancestors( $current_term->term_id, 'product_cat' );
+					$ancestors = array_reverse( $ancestors );
+
+					$link = '<span class="bc_parent"><a class="parent_sub_bread_tab" href="%1$s">%2$s'.$icons_sep_content.'</a>' . $linkAfter;
+
+					foreach ( $ancestors as $ancestor ) {
+						$ancestor = get_term( $ancestor,'product_cat' );
+
+						
+						if ( ! is_wp_error( $ancestor ) && $ancestor ) {
+							$crumbs_output .= sprintf($link, get_term_link( $ancestor ), $ancestor->name);
+						}
+					}
+					
+				}
+
+				if($current_term && $bdToggleCurrent == 'on-off-current'){
+					$crumbs_output .= '<span class="current_active normal"><div class="current_tab_sec">'. esc_html($current_term->name) . '</div></span>';
+				}
+				
+			} elseif ( class_exists('WooCommerce') && is_product_tag() ){
+				
+				$current_term = $GLOBALS['wp_query']->get_queried_object();
+				
+				$shop_page_id = wc_get_page_id( 'shop' );
+				$shop_page    = get_post( $shop_page_id );
+
+				// If permalinks contain the shop page in the URI prepend the breadcrumb with shop.
+				if ( $shop_page_id && $shop_page && isset( $permalinks['product_base'] ) && strstr( $permalinks['product_base'], '/' . $shop_page->post_name ) && intval( get_option( 'page_on_front' ) ) !== $shop_page_id ) {
+					$crumbs_output .= sprintf($link, get_permalink( $shop_page ), get_the_title( $shop_page ));
+				}
+
+				if($current_term && $bdToggleCurrent == 'on-off-current'){
+					$crumbs_output .= '<span class="current_active normal"><div class="current_tab_sec">'. esc_html($current_term->name) . '</div></span>';
+				}
+				
+			} elseif ( class_exists('WooCommerce') && is_shop()){
+				
+				if ( intval( get_option( 'page_on_front' ) ) === wc_get_page_id( 'shop' ) ) {
+					
+					return;
+				}
+		
+				$_name = wc_get_page_id( 'shop' ) ? get_the_title( wc_get_page_id( 'shop' ) ) : '';
+		
+				if ( ! $_name ) {
+					$product_post_type = get_post_type_object( 'product' );
+					$_name             = $product_post_type->labels->name;
+				}
+				
+				//$this->add_crumb( $_name, get_post_type_archive_link( 'product' ) );
+				if($bdToggleCurrent == 'on-off-current'){
+					$crumbs_output .= '<span class="current_active normal "><div class="current_tab_sec">'. esc_html($_name  ) . '</div></span>';
+				}
+			} elseif ( !is_single() && !is_page() && get_post_type() != 'post' && !is_404() ) {
                 $post_type = get_post_type_object(get_post_type());
                 $crumbs_output .= $before . esc_html($post_type->labels->singular_name) . $after;
             } elseif ( is_attachment() ) {

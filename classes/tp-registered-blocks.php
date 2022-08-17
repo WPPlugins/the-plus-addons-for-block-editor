@@ -691,7 +691,7 @@ Class Tpgb_Library {
 			}
 		}else if($type == 'js'){
 			$js_url = TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . ($post_type ? 'theplus-' . $post_type : 'theplus') . (isset($post_id) ? '-' . $post_id : '') . '.min.js';
-			if ( is_readable( $this->secure_path_url($js_url) ) ) {
+			if ( is_readable( $this->secure_path_url($js_url) ) || $this->requires_update ) {
 				return true;
 			}
 		}
@@ -862,8 +862,11 @@ Class Tpgb_Library {
 		}
 		
 		$template_post_id = array_unique($this->plus_template_blocks);
-		
+		global $wp_query;
 		$queried_obj = get_queried_object_id();
+		if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
+			$queried_obj = $wp_query->query['post_type'];
+		}
 		if(is_search()){
 			$queried_obj = 'search';
 		}
@@ -962,6 +965,9 @@ Class Tpgb_Library {
         if (is_home() || is_singular() || is_archive() || is_search() || (isset( $wp_query ) && (bool) $wp_query->is_posts_page) || is_404()) {
 			
             $queried_object = get_queried_object_id();
+			if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
+				$queried_object = $wp_query->query['post_type'];
+			}
 			if(is_search()){
 				$queried_object = 'search';
 			}
@@ -1097,7 +1103,9 @@ Class Tpgb_Library {
 				);
 			}
 			$plus_version=get_post_meta( $queried_obj, '_block_css', true );
-			if(empty($plus_version)){
+			if(empty($plus_version) && gettype($queried_obj)){
+				$plus_version = TPGB_VERSION;
+			}else if(empty($plus_version)){
 				$plus_version=time();
 			}
 			
@@ -1234,8 +1242,11 @@ Class Tpgb_Library {
 			 || ! is_admin_bar_showing() ) {
 			return;
 		}
-		
+		global $wp_query;
 		$queried_obj = get_queried_object_id();
+		if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
+			$queried_obj = $wp_query->query['post_type'];
+		}
 		if(is_search()){
 			$queried_obj = 'search';
 		}
@@ -1680,9 +1691,12 @@ Class Tpgb_Library {
 		$uid = null;
 		
 		if (!$this->is_preview_mode()) {
+			global $wp_query;
 			if (is_home() || is_singular() || is_archive() || is_search() || (isset( $wp_query ) && (bool) $wp_query->is_posts_page) || is_404()) {
 				$queried_obj = get_queried_object_id();
-				
+				if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
+					$queried_obj = $wp_query->query['post_type'];
+				}
 				if(is_search()){
 					$queried_obj = 'search';
 				}

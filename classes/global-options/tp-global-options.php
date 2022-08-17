@@ -1256,48 +1256,51 @@ class Tpgb_Blocks_Global_Options {
 			$target = '.tpgb-wrap-'.esc_attr($attributes['block_id']);
 		
 			// Global Postion Css
-			if( ( isset($attributes['gloabhorizoOri']) && !empty($attributes['gloabhorizoOri']) ) && ( isset($attributes['glohoriOffset']) ) && ( isset($attributes['glohoriOffset']['unit']) ) ){
+			if( !empty($attributes['globalPosition']) && ( ( isset($attributes['globalPosition']['md']) && !empty($attributes['globalPosition']['md']) ) || ( isset($attributes['globalPosition']['sm']) && !empty($attributes['globalPosition']['sm']) ) || ( isset($attributes['globalPosition']['xs']) && !empty($attributes['globalPosition']['xs']) ) ) ) {
 
-				if(( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) )){
-					$positionCss .= ''.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' }';
+				if( ( isset($attributes['gloabhorizoOri']) && !empty($attributes['gloabhorizoOri']) ) && ( isset($attributes['glohoriOffset']) ) && ( isset($attributes['glohoriOffset']['unit']) ) ){
+
+					if(( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) )){
+						$positionCss .= ''.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' }';
+					}
+
+					if( isset($attributes['gloabhorizoOri']['sm']) && isset($attributes['glohoriOffset']['sm']) ){
+						$positionCss .= ' @media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['sm'].' : '.$attributes['glohoriOffset']['sm'].$attributes['glohoriOffset']['unit'].' } }';
+					}else if( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) ){
+						$positionCss .= '@media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' } }';
+					}
+
+					if( isset($attributes['gloabhorizoOri']['xs']) && isset($attributes['glohoriOffset']['xs']) ){
+						$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['xs'].' : '.$attributes['glohoriOffset']['xs'].$attributes['glohoriOffset']['unit'].' } }';
+					}else if( isset($attributes['gloabhorizoOri']['sm']) && isset($attributes['glohoriOffset']['sm']) ){
+						$positionCss .= ' @media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['sm'].' : '.$attributes['glohoriOffset']['sm'].$attributes['glohoriOffset']['unit'].' } }';
+					}else if( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) ){
+						$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' } }';
+					}
+
 				}
 
-				if( isset($attributes['gloabhorizoOri']['sm']) && isset($attributes['glohoriOffset']['sm']) ){
-					$positionCss .= ' @media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['sm'].' : '.$attributes['glohoriOffset']['sm'].$attributes['glohoriOffset']['unit'].' } }';
-				}else if( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) ){
-					$positionCss .= '@media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' } }';
+				if( ( isset($attributes['gloabverticalOri']) && !empty($attributes['gloabverticalOri']) ) && ( isset($attributes['gloverticalOffset']) ) && ( isset($attributes['gloverticalOffset']['unit']) ) ){
+
+					if(( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) )){
+						$positionCss .= ''.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' }';
+					}
+
+					if( isset($attributes['gloabverticalOri']['sm']) && isset($attributes['gloverticalOffset']['sm']) ){
+						$positionCss .= ' @media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['sm'].' : '.$attributes['gloverticalOffset']['sm'].$attributes['gloverticalOffset']['unit'].' } }';
+					}else if( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) ){
+						$positionCss .= '@media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' } }';
+					}
+
+					if( isset($attributes['gloabverticalOri']['xs']) && isset($attributes['gloverticalOffset']['xs']) ){
+						$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['xs'].' : '.$attributes['gloverticalOffset']['xs'].$attributes['gloverticalOffset']['unit'].' } }';
+					}else if( isset($attributes['gloabverticalOri']['sm']) && isset($attributes['gloverticalOffset']['sm']) ){
+						$positionCss .= ' @media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['sm'].' : '.$attributes['gloverticalOffset']['sm'].$attributes['gloverticalOffset']['unit'].' } }';
+					}else if( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) ){
+						$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' } }';
+					}
+
 				}
-
-				if( isset($attributes['gloabhorizoOri']['xs']) && isset($attributes['glohoriOffset']['xs']) ){
-					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['xs'].' : '.$attributes['glohoriOffset']['xs'].$attributes['glohoriOffset']['unit'].' } }';
-				}else if( isset($attributes['gloabhorizoOri']['sm']) && isset($attributes['glohoriOffset']['sm']) ){
-					$positionCss .= ' @media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['sm'].' : '.$attributes['glohoriOffset']['sm'].$attributes['glohoriOffset']['unit'].' } }';
-				}else if( isset($attributes['gloabhorizoOri']['md']) && isset($attributes['glohoriOffset']['md']) ){
-					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabhorizoOri']['md'].' : '.$attributes['glohoriOffset']['md'].$attributes['glohoriOffset']['unit'].' } }';
-				}
-
-			}
-
-			if( ( isset($attributes['gloabverticalOri']) && !empty($attributes['gloabverticalOri']) ) && ( isset($attributes['gloverticalOffset']) ) && ( isset($attributes['gloverticalOffset']['unit']) ) ){
-
-				if(( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) )){
-					$positionCss .= ''.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' }';
-				}
-
-				if( isset($attributes['gloabverticalOri']['sm']) && isset($attributes['gloverticalOffset']['sm']) ){
-					$positionCss .= ' @media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['sm'].' : '.$attributes['gloverticalOffset']['sm'].$attributes['gloverticalOffset']['unit'].' } }';
-				}else if( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) ){
-					$positionCss .= '@media (max-width:1024px) and (min-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' } }';
-				}
-
-				if( isset($attributes['gloabverticalOri']['xs']) && isset($attributes['gloverticalOffset']['xs']) ){
-					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['xs'].' : '.$attributes['gloverticalOffset']['xs'].$attributes['gloverticalOffset']['unit'].' } }';
-				}else if( isset($attributes['gloabverticalOri']['sm']) && isset($attributes['gloverticalOffset']['sm']) ){
-					$positionCss .= ' @media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['sm'].' : '.$attributes['gloverticalOffset']['sm'].$attributes['gloverticalOffset']['unit'].' } }';
-				}else if( isset($attributes['gloabverticalOri']['md']) && isset($attributes['gloverticalOffset']['md']) ){
-					$positionCss .= '@media (max-width:767px) { '.$target.'{ '.$attributes['gloabverticalOri']['md'].' : '.$attributes['gloverticalOffset']['md'].$attributes['gloverticalOffset']['unit'].' } }';
-				}
-
 			}
 
 			if(has_filter('tpgb_hasWrapper')) {

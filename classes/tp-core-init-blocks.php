@@ -73,6 +73,9 @@ class Tp_Core_Init_Blocks {
 			//admin bar enqueue scripts
 			add_action( 'wp_footer', [ $this, 'admin_bar_enqueue_scripts' ] );
 		}
+
+		// Table Of Content Rank Math Compatiblility
+		add_filter( 'rank_math/researches/toc_plugins', array( $this,'tpgb_table_of_content') );
 	}
 	
 	/**
@@ -190,7 +193,9 @@ class Tp_Core_Init_Blocks {
 			
 			if (is_home() || is_singular() || is_archive() || is_search() || (isset( $wp_query ) && (bool) $wp_query->is_posts_page) || is_404()) {
 				$queried_obj = get_queried_object_id();
-				
+				if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
+					$queried_obj = $wp_query->query['post_type'];
+				}
 				if(is_search()){
 					$queried_obj = 'search';
 				}
@@ -735,8 +740,11 @@ class Tp_Core_Init_Blocks {
 				$this->make_block_css_by_post_id($post_id);
 			}
 		}
-		
+		global $wp_query;
 		$queried_obj = get_queried_object_id();
+		if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
+			$queried_obj = $wp_query->query['post_type'];
+		}
 		if(is_search()){
 			$queried_obj = 'search';
 		}
@@ -1285,6 +1293,15 @@ class Tp_Core_Init_Blocks {
 		if( !empty($id) ){
 			$this->enqueue_post_css( $id );
 		}
+	}
+	/**
+	 * Rank Math SEO filter For TOC List
+	 *
+	 * @param array $plugins TOC plugins.
+	 */
+	public function tpgb_table_of_content($plugins){
+		$plugins['the-plus-addons-for-block-editor/the-plus-addons-for-block-editor.php'] = 'The Plus Addons for Block Editor';
+		return $plugins;
 	}
 }
 
