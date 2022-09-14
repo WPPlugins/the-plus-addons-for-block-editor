@@ -41,7 +41,7 @@ function tpgb_tp_post_content_render_callback( $attr, $content, $block) {
 			$views_ids[ $post_id ] = true;
 
 			global $current_screen;
-			if ( method_exists($current_screen, 'is_block_editor') && $current_screen->is_block_editor() ) {
+			if ( isset($current_screen) && method_exists($current_screen, 'is_block_editor') && $current_screen->is_block_editor() ) {
 				$content = wp_strip_all_tags(get_the_content( '',true, $post));
 			} else {
 				$post = get_post($post_id);

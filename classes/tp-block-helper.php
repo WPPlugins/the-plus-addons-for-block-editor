@@ -114,6 +114,7 @@ class Tp_Blocks_Helper {
 			'tp-blockquote' => TPGB_CATEGORY.'/tp-blockquote',
 			'tp-breadcrumbs' => TPGB_CATEGORY.'/tp-breadcrumbs',
 			'tp-button' => TPGB_CATEGORY.'/tp-button',
+			'tp-code-highlighter' => TPGB_CATEGORY.'/tp-code-highlighter',
 			'tp-countdown' => TPGB_CATEGORY.'/tp-countdown',
 			'tp-container' => TPGB_CATEGORY.'/tp-container',
 			'tp-creative-image' => TPGB_CATEGORY.'/tp-creative-image',

@@ -9,3 +9,6 @@
     display: -ms-flexbox;
     display: flex;
 }
+.tpgb-container-col.tpgb-col-link{
+    cursor: pointer;
+}

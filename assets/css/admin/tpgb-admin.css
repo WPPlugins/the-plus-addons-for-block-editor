@@ -749,6 +749,12 @@ a.tpgb-panel-social {
     font-weight: 500;
 	display: flex;
     align-items: center;
+    flex-wrap: wrap;
+}
+.plus-sub-child-block{
+    font-size: 11px;
+    width: 100%;
+    color: #888;
 }
 .block-pin-free-pro {
     position: absolute;

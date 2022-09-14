@@ -44,6 +44,16 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		TPGB_CATEGORY.'/tp-code-highlighter' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-code-highlighter/style.css',
+				],
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/code-highlighter/tpgb-code-highlighter.js',
+				],
+			],
+		],
 		TPGB_CATEGORY.'/tp-pro-paragraph' => [
 			'dependency' => [
 				'css' => [
@@ -339,7 +349,13 @@ function tpgb_registered_blocks(){
 		TPGB_CATEGORY.'/tp-social-icons' => [
 			'dependency' => [
 				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/css/extra/tippy.css',
 					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-social-icons/style.css',
+				],
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/popper.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/tippy.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/main/social-icons/tpgb-social-icons.min.js',
 				],
 			],
 		],
@@ -509,6 +525,62 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		'prism_default' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-default.js',
+				],
+			],
+		],
+		'prism_coy' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-coy.js',
+				],
+			],
+		],
+		'prism_dark' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-dark.js',
+				],
+			],
+		],
+		'prism_funky' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-funky.js',
+				],
+			],
+		],
+		'prism_okaidia' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-okaidia.js',
+				],
+			],
+		],
+		'prism_solarizedlight' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-solarizedlight.js',
+				],
+			],
+		],
+		'prism_tomorrownight' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-tomorrownight.js',
+				],
+			],
+		],
+		'prism_twilight' => [
+			'dependency' => [
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/code-highlighter/prism-twilight.js',
+				],
+			],
+		],
 	];
 	
 	if(has_filter('tpgb_blocks_register')) {
@@ -574,6 +646,7 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-breadcrumbs' => TPGB_CATEGORY.'/tp-breadcrumbs',
 			TPGB_CATEGORY.'/tp-button' => TPGB_CATEGORY.'/tp-button',
 			TPGB_CATEGORY.'/tp-column' => TPGB_CATEGORY.'/tp-column',
+			TPGB_CATEGORY.'/tp-code-highlighter' => TPGB_CATEGORY.'/tp-code-highlighter',
 			TPGB_CATEGORY.'/tp-countdown' => TPGB_CATEGORY.'/tp-countdown',
 			TPGB_CATEGORY.'/tp-creative-image' => TPGB_CATEGORY.'/tp-creative-image',
 			TPGB_CATEGORY.'/tp-data-table' => TPGB_CATEGORY.'/tp-data-table',
@@ -620,7 +693,7 @@ Class Tpgb_Library {
 		$blocks = WP_Block_Type_Registry::get_instance()->get_all_registered();
 		
 		//Plus Extras Options Array
-		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg', 'tpgb-fancy-box', 'tpgb-row-column-link','tp-heading-title-split');
+		$plus_extras = array('content-hover-effect','tpgb-group-button','carouselSlider','countdown-style-1','tpgb-animation', 'tpgb-pagination', 'tpgb-caldera-form', 'tpgb-everest-form', 'tpgb-gravity-form', 'tpgb-wp-form', 'tpgb-draw-svg', 'tpgb-fancy-box', 'tpgb-row-column-link','tp-heading-title-split', 'prism_default', 'prism_coy','prism_dark', 'prism_funky', 'prism_okaidia', 'prism_solarizedlight', 'prism_tomorrownight', 'prism_twilight');
 		
 		if(has_filter('tpgb_exrta_conditions_blocks_register')) {
 			$plus_extras = apply_filters('tpgb_exrta_conditions_blocks_register', $plus_extras);
@@ -1610,7 +1683,7 @@ Class Tpgb_Library {
 		}
 		
 		// Row Column Link Js
-        if(($blockname=='tpgb/tp-row' || $blockname=='tpgb/tp-column') && !empty($options) && !empty($options['wrapLink']) && $options['wrapLink'] == true ) {
+        if(($blockname=='tpgb/tp-row' || $blockname=='tpgb/tp-column' || $blockname=='tpgb/tp-container' || $blockname=='tpgb/tp-container-inner' ) && !empty($options) && !empty($options['wrapLink']) && $options['wrapLink'] == true ) {
             $this->transient_blocks[] = 'tpgb-row-column-link';
         }
 
@@ -1668,7 +1741,30 @@ Class Tpgb_Library {
 		if($blockname=='tpgb/tp-creative-image' && !empty($options) && !empty($options['fancyBox']) && $options['fancyBox'] == true ) {
 			$this->transient_blocks[] = 'tpgb-fancy-box';
 		}
-		
+		/*Button*/
+		if($blockname=='tpgb/tp-button' && !empty($options) && !empty($options['btnHvrCnt']) && !empty($options['selectHvrCnt']) ) {
+			$this->transient_blocks[] = 'content-hover-effect';
+		}
+		/*Code Highlighter*/
+		if($blockname=='tpgb/tp-code-highlighter') {
+			if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-coy'){ //prism_coy
+			   $this->transient_blocks[] = 'prism_coy';
+		   }else if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-dark'){ //prism_dark
+			   $this->transient_blocks[] = 'prism_dark';
+		   }else if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-funky'){ //prism_funky
+			   $this->transient_blocks[] = 'prism_funky';
+		   }else if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-okaidia'){ //prism_okaidia
+			   $this->transient_blocks[] = 'prism_okaidia';
+		   }else if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-solarizedlight'){ //prism_solarizedlight
+			   $this->transient_blocks[] = 'prism_solarizedlight';
+		   }else if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-tomorrownight'){ //prism_tomorrownight
+			   $this->transient_blocks[] = 'prism_tomorrownight';
+		   }else if(!empty($options) && !empty($options['themeType']) && $options['themeType'] == 'prism-twilight'){ //prism_twilight
+			   $this->transient_blocks[] = 'prism_twilight';
+		   }else{
+			   $this->transient_blocks[] = 'prism_default';
+		   }
+	   }
 		if(has_filter('tpgb_has_blocks_condition')) {
 			$this->transient_blocks = apply_filters('tpgb_has_blocks_condition', $this->transient_blocks, $options, $blockname );
 		}

@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.0
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -145,6 +145,7 @@ https://www.youtube.com/watch?v=tBMkpew1Uew&list=PLFRO-irWzXaLLiwxYWM0-FbzAKFHhx
 - <strong>[Advanced Typography](https://theplusblocks.com/plus-blocks/advanced-typography/)</strong> The Ultimate typography tool for WordPress web designers. You can create Stroke effect, Vertical Text, Circular Text Animation, Text Shadow, CSS blur overlay, Marquee Text Scroll, Overlay underline styles, reveal image on hover, image and video fill text background and much more.
 - <strong>[Anything Carousel Remote](https://theplusblocks.com/plus-blocks/carousel-remote/)</strong> - Connect any carousel using unique id to trigger carousel motion
 - <strong>[Anything Carousel ](https://theplusblocks.com/plus-blocks/carousel-anything/)</strong> - An effective way to display different images, videos, and other media in a sequence of slides like Carousel
+- <strong>[Dynamic Devices](https://theplusblocks.com/plus-blocks/dynamic-device/)</strong> - Create your website design mockups in desktop, tablet or mobile screen modes. Use this to show your full website portfolio with scrolling animation on hover.
 - <strong>[Expand](https://theplusblocks.com/plus-blocks/expand/)</strong> - Show or Hide complete info on the page, when it cannot be viewed fully on the initial screen using Expand or Read More options
 - <strong>[Heading Animation](https://theplusblocks.com/plus-blocks/heading-animation/)</strong> - Create Heading text animation based on each word or individual letters
 - <strong>[Hotspot/Pin Point](https://theplusblocks.com/plus-blocks/hotspot-pin-point/)</strong> - Make your images interactive, and display more details for your viewers.
@@ -153,6 +154,7 @@ https://www.youtube.com/watch?v=tBMkpew1Uew&list=PLFRO-irWzXaLLiwxYWM0-FbzAKFHhx
 -  <strong>[Popup Builder](https://theplusblocks.com/plus-blocks/popup-builder/)</strong> - Excellent way to get your website visitors to buy, sign up, or subscribe by gaining complete attention of your site visitors using Popups.
 -  <strong>[Process Steps](https://theplusblocks.com/plus-blocks/process-steps/)</strong> - Add Process/ Steps with unique variation using step indicator styles
 -  <strong>[Scroll Navigation](https://theplusblocks.com/plus-blocks/one-page-scroll-navigation/)</strong> - Create complete scroll navigation on your website using multiple sections
+- <strong>[Scroll Sequence](https://theplusblocks.com/plus-blocks/scroll-sequence/)</strong> - Create interactive scrolling sequence animations on mouse wheel movement using images in series or playing video in scroll movement.
 -  <strong>[Switcher](https://theplusblocks.com/plus-blocks/switcher/)</strong> - Change content or layouts with one click switcher button
 -  <strong>[Shape Divider](https://theplusblocks.com/plus-blocks/row-shape-dividers/)</strong> - Separates content into multiple sections with unique design styles
 - <strong>[Global Tooltip](https://theplusblocks.com/plus-extras/global-tooltips)</strong> - Tooltips are popular and increase interactiveness on your website. Best Global tooltip option available in Gutenberg. 
@@ -334,6 +336,16 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 == Changelog ==
+= 1.4.4 = 12 September 2022
+- Added : TP Button
+- Added : TP Social Icon
+- Added : TP InfoBox
+- Added : TP Code Highlighter
+- Update : TP Post Listing : Option For Author Split Text
+- Compatibility : Astra Custom Layout Template CSS Load
+- Fix : TP External Form Styler : Bug
+- Fix : TP Container : Bug
+
 = 1.4.3 = 17 AUGUST 2022
 - Fix : TP Row Block to Convert TP Container Block default options bug fix
 

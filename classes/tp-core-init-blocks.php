@@ -76,6 +76,10 @@ class Tp_Core_Init_Blocks {
 
 		// Table Of Content Rank Math Compatiblility
 		add_filter( 'rank_math/researches/toc_plugins', array( $this,'tpgb_table_of_content') );
+
+		if ( class_exists( 'Astra_Target_Rules_Fields' ) ) {
+			add_action( 'wp', array( $this, 'astra_custom_layouts_assets' ) );
+		}
 	}
 	
 	/**
@@ -1294,6 +1298,28 @@ class Tp_Core_Init_Blocks {
 			$this->enqueue_post_css( $id );
 		}
 	}
+
+	/*
+	 * Astra Pro addons Compatibility of Custom Layout
+	 * @since 1.4.4
+	 */
+	public function astra_custom_layouts_assets() {
+		$option = array(
+			'location'  => 'ast-advanced-hook-location',
+			'exclusion' => 'ast-advanced-hook-exclusion',
+			'users'     => 'ast-advanced-hook-users',
+		);
+		if ( class_exists( 'Astra_Target_Rules_Fields' ) ) {
+			$result = Astra_Target_Rules_Fields::get_instance()->get_posts_by_conditions( 'astra-advanced-hook', $option );
+
+			if( !empty($result) ){
+				foreach ( $result as $post_id => $post_data ) {
+					$this->enqueue_post_css( $post_id );
+				}
+			}
+		}
+	}
+	
 	/**
 	 * Rank Math SEO filter For TOC List
 	 *

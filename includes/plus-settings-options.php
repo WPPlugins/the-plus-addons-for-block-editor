@@ -252,7 +252,7 @@ class Tpgb_Gutenberg_Settings_Options {
 
 	/*
 	 * Save Default gutenberg blocks 
-	 * @since 1.3.1
+	 * @since 1.4.4
 	 */
 	public function tpgb_default_blocks_opts_save_action(){
 		$action_page = 'tpgb_default_load_blocks';
@@ -270,6 +270,13 @@ class Tpgb_Gutenberg_Settings_Options {
 						}else{
 							$default_value['enable_default_blocks'] = sanitize_text_field($_POST['enable_default_blocks']);
 						}
+						if(in_array('core/navigation', $default_value['enable_default_blocks'])){
+							$default_value['enable_default_blocks'][] = 'core/navigation-link';
+							$default_value['enable_default_blocks'][] = 'core/navigation-submenu';
+						}
+						if(in_array('core/social-links', $default_value['enable_default_blocks'])){
+							$default_value['enable_default_blocks'][] = 'core/social-link';
+						}
 					}
 					add_option($action_page,$default_value);
 					wp_redirect( esc_url(admin_url('admin.php?page='.$action_page)) );
@@ -280,6 +287,13 @@ class Tpgb_Gutenberg_Settings_Options {
 							$gutenberg_block = array('enable_default_blocks' => map_deep( wp_unslash( $_POST['enable_default_blocks'] ), 'sanitize_text_field' ));
 						}else{
 							$gutenberg_block = array('enable_default_blocks' => sanitize_text_field($_POST['enable_default_blocks']) );
+						}
+						if(in_array('core/navigation', $gutenberg_block['enable_default_blocks'])){
+							$gutenberg_block['enable_default_blocks'][] = 'core/navigation-link';
+							$gutenberg_block['enable_default_blocks'][] = 'core/navigation-submenu';
+						}
+						if(in_array('core/social-links', $gutenberg_block['enable_default_blocks'])){
+							$gutenberg_block['enable_default_blocks'][] = 'core/social-link';
 						}
 						update_option( $action_page, $gutenberg_block );
 						wp_redirect( esc_url( admin_url('admin.php?page='.$action_page) ) );
@@ -419,7 +433,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/button/',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'freemium',
+					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M2 8.03C2 5.805 3.79 4 6 4h24c2.21 0 4 1.804 4 4.03v8.061c0 2.226-1.79 4.03-4 4.03h-4l-1-2.014h5c1.105 0 2-.903 2-2.016v-8.06a2.008 2.008 0 0 0-2-2.016H6c-1.105 0-2 .902-2 2.015v8.061c0 1.113.895 2.016 2 2.016h11v2.015H6c-2.21 0-4-1.805-4-4.03V8.03Z" fill="#1DD8A7"/><rect x="9" y="11.053" width="18" height="2.008" rx="1.004" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M15.114 17.8c-.549-1.612.982-3.154 2.581-2.602l12.72 4.395c1.89.652 1.81 3.372-.115 3.91l-5.435 1.521-1.51 5.476c-.534 1.939-3.233 2.02-3.88.116L15.114 17.8Zm2.904-.325a.51.51 0 0 0-.645.65l3.493 10.265a.507.507 0 0 0 .97-.03l1.378-5 4.963-1.388c.48-.135.5-.815.028-.978l-10.186-3.52Z" fill="#5900E7"/></svg>',
 					'keyword' => ['Button', 'CTA', 'link', 'creative button', 'Call to action', 'Marketing Button']
 				],
@@ -455,7 +469,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/source-code-syntax-highlighter',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'pro',
+					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M30 5H6a1 1 0 0 0-1 1v4h26V6a1 1 0 0 0-1-1Zm3 5V6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v24a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V10Zm-2 2H5v18a1 1 0 0 0 1 1h24a1 1 0 0 0 1-1V12Z" fill="#5900E7"/><rect x="7.5" y="6.5" width="3" height="1" rx=".5" fill="#D9D9D9" stroke="#1DD8A7"/><rect x="13.5" y="6.5" width="3" height="1" rx=".5" fill="#D9D9D9" stroke="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.2 21.4a1 1 0 0 1 1.4-.2l4 3a1 1 0 0 1-1.2 1.6l-4-3a1 1 0 0 1-.2-1.4Z" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M12.707 17.293a1 1 0 0 1 0 1.414l-4 4a1 1 0 0 1-1.414-1.414l4-4a1 1 0 0 1 1.414 0ZM28.8 21.4a1 1 0 0 0-1.4-.2l-4 3a1 1 0 0 0 1.2 1.6l4-3a1 1 0 0 0 .2-1.4Z" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M23.293 17.293a1 1 0 0 0 0 1.414l4 4a1 1 0 0 0 1.414-1.414l-4-4a1 1 0 0 0-1.414 0ZM21.272 15.405a1 1 0 0 1 .51 1.32l-4.549 10.27a1 1 0 1 1-1.828-.81l4.548-10.27a1 1 0 0 1 1.32-.51Z" fill="#1DD8A7"/></svg>',
 					'keyword' => ['prism', 'Source code beautifier', 'code Highlighter',  'syntax Highlighter', 'Custom Code', 'CSS', 'JS', 'PHP', 'HTML', 'React']
 				],
@@ -539,6 +553,20 @@ class Tpgb_Gutenberg_Settings_Options {
 					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="M16.08 11.71c.287-.443.896-.56 1.36-.26.464.298.607.9.32 1.342L5.2 32.198c-.288.443-.896.56-1.36.261-.464-.299-.608-.9-.321-1.343L16.08 11.71Z" fill="#5900E7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18 10.974c1.662 0 3-1.342 3-2.987A2.993 2.993 0 0 0 18 5c-1.662 0-3 1.342-3 2.987a2.993 2.993 0 0 0 3 2.987Zm0 2c2.761 0 5-2.233 5-4.987A4.993 4.993 0 0 0 18 3c-2.761 0-5 2.233-5 4.987a4.993 4.993 0 0 0 5 4.987Z" fill="#5900E7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M7.138 19.7c.374-.403 1.003-.425 1.431-.08a15.025 15.025 0 0 0 18.86.002c.429-.346 1.057-.324 1.431.08.376.405.353 1.04-.074 1.39a17.028 17.028 0 0 1-10.787 3.85 17.028 17.028 0 0 1-10.786-3.85c-.428-.35-.45-.986-.075-1.392Z" fill="#1DD8A7"/><path d="M19.889 11.588c-.287-.444-.896-.561-1.36-.263-.465.3-.608.901-.32 1.345L30.8 32.123c.287.444.896.561 1.36.263.464-.3.607-.901.32-1.345L19.889 11.588Z" fill="#5900E7"/></svg>',
 					'keyword' => ['Draw SVG', 'Draw Icon', 'illustration', 'animated svg', 'animated icons', 'Lottie animations', 'Lottie files', 'effects', 'image effect']
+				],
+				'tp-dynamic-device' => [
+					'label' => esc_html__('Dynamic Device','tpgb'),
+					'demoUrl' => '',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+					<rect x="15" y="25" width="2" height="6" rx="1" fill="#1DD8A7"/>
+					<rect x="21" y="29" width="2" height="10" rx="1" transform="rotate(90 21 29)" fill="#1DD8A7"/>
+					<path fill-rule="evenodd" clip-rule="evenodd" d="M2 8.14286C2 6.40711 3.34315 5 5 5H26C27.6569 5 29 6.40711 29 8.14286V13H27V8.14286C27 7.56427 26.5523 7.09524 26 7.09524H5C4.44772 7.09524 4 7.56427 4 8.14286V23.8571C4 24.4357 4.44771 24.9048 5 24.9048H23V27H5C3.34315 27 2 25.5929 2 23.8571V8.14286Z" fill="#5900E7"/>
+					<rect x="23" y="12" width="10" height="18" rx="1" stroke="#1DD8A7" stroke-width="2"/>
+					</svg>',
+					'keyword' => ['dynamic device', 'website mockups', 'portfolio', 'desktop view', 'tablet view', 'mobile view']
 				],
 				'tp-empty-space' => [
 					'label' => esc_html__('TP Spacer','tpgb'),
@@ -626,7 +654,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/infobox/',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'freemium',
+					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M32 6H4v24h28V6ZM4 4a2 2 0 0 0-2 2v24a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2H4Z" fill="#5900E7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M17 18v6.93A7.001 7.001 0 0 1 18 11a7 7 0 0 1 1 13.93V18a1 1 0 1 0-2 0Zm1 9a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-11a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="#1DD8A7"/></svg>',
 					'keyword' => ['Infobox', 'Information', 'Info box', 'card', 'info']
 				],
@@ -891,6 +919,17 @@ class Tpgb_Gutenberg_Settings_Options {
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M18 4.936 8.604 15.004h18.795L18.001 4.936Zm.732-2.148a1 1 0 0 0-1.462 0L5.57 15.322c-.597.64-.143 1.682.731 1.682H29.7c.874 0 1.327-1.043.73-1.682L18.733 2.788Z" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M18 31.073 8.604 21.004h18.795l-9.397 10.07Zm.732 2.148a1 1 0 0 1-1.462 0L5.57 20.687c-.597-.64-.143-1.683.731-1.683H29.7c.874 0 1.327 1.043.73 1.683L18.733 33.22Z" fill="#5900E7"/></svg>',
 					'keyword' => ['Scroll navigation', 'slide show', 'slideshow', 'vertical slider'],
 				],
+				'tp-scroll-sequence' => [
+					'label' => esc_html__('Scroll Sequence','tpgb'),
+					'demoUrl' => '',
+					'docUrl' => '#doc',
+					'videoUrl' => '#video',
+					'tag' => 'pro',
+					'icon' => '<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+					<path fill-rule="evenodd" clip-rule="evenodd" d="M19 6.06189C22.9463 6.55399 26 9.92038 26 14H21V16H26V22C26 26.4183 22.4183 30 18 30C13.5817 30 10 26.4183 10 22V16H15V14H10C10 9.92038 13.0537 6.55399 17 6.06189V11H19V6.06189ZM8 14C8 8.47715 12.4772 4 18 4C23.5228 4 28 8.47715 28 14V22C28 27.5228 23.5228 32 18 32C12.4772 32 8 27.5228 8 22V14Z" fill="#5900E7"/><mask id="path-2-inside-1_188_159" fill="white"><path fill-rule="evenodd" clip-rule="evenodd" d="M17 26.1312L17 23C17 22.4477 17.4477 22 18 22C18.5523 22 19 22.4477 19 23L19 26.1314L20.4454 25.1678C20.9049 24.8614 21.5258 24.9856 21.8322 25.4451C22.1385 25.9046 22.0143 26.5255 21.5548 26.8319L18.0001 29.2017L14.4454 26.8319C13.9859 26.5255 13.8617 25.9046 14.1681 25.4451C14.4744 24.9856 15.0953 24.8614 15.5548 25.1678L17 26.1312Z"/></mask><path d="M17 26.1312L15.8906 27.7953L19 29.8683L19 26.1312L17 26.1312ZM17 23L15 23L15 23L17 23ZM19 23L17 23L17 23L19 23ZM19 26.1314L17 26.1314L17 29.8684L20.1094 27.7955L19 26.1314ZM20.4454 25.1678L19.336 23.5037L19.336 23.5037L20.4454 25.1678ZM21.8322 25.4451L20.1681 26.5545L20.1681 26.5545L21.8322 25.4451ZM21.5548 26.8319L22.6642 28.496L22.6642 28.496L21.5548 26.8319ZM18.0001 29.2017L16.8907 30.8658L18.0001 31.6054L19.1095 30.8658L18.0001 29.2017ZM14.4454 26.8319L13.336 28.496L13.336 28.496L14.4454 26.8319ZM14.1681 25.4451L15.8322 26.5545L15.8322 26.5545L14.1681 25.4451ZM15.5548 25.1678L16.6642 23.5037L16.6642 23.5037L15.5548 25.1678ZM19 26.1312L19 23L15 23L15 26.1312L19 26.1312ZM19 23C19 23.5523 18.5523 24 18 24V20C16.3431 20 15 21.3431 15 23H19ZM18 24C17.4477 24 17 23.5523 17 23H21C21 21.3431 19.6569 20 18 20V24ZM17 23L17 26.1314L21 26.1314L21 23L17 23ZM19.336 23.5037L17.8906 24.4673L20.1094 27.7955L21.5548 26.8319L19.336 23.5037ZM23.4963 24.3357C22.5772 22.9571 20.7146 22.5846 19.336 23.5037L21.5548 26.8319C21.0953 27.1382 20.4744 27.014 20.1681 26.5545L23.4963 24.3357ZM22.6642 28.496C24.0428 27.5769 24.4153 25.7143 23.4963 24.3357L20.1681 26.5545C19.8617 26.095 19.9859 25.4741 20.4454 25.1678L22.6642 28.496ZM19.1095 30.8658L22.6642 28.496L20.4454 25.1678L16.8907 27.5376L19.1095 30.8658ZM13.336 28.496L16.8907 30.8658L19.1095 27.5376L15.5548 25.1678L13.336 28.496ZM12.504 24.3357C11.5849 25.7143 11.9574 27.5769 13.336 28.496L15.5548 25.1678C16.0143 25.4741 16.1385 26.095 15.8322 26.5545L12.504 24.3357ZM16.6642 23.5037C15.2856 22.5846 13.423 22.9571 12.504 24.3357L15.8322 26.5545C15.5258 27.014 14.9049 27.1382 14.4454 26.8319L16.6642 23.5037ZM18.1094 24.4671L16.6642 23.5037L14.4454 26.8319L15.8906 27.7953L18.1094 24.4671Z" fill="#1DD8A7" mask="url(#path-2-inside-1_188_159)"/>
+					<path fill-rule="evenodd" clip-rule="evenodd" d="M19 17V13C19 12.4477 18.5523 12 18 12C17.4477 12 17 12.4477 17 13V17C17 17.5523 17.4477 18 18 18C18.5523 18 19 17.5523 19 17ZM18 10C16.3431 10 15 11.3431 15 13V17C15 18.6569 16.3431 20 18 20C19.6569 20 21 18.6569 21 17V13C21 11.3431 19.6569 10 18 10Z" fill="#1DD8A7"/></svg>',
+					'keyword' => ['Cinematic Scroll Image Animation', 'Video Scroll Sequence', 'Image Scroll Sequence'],
+				],
 				'tp-search-bar' => [
 					'label' => esc_html__('Search Bar', 'tpgb'),
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/advanced-wp-ajax-searchbar/',
@@ -905,7 +944,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-icon/',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'freemium',
+					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path d="M10.002 6.41A3.583 3.583 0 0 0 6.412 10a3.583 3.583 0 0 0 3.59 3.59A3.583 3.583 0 0 0 13.59 10a3.583 3.583 0 0 0-3.588-3.59Zm0 5.924A2.338 2.338 0 0 1 7.668 10a2.336 2.336 0 0 1 2.334-2.334A2.336 2.336 0 0 1 12.335 10a2.338 2.338 0 0 1-2.333 2.334Zm4.572-6.07a.835.835 0 0 1-.837.837.837.837 0 1 1 .837-.837Zm2.377.85c-.053-1.122-.31-2.115-1.13-2.934-.82-.818-1.812-1.075-2.934-1.13-1.155-.066-4.619-.066-5.774 0C5.994 3.101 5 3.357 4.18 4.176c-.822.818-1.075 1.812-1.13 2.933-.066 1.156-.066 4.62 0 5.776.052 1.122.308 2.116 1.13 2.934.821.818 1.811 1.075 2.933 1.13 1.155.066 4.619.066 5.774 0 1.122-.052 2.115-.308 2.933-1.13.819-.819 1.075-1.812 1.13-2.934.066-1.155.066-4.617 0-5.773Zm-1.493 7.013a2.362 2.362 0 0 1-1.33 1.33c-.922.366-3.108.282-4.126.282-1.019 0-3.208.08-4.126-.282a2.362 2.362 0 0 1-1.33-1.33c-.366-.922-.282-3.109-.282-4.127 0-1.018-.081-3.208.281-4.127a2.362 2.362 0 0 1 1.33-1.33c.922-.366 3.108-.282 4.127-.282 1.018 0 3.207-.08 4.125.281a2.362 2.362 0 0 1 1.33 1.331c.366.922.282 3.109.282 4.127 0 1.018.084 3.208-.281 4.127ZM30.903 21.034A6.885 6.885 0 0 0 25.997 19a6.946 6.946 0 0 0-6.013 10.406L19 33l3.678-.966a6.917 6.917 0 0 0 3.316.844h.003c3.822 0 7.003-3.112 7.003-6.937 0-1.854-.788-3.594-2.097-4.907ZM25.997 31.71a5.755 5.755 0 0 1-2.938-.803l-.209-.125-2.181.572.581-2.128-.137-.219a5.748 5.748 0 0 1-.882-3.069A5.774 5.774 0 0 1 26 20.172c1.54 0 2.988.6 4.075 1.69 1.088 1.091 1.756 2.538 1.753 4.079 0 3.18-2.653 5.768-5.831 5.768Zm3.162-4.318c-.171-.088-1.025-.507-1.184-.563-.16-.06-.275-.087-.39.088a9.978 9.978 0 0 1-.55.68c-.1.116-.204.132-.376.045-1.018-.51-1.687-.91-2.359-2.063-.178-.306.178-.284.51-.947.056-.115.027-.215-.016-.303-.044-.087-.39-.94-.535-1.287-.14-.338-.284-.291-.39-.297-.1-.006-.216-.006-.331-.006a.642.642 0 0 0-.463.215c-.16.175-.606.594-.606 1.447 0 .853.622 1.678.706 1.794.087.115 1.222 1.865 2.962 2.619 1.1.475 1.532.515 2.082.434.334-.05 1.025-.419 1.168-.825.144-.406.144-.753.1-.825-.04-.078-.156-.122-.328-.206Z" fill="#1DD8A7"/><path d="M31.5 3h-11A1.5 1.5 0 0 0 19 4.5v11a1.5 1.5 0 0 0 1.5 1.5h4.29v-4.76h-1.97V10h1.97V8.293c0-1.943 1.155-3.015 2.926-3.015.848 0 1.735.15 1.735.15v1.907h-.977c-.963 0-1.263.598-1.263 1.21V10h2.15l-.344 2.24H27.21V17H31.5a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 31.5 3ZM16.707 22.565a1.774 1.774 0 0 0-1.237-1.266C14.378 21 10 21 10 21s-4.378 0-5.47.3a1.774 1.774 0 0 0-1.237 1.265C3 23.68 3 26.01 3 26.01s0 2.33.293 3.445c.16.616.635 1.081 1.237 1.246C5.622 31 10 31 10 31s4.378 0 5.47-.3a1.747 1.747 0 0 0 1.237-1.244C17 28.338 17 26.01 17 26.01s0-2.329-.293-3.445Zm-8.139 5.56v-4.23l3.66 2.115-3.66 2.115Z" fill="#5900E7"/></svg>',
 					'keyword' => ['Social Icon', 'Icon', 'link']
 				],
@@ -1059,7 +1098,7 @@ class Tpgb_Gutenberg_Settings_Options {
 	
 	/*
 	 * Gutenberg default block list
-	 * @since 1.3.1
+	 * @since 1.4.4
 	 */
 	private function tpgb_default_block_list_rendered(){
 		$block_types = WP_Block_Type_Registry::get_instance()->get_all_registered();
@@ -1073,12 +1112,18 @@ class Tpgb_Gutenberg_Settings_Options {
 		if( !empty($block_types) ){
 			foreach($block_types as $key => $block){
 				if(str_contains($key, 'core/')){
-					if( $key !='core/missing' && $key !='core/block'&& $key !='core/widget-group' && !empty($block->title)){
+					if( $key !='core/missing' && $key !='core/block'&& $key !='core/widget-group' && $key != 'core/navigation-link' && $key != 'core/navigation-submenu' && $key != 'core/social-link' && !empty($block->title)){
 						$pass_key = str_replace( 'core/', 'core-', $key );
 						$output .='<div class="tpgb-panel-col tpgb-panel-col-25">';
 							$output .='<div class="plus-block-list-wrap" data-list-block="'.esc_attr($pass_key).'">';
 								$output .='<div class="plus-block-list-inner">';
 									$output .='<span>'.esc_html($block->title).'</span>';
+									if($key==='core/navigation'){
+										$output .='<div class="plus-sub-child-block">'.esc_html__('(Submenu, Custom Links)','tpgb').'</div>';
+									}
+									if($key==='core/social-links'){
+										$output .='<div class="plus-sub-child-block">'.esc_html__('(Social Icon)','tpgb').'</div>';
+									}
 								$output .='</div>';
 								$checked = '';
 								if(!empty($save_block) && in_array($key, $save_block)){
@@ -1087,6 +1132,13 @@ class Tpgb_Gutenberg_Settings_Options {
 									$checked = 'checked="checked"';
 								}else{
 									$deactivate_block_list[] = $key;
+									if($key==='core/navigation'){
+										$deactivate_block_list[] = 'core/navigation-link';
+										$deactivate_block_list[] = 'core/navigation-submenu';
+									}
+									if($key==='core/social-links'){
+										$deactivate_block_list[] = 'core/social-link';
+									}
 								}
 								$output .='<div class="block-check-wrap"><input type="checkbox" class="block-list-checkbox" name="enable_default_blocks[]" id="'.esc_attr(str_replace("/","-",$key)).'" value="'.esc_attr($key).'" '.$checked.'> <label for="'.esc_attr(str_replace("/","-",$key)).'"></label></div>';
 							$output .='</div>';
@@ -1736,7 +1788,7 @@ class Tpgb_Gutenberg_Settings_Options {
 
 	/*
 	 * Unused Disable Blocks
-	 * @since 1.3.1
+	 * @since 1.4.4
 	 */
 	public function tpgb_disable_unsed_block_fun(){
 		if( defined('DOING_AJAX') && DOING_AJAX && isset( $_POST['nonce'] ) && !empty($_POST['nonce']) && wp_verify_nonce( $_POST['nonce'], 'tpgb_disable_nonce_' . get_current_user_id() ) ){
@@ -1773,6 +1825,13 @@ class Tpgb_Gutenberg_Settings_Options {
 							$update_block[] = $pass_key;
 						}else if($val===0){
 							$deactive_block[] = $pass_key;
+							if($pass_key === "core/navigation"){
+								$deactive_block[] = 'core/navigation-link';
+								$deactive_block[] = 'core/navigation-submenu';
+							}
+							if($pass_key === "core/social-links"){
+								$deactive_block[] = 'core/social-link';
+							}
 						}
 					}
 					

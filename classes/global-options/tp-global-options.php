@@ -1347,17 +1347,17 @@ class Tpgb_Blocks_Global_Options {
 					do_action('tpgb_wrapper_inner_after', $attributes );
 					$outputWrap .= ob_get_contents();
 					ob_end_clean();
-					
+
+					if(!empty($positionCss)){
+						$outputWrap .= '<style>'.esc_html($positionCss).'</style>';
+					}
+
 				$outputWrap .= '</div>';
 
 			}else{
 				$outputWrap .= $content;
 			}
 			
-			if(!empty($positionCss)){
-				$outputWrap .= '<style>'.esc_html($positionCss).'</style>';
-			}
-
 			if( isset($attributes[ 'tpgbDisrule' ]) && !empty($attributes[ 'tpgbDisrule' ]) && class_exists('Tpgb_Display_Conditions_Rules') ){
 				$tpgb_condition_rules = Tpgb_Display_Conditions_Rules::get_instance();
 				if(!empty($tpgb_condition_rules)){

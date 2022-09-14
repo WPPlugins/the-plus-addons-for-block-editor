@@ -1,6 +1,6 @@
 <?php
 /* Block : Info Box
- * @since : 1.1.7
+ * @since : 1.3.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -20,6 +20,9 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$target = (!empty($attributes['IBoxLink']['target'])) ? '_blank' : '';
 	$nofollow = (!empty($attributes['IBoxLink']['nofollow'])) ? 'nofollow' : '';
 	$iconType = (!empty($attributes['iconType'])) ? $attributes['iconType'] : 'icon';
+	$iconOverlay = (!empty($attributes['iconOverlay'])) ? $attributes['iconOverlay'] : false;
+	$imgOverlay = (!empty($attributes['imgOverlay'])) ? $attributes['imgOverlay'] : false;
+	$iconShine = (!empty($attributes['iconShine'])) ? $attributes['iconShine'] : false;
 	$IconName = (!empty($attributes['IconName'])) ? $attributes['IconName'] : '';
 	$imageName = (!empty($attributes['imageName']['url'])) ? $attributes['imageName'] : '';
 	$imageSize = (!empty($attributes['imageSize'])) ? $attributes['imageSize'] : 'full';
@@ -35,6 +38,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$svgDura = (!empty($attributes['svgDura'])) ? $attributes['svgDura'] : 90;
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
+	
 	$imgSrc ='';
 	if(!empty($imageName) && !empty($imageName['id'])){
 		$imgSrc = wp_get_attachment_image($imageName['id'] , $imageSize, false, ['class' => 'service-icon']);
@@ -48,33 +52,51 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	}
 	
 	$sib='';
-	if($styleType=='style-1'){
+	if($styleType=='style-1' || $styleType=='style-2'){
 		if($iconType!='none' && !empty($sideImgBorder)){
 			$sib = 'service-img-border';
 		}
 	}
 	
+	$icnOvrlay='';
+	if(($styleType=='style-1' || $styleType=='style-2' || $styleType=='style-3') && (!empty($iconOverlay) || !empty($imgOverlay))){
+		$icnOvrlay='icon-overlay';
+	}
+	
+	$iconShineShow='';
+	if(!empty($iconShine)){
+		$iconShineShow='icon-shine-show';
+	}
+	
 	$mlr16='';
 	if($styleType=='style-1' && $iconType!='none'){ 
 			$mlr16 = 'm-r-16 style-1 '; 
+	}else if($styleType=='style-2' && $iconType!='none'){ 
+			$mlr16 = 'm-l-16 style-2 ';
+	}else if($styleType=='style-4' && $iconType!='none'){ 
+			$mlr16 = 'm-r-16';
+	}else if($styleType=='style-5' && $iconType!='none'){ 
+			$mlr16 = 'service-bg-5';
+	}else if($styleType=='style-6' && $iconType!='none'){ 
+			$mlr16 = '';
 	}
 	
 	$getIcon = '';
 	if(!empty($iconType)){
 			$getIcon .='<div class="info-icon-content">';
 				if($iconType!='none' && !empty($dispPinText)){
-					$getIcon .='<div class="info-pin-text">'.esc_html($pinText).'</div>';
+					$getIcon .='<div class="info-pin-text">'.wp_kses_post($pinText).'</div>';
 				}
 				$getIcon .='<div class="service-icon-wrap">';
 				if($iconType=='icon'){
-					$getIcon .='<span class="service-icon  icon-'.esc_attr($iconstyleType).'">';
+					$getIcon .='<span class="service-icon '.esc_attr($iconShineShow).' icon-'.esc_attr($iconstyleType).'">';
 					$getIcon .='<i class="'.esc_attr($IconName).'"></i>';
 					$getIcon .='</span>';
 				}else if($iconType=='image'){
 					$getIcon .= $imgSrc;
 				}else if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
 					$getIcon .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 						$getIcon .= '</object>';
 					$getIcon .= '</div>';
 				}
@@ -105,9 +127,9 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$getInfoBox .='<div class="info-box-inner content_hover_effect  tp-info-nc content_hover_'.esc_attr($contenthoverEffect).'">';
 				if(!empty($IBoxLinkTgl) && !empty($IBoxLink)){
 					$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
-					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box " target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box '.esc_attr($icnOvrlay).'" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 				}else{
-					$getInfoBox .='<div class="info-box-bg-box ">';
+					$getInfoBox .='<div class="info-box-bg-box '.esc_attr($icnOvrlay).'">';
 				}
 					if($styleType=='style-1'){
 						$getInfoBox .='<div class="service-media text-left '.esc_attr($vcenter).'">';
@@ -129,7 +151,25 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 							$getInfoBox .= '</div>';
 						$getInfoBox .= '</div>';
 					}
-					
+					if($styleType=='style-2'){
+						$getInfoBox .='<div class="service-media text-right '.esc_attr($vcenter).'">';
+							$getInfoBox .='<div class="service-content">';
+								$getInfoBox .=$getTitle;
+									if(!empty($displayBorder)){
+										$getInfoBox .=$getBorder;
+									}
+								$getInfoBox .=$getDesc;
+									if(!empty($extBtnshow)){
+										$getInfoBox .='<div class="infobox-btn-block ">'.$getbutton.'</div>';
+									}
+							$getInfoBox .= '</div>';
+							if($iconType!='none'){
+								$getInfoBox .='<div class="'.esc_attr($mlr16).' '.esc_attr($sib).'">';
+									$getInfoBox .=$getIcon;
+								$getInfoBox .='</div>';
+							}
+						$getInfoBox .= '</div>';
+					}
 					if($styleType=='style-3'){
 						$getInfoBox .='<div class="text-alignment">';
 							$getInfoBox .='<div class="style-3">';
@@ -147,7 +187,68 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 							$getInfoBox .= '</div>';
 						$getInfoBox .= '</div>';
 					}
-					
+					if($styleType=='style-4'){
+						$getInfoBox .='<div class="service-media text-left '.esc_attr($vcenter).'">';
+							if($iconType!='none'){
+								$getInfoBox .='<div class="'.esc_attr($mlr16).' '.esc_attr($sib).'">';
+									$getInfoBox .=$getIcon;
+								$getInfoBox .='</div>';
+							}
+							$getInfoBox .='<div class="service-content">'.$getTitle.'</div>';
+						$getInfoBox .= '</div>';
+							if(!empty($displayBorder)){
+								$getInfoBox .=$getBorder;
+							}
+							$getInfoBox .=$getDesc;
+							if(!empty($extBtnshow)){
+								$getInfoBox .='<div class="infobox-btn-block ">'.$getbutton.'</div>';
+							}
+					}
+					if($styleType=='style-5'){
+						$getInfoBox .='<div class="service-media  text-left">';
+							if($iconType!='none'){
+								$getInfoBox .='<div class="'.esc_attr($mlr16).' '.esc_attr($sib).'">';
+									$getInfoBox .=$getIcon;
+								$getInfoBox .='</div>';
+							}
+							$getInfoBox .='<div class="style-5-service-content">';
+								$getInfoBox .=$getTitle;
+								if(!empty($displayBorder)){
+									$getInfoBox .=$getBorder;
+								}
+								$getInfoBox .=$getDesc;
+								if(!empty($extBtnshow)){
+									$getInfoBox .='<div class="infobox-btn-block ">'.$getbutton.'</div>';
+								}
+							$getInfoBox .= '</div>';
+						$getInfoBox .= '</div>';
+					}
+					if($styleType=='style-6'){
+						$getInfoBox .='<div class="style-6 text-center">';
+							$getInfoBox .='<div class="info-box-all">';
+								$getInfoBox .='<div class="info-box-wrapper">';
+									$getInfoBox .='<div class="info-box-content">';
+										$getInfoBox .='<div class="info-box-icon-img">';
+										if($iconType!='none'){
+											$getInfoBox .='<div class="'.esc_attr($mlr16).' '.esc_attr($sib).'">';
+												$getInfoBox .=$getIcon;
+											$getInfoBox .='</div>';
+										}
+										$getInfoBox .='</div>';
+										$getInfoBox .=$getTitle;
+										$getInfoBox .='<div class="info-box-title-hide">'.wp_kses_post($Title).'</div>';
+											if(!empty($displayBorder)){
+												$getInfoBox .=$getBorder;
+											}
+											$getInfoBox .=$getDesc;
+											if(!empty($extBtnshow)){
+												$getInfoBox .='<div class="infobox-btn-block ">'.$getbutton.'</div>';
+											}
+									$getInfoBox .= '</div>';
+								$getInfoBox .= '</div>';
+							$getInfoBox .= '</div>';
+						$getInfoBox .= '</div>';
+					}
 				
 				if(!empty($IBoxLinkTgl) && !empty($IBoxLink)){
 					$getInfoBox .= '</a>';
@@ -165,7 +266,57 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 		$output .= '</div>';
     $output .= '</div>';
 	
+	$style = $styleSm = $styleXs = '';
+	if(!empty($iconOverlay) || !empty($imgOverlay)){
+		$attributes = json_decode(json_encode($attributes), true);
+		$boxPadding = (!empty($attributes['boxPadding'])) ? $attributes['boxPadding'] : '';
+		
+		if($styleType=='style-1'){
+			$boxPaddingMd = (!empty($boxPadding['md']) && !empty($boxPadding['md']['left'])) ? $boxPadding['md']['left'] : '15';
+			$boxPaddingSm = (!empty($boxPadding['sm']) && !empty($boxPadding['sm']['left'])) ? $boxPadding['sm']['left'] : '';
+			$boxPaddingXs = (!empty($boxPadding['xs']) && !empty($boxPadding['xs']['left'])) ? $boxPadding['xs']['left'] : '';
+		}
+		if($styleType=='style-2'){
+			$boxPaddingMd = (!empty($boxPadding['md']) && !empty($boxPadding['md']['right'])) ? $boxPadding['md']['right'] : '15';
+			$boxPaddingSm = (!empty($boxPadding['sm']) && !empty($boxPadding['sm']['right'])) ? $boxPadding['sm']['right'] : '';
+			$boxPaddingXs = (!empty($boxPadding['xs']) && !empty($boxPadding['xs']['right'])) ? $boxPadding['xs']['right'] : '';
+		}
+		if($styleType=='style-3'){
+			$boxPaddingMd = (!empty($boxPadding['md']) && !empty($boxPadding['md']['top'])) ? $boxPadding['md']['top'] : '15';
+			$boxPaddingSm = (!empty($boxPadding['sm']) && !empty($boxPadding['sm']['top'])) ? $boxPadding['sm']['top'] : '';
+			$boxPaddingXs = (!empty($boxPadding['xs']) && !empty($boxPadding['xs']['top'])) ? $boxPadding['xs']['top'] : '';
+		}
+		
+		$boxPaddingMd = (!empty($boxPaddingMd)) ? $boxPaddingMd.$boxPadding['unit'] : '15px';
+		$boxPaddingSm = (!empty($boxPaddingSm)) ? $boxPaddingSm.$boxPadding['unit'] : '';
+		$boxPaddingXs = (!empty($boxPaddingXs)) ? $boxPaddingXs.$boxPadding['unit'] : '';
+		
+		if($styleType=='style-1'){
+			$style .= '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-1 .icon-overlay .m-r-16{left: calc(0% - '.esc_attr($boxPaddingMd).');}';
+			$styleSm .= (!empty($boxPaddingSm)) ? '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-1 .icon-overlay .m-r-16{left: calc(0% - '.esc_attr($boxPaddingSm).');}' : '';
+			$styleXs .= (!empty($boxPaddingXs)) ? '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-1 .icon-overlay .m-r-16{left: calc(0% - '.esc_attr($boxPaddingXs).');}' : '';
+		}
+		if($styleType=='style-2'){
+			$style .= '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-2 .icon-overlay .m-l-16{right: calc(0% - '.esc_attr($boxPaddingMd).');}';
+			$styleSm .= (!empty($boxPaddingSm)) ? '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-2 .icon-overlay .m-l-16{right: calc(0% - '.esc_attr($boxPaddingSm).');}' : '';
+			$styleXs .= (!empty($boxPaddingXs)) ? '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-2 .icon-overlay .m-l-16{right: calc(0% - '.esc_attr($boxPaddingXs).');}' : '';
+		}
+		if($styleType=='style-3'){
+			$style .= '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-3 .icon-overlay .info-icon-content{top: calc(0% - '.esc_attr($boxPaddingMd).');}';
+			$styleSm .= (!empty($boxPaddingSm)) ? '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-3 .icon-overlay .info-icon-content{top: calc(0% - '.esc_attr($boxPaddingSm).');}' : '';
+			$styleXs .= (!empty($boxPaddingXs)) ? '.tpgb-block-'.esc_attr($block_id).'.tpgb-infobox.info-box-style-3 .icon-overlay .info-icon-content{top: calc(0% - '.esc_attr($boxPaddingXs).');}' : '';
+		}
+	}
+	
 	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
+	
+	if(!empty($style) || !empty($styleSm) || !empty($styleXs)){
+		$output .= '<style>';
+			$output .= $style;
+			$output .= (!empty($styleSm)) ? '@media (max-width:1024px) and (min-width:768px){'.$styleSm.'}' : '';
+			$output .= (!empty($styleXs)) ? '@media (max-width:767px){'.$styleXs.'}' : '';
+		$output .= '</style>';
+	}
 	
     return $output;
 }
@@ -596,7 +747,7 @@ function tpgb_tp_infobox() {
 			'iconstyleType' => [
 				'type' => 'string',
 				'default' => 'none',
-				'scopy' => true,				
+				'scopy' => true,
 			],
 			'iconSize' => [
 				'type' => 'object',
@@ -801,9 +952,59 @@ function tpgb_tp_infobox() {
 				],
 				'scopy' => true,
 			],
+			'nmlIcnShadow' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openShadow' => 0,
+					'typeShadow' => 'drop-shadow',
+					'horizontal' => 2,
+					'vertical' => 3,
+					'blur' => 2,
+					'color' => "rgba(0,0,0,0.5)",
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ] , ['key' => 'iconstyleType', 'relation' => '==', 'value' => ['hexagon' , 'pentagon' , 'square-rotate'] ]],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner .service-icon-wrap',
+					],
+				],
+				'scopy' => true,
+			],
+			'hvrIcnShadow' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openShadow' => 0,
+					'typeShadow' => 'drop-shadow',
+					'horizontal' => 2,
+					'vertical' => 3,
+					'blur' => 2,
+					'color' => "rgba(0,0,0,0.5)",
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ] , ['key' => 'iconstyleType', 'relation' => '==', 'value' => ['hexagon' , 'pentagon' , 'square-rotate'] ]],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .service-icon-wrap',
+					],
+				],
+				'scopy' => true,
+			],
 			'iconOverlay' => [
 				'type' => 'boolean',
 				'default' => false,	
+				'scopy' => true,
+			],
+			'iconAdjust' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconOverlay', 'relation' => '==', 'value' => true ] , ['key' => 'styleType', 'relation' => '==', 'value' => ['style-1' , 'style-2'] ]],
+						'selector' => '{{PLUS_WRAP}}.tpgb-infobox.info-box-style-1 .icon-overlay .m-r-16 , {{PLUS_WRAP}}.tpgb-infobox.info-box-style-2 .icon-overlay .m-l-16 { top: {{iconAdjust}};} ',
+					],
+				],
 				'scopy' => true,
 			],
 			'iconShine' => [
@@ -992,6 +1193,20 @@ function tpgb_tp_infobox() {
 			'imgOverlay' => [
 				'type' => 'boolean',
 				'default' => false,	
+				'scopy' => true,
+			],
+			'imgAdjust' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => ['style-1' , 'style-2'] ] , ['key' => 'imgOverlay', 'relation' => '==', 'value' => true ]],
+						'selector' => '{{PLUS_WRAP}}.tpgb-infobox.info-box-style-1 .icon-overlay .m-r-16 , {{PLUS_WRAP}}.tpgb-infobox.info-box-style-2 .icon-overlay .m-l-16 { top: {{imgAdjust}};}',
+					],
+				],
 				'scopy' => true,
 			],
 			'pinTextTypo' => [
@@ -1243,7 +1458,7 @@ function tpgb_tp_infobox() {
 				'style' => [
 						(object) [
 						'condition' => [(object) ['key' => 'sideImgBorder', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .style-1.service-img-border{ color: {{bdrRightColor}}; }',
+						'selector' => '{{PLUS_WRAP}} .style-1.service-img-border,{{PLUS_WRAP}} .style-2.service-img-border{ color: {{bdrRightColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -1262,8 +1477,7 @@ function tpgb_tp_infobox() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'minHeightTgl', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .info-box-inner .info-box-bg-box{ min-height: {{minHeight}};display: -webkit-box;display: -ms-flexbox;display: flex;-webkit-box-orient: vertical;-webkit-align-items: center;-ms-align-items: center;align-items: center; } 
-						{{PLUS_WRAP}}.info-box-style-3 .info-box-inner .info-box-bg-box{ -webkit-justify-content: center;-moz-justify-content: center;-ms-justify-content: center;justify-content: center; }',
+						'selector' => '{{PLUS_WRAP}} .info-box-inner .info-box-bg-box{ min-height: {{minHeight}};display: -webkit-box;display: -ms-flexbox;display: flex;-webkit-box-orient: vertical;-webkit-align-items: center;-ms-align-items: center;align-items: center; } {{PLUS_WRAP}}.info-box-style-3 .info-box-inner .info-box-bg-box{ -webkit-justify-content: center;-moz-justify-content: center;-ms-justify-content: center;justify-content: center; } {{PLUS_WRAP}}.info-box-style-2 .info-box-inner .info-box-bg-box{ -webkit-justify-content: flex-end;-moz-justify-content: flex-end;-ms-justify-content: flex-end;justify-content: flex-end; }',
 					],
 				],
 				'scopy' => true,
@@ -1271,7 +1485,28 @@ function tpgb_tp_infobox() {
 			'contenthoverEffect' => [
 				'type' => 'string',
 				'default' => '',
-				'scopy' => true,				
+				'scopy' => true,
+			],
+			'shadowColor' => [
+				'type' => 'string',
+				'default' => '',
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'contenthoverEffect', 'relation' => '==', 'value' => ['float_shadow','grow_shadow','radial']]],
+						'selector' => '{{PLUS_WRAP}} .content_hover_float_shadow:before{background: -webkit-radial-gradient(center, ellipse, {{shadowColor}} 0%, rgba(60, 60, 60, 0) 70%);
+							background: radial-gradient(ellipse at 50% 150%,{{shadowColor}} 0%, rgba(60, 60, 60, 0) 70%); } 
+							{{PLUS_WRAP}} .content_hover_radial:before{background: -webkit-radial-gradient(center, ellipse at 50% 150%, {{shadowColor}} 0%, rgba(60, 60, 60, 0) 70%);
+							background: radial-gradient(ellipse at 50% 150%,{{shadowColor}} 0%, rgba(60, 60, 60, 0) 70%); } 
+							{{PLUS_WRAP}} .content_hover_radial:after {background: -webkit-radial-gradient(50% -50%, ellipse, {{shadowColor}} 0%, rgba(0, 0, 0, 0) 80%);
+							background: radial-gradient(ellipse at 50% -50%, {{shadowColor}} 0%, rgba(0, 0, 0, 0) 80%);
+							} 
+							{{PLUS_WRAP}} .content_hover_grow_shadow:hover {-webkit-box-shadow: 0 10px 10px -10px {{shadowColor}};
+								-moz-box-shadow: 0 10px 10px -10px {{shadowColor}};
+								box-shadow: 0 10px 10px -10px {{shadowColor}};}
+							',
+					],
+				],
+				'scopy' => true,
 			],
 			
 			'svgDraw' => [

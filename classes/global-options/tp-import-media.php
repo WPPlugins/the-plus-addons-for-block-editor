@@ -98,7 +98,9 @@ class Tpgb_Import_Images {
 			'id' => $post_id,
 			'url' => $upload_data['url'],
 		];
-		self::$new_image_ids[ $attachment['id'] ] = $new_attachment_img;
+		if(isset($attachment['id'])){
+			self::$new_image_ids[ $attachment['id'] ] = $new_attachment_img;
+		}
 		return $new_attachment_img;
 	}
 
@@ -132,7 +134,9 @@ class Tpgb_Import_Images {
 				'id' => $post_id,
 				'url' => wp_get_attachment_url( $post_id ),
 			];
-			self::$new_image_ids[ $attachment['id'] ] = $new_attachment_img;
+			if(isset($attachment['id'])){
+				self::$new_image_ids[ $attachment['id'] ] = $new_attachment_img;
+			}
 
 			return $new_attachment_img;
 		}
