@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.0
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -336,7 +336,10 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 == Changelog ==
-= 1.4.4 = 12 September 2022
+= 1.4.5 = 15 September 2022
+- Update : Container block default Enabled
+
+= 1.4.4 = 14 September 2022
 - Added : TP Button
 - Added : TP Social Icon
 - Added : TP InfoBox

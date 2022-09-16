@@ -48,7 +48,8 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 	$orderBy		= isset($attributes['orderBy']) ? $attributes['orderBy'] : 'date';
 	$order		= isset($attributes['order']) ? $attributes['order'] : 'desc';
 	$postLodop = isset($attributes['postLodop']) ? $attributes['postLodop'] : '';
-	
+	$authorTxt = !empty($attributes['authorTxt']) ? $attributes['authorTxt'] : '';
+
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
 	//Columns
@@ -83,9 +84,9 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 
 	if($query->found_posts !=''){
 		$total_posts=$query->found_posts;
-		$post_offset = (isset($offsetPosts)) ? (int)$offsetPosts : 0;
-		$display_posts = (isset($displayPosts)) ? (int)$displayPosts : 0;
-		$offset_posts= intval($display_posts + $post_offset);
+		$post_offset = (isset($offsetPosts)) ? $offsetPosts : 0;
+		$display_posts = (isset($displayPosts)) ? $displayPosts : 0;
+		$offset_posts= intval((int)$display_posts + (int)$post_offset);
 		$total_posts= intval($total_posts - $offset_posts);	
 		
 		$load_page=1;
@@ -368,6 +369,10 @@ function tpgb_tp_post_listing() {
 			'ShowAuthor' => [
 				'type' => 'boolean',
 				'default' => true,
+			],
+			'authorTxt' => [
+				'type' => 'string',
+				'default' => 'By ',
 			],
 			'ShowAuthorImg' => [
 				'type' => 'boolean',

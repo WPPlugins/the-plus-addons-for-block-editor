@@ -72,7 +72,7 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
 					add_option( $option_name,$value, $deprecated, $autoload );
 				}else{
 					$tpgb_normal_blocks_opts=get_option( 'tpgb_normal_blocks_opts' );
-					$tpgb_normal_blocks_opts['enable_normal_blocks']= array("tp-accordion","tp-breadcrumbs","tp-blockquote","tp-button","tp-countdown","tp-creative-image","tp-data-table","tp-draw-svg","tp-empty-space","tp-flipbox","tp-google-map","tp-heading-title","tp-hovercard","tp-infobox","tp-messagebox","tp-number-counter","tp-pricing-list","tp-pricing-table","tp-pro-paragraph","tp-progress-bar","tp-row","tp-stylist-list","tp-social-icons","tp-tabs-tours","tp-testimonials","tp-video");
+					$tpgb_normal_blocks_opts['enable_normal_blocks']= array("tp-accordion","tp-breadcrumbs","tp-blockquote","tp-button","tp-countdown","tp-container","tp-creative-image","tp-data-table","tp-draw-svg","tp-empty-space","tp-flipbox","tp-google-map","tp-heading-title","tp-hovercard","tp-infobox","tp-messagebox","tp-number-counter","tp-pricing-list","tp-pricing-table","tp-pro-paragraph","tp-progress-bar","tp-row","tp-stylist-list","tp-social-icons","tp-tabs-tours","tp-testimonials","tp-video");
 					
 					$deprecated = null;
 					$autoload = 'no';
