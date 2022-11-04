@@ -693,7 +693,8 @@ class Tp_Core_Init_Blocks {
 	 * @since 1.3.0
 	 **/
 	public function enqueue_load_block_css_js( $check_load = false ){
-		if(class_exists('Tpgb_Library') && !$check_load){
+		$caching_opt = get_option( 'tpgb_performance_cache' );
+		if(class_exists('Tpgb_Library') && !empty($caching_opt) && $caching_opt=='separate' && !$check_load){
 			$library = Tpgb_Library::get_instance();
 			if ( !empty($library) && !empty($library->plus_uid) && !empty($library->requires_update)) {
 				return;

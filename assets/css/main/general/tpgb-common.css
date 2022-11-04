@@ -3,6 +3,9 @@
     --tpgb-container-sm:960px;
     --tpgb-container-xs:720px;
 }
+*, ::after, ::before{
+    box-sizing: inherit;
+}
 .tpgb-cssfilters {
     transition: all .3s linear
 }
