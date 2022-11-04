@@ -1,49 +1,36 @@
-( function( $ ) {
-	"use strict";
-	var rowStretch = $(".tpgb-section-stretch-row");
-	if(rowStretch.length > 0){
-		tpgb_rowStretch();
-		$(window).on('resize', function() {
-			tpgb_rowStretch();
-		});
-	}
-	function tpgb_rowStretch(){
-		$(".tpgb-section-stretch-row").each(function(){
-			var $this=$(this),
-				window_width = $(window).width();
-            if($this.outerWidth( true ) !== window_width){
-                if($('body').hasClass("rtl")){
-                    $this.css({
-                        right: 0,
-                    });
-                    var offset_left = 0 - $this.offset().left;
-                    $this.css({
-                        right: offset_left,
-                        width: window_width
-                    });
+let secStretch = document.querySelectorAll('.tpgb-section-stretch-row');
+if(secStretch){
+    tpgb_rowStretch1()
+    window.addEventListener('resize', function(event) {
+        tpgb_rowStretch1()
+    }, true);
+
+    function tpgb_rowStretch1(){
+        secStretch.forEach((sec)=>{
+            let window_width = document.body.clientWidth,
+                sec_width = sec.getBoundingClientRect().width;
+
+            if(window_width !== sec_width){
+                if(document.body.classList.contains('rtl')){
+                    sec.style.right = 0;
+                    var offset_left = 0 - sec.offsetLeft;
+                    sec.style.right = offset_left;
+                    sec.style.width = window_width;
                 }else{
-                    $this.css({
-                        left: 0,
-                    });
-                    var offset_left = 0 - $this.offset().left;
-                    $this.css({
-                        left: offset_left,
-                        width: window_width
-                    });
+                    sec.style.left = 0;
+                    var offset_left = 0 - sec.offsetLeft;
+                    sec.style.left = offset_left;
+                    sec.style.width = window_width+"px";
                 }
             }else{
-                if($('body').hasClass("rtl")){
-                    $this.css({
-                        right: '',
-                        width: ''
-                    });
+                if(document.body.classList.contains('rtl')){
+                    sec.style.right = '';
+                    sec.style.width = '';
                 }else{
-                    $this.css({
-                        left: '',
-                        width: ''
-                    });
+                    sec.style.left = '';
+                    sec.style.width = '';
                 }
             }
-		});
-	}
-})(jQuery);
+        });
+    }
+}

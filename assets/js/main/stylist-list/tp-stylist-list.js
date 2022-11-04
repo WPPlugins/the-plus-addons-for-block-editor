@@ -1,15 +1,21 @@
-( function( $ ) {
-	"use strict";
-		$('.tpgb-stylist-list').each(function(){
-			if($(this).hasClass('hover-inverse-effect')){
-				$('.tpgb-icon-list-items > .tpgb-icon-list-item',this).on({
-					mouseenter: function () {
-						$(this).closest(".tpgb-icon-list-items").addClass("on-hover");
-					},
-					mouseleave: function () {
-						$(this).closest(".tpgb-icon-list-items").removeClass("on-hover");
-					}
-				});
-			}
-		});
-})(jQuery);
+let sList = document.querySelectorAll('.tpgb-stylist-list');
+if(sList){
+    sList.forEach((sl)=>{
+        let ul_listing = sl.querySelectorAll(".tpgb-icon-list-item");
+        /** Hover Inverse */
+        let hoverInverse = sl.classList.contains('hover-inverse-effect');
+        if(hoverInverse){
+            let mainItems = sl.querySelector('.tpgb-icon-list-items');
+            ul_listing.forEach((ulist)=>{
+                ulist.addEventListener('mouseenter', ()=>{
+                    mainItems.classList.add('on-hover');
+                });
+
+                ulist.addEventListener('mouseleave', ()=>{
+                    mainItems.classList.remove('on-hover');
+                });
+
+            });
+        }
+    });
+}

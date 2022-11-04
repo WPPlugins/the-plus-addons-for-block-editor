@@ -16,6 +16,8 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 	$iconAlign = (!empty($attributes['iconAlign'])) ? $attributes['iconAlign'] : 'end';
 	$titleTag = (!empty($attributes['titleTag'])) ? $attributes['titleTag'] : 'h3';
 	
+	$accorType = (!empty($attributes['accorType'])) ? $attributes['accorType'] : '';
+
 	$descAlign = (!empty($attributes['descAlign'])) ? $attributes['descAlign'] :'';
 	
 	$i=0;
@@ -86,7 +88,12 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 	
 	$output .= '<div class="tpgb-accordion tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="tpgb-accordion-wrapper " data-type="accordion">';
-			$output .= $loop_content;
+			if( $accorType == 'editor' ){
+				$output .= $content;
+			}else{
+				$output .= $loop_content;
+			}
+			
 		$output .= '</div>';
     $output .= "</div>";
 	
@@ -107,6 +114,10 @@ function tpgb_tp_accordion() {
 			'block_id' => [
                 'type' => 'string',
 				'default' => '',
+			],
+			'accorType' => [
+				'type' => 'string',
+				'default' => 'content',
 			],
 			'accordianList' => [
 				'type'=> 'array',

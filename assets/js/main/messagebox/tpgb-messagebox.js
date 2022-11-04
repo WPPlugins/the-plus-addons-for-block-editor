@@ -1,1 +1,7 @@
-!function(s){"use strict";s(document).ready(function(){s(".tpgb-messagebox .msg-dismiss-content").on("click",function(){s(this).closest(".tpgb-messagebox").slideUp(500)})})}(jQuery);
+let messAll = document.querySelectorAll('.tpgb-messagebox');
+messAll.forEach((ms)=>{
+    let disBtn = ms.querySelector('.msg-dismiss-content');
+    disBtn.addEventListener('click', ()=>{
+        slideUpP(ms, 500)
+    })
+});

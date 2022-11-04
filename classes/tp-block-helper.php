@@ -176,6 +176,24 @@ class Tp_Blocks_Helper {
 							self::$get_load_block[] = 'tp-container-inner';
 							$this->include_block( 'tp-container-inner' );
 						}
+						if(!empty($block_id) && $block_id=='tp-accordion'){
+							self::$get_load_block[] = 'tp-accordion-inner';
+							$this->include_block( 'tp-accordion-inner' );	
+						}
+						if(!empty($block_id) && $block_id=='tp-tabs-tours'){
+							self::$get_load_block[] = 'tp-tab-item';
+							$this->include_block( 'tp-tab-item' );	
+						}
+						if ( defined('TPGBP_VERSION') ) {
+							if(!empty($block_id) && $block_id=='tp-switcher'){
+								self::$get_load_block[] = 'tp-switch-inner';
+								$this->include_block( 'tp-switch-inner' );	
+							}
+							if(!empty($block_id) && $block_id=='tp-timeline'){
+								self::$get_load_block[] = 'tp-timeline-inner';
+								$this->include_block( 'tp-timeline-inner' );	
+							}
+						}
 					}
 				}
 				
@@ -191,6 +209,20 @@ class Tp_Blocks_Helper {
 				if(!in_array('tp-container',$enable_normal_blocks)){
 					$deactivate_block[] = 'tp-container-inner';
 				}
+				if(!in_array('tp-accordion',$enable_normal_blocks)){
+					$deactivate_block[] = 'tp-accordion-inner';
+				}
+				if(!in_array('tp-tabs-tours',$enable_normal_blocks)){
+					$deactivate_block[] = 'tp-tab-item';
+				}
+				if ( defined('TPGBP_VERSION') ) {
+					if(!in_array('tp-switcher',$enable_normal_blocks)){
+						$deactivate_block[] = 'tp-switch-inner';
+					}
+					if(!in_array('tp-timeline',$enable_normal_blocks)){
+						$deactivate_block[] = 'tp-timeline-inner';
+					}
+				}
 				self::$get_block_deactivate = $deactivate_block;
 			}else{
 				foreach ( $load_blocks as $block_id => $block ) {
@@ -203,6 +235,24 @@ class Tp_Blocks_Helper {
 					if(!empty($block_id) && $block_id=='tp-container'){
 						self::$get_load_block[] = 'tp-container-inner';
 						$this->include_block( 'tp-container-inner' );
+					}
+					if(!empty($block_id) && $block_id=='tp-accordion'){
+						self::$get_load_block[] = 'tp-accordion-inner';
+						$this->include_block( 'tp-accordion-inner' );	
+					}
+					if(!empty($block_id) && $block_id=='tp-tabs-tours'){
+						self::$get_load_block[] = 'tp-tab-item';
+						$this->include_block( 'tp-tab-item' );	
+					}
+					if ( defined('TPGBP_VERSION') ) {
+						if(!empty($block_id) && $block_id=='tp-switcher'){
+							self::$get_load_block[] = 'tp-switch-inner';
+							$this->include_block( 'tp-switch-inner' );	
+						}
+						if(!empty($block_id) && $block_id=='tp-timeline'){
+							self::$get_load_block[] = 'tp-timeline-inner';
+							$this->include_block( 'tp-timeline-inner' );	
+						}
 					}
 				}
 			}

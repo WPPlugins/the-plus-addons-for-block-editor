@@ -428,7 +428,7 @@ body #primary .gallery-list .entry-content {
     transition: 0.3s ease;
 }
 .tpgb-contact-form-7 span.wpcf7-form-control-wrap .wpcf7-not-valid-tip {
-    position: relative;
+    position: relative !important;
     line-height: 1.2;
     font-size: 13px;
     display: inline-block;

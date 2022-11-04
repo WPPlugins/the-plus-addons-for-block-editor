@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-09-15 16:02+0530\n"
+"POT-Creation-Date: 2022-11-03 14:18+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -53,142 +53,142 @@ msgid ""
 "are using an earlier version, the plugin is currently NOT RUNNING."
 msgstr ""
 
-#: classes/tp-block-helper.php:294
+#: classes/tp-block-helper.php:344
 msgid "Full"
 msgstr ""
 
-#: classes/tp-block-helper.php:350 classes/tp-block-helper.php:370
-#: classes/tp-block-helper.php:385
+#: classes/tp-block-helper.php:400 classes/tp-block-helper.php:420
+#: classes/tp-block-helper.php:435
 msgid "Select Form"
 msgstr ""
 
-#: classes/tp-block-helper.php:359 classes/tp-block-helper.php:392
+#: classes/tp-block-helper.php:409 classes/tp-block-helper.php:442
 msgid "Form Not Found!"
 msgstr ""
 
-#: classes/tp-block-helper.php:375
+#: classes/tp-block-helper.php:425
 msgid "No everest forms found"
 msgstr ""
 
-#: classes/tp-block-helper.php:404
+#: classes/tp-block-helper.php:454
 msgid "Select Ninja Form"
 msgstr ""
 
-#: classes/tp-block-helper.php:411 classes/tp-block-helper.php:434
+#: classes/tp-block-helper.php:461 classes/tp-block-helper.php:484
 msgid "Create a Form First"
 msgstr ""
 
-#: classes/tp-block-helper.php:427
+#: classes/tp-block-helper.php:477
 msgid "Select a WPForm"
 msgstr ""
 
-#: classes/tp-block-helper.php:448
+#: classes/tp-block-helper.php:498
 #, php-format
 msgid "Archive by \"%s\""
 msgstr ""
 
-#: classes/tp-block-helper.php:449
+#: classes/tp-block-helper.php:499
 #, php-format
 msgid "Search Results for \"%s\""
 msgstr ""
 
-#: classes/tp-block-helper.php:450
+#: classes/tp-block-helper.php:500
 #, php-format
 msgid "Posts Tagged \"%s\""
 msgstr ""
 
-#: classes/tp-block-helper.php:451
+#: classes/tp-block-helper.php:501
 #, php-format
 msgid "Articles Posted by %s"
 msgstr ""
 
-#: classes/tp-block-helper.php:452
+#: classes/tp-block-helper.php:502
 msgid "Error 404"
 msgstr ""
 
-#: classes/tp-block-helper.php:884
+#: classes/tp-block-helper.php:934
 msgid "Page"
 msgstr ""
 
-#: classes/tp-block-helper.php:1107
+#: classes/tp-block-helper.php:1157
 msgid "Not a Valid"
 msgstr ""
 
-#: classes/tp-block-helper.php:1115
+#: classes/tp-block-helper.php:1165
 msgid "Empty Content."
 msgstr ""
 
-#: classes/tp-block-helper.php:1226
+#: classes/tp-block-helper.php:1276
 msgid "Custom Fonts"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:126
+#: classes/tp-core-init-blocks.php:125
 msgid "The Plus Addons Blocks"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:373
+#: classes/tp-core-init-blocks.php:374
 msgid "The Plus Different sized of featured images"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:387
+#: classes/tp-core-init-blocks.php:388
 msgid "Post Listing of get Post Meta Info."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:401
+#: classes/tp-core-init-blocks.php:402
 msgid "Category list links"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:418
+#: classes/tp-core-init-blocks.php:419
 msgid "Product Data."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:543
+#: classes/tp-core-init-blocks.php:544
 msgid "Settings parameter is missing!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:553
+#: classes/tp-core-init-blocks.php:554
 msgid "ThePlus Global settings updated!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:597 classes/tp-core-init-blocks.php:626
-#: classes/tp-core-init-blocks.php:676
+#: classes/tp-core-init-blocks.php:598 classes/tp-core-init-blocks.php:627
+#: classes/tp-core-init-blocks.php:677
 msgid "CSS can not be load due to permission!!!"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:636
+#: classes/tp-core-init-blocks.php:637
 msgid "Plus block css updated."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:638
+#: classes/tp-core-init-blocks.php:639
 msgid "Plus block preview css updated."
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:975
+#: classes/tp-core-init-blocks.php:981
 msgid ", "
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1031
+#: classes/tp-core-init-blocks.php:1041
 #, php-format
 msgid "%s"
 msgstr ""
 
-#: classes/tp-core-init-blocks.php:1121
+#: classes/tp-core-init-blocks.php:1131
 msgid "Sale"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1339
+#: classes/tp-registered-blocks.php:1350
 msgid "TPAG Performance"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1347
+#: classes/tp-registered-blocks.php:1358
 msgid "Purge All Pages"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1355
+#: classes/tp-registered-blocks.php:1366
 msgid "Purge Current Page"
 msgstr ""
 
-#: classes/tp-registered-blocks.php:1373
+#: classes/tp-registered-blocks.php:1384
 msgid "Edit Template"
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Site Logo"
 msgstr ""
 
-#: classes/blocks/tp-social-icons/index.php:89
+#: classes/blocks/tp-social-icons/index.php:90
 msgid "Custom icon"
 msgstr ""
 

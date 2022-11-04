@@ -906,13 +906,13 @@ class Tp_Generate_Blocks_Css {
 				$dimValue = explode(' ',$value);
 			
 			if(strpos($selector,'--tpgb-padding-left') !== false ){
-				if($dimValue[3] === '0'){
+				if($dimValue[3] == '0'){
 					$dimValue[3] = '0px';
 				}
 				$selector = str_replace('{{LEFT}}'.$value, $dimValue[3], $selector);
 			}
 			if(strpos($selector,'--tpgb-padding-right') !== false ){
-				if($dimValue[1] === '0'){
+				if($dimValue[1] == '0'){
 					$dimValue[1] = '0px';
 				}
 				$selector = str_replace('{{RIGHT}}'.$value, $dimValue[1], $selector);
@@ -1378,7 +1378,7 @@ class Tp_Generate_Blocks_Css {
 				// Remove unused white-space(s)
 				'#("(?:[^"\\\]++|\\\.)*+"|\'(?:[^\'\\\\]++|\\\.)*+\'|\/\*(?>.*?\*\/))|\s*+;\s*+(})\s*+|\s*+([*$~^|]?+=|[{};,>~]|\s(?![0-9\.])|!important\b)\s*+|([[(:])\s++|\s++([])])|\s++(:)\s*+(?!(?>[^{}"\']++|"(?:[^"\\\]++|\\\.)*+"|\'(?:[^\'\\\\]++|\\\.)*+\')*+{)|^\s++|\s++\z|(\s)\s+#si',
 				// Replace `0(cm|em|ex|in|mm|pc|pt|px|vh|vw|%)` with `0`
-				'#(?<=[\s:])(0)(cm|em|ex|in|mm|pc|pt|px|vh|vw|%)#si',
+				'#(?<=[\s:])(0)(cm|ex|in|mm|pc|pt|vh|vw|%)#si',
 				// Replace `:0 0 0 0` with `:0`
 				'#:(0\s+0|0\s+0\s+0\s+0)(?=[;\}]|\!important)#i',
 				// Replace `background-position:0` with `background-position:0 0`

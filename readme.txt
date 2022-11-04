@@ -3,8 +3,8 @@ Contributors: posimyththemes, nirmalkavaiya, sagarpatel124, ankitposimyth
 Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
-Tested up to: 6.0
-Stable tag: 1.4.5
+Tested up to: 6.1
+Stable tag: 1.4.6
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -336,6 +336,21 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 == Changelog ==
+= 1.4.6 = 04 November 2022
+- Added : Tp Accordion : Added inline Block Editor Option to add content to avoid multiple reusable blocks to create (For Performance)
+- Added : Tp Tabs & Tours : Added inline Block Editor Option to add content to avoid multiple reusable blocks to create (For Performance)
+- Improved : Tp Accordion : Revamped block by Converting jQuery To Javascript for Front End for better performance.
+- Improved : TP Message box : Revamped block by Converting jQuery To Javascript for Front End for better performance.
+- Improved : TP Stylish List : Revamped block by Converting jQuery To Javascript for Front End for better performance.
+- Improved : TP Social Icon : Revamped block by Converting jQuery To Javascript for Front End for better performance.
+- Improved : TP Row : Revamped block by Converting jQuery To Javascript for Front End for better performance.
+- Improved : Cache Manager : On Demand Assets Caching Improved and fixed few bugs
+- Compatibility : Improved some compatibility with Blocksy Theme
+- Compatibility : Basic Compatibility with HivePress WordPress Plugin
+- Fixed : Load Reusable Block CSS : Blocksy Content Template Front End Bug
+- Fixed : Tp Container : Padding Bug
+- Fixed : Minor other bug fixes and Improvements.
+
 = 1.4.5 = 15 September 2022
 - Update : Container block default Enabled
 

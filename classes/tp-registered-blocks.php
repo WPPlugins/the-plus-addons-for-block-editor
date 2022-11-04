@@ -67,11 +67,12 @@ function tpgb_registered_blocks(){
 					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-accordion/style.css',
 				],
 				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/main/common-created/tpgb-slidetoggle-block.min.js',
 					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/main/accordion/tpgb-accordion.min.js',
 				],
 			],
 		],
-		
+		TPGB_CATEGORY.'/tp-accordion-inner' => [],
 		TPGB_CATEGORY.'/tp-button' => [
 			'dependency' => [
 				'css' => [
@@ -135,7 +136,8 @@ function tpgb_registered_blocks(){
 					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-messagebox/style.css',
 				],
 				'js' => [
-					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/messagebox/tpgb-messagebox.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/main/common-created/tpgb-slidetoggle-block.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/messagebox/tpgb-messagebox.min.js',
 				],
 			],
 		],
@@ -310,6 +312,7 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		TPGB_CATEGORY.'/tp-tab-item'  => [],
 		TPGB_CATEGORY.'/tp-blockquote' => [
 			'dependency' => [
 				'css' => [
@@ -642,6 +645,7 @@ Class Tpgb_Library {
 		
 		$replace = [
 			TPGB_CATEGORY.'/tp-accordion' => TPGB_CATEGORY.'/tp-accordion',
+			TPGB_CATEGORY.'/tp-accordion-inner' => TPGB_CATEGORY.'/tp-accordion-inner',
 			TPGB_CATEGORY.'/tp-blockquote' => TPGB_CATEGORY.'/tp-blockquote',
 			TPGB_CATEGORY.'/tp-breadcrumbs' => TPGB_CATEGORY.'/tp-breadcrumbs',
 			TPGB_CATEGORY.'/tp-button' => TPGB_CATEGORY.'/tp-button',
@@ -671,6 +675,7 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-stylist-list' => TPGB_CATEGORY.'/tp-stylist-list',
 			TPGB_CATEGORY.'/tp-social-icons' => TPGB_CATEGORY.'/tp-social-icons',
 			TPGB_CATEGORY.'/tp-tabs-tours' => TPGB_CATEGORY.'/tp-tabs-tours',
+			TPGB_CATEGORY.'/tp-tab-item' => TPGB_CATEGORY.'/tp-tab-item',
 			TPGB_CATEGORY.'/tp-testimonials' => TPGB_CATEGORY.'/tp-testimonials',
 			TPGB_CATEGORY.'/tp-video' => TPGB_CATEGORY.'/tp-video',
 			TPGB_CATEGORY.'/tp-post-title' => TPGB_CATEGORY.'/tp-post-title',
@@ -1088,6 +1093,12 @@ Class Tpgb_Library {
 							wp_enqueue_style( $enq_name ,$this->pathurl_security($css_sep_url), false,$plus_version);
 							$iji++;
 						}
+					}
+				}
+				if ( class_exists( 'Tp_Core_Init_Blocks' ) ) {
+					$load_enqueue = Tp_Core_Init_Blocks::get_instance();
+					if ( !empty($load_enqueue) && is_callable( array( $load_enqueue, 'enqueue_load_block_css_js' ) ) ) {
+						$load_enqueue->enqueue_load_block_css_js( true );
 					}
 				}
 				if(isset($separate_path['js']) && !empty($separate_path['js'])){
@@ -1595,6 +1606,12 @@ Class Tpgb_Library {
 						update_option( 'tpgb_normal_blocks_opts', $get_blocks_list );
 					}
 				}
+			}
+			//1.4.6
+			if( version_compare( TPGB_VERSION, '1.4.6', '==' ) && !in_array( '1.4.6', $get_version ) ){
+				$this->remove_dir_files(TPGB_ASSET_PATH);
+				$versions = array_unique( array_merge( $get_version, $versions ) );
+				update_option( $option_name, $versions );
 			}
 		}
 	}

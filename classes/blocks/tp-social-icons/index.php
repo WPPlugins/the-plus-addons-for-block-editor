@@ -38,7 +38,8 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 				foreach ( $socialIcon as $index => $network ) :
 					//Tooltip
 					$i++;
-						$itemtooltip =$tooltip_trigger='';
+						$itemtooltip =$tooltip_trigger=$tooltipdata='';
+						$contentItem =[];
 						$uniqid=uniqid("tooltip");
 						if(!empty($network['itemTooltip'])){
 							$itemtooltip .= ' data-tippy=""';
@@ -50,21 +51,21 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 							$itemtooltip .= ' data-tippy-animation="'.(!empty($attributes['tipAnimation']) ? $attributes['tipAnimation'] : 'fade').'"';
 							$itemtooltip .= ' data-tippy-offset="['.(!empty($attributes['tipOffset']) ? (int)$attributes['tipOffset'] : 0 ).','.(!empty($attributes['tipDistance']) ? (int)$attributes['tipDistance'] : 0 ).']"';
 							$itemtooltip .= ' data-tippy-duration="['.(!empty($attributes['tipDurationIn']) ? (int)$attributes['tipDurationIn'] : '1').','.(!empty($attributes['tipDurationOut']) ? (int)$attributes['tipDurationOut'] : '1').']"';
+
+							if(class_exists('Tpgbp_Pro_Blocks_Helper')){
+								$contentItem['content'] = (!empty($network['tooltipText'])  ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($network['tooltipText']) : '');
+							}else{
+								$contentItem['content'] = (!empty($network['tooltipText'])  ? $network['tooltipText'] : '');
+							}
+							
+							$contentItem['trigger'] = (!empty($attributes['tipTriggers'])  ? $attributes['tipTriggers'] : 'mouseenter');
+							$contentItem['MaxWidth'] = (!empty($attributes['tipMaxWidth']) ? (int)$attributes['tipMaxWidth'] : 'none');
+							$contentItem = htmlspecialchars(json_encode($contentItem), ENT_QUOTES, 'UTF-8');
+							$tooltipdata = 'data-tooltip-opt= \'' .$contentItem. '\'';
 						}
 						
-						$contentItem =[];
-						if(class_exists('Tpgbp_Pro_Blocks_Helper')){
-							$contentItem['content'] = (!empty($network['tooltipText'])  ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_val($network['tooltipText']) : '');
-						}else{
-							$contentItem['content'] = (!empty($network['tooltipText'])  ? $network['tooltipText'] : '');
-						}
 						
-						$contentItem['trigger'] = (!empty($attributes['tipTriggers'])  ? $attributes['tipTriggers'] : 'mouseenter');
-						$contentItem['MaxWidth'] = (!empty($attributes['tipMaxWidth']) ? (int)$attributes['tipMaxWidth'] : 'none');
-						$contentItem = htmlspecialchars(json_encode($contentItem), ENT_QUOTES, 'UTF-8');
-						
-						
-					$output .= '<div id="'.esc_attr($uniqid).'" class=" social-icon-tooltip tp-repeater-item-'.esc_attr($network['_key']).' '.esc_attr($style).' '.$itemtooltip.'" data-tooltip-opt= \'' .$contentItem. '\' >';
+					$output .= '<div id="'.esc_attr($uniqid).'" class=" social-icon-tooltip tp-repeater-item-'.esc_attr($network['_key']).' '.esc_attr($style).' '.$itemtooltip.'" '.$tooltipdata.' >';
 						if(!empty($network['linkUrl']['url']) && !empty($network['socialNtwk'])){
 							$socialUrl = (class_exists('Tpgbp_Pro_Blocks_Helper') && isset($network['linkUrl']['dynamic'])) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($network['linkUrl']) : (!empty($network['linkUrl']['url']) ? $network['linkUrl']['url'] : '');
 							$target = (!empty($network['linkUrl']['target'])) ? '_blank' : '';

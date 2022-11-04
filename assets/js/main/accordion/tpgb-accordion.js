@@ -1,46 +1,69 @@
-( function( $ ) {
-	"use strict";
-	$('.tpgb-accordion-wrapper').each(function(){
-		var $this =  $(this),
-			$type = $this.data('type'),
-			$accrodionList = $this.find('.tpgb-accordion-item'),
-			$PlusAccordionListHeader = $accrodionList.find('.tpgb-accordion-header');
-		
-			$accrodionList.each(function(i) {
-				if( $(this).find($PlusAccordionListHeader).hasClass('active-default') ) {
-					$(this).find($PlusAccordionListHeader).removeClass('active-default').addClass('active');
-					$(this).find('.tpgb-accordion-content').slideToggle( 300, function() {
-						$(this).toggleClass('active');
-					});
-				}
-			});
-		
-		if( 'accordion' == $type ) {
-			$PlusAccordionListHeader.on('click', function() {
-				if( $(this).hasClass('active') ) {
-					$(this).removeClass('active');
-					$(this).next('.tpgb-accordion-content').removeClass('active').slideUp(300);
-				}else {
-					$PlusAccordionListHeader.removeClass('active');
-					$PlusAccordionListHeader.next('.tpgb-accordion-content').removeClass('active').slideUp(300);
-			
-					$(this).toggleClass('active');
-					$(this).next('.tpgb-accordion-content').slideToggle( 300, function() {
-						$(this).toggleClass('active');
-					});
+let allAccordion = document.querySelectorAll('.tpgb-accordion-wrapper');
 
-				}
-			});			
-		}
-		
-	});
-	var hash = window.location.hash;
-	if(hash!='' && hash!=undefined && $(hash).hasClass("tpgb-accordion-header") && !$(hash).hasClass("active") && $(hash).length){
-		$('html, body').animate({
-			scrollTop: $(hash).offset().top
-		}, 1500);
-		setTimeout(function(){
-			$(hash+".tpgb-accordion-header").trigger("click");
-		}, 100);
-	}
-})(jQuery);
+if(allAccordion){
+    allAccordion.forEach((el)=>{
+        let accType = el.getAttribute('data-type'),
+            accrodionList = el.querySelectorAll('.tpgb-accordion-item');
+
+        accrodionList.forEach((al)=>{
+            let acBtn = al.querySelector('.tpgb-accordion-header');
+
+            if(accType == 'accordion'){
+                acBtn.addEventListener('click', (btn)=>{
+                    var currBtn = btn.currentTarget;
+                    toggleFun(currBtn, accrodionList);
+                    changeEventAccordion(currBtn)
+                })
+            }
+        });
+        
+    })
+
+    function toggleFun(currBtn, accrodionList){
+        let content = currBtn.nextSibling;
+        if(currBtn.classList.contains('active')){
+            currBtn.classList.remove('active');
+            content.classList.remove('active');
+            slideUpP(content, 500);
+        }else{
+          accrodionList.forEach((ell) => {
+            let actCon = ell.querySelector('.tpgb-accordion-header');
+
+            if(actCon.classList.contains('active')){
+              actCon.classList.remove('active');
+              actCon.nextSibling.classList.remove('active');
+              slideUpP(actCon.nextSibling, 500);
+            }
+          })
+          currBtn.classList.add('active');
+          content.classList.add('active');
+          slideDownP(content, 500);
+        }
+    }
+
+    var hash = window.location.hash;
+    window.addEventListener("DOMContentLoaded", () =>{
+      if(hash!='' && hash!=undefined){
+        let getHash = document.querySelector(hash);
+
+        if(!getHash.classList.contains('active') && getHash){
+          var hashOffset = getHash.getBoundingClientRect();
+          window.scrollTo({top : hashOffset.top, behavior : "smooth"});
+
+          let mainAc = getHash.closest('.tpgb-accordion-wrapper'),
+              acList = mainAc.querySelectorAll('.tpgb-accordion-item');
+          toggleFun(getHash, acList);
+        }
+        
+      }
+    })
+
+}
+function changeEventAccordion(el){
+  var isotope_class = " .tpgb-isotope .post-loop-inner";
+  if(el && el.nextSibling.querySelector(isotope_class)){
+    setTimeout(function(){
+      jQuery(el.nextSibling.querySelector(isotope_class)).isotope('layout');
+    }, 50);
+  }
+}

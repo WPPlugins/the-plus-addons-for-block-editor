@@ -75,8 +75,7 @@ class Tp_Core_Init_Blocks {
 		}
 
 		// Table Of Content Rank Math Compatiblility
-		add_filter( 'rank_math/researches/toc_plugins', array( $this,'tpgb_table_of_content') );
-
+		add_filter( 'rank_math/researches/toc_plugins', array( $this,'tpgb_rank_table_of_content') );
 		if ( class_exists( 'Astra_Target_Rules_Fields' ) ) {
 			add_action( 'wp', array( $this, 'astra_custom_layouts_assets' ) );
 		}
@@ -197,9 +196,11 @@ class Tp_Core_Init_Blocks {
 			
 			if (is_home() || is_singular() || is_archive() || is_search() || (isset( $wp_query ) && (bool) $wp_query->is_posts_page) || is_404()) {
 				$queried_obj = get_queried_object_id();
+				
 				if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
 					$queried_obj = $wp_query->query['post_type'];
 				}
+
 				if(is_search()){
 					$queried_obj = 'search';
 				}
@@ -691,7 +692,13 @@ class Tp_Core_Init_Blocks {
 	 * Frontend Enqueue Scripts
 	 * @since 1.3.0
 	 **/
-	public function enqueue_load_block_css_js(){
+	public function enqueue_load_block_css_js( $check_load = false ){
+		if(class_exists('Tpgb_Library') && !$check_load){
+			$library = Tpgb_Library::get_instance();
+			if ( !empty($library) && !empty($library->plus_uid) && !empty($library->requires_update)) {
+				return;
+			}
+		}
 		$GoogleMap_Enable = Tp_Blocks_Helper::get_extra_option('gmap_api_switch');
 		$GoogleMap_Api = '';
 		if(!empty($GoogleMap_Enable) && (($GoogleMap_Enable=='enable' && has_block( 'tpgb/tp-google-map' )) || ($GoogleMap_Enable=='enable' && class_exists( 'GeneratePress_Elements_Helper' )))){
@@ -715,7 +722,7 @@ class Tp_Core_Init_Blocks {
 		}
 
 		$css_file_url = trailingslashit($upload_dir['baseurl']);
-		$this->tpgb_reusable_block_css();
+		$this->tpgb_reusable_block_css($this->is_tpgb_post_id());
 		if( isset($_GET['preview']) && $_GET['preview'] == true && file_exists($preview_css_path)){
 			
 			if (file_exists($preview_css_path)) {
@@ -838,8 +845,7 @@ class Tp_Core_Init_Blocks {
 	 * Frontend Reusable Block Load Css
 	 * @since 1.1.1
 	 */
-	public function tpgb_reusable_block_css(){
-		$post_id = $this->is_tpgb_post_id();
+	public function tpgb_reusable_block_css($post_id){
 		
 		if ( $post_id ) {
 			$post_content = get_post( $post_id );
@@ -994,11 +1000,15 @@ class Tp_Core_Init_Blocks {
 				$post_meta['author_twitter'] = get_the_author_meta('author_twitter', $obj['author']);
 				$post_meta['author_instagram'] = get_the_author_meta('author_instagram', $obj['author']);
 				$post_meta['author_role'] = get_the_author_meta('roles', $obj['author']);
-				
+				$post_meta['author_firstname'] =  get_the_author_meta('first_name',$obj['author']);
+				$post_meta['author_lastname'] =  get_the_author_meta('last_name',$obj['author']);
+				$post_meta['user_login'] =  get_the_author_meta('user_login',$obj['author']);
+
 				global $user;  
 				$author_avatar = get_avatar( get_the_author_meta('ID'), 200);
 				if($author_avatar){
 					$post_meta['author_avatar'] = $author_avatar;
+					$post_meta['author_avatar_url'] = get_avatar_url(get_the_author_meta('ID'));
 				}
 			}
 			
@@ -1296,6 +1306,7 @@ class Tp_Core_Init_Blocks {
 	public function tpgb_blocksy_content_blocks( $id ){
 		if( !empty($id) ){
 			$this->enqueue_post_css( $id );
+			$this->tpgb_reusable_block_css($id);
 		}
 	}
 
@@ -1319,13 +1330,13 @@ class Tp_Core_Init_Blocks {
 			}
 		}
 	}
-	
+
 	/**
 	 * Rank Math SEO filter For TOC List
 	 *
 	 * @param array $plugins TOC plugins.
 	 */
-	public function tpgb_table_of_content($plugins){
+	public function tpgb_rank_table_of_content($plugins){
 		$plugins['the-plus-addons-for-block-editor/the-plus-addons-for-block-editor.php'] = 'The Plus Addons for Block Editor';
 		return $plugins;
 	}

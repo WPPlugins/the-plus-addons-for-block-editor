@@ -16,7 +16,7 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 	$titleShow =  (!empty($attributes['titleShow'])) ? $attributes['titleShow'] : false;
 	$navPosition = (!empty($attributes['navPosition'])) ? $attributes['navPosition'] :'top' ;
 	$VerticalAlign = (!empty($attributes['VerticalAlign'])) ? $attributes['VerticalAlign'] :'';
-	
+	$tabType = (!empty($attributes['tabType'])) ? $attributes['tabType'] :'';
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
 	$output = '';
@@ -101,41 +101,45 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 	
 	//Output tab content
 	$content_loop = '';
-	if(!empty($tablistRepeater)){ 
-		foreach ( $tablistRepeater as $index => $item ) :
-			$i++;
-		
-			// Set active class
-			$active='';
-			if($i=='1'){
-				$active=' active';
-			}
-
-			// Set Tab Title For responsive accordian
-			$content_loop .= '<div class="tab-mobile-title '.esc_attr($active).' '.esc_attr($navAlign).'" data-tab="'.esc_attr($i).'" role="tab">';
-				if(!empty($item['innerIcon'])){
-					$content_loop .= '<span class="tab-icon-wrap">';
-						if($item['iconFonts'] == 'font_awesome') {
-								$content_loop .= '<i class="tab-icon '.esc_attr($item['innericonName']).'"> </i>';
-						}else if($item['iconFonts'] == 'image'){
-							if(!empty($item['iconImage']['id'])){
-								$content_loop .= wp_get_attachment_image($item['iconImage']['id'],$item['iconimageSize']);
-							}
-						} 
-					$content_loop .= '</span>';
-				}
-				$content_loop .= '<span>'.esc_attr($item['tabTitle']).'</span>';
-			$content_loop .= '</div>';
-
-			$content_loop .= '<div class="tpgb-tab-content '.esc_attr($active).'" data-tab="'.esc_attr($i).'"  role="tabpanel" >';
-				$content_loop .= '<div class ="tpgb-content-editor" >';
-					if( !empty($item['contentType']) && $item['contentType'] == 'content'){
-						$content_loop .= wp_kses_post($item['tabDescription']);
-					}
-				$content_loop .= '</div>';
-			$content_loop .= '</div>';
+	if(!empty($tablistRepeater)){
+		if($tabType == 'editor' ){
+			$content_loop .= $content;
+		}else{
+			foreach ( $tablistRepeater as $index => $item ) :
+				$i++;
 			
-		endforeach;
+				// Set active class
+				$active='';
+				if($i=='1'){
+					$active=' active';
+				}
+
+				// Set Tab Title For responsive accordian
+				$content_loop .= '<div class="tab-mobile-title '.esc_attr($active).' '.esc_attr($navAlign).'" data-tab="'.esc_attr($i).'" role="tab">';
+					if(!empty($item['innerIcon'])){
+						$content_loop .= '<span class="tab-icon-wrap">';
+							if($item['iconFonts'] == 'font_awesome') {
+									$content_loop .= '<i class="tab-icon '.esc_attr($item['innericonName']).'"> </i>';
+							}else if($item['iconFonts'] == 'image'){
+								if(!empty($item['iconImage']['id'])){
+									$content_loop .= wp_get_attachment_image($item['iconImage']['id'],$item['iconimageSize']);
+								}
+							} 
+						$content_loop .= '</span>';
+					}
+					$content_loop .= '<span>'.esc_attr($item['tabTitle']).'</span>';
+				$content_loop .= '</div>';
+
+				$content_loop .= '<div class="tpgb-tab-content '.esc_attr($active).'" data-tab="'.esc_attr($i).'"  role="tabpanel" >';
+					$content_loop .= '<div class ="tpgb-content-editor" >';
+						if( !empty($item['contentType']) && $item['contentType'] == 'content'){
+							$content_loop .= wp_kses_post($item['tabDescription']);
+						}
+					$content_loop .= '</div>';
+				$content_loop .= '</div>';
+				
+			endforeach;
+		}
 	}
 
 	$tab_content .= '<div class="tpgb-tabs-content-wrapper" >' .$content_loop. '</div>';
@@ -168,6 +172,10 @@ function tpgb_tp_tabs_tours() {
                 'type' => 'string',
 				'default' => '',
 			),
+			'tabType' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'tablistRepeater' => [
 				'type' => 'array',
 				'repeaterField' => [
