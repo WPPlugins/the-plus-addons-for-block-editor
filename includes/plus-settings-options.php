@@ -953,7 +953,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-embed',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'pro',
+					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><rect x="4" y="4" width="28" height="28" rx="1" stroke="#5900E7" stroke-width="2"/><path fill-rule="evenodd" clip-rule="evenodd" d="M19.405 14.048a1.637 1.637 0 0 1 1.013.073c.32.131.584.36.753.65l1.829-.97a3.61 3.61 0 0 0-1.758-1.518 3.818 3.818 0 0 0-2.362-.17 3.677 3.677 0 0 0-1.977 1.246c-.496.613-.765 1.865-.765 2.641v3H14a1 1 0 1 0 0 2h2.138v10h2.092V21h2.139a1 1 0 0 0 0-2H18.23v-3h-2.092 2.092c0-.333.116-1.155.328-1.418.213-.263.511-.45.848-.534Z" fill="#1DD8A7"/></svg>',
 					'keyword' => ['iframe', 'facebook feed', 'facebook comments', 'facebook like', 'facebook share', 'facebook page' ]
 				],
@@ -962,7 +962,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-feed/',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'pro',
+					'tag' => 'freemium',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 31a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 2a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" fill="#5900E7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M9.888 16.37A17.998 17.998 0 0 0 4 15.028C3.45 14.998 3 14.552 3 14s.448-1.003 1-.975A19.999 19.999 0 0 1 22.975 32c.028.552-.423 1-.975 1s-.997-.448-1.028-1A17.998 17.998 0 0 0 9.888 16.37Z" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M13.715 7.131A28 28 0 0 0 4 5.018C3.448 4.998 3 4.552 3 4a.975.975 0 0 1 1-.983A30 30 0 0 1 32.983 32 .975.975 0 0 1 32 33c-.552 0-.998-.448-1.018-1A27.997 27.997 0 0 0 13.715 7.131Z" fill="#1DD8A7"/></svg>',
 					'keyword' => ['feed', 'facebook', 'google', 'youtube', 'social', 'posts', 'instagram','vimeo']
 				],
@@ -980,7 +980,7 @@ class Tpgb_Gutenberg_Settings_Options {
 					'demoUrl' => 'https://theplusblocks.com/plus-blocks/social-reviews/',
 					'docUrl' => '',
 					'videoUrl' => '',
-					'tag' => 'pro',
+					'tag' => 'freemium',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.826 24.31a.2.2 0 0 1 .348 0l.733 1.3a.2.2 0 0 0 .135.098l1.463.295a.2.2 0 0 1 .108.331l-1.01 1.1a.2.2 0 0 0-.052.157l.172 1.483a.2.2 0 0 1-.282.205l-1.358-.62a.2.2 0 0 0-.166 0l-1.358.62a.2.2 0 0 1-.282-.204l.172-1.483a.2.2 0 0 0-.052-.159l-1.01-1.099a.2.2 0 0 1 .108-.331l1.463-.296a.2.2 0 0 0 .135-.097l.733-1.3Zm8 0a.2.2 0 0 1 .348 0l.733 1.3a.2.2 0 0 0 .135.098l1.463.295a.2.2 0 0 1 .108.331l-1.01 1.1a.2.2 0 0 0-.052.157l.172 1.483a.2.2 0 0 1-.282.205l-1.358-.62a.2.2 0 0 0-.166 0l-1.358.62a.2.2 0 0 1-.282-.204l.172-1.483a.2.2 0 0 0-.052-.159l-1.01-1.099a.2.2 0 0 1 .108-.331l1.463-.296a.2.2 0 0 0 .135-.097l.733-1.3Zm8.348 0a.2.2 0 0 0-.348 0l-.733 1.3a.2.2 0 0 1-.135.098l-1.463.295a.2.2 0 0 0-.108.331l1.01 1.1a.2.2 0 0 1 .052.157l-.172 1.483a.2.2 0 0 0 .282.205l1.358-.62a.2.2 0 0 1 .166 0l1.358.62a.2.2 0 0 0 .282-.204l-.172-1.483a.2.2 0 0 1 .052-.159l1.01-1.099a.2.2 0 0 0-.108-.331l-1.463-.296a.2.2 0 0 1-.135-.097l-.733-1.3Z" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10 5h16v16h-7v-6h1.5a.5.5 0 0 0 .5-.5v-1a.5.5 0 0 0-.5-.5H19v-2h-.001A1 1 0 0 1 20 9.999V10h1V8h-1a3 3 0 0 0-3 3v2h-1.5a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5H17v6h-7V5ZM8 21V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v16h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h3Zm2 2H5v8h26v-8H10Z" fill="#5900E7"/></svg>',
 					'keyword' => ['social', 'reviews', 'rating', 'stars', 'badges']
 				],

@@ -44,6 +44,14 @@ class Tp_Blocks_Helper {
 		add_action('wp_head', array($this,'custom_css_js_load'));
 		add_filter('upload_mimes', array($this,'tpgb_mime_types') );
 		add_action( 'wp_ajax_tpgb_cross_cp_import', array( $this, 'cross_copy_paste_media_import' ) );
+
+		/*Get Social Reviews Api Token*/
+		add_action('wp_ajax_tpgb_f_socialreview_Gettoken', array($this, 'tpgb_f_socialreview_Gettoken'));
+		add_action('wp_ajax_nopriv_tpgb_f_socialreview_Gettoken', array($this, 'tpgb_f_socialreview_Gettoken'));
+
+		/*Remove Cache Transient*/
+		add_action('wp_ajax_Tp_f_delete_transient', array($this, 'Tp_f_delete_transient'));
+		add_action('wp_ajax_nopriv_Tp_f_delete_transient', array($this, 'Tp_f_delete_transient'));
 	}
 	
 	/* Load Custom Css and Js
@@ -147,8 +155,11 @@ class Tp_Blocks_Helper {
 			'tp-site-logo' => TPGB_CATEGORY.'/tp-site-logo',
 			'tp-stylist-list' => TPGB_CATEGORY.'/tp-stylist-list',
 			'tp-social-icons' => TPGB_CATEGORY.'/tp-social-icons',
+			'tp-social-feed' => TPGB_CATEGORY.'/tp-social-feed',
+			'tp-social-reviews' => TPGB_CATEGORY.'/tp-social-reviews',
 			'tpgb-settings' => TPGB_CATEGORY.'/tpgb-settings',
 			'tp-smooth-scroll' => TPGB_CATEGORY.'/tp-smooth-scroll',
+			'tp-social-embed' => TPGB_CATEGORY.'/tp-social-embed',
 			'tp-tabs-tours' => TPGB_CATEGORY.'/tp-tabs-tours',
 			'tp-testimonials' => TPGB_CATEGORY.'/tp-testimonials',
 			'tp-video' => TPGB_CATEGORY.'/tp-video',
@@ -1396,6 +1407,122 @@ class Tp_Blocks_Helper {
 		}
 
 		return implode( ' ', $html_attr );
+	}
+
+	/*
+	* DECRIPT
+	* @since 1.2.1
+	*/
+	public static function tpgb_check_decrypt_key($key){
+		$decrypted = self::tpgb_simple_decrypt( $key, 'dy' );
+		return $decrypted;
+	}
+	
+	/*
+	* ENCRYPT
+	* @since 1.2.1
+	*/
+	public static function tpgb_simple_decrypt($string, $action = 'dy'){
+		// you may change these values to your own
+		$tppk=get_option( 'tpgb_activate' );
+		$secret_key = ( isset($tppk['tpgb_activate_key']) && !empty($tppk['tpgb_activate_key']) ) ? $tppk['tpgb_activate_key'] : 'PO$_key';
+		$secret_iv = 'PO$_iv';
+
+		$output = false;
+		$encrypt_method = "AES-128-CBC";
+		$key = hash( 'sha256', $secret_key );
+		$iv = substr( hash( 'sha256', $secret_iv ), 0, 16 );
+
+		if( $action == 'ey' ) {
+			$output = base64_encode( openssl_encrypt( $string, $encrypt_method, $key, 0, $iv ) );
+		}
+		else if( $action == 'dy' ){
+			$output = openssl_decrypt( base64_decode( $string ), $encrypt_method, $key, 0, $iv );
+		}
+
+		return $output;
+	}
+
+	/*
+	 * Social Review Get API
+	 * @since 1.4.8
+	 */
+	public function tpgb_f_socialreview_Gettoken() {
+		$result = [];
+		check_ajax_referer('tpgb-addons', 'tpgb_nonce');
+		$get_json = wp_remote_get("https://theplusaddons.com/wp-json/template_socialreview_api/v2/socialreviewAPI?time=".time());
+		if ( is_wp_error( $get_json ) ) {
+			wp_send_json_error( array( 'messages' => 'something wrong in API' ) );
+		}else{
+			$URL_StatusCode = wp_remote_retrieve_response_code($get_json);
+			if($URL_StatusCode == 200){
+				$getdata = wp_remote_retrieve_body($get_json);
+				$result['SocialReview'] = json_decode($getdata, true);
+				$result['success'] = 1;
+				wp_send_json($result);
+			}
+		}
+		wp_send_json_error( array( 'messages' => 'something wrong in API' ) );
+	}
+
+	/*
+	 * Remove Cache Transient Data
+	 * @since 1.4.8
+	 */
+	public function Tp_f_delete_transient() {
+		$result = [];
+		check_ajax_referer('tpgb-addons', 'tpgb_nonce');
+		
+		global $wpdb;
+			$table_name = $wpdb->prefix . "options";
+			$DataBash = $wpdb->get_results( "SELECT * FROM $table_name" );
+			$blockName = !empty($_POST['blockName']) ? sanitize_text_field(wp_unslash($_POST['blockName'])) : '';
+			
+			if($blockName == 'SocialFeed'){
+				$transient = array(
+					// facebook
+						'Fb-Url-','Fb-Time-','Data-Fb-',
+					// vimeo
+						'Vm-Url-', 'Vm-Time-', 'Data-Vm-',
+					// Instagram basic
+						'IG-Url-', 'IG-Profile-', 'IG-Time-', 'Data-IG-',	
+					// Instagram Graph
+						'IG-GP-Url-', 'IG-GP-Time-', 'IG-GP-Data-', 'IG-GP-UserFeed-Url-', 'IG-GP-UserFeed-Data-', 'IG-GP-Hashtag-Url-', 'IG-GP-HashtagID-data-', 'IG-GP-HashtagData-Url-', 'IG-GP-Hashtag-Data-', 'IG-GP-story-Url-', 'IG-GP-story-Data-', 'IG-GP-Tag-Url-', 'IG-GP-Tag-Data-',
+					// Tweeter
+						'Tw-BaseUrl-', 'Tw-Url-', 'Tw-Time-', 'Data-tw-',
+					// Youtube
+						'Yt-user-', 'Yt-user-Time-', 'Data-Yt-user-', 'Yt-Url-', 'Yt-Time-', 'Data-Yt-', 'Yt-C-Url-', 'Yt-c-Time-', 'Data-c-Yt-',
+					// loadmore
+						'SF-Loadmore-',
+					// Performance
+						'SF-Performance-'
+				);
+			}else if($blockName == 'SocialReview'){
+				$transient = array(
+					// Facebook
+						'Fb-R-Url-', 'Fb-R-Time-', 'Fb-R-Data-',
+					// Google
+						'G-R-Url-', 'G-R-Time-', 'G-R-Data-',
+					// loadmore
+						'SR-LoadMore-',
+					// Performance
+						'SR-Performance-',
+					// Beach
+						'Beach-Url-', 'Beach-Time-', 'Beach-Data-',
+				);
+			}
+			foreach ($DataBash as $First) {
+				foreach ($transient as $second) {
+					$Find_Transient = !empty($First->option_name) ? strpos( $First->option_name, $second ) : '';
+					if(!empty($Find_Transient)){
+						$wpdb->delete( $table_name, array( 'option_name' => $First->option_name ) );
+					}
+				}
+			}
+			
+		$result['success'] = 1;
+		$result['blockName'] = $blockName;
+		echo wp_send_json($result);
 	}
 
 	/*

@@ -37,6 +37,22 @@
 					$(this).parents(".wpcf7-form-control-wrap").addClass(radio_checkbox);
 					i++;
 				});
+
+				$(".wpcf7-form-control.wpcf7-acceptance .wpcf7-list-item",this).each(function(){
+					var text_val=$(this).find('.wpcf7-list-item-label').text();
+					$(this).find('.wpcf7-list-item-label').remove();
+					var label_Tags=$('input[type="checkbox"]',this);
+					if ( label_Tags.parent().is( 'label' )) {
+						label_Tags.unwrap();
+					}
+					$(this).append('<label class="input__checkbox_btn" for="'+radio_checkbox+i+'"><div class="toggle-button__icon"><span class="tpgb-checkcf7-icon"><i class="fa fa-check" aria-hidden="true"></i></span></div>'+text_val+'</label>');
+					$(this).find('input[type="checkbox"]').attr('id',radio_checkbox+i);
+					
+					$(this).find('input[type="checkbox"]').addClass("input-checkbox-check");
+					$(this).parents(".wpcf7-form-control-wrap").addClass(radio_checkbox);
+					i++;
+				});
+
 				$(".wpcf7-form-control-wrap input[type='file']",this).each(function(){
 					var file_name=$(this).attr('name');
 					$(this).attr('id',file_name+i);

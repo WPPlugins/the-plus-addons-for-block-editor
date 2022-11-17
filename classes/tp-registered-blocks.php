@@ -362,6 +362,34 @@ function tpgb_registered_blocks(){
 				],
 			],
 		],
+		TPGB_CATEGORY.'/tp-social-feed' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/css/extra/jquery.fancybox.min.css',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/css/extra/bootstrap-grid.min.css',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-social-feed/style.css',
+				],
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/extra/jquery.fancybox.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/extra/isotope.pkgd.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/post-listing/post-masonry.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/social-feed/tp-social-feed.min.js',
+				],			
+			],
+		],
+		TPGB_CATEGORY.'/tp-social-reviews' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/css/extra/bootstrap-grid.min.css',
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-social-reviews/style.css',
+				],
+				'js' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/extra/isotope.pkgd.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/post-listing/post-masonry.min.js',
+					TPGB_PATH . DIRECTORY_SEPARATOR . 'assets/js/main/social-reviews/tp-social-reviews.min.js',
+				],
+			],
+		],
 		TPGB_CATEGORY.'/tp-post-title' => [
 			'dependency' => [
 				'css' => [
@@ -456,6 +484,13 @@ function tpgb_registered_blocks(){
 					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/extra/smoothscroll.min.js',
 					TPGB_PATH . DIRECTORY_SEPARATOR .'assets/js/main/smooth-scroll/tpgb-smooth-scroll.min.js',
 				],
+			],
+		],
+		TPGB_CATEGORY.'/tp-social-embed' => [
+			'dependency' => [
+				'css' => [
+					TPGB_PATH . DIRECTORY_SEPARATOR .'classes/blocks/tp-social-embed/style.css',
+				],		
 			],
 		],
 		TPGB_CATEGORY.'/tp-pricing-table' => [
@@ -674,6 +709,8 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-search-bar' => TPGB_CATEGORY.'/tp-search-bar',
 			TPGB_CATEGORY.'/tp-stylist-list' => TPGB_CATEGORY.'/tp-stylist-list',
 			TPGB_CATEGORY.'/tp-social-icons' => TPGB_CATEGORY.'/tp-social-icons',
+			TPGB_CATEGORY.'/tp-social-feed' => TPGB_CATEGORY.'/tp-social-feed',
+			TPGB_CATEGORY.'/tp-social-reviews' => TPGB_CATEGORY.'/tp-social-reviews',
 			TPGB_CATEGORY.'/tp-tabs-tours' => TPGB_CATEGORY.'/tp-tabs-tours',
 			TPGB_CATEGORY.'/tp-tab-item' => TPGB_CATEGORY.'/tp-tab-item',
 			TPGB_CATEGORY.'/tp-testimonials' => TPGB_CATEGORY.'/tp-testimonials',
@@ -687,6 +724,7 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-post-comment' => TPGB_CATEGORY.'/tp-post-comment',
 			TPGB_CATEGORY.'/tp-site-logo' => TPGB_CATEGORY.'/tp-site-logo',
 			TPGB_CATEGORY.'/tp-smooth-scroll' => TPGB_CATEGORY.'/tp-smooth-scroll',
+			TPGB_CATEGORY.'/tp-social-embed' => TPGB_CATEGORY.'/tp-social-embed',
 			TPGB_CATEGORY.'/tp-container' => TPGB_CATEGORY.'/tp-container',
 			TPGB_CATEGORY.'/tp-container-inner' => TPGB_CATEGORY.'/tp-container-inner',
 		];

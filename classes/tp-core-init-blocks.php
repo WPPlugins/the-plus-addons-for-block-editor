@@ -694,12 +694,13 @@ class Tp_Core_Init_Blocks {
 	 **/
 	public function enqueue_load_block_css_js( $check_load = false ){
 		$caching_opt = get_option( 'tpgb_performance_cache' );
-		if(class_exists('Tpgb_Library') && !empty($caching_opt) && $caching_opt=='separate' && !$check_load){
-			$library = Tpgb_Library::get_instance();
-			if ( !empty($library) && !empty($library->plus_uid) && !empty($library->requires_update)) {
-				return;
-			}
-		}
+        if(class_exists('Tpgb_Library') && !empty($caching_opt) && $caching_opt=='separate' && !$check_load){
+            $library = Tpgb_Library::get_instance();
+            if ( !empty($library) && !empty($library->plus_uid) && !empty($library->requires_update)) {
+                return;
+            }
+        }
+
 		$GoogleMap_Enable = Tp_Blocks_Helper::get_extra_option('gmap_api_switch');
 		$GoogleMap_Api = '';
 		if(!empty($GoogleMap_Enable) && (($GoogleMap_Enable=='enable' && has_block( 'tpgb/tp-google-map' )) || ($GoogleMap_Enable=='enable' && class_exists( 'GeneratePress_Elements_Helper' )))){
@@ -1105,7 +1106,7 @@ class Tp_Core_Init_Blocks {
 			global $post, $product;
 			if ($status == 'outofstock') {
 				$product_data['productBadge'] =  '<span class="badge out-of-stock">Out Of stock</span>';
-			} else if ( $product->is_on_sale() ) {
+			} else if ( $product && $product->is_on_sale() ) {
 				if ('discount' == 'discount') {
 					if ($product->get_type() == 'variable') {
 						$available_variations = $product->get_available_variations();								

@@ -1,55 +1,52 @@
-/*Draw Svg*/( function ( $ ) {	
-	'use strict';
-	$.fn.tpgb_plus_animated_svg = function() {
-		return this.each(function() {
-			var $self = $(this),
-				data_id=$self.data("id"),
-				data_duration=$self.data("duration"),
-				data_type=$self.data("type"),
-				data_stroke=$self.data("stroke"),
-				fillenable=$self.data("fillenable"),
-				fillcolor=$self.data("fillcolor");
-				var drawSvg = new Vivus(data_id, {type: data_type, duration: data_duration,forceRender:false,start: 'inViewport',onReady: function (myVivus) {
-					var c=myVivus.el.childNodes;
-					var show_id=document.getElementById(data_id);
-					if(fillenable!='' && fillenable=='yes'){
-						myVivus.el.style.fillOpacity='0';
-						myVivus.el.style.transition='fill-opacity 0s';
-					}
-					show_id.style.opacity = "1";
-					if(data_stroke!=''){
-						for (var i = 0; i < c.length; i++) {
-							$(c[i]).attr("fill", fillcolor);
-							$(c[i]).attr("stroke",data_stroke);
-							var child=c[i];
-							var pchildern=child.children;
-							if(pchildern != undefined){
-								for(var j=0; j < pchildern.length; j++){
-									$(pchildern[j]).attr("fill", fillcolor);
-									$(pchildern[j]).attr("stroke",data_stroke);
-								}
-							}
-						}
-					}
-				}
-				}, function (myVivus) {
-					if(myVivus.getStatus() === 'end' && fillenable!='' && fillenable=='yes'){
-						myVivus.el.style.fillOpacity='1';
-						myVivus.el.style.transition='fill-opacity 1s';
-					}
-				} );
-		});
-	};
-	
-	$(document).ready(function() {
-		$('.tpgb-draw-svg:not(.draw-svg-editor)').tpgb_plus_animated_svg();
-		$('.tpgb-hover-draw-svg:not(.draw-svg-editor) .svg-inner-block').on("mouseenter",function() {
-			var $self;
-			$self = $(this).parent();
-			var data_id=$self.data("id");
-			var data_duration=$self.data("duration");
-			var data_type=$self.data("type");
-			new Vivus(data_id, {type: data_type, duration: data_duration,start: 'inViewport'}).reset().play();
-		});
-	});
-} ( jQuery ) );
+/*Draw Svg*/
+let drawSVG = document.querySelectorAll('.tpgb-draw-svg');
+if(drawSVG){
+    drawSVG.forEach((ds)=>{
+        let data_id = ds.getAttribute("data-id"),
+			data_duration = ds.getAttribute("data-duration"),
+			data_type = ds.getAttribute("data-type"),
+			data_stroke = ds.getAttribute("data-stroke"),
+			fillenable = ds.getAttribute("data-fillenable"),
+			fillcolor = ds.getAttribute("data-fillcolor");
+
+        var drawSvg = new Vivus(data_id, {type: data_type, duration: data_duration,forceRender:false,start: 'inViewport',onReady: function (myVivus) {
+            var cAll=myVivus.el.childNodes;
+            
+            var show_id=document.getElementById(data_id);
+            if(fillenable!='' && fillenable=='yes'){
+                myVivus.el.style.fillOpacity='0';
+                myVivus.el.style.transition='fill-opacity 0s';
+            }
+            show_id.style.opacity = "1";
+            if(data_stroke!='' && cAll !=undefined){
+                for (var i = 0; i < cAll.length; i++) {
+                    if(cAll[i].nodeName != '#text'){
+                        cAll[i].setAttribute("fill", fillcolor);
+                        cAll[i].setAttribute("stroke", data_stroke);
+                        var pchildern = cAll[i].children;
+                        if(pchildern != undefined){
+                            for(var j=0; j < pchildern.length; j++){
+                                pchildern[j].setAttribute("fill", fillcolor);
+                                pchildern[j].setAttribute("stroke", data_stroke);
+                            }
+                        }
+                    }
+                   
+                }
+            }
+        }
+        }, function (myVivus) {
+            if(myVivus.getStatus() === 'end' && fillenable!='' && fillenable=='yes'){
+                myVivus.el.style.fillOpacity='1';
+                myVivus.el.style.transition='fill-opacity 1s';
+            }
+        } );
+
+        if(ds.classList.contains('tpgb-hover-draw-svg')){
+            let svgInner = ds.querySelector(".svg-inner-block");
+            svgInner.addEventListener('mouseenter', ()=>{
+                new Vivus(data_id, {type: data_type, duration: data_duration,start: 'inViewport'}).reset().play();
+            })
+        }
+    });
+}

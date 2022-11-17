@@ -9,11 +9,19 @@ if(allAccordion){
             let acBtn = al.querySelector('.tpgb-accordion-header');
 
             if(accType == 'accordion'){
-                acBtn.addEventListener('click', (btn)=>{
+              if(/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream){
+                acBtn.addEventListener('touchstart', (btn)=>{
                     var currBtn = btn.currentTarget;
                     toggleFun(currBtn, accrodionList);
                     changeEventAccordion(currBtn)
                 })
+              }else{
+				acBtn.addEventListener('click', (btn)=>{
+                    var currBtn = btn.currentTarget;
+                    toggleFun(currBtn, accrodionList);
+                    changeEventAccordion(currBtn)
+                })
+			  }
             }
         });
         

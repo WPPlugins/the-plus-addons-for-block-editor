@@ -50,7 +50,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 			//set active class
 			$active = '';
 			if($i==0){
-				$active = 'active-default';
+				$active = 'active';
 			}
 
 			$loop_content .= '<div class="tpgb-accordion-item">';
