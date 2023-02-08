@@ -1,5 +1,5 @@
-=== WordPress Gutenberg Blocks - The Plus Addons for Gutenberg Block Editor (Post Listing, Live Search Bar, Data Tables, Display Conditions, Google Maps) ===
-Contributors: posimyththemes, nirmalkavaiya, sagarpatel124, ankitposimyth
+=== The Plus Blocks for Block Editor | Gutenberg ===
+Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
 Donate link: https://theplusblocks.com/
 Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
@@ -336,6 +336,10 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 == Changelog ==
+= 1.4.9 = 21 November 2022
+- Fix : Accordion : JS Bug Fixed and Improved
+- Fix : TP Breadcrumb : Dynamic CSS Frontend loading Bug
+
 = 1.4.8 = 17 November 2022
 - Added : TP Container : Add new Column Option
 - Added : TP Social Feed : Facebook Feed
