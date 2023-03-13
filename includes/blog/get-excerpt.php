@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) || exit;
 
 $excerpt = get_the_excerpt();
 global $post;
-if(has_excerpt( $post->ID )){
+
 	if( $excerptByLimit === 'words' ){
 	
 		$limit_words = explode(' ', get_the_excerpt(), $excerptLimit);
@@ -25,5 +25,6 @@ if(has_excerpt( $post->ID )){
 		
 	}
 ?>
+<?php if(!empty($excerpt)){ ?>
 	<div class="tpgb-post-excerpt tpgb-d-block tpgb-dynamic-tran"><p><?php echo $excerpt; ?></p></div>
 <?php } ?>

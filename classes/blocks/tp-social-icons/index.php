@@ -69,12 +69,12 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 						if(!empty($network['linkUrl']['url']) && !empty($network['socialNtwk'])){
 							$socialUrl = (class_exists('Tpgbp_Pro_Blocks_Helper') && isset($network['linkUrl']['dynamic'])) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($network['linkUrl']) : (!empty($network['linkUrl']['url']) ? $network['linkUrl']['url'] : '');
 							$target = (!empty($network['linkUrl']['target'])) ? '_blank' : '';
-							$nofollow = (!empty($network['linkUrl']['nofollow'])) ? 'nofollow' : '';
+							$nofollow = (!empty($network['linkUrl']['nofollow'])) ? 'rel="nofollow"' : '';
 							$link_attr = Tp_Blocks_Helper::add_link_attributes($network['linkUrl']);
-							$output .= '<div class="tpgb-social-loop-inner  ">';
-								$output .= '<a class="tpgb-icon-link" href="'.esc_url($socialUrl).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+							$output .= '<div class="tpgb-social-loop-inner '.($style=='style-14' ? 'tpgb-rel-flex' : '').'">';
+								$output .= '<a class="tpgb-icon-link '.(($style=='style-14' || $style=='style-15') ? 'tpgb-rel-flex' : '').'" href="'.esc_url($socialUrl).'" aria-label="'.esc_attr($network['title']).'" target="'.esc_attr($target).'" '.$nofollow.' '.$link_attr.'>';
 									if($network['socialNtwk']=='custom' && $network['customType']=='icon' && !empty($network['customIcons'])) {
-										$output .= '<span class="tpgb-social-icn">';
+										$output .= '<span class="tpgb-social-icn '.($style=='style-12' ? 'tpgb-abs-flex' : '').'">';
 											$output .= '<i class="'.esc_attr($network['customIcons']).'"></i>';
 										$output .= '</span>';
 									}else if($network['socialNtwk']=='custom' && $network['customType']=='image' && !empty($network['imgField']) && !empty($network['imgField']['url'])) {
@@ -89,11 +89,11 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 											}
 											$imgSrc = '<img src="'.esc_url($imgUrl).'" alt="'.esc_attr__('Custom icon','tpgb').'" />';
 										}
-										$output .= '<span class="tpgb-social-icn social-img">';
+										$output .= '<span class="tpgb-social-icn social-img '.($style=='style-7' ? 'tpgb-rel-flex' : '').' '.($style=='style-12' ? 'tpgb-abs-flex' : '').'">';
 											$output .= $imgSrc;
 										$output .= '</span>';
 									}else if($network['socialNtwk']!='custom'){
-										$output .= '<span class="tpgb-social-icn">';
+										$output .= '<span class="tpgb-social-icn '.($style=='style-12' ? 'tpgb-abs-flex' : '').'">';
 											$output .= '<i class="'.esc_attr($network['socialNtwk']).'"></i>';
 										$output .= '</span>';
 									}
@@ -101,7 +101,7 @@ function tpgb_tp_social_icons_render_callback( $attributes, $content) {
 											$output .= '<i class="social-hover-style"></i>';
 										}
 									if(!empty($network['title']) && $style=='style-1' || $style=='style-2' || $style=='style-4' || $style=='style-10' || $style=='style-12' || $style=='style-14' || $style=='style-15'){
-										$output .= '<span class="tpgb-social-title" data-lang="en">'.wp_kses_post($network['title']).'</span>';
+										$output .= '<span class="tpgb-social-title '.(($style=='style-10' || $style=='style-12') ? 'tpgb-abs-flex' : '').'" data-lang="en">'.wp_kses_post($network['title']).'</span>';
 									}
 									if($style=='style-9'){
 										$output .= '<span class="tpgb-line-blink line-top-left "></span>';
@@ -495,6 +495,10 @@ function tpgb_social_icons() {
 			],
 			'style' => [
 				(object) [
+					'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-7' ] ],
+					'selector' => '{{PLUS_WRAP}}.tpgb-social-icons.style-7 .tpgb-social-list .tpgb-icon-link',
+				],
+				(object) [
 					'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-16' ] ],
 					'selector' => '{{PLUS_WRAP}}.tpgb-social-icons.style-16 .tpgb-social-list .tpgb-icon-link',
 				],
@@ -513,6 +517,10 @@ function tpgb_social_icons() {
 				'color' => "rgba(0,0,0,0.40)",
 			],
 			'style' => [
+				(object) [
+					'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-7' ] ],
+					'selector' => '{{PLUS_WRAP}}.tpgb-social-icons.style-7 .tpgb-social-list > div:hover .tpgb-icon-link',
+				],
 				(object) [
 					'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-16' ] ],
 					'selector' => '{{PLUS_WRAP}}.tpgb-social-icons.style-16 .tpgb-social-list > div:hover .tpgb-icon-link',

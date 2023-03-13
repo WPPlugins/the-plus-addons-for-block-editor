@@ -1,6 +1,6 @@
 <?php
 /* Block : Google Map
- * @since : 1.0.0
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -64,9 +64,9 @@ function tpgb_tp_google_map_render_callback( $attributes, $content) {
 			}
 			if(!empty($longitude) || !empty($latitude)){
 				$json_map['places'][] = array(
-					"address"   => htmlentities($address),
-					"latitude"  => esc_attr($latitude),
-					"longitude" => esc_attr($longitude),		
+					"address"   => wp_kses_post($address),
+					"latitude"  => (float) $latitude,
+					"longitude" => (float) $longitude,		
 					"pin_icon" => esc_url($pin_icon)
 				);
 			}
@@ -76,7 +76,7 @@ function tpgb_tp_google_map_render_callback( $attributes, $content) {
 	$json_map = str_replace("'", "&apos;", json_encode( $json_map ) );
 	
 	$output = '';
-    $output .= '<div class="tpgb-google-map tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+    $output .= '<div class="tpgb-google-map tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		
 		$output .= '<div id="gmap-'.esc_attr($block_id).'" class="tpgb-adv-map" data-id="gmap-'.esc_attr($block_id).'" data-map-settings="'.htmlentities($json_map, ENT_QUOTES, "UTF-8").'" ></div>';
 		
@@ -130,8 +130,10 @@ function tpgb_google_map() {
 			'default' => [
 				[
 					'_key' => '0',
-					'latitude' => 40.6884135,
-					'longitude' => -74.3606169
+					'latitude' => '40.6884135',
+					'longitude' => '-74.3606169',
+					'address' => '',
+					'pinIcon' => ['url' => ''],
 				],
 			],
 		],
@@ -173,7 +175,7 @@ function tpgb_google_map() {
 		'zoomCtrl' => [
 			'type' => 'boolean',
 			'default' => true,
-			'scopy' => true,
+			'scopy' => true,			
 		],
 		'mapTypeCtrl' => [
 			'type' => 'boolean',

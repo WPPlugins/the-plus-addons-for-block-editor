@@ -17,34 +17,110 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 	
 	$ItemRepeater = (!empty($attributes['ItemRepeater'])) ? $attributes['ItemRepeater'] : [];
 	
+	$telayout = (!empty($attributes['telayout'])) ? $attributes['telayout'] : '';
+
+	$descByLimit	= isset($attributes['descByLimit']) ? $attributes['descByLimit'] : 'default';
+	$descLimit = isset($attributes['descLimit']) ? $attributes['descLimit'] : 30;
+	$cntscrollOn = (!empty($attributes['cntscrollOn'])) ? $attributes['cntscrollOn'] : '';
+	$caroByheight = (!empty($attributes['caroByheight'])) ? $attributes['caroByheight'] : '';
+
+	$redmorTxt = (!empty($attributes['redmorTxt'])) ? $attributes['redmorTxt'] : '';
+	$redlesTxt = (!empty($attributes['redlesTxt'])) ? $attributes['redlesTxt'] : '';
+
+
 	//Carousel Options
-	$carousel_settings = Tp_Blocks_Helper::carousel_settings($attributes);
 	
+	$dataAttr = '';
 	$Sliderclass ='';
-	if( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) ) ){
-		$Sliderclass .= ' dots-'.esc_attr($dotsStyle);
+	if($telayout == 'carousel'){
+		if( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) ) ){
+			$Sliderclass .= ' dots-'.esc_attr($dotsStyle);
+		}
+
+		$carousel_settings = Tp_Blocks_Helper::carousel_settings($attributes);
+		$dataAttr = 'data-splide=\'' . json_encode($carousel_settings) . '\'';
 	}
+
 	
-    $output .= '<div class="tpgb-testimonials tpgb-carousel splide testimonial-'.esc_attr($style).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($Sliderclass).'" data-splide=\'' . json_encode($carousel_settings) . '\' >';
-		if( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ){
+	$readAttr = [];
+	$attr = '';
+	if($telayout == 'masonry' || ( $telayout == 'carousel' && $caroByheight == 'text-limit' )){
+		
+		$readAttr['readMore'] = $redmorTxt;
+		$readAttr['readLess'] = $redlesTxt;
+		
+		$readAttr = htmlspecialchars(json_encode($readAttr), ENT_QUOTES, 'UTF-8');
+
+		$attr = 'data-readData = \'' .$readAttr. '\'';
+	}
+
+	$list_layout = '';
+	if($telayout=='grid' || $telayout=='masonry'){
+		$list_layout = 'tpgb-isotope';
+	}else if($telayout=='carousel'){
+		$list_layout = 'tpgb-carousel splide';
+	}
+
+	$column_class = ' tpgb-col';
+	if( $telayout!='carousel' && !empty($attributes['columns']) && is_array($attributes['columns'])){
+		$column_class .= isset($attributes['columns']['md']) ? " tpgb-col-lg-".$attributes['columns']['md'] : ' tpgb-col-lg-3';
+		$column_class .= isset($attributes['columns']['sm']) ? " tpgb-col-md-".$attributes['columns']['sm'] : ' tpgb-col-md-4';
+		$column_class .= isset($attributes['columns']['xs']) ? " tpgb-col-sm-".$attributes['columns']['xs'] : ' tpgb-col-sm-6';
+		$column_class .= isset($attributes['columns']['xs']) ? " tpgb-col-".$attributes['columns']['xs'] : ' tpgb-col-6';
+	}
+
+    $output .= '<div class="tpgb-testimonials tpgb-relative-block testimonial-'.esc_attr($style).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($Sliderclass).' '.esc_attr($list_layout).' " '.$dataAttr.' >';
+
+		if( $telayout == 'carousel' && ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ){
 			$output .= Tp_Blocks_Helper::tpgb_carousel_arrow($arrowsStyle,'');
 		}
-		$output .= '<div class="post-loop-inner splide__track">';
-			$output .= '<div class="splide__list">';
+		$output .= '<div class="post-loop-inner '.($telayout == 'carousel' ? 'splide__track' : 'tpgb-row').'">';
+			if($telayout == 'carousel'){
+				$output .= '<div class="splide__list">';
+			}
 				if( !empty( $ItemRepeater ) ){
 					foreach ( $ItemRepeater as $index => $item ) :
 						if(is_array($item)){
 						
 							$itemContent = '';
 							if( !empty($item['content']) ){
-								$itemContent .= '<div class="entry-content">';
-									$itemContent .= wp_kses_post($item['content']);
-								$itemContent .= '</div>';
+								if($descByLimit == 'default' || ($telayout == 'carousel' && ($caroByheight == '' || $caroByheight == 'height' )) ){
+									$itemContent .= '<div class="entry-content scroll-'.esc_attr($cntscrollOn).'">';
+										$itemContent .= wp_kses_post($item['content']);
+									$itemContent .= '</div>';
+								}else{
+									if( $descByLimit === 'words' ){
+										$total = explode(' ', $item['content']);
+										$limit_words = explode(' ', $item['content'], $descLimit);
+										$ltn = count($limit_words);
+										$remaining_words = implode(" " , array_slice($total, $descLimit-1));
+										if (count($limit_words)>=$descLimit) {
+											array_pop($limit_words);
+											$excerpt = implode(" ",$limit_words).' <span class="testi-more-text" style = "display: none" >'.wp_kses_post($remaining_words).'</span><a '.$attr.' class="testi-readbtn"> '.esc_attr($redmorTxt).' </a>';
+										} else {
+											$excerpt = implode(" ",$limit_words);
+										}
+										
+									}else if( $descByLimit === 'letters' ){
+										$ltn = strlen($item['content']);
+										$limit_words = substr($item['content'],0,$descLimit); 
+										$remaining_words = substr($item['content'], $descLimit, $ltn);
+										if(strlen($item['content'])>$descLimit){
+											$excerpt = $limit_words.'<span class="testi-more-text" style = "display:none" >'.wp_kses_post($remaining_words).'</span><a '.$attr.' class="testi-readbtn"> '.esc_attr($redmorTxt).' </a>';
+										}else{
+											$excerpt = $limit_words;
+										}
+									}
+
+									$itemContent .= '<div class="entry-content">';
+										$itemContent .= $excerpt;
+									$itemContent .= '</div>';
+								}
 							}
 							
 							$itemAuthorTitle = '';
 							if( !empty($item['authorTitle']) ){
-								$itemAuthorTitle .= '<h3 class="testi-author-title">'.esc_html($item['authorTitle']).'</h3>';
+								$itemAuthorTitle .= '<h3 class="testi-author-title title-scroll-'.esc_attr($cntscrollOn).'">'.esc_html($item['authorTitle']).'</h3>';
 							}
 							
 							$itemTitle ='';
@@ -66,7 +142,7 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 								$imgUrl ='<img src="'.esc_url(TPGB_URL.'assets/images/tpgb-placeholder-grid.jpg').'" alt="'.esc_html__('author avatar','tpgb').'"/>';
 							}
 							
-							$output .= '<div class="grid-item splide__slide tp-repeater-item-'.esc_attr($item['_key']).'" >';
+							$output .= '<div class="grid-item '.($telayout=='carousel' ? 'splide__slide' : $column_class).' tp-repeater-item-'.esc_attr($item['_key']).'" >';
 								$output .= '<div class="testimonial-list-content" >';
 									
 									if($style!='style-4'){
@@ -94,7 +170,9 @@ function tpgb_tp_testimonials_render_callback( $attributes, $content) {
 						}
 					endforeach;
 				}
-			$output .= "</div>";
+			if($telayout == 'carousel'){
+				$output .= '</div>';
+			}
 		$output .= "</div>";
     $output .= "</div>";
 	
@@ -124,6 +202,32 @@ function tpgb_tp_testimonials() {
                 'type' => 'string',
 				'default' => 'style-1',
 			],
+			'telayout' => [
+				'type' => 'string',
+				'default' => 'carousel',
+			],
+			'columns' => [
+				'type' => 'object',
+				'default' => [ 'md' => 6,'sm' => 6,'xs' => 12 ],
+			],
+			'columnSpace' => [
+				'type' => 'object',
+				'default' => (object) [ 
+					'md' => [
+						"top" => 15,
+						"right" => 15,
+						"bottom" => 15,
+						"left" => 15,
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'layout', 'relation' => '!=', 'value' => 'carousel']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .grid-item{padding: {{columnSpace}};}',
+					],
+				],
+			],
 			'ItemRepeater' => [
 				'type' => 'array',
 				'repeaterField' => [
@@ -151,6 +255,66 @@ function tpgb_tp_testimonials() {
 				],
 			],
 			
+			'contentHei' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .testimonial-list-content .entry-content{ height : {{contentHei}}; overflow-y: auto; padding-right: 5px; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],
+						['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ]],
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .testimonial-list-content .entry-content{ height : {{contentHei}}; overflow-y: auto; padding-right: 5px; }',
+					],
+				],
+			],
+			'titleHei' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .testimonial-list-content .testi-author-title{ height : {{titleHei}}; overflow-y: auto; padding-right: 5px; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}}.tpgb-testimonials .testimonial-list-content .testi-author-title{ height : {{titleHei}}; overflow-y: auto; padding-right: 5px; }',
+					],
+				],
+			],
+			'cntscrollOn' => [
+				'type' => 'string',
+				'default' => 'on-hover',
+			],
+			'descByLimit' => [
+				'type' => 'string',
+				'default' => 'default',
+			],
+			'caroByheight' => [
+				'type' => 'string',
+				'default' => '',
+			],
+			'descLimit' => [
+				'type' => 'string',
+				'default' => 30,
+			],
+			'redmorTxt' => [
+				'type' => 'string',
+				'default' => 'Read More',
+			],
+			'redlesTxt' => [
+				'type' => 'string',
+				'default' => 'Read Less',
+			],
+
 			'titleTypo' => [
 				'type' => 'object',
 				'default' => (object) [
@@ -414,7 +578,7 @@ function tpgb_tp_testimonials() {
 					'inset' => 0,
 					'spread' => 0,
 					'vertical' => 4
-				],
+				] ,
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.testimonial-style-1 .testimonial-content-text,{{PLUS_WRAP}}.testimonial-style-2 .testimonial-list-content',
@@ -501,6 +665,176 @@ function tpgb_tp_testimonials() {
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}} .testimonial-list-content:hover .author-thumb img',
+					],
+				],
+				'scopy' => true,
+			],
+
+			'readTypo' => [
+				'type'=> 'object',
+				'default'=> (object) [
+					'openTypography' => 1,
+					'size' => [ 'md' => 14, 'unit' => 'px' ],
+					'height' => [ 'md' => 26,'unit' => 'px' ], 
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'descByLimit', 'relation' => '!=', 'value' => 'default' ]],
+						'selector' => '{{PLUS_WRAP}} .testimonial-content-text .entry-content a.testi-readbtn',
+					],
+				],
+				'scopy' => true,
+			],
+			'readColor' => [
+				'type' => 'string',
+				'default' => '#8072FC',
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'descByLimit', 'relation' => '!=', 'value' => 'default' ]],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content a.testi-readbtn{ color : {{readColor}} }',
+					],
+				],
+				'scopy' => true,
+			],
+			'readmhvrColor' => [
+				'type' => 'string',
+				'default' => '#FF5A6E',
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'descByLimit', 'relation' => '!=', 'value' => 'default' ]],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content:hover .entry-content a.testi-readbtn{ color : {{readmhvrColor}} }',
+					],
+				],
+				'scopy' => true,
+			],
+			'tesSclWidth' => [
+				'type' => 'object',
+				'default' => [ 
+					'md' => '',
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar{ width:{{tesSclWidth}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar{ width:{{tesSclWidth}}; }',
+					],
+				],
+				'scopy' => true,
+			],
+			'tesThumbBg' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openBg'=> 0
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-thumb,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-thumb',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-thumb,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-thumb',
+					],
+				],
+				'scopy' => true,
+			],
+			'tesThumbBrs' => [
+				'type' => 'object',
+				'default' => (object) [
+					'md' => [
+						"top" => '',
+						"right" => '',
+						"bottom" => '',
+						"left" => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-thumb,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-thumb{border-radius:{{tesThumbBrs}};}',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-thumb,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-thumb{border-radius:{{tesThumbBrs}};}',
+					],
+				],
+				'scopy' => true,
+			],
+			'tesThumbBsw' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openShadow' => 0
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-thumb,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-thumb',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-thumb,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-thumb',
+					],
+				],
+				'scopy' => true,
+			],
+			'tesTrackBg' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openBg'=> 0
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-track,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-track',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-track,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-track',
+					],
+				],
+				'scopy' => true,
+			],
+			'tesTrackBRs' => [
+				'type' => 'object',
+				'default' => (object) [
+					'md' => [
+						"top" => '',
+						"right" => '',
+						"bottom" => '',
+						"left" => '',
+					],
+					"unit" => 'px',
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-track,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-track{border-radius:{{tesTrackBRs}};}',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-track,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-track{border-radius:{{tesTrackBRs}};}',
+					],
+				],
+				'scopy' => true,
+			], 
+			'tesTrackBsw' => [
+				'type' => 'object',
+				'default' => (object) [
+					'openShadow' => 0
+				],
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'grid']],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-track,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-track',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'telayout', 'relation' => '==', 'value' => 'carousel'],['key' => 'caroByheight', 'relation' => '==', 'value' => 'height' ] ],
+						'selector' => '{{PLUS_WRAP}} .testimonial-list-content .entry-content::-webkit-scrollbar-track,{{PLUS_WRAP}} .testimonial-list-content .testi-author-title::-webkit-scrollbar-track',
 					],
 				],
 				'scopy' => true,

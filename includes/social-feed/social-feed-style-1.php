@@ -1,7 +1,7 @@
 <?php
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 ?>
-<div class="tpgb-sf-feed <?php echo esc_attr($ErrorClass); ?>">
+<div class="tpgb-sf-feed tpgb-trans-linear <?php echo esc_attr($ErrorClass); ?>">
     
     <?php 
         include TPGB_INCLUDES_URL."social-feed/social-feed-ob-style.php";

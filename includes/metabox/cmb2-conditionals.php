@@ -109,7 +109,7 @@ if ( ! class_exists( 'CMB2_Conditionals' ) ) {
 		 */
 		public function filter_data_to_save( CMB2 $cmb2, $object_id ) {
 			foreach ( $cmb2->prop( 'fields' ) as $field_args ) {
-				if ( ! ( 'group' === $field_args['type'] || ( array_key_exists( 'attributes', $field_args ) && array_key_exists( 'data-conditional-id', $field_args['attributes'] ) ) ) ) {
+				if ( ! ( 'group' === $field_args['type'] || ( isset($field_args['attributes']) && isset($field_args['attributes']['data-conditional-id']) ) ) ) {
 					continue;
 				}
 

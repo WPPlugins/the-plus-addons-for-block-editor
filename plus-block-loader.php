@@ -22,6 +22,8 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
          */
         private static $instance;
         
+        public $post_assets_objects = array();
+
         /**
          *  Initiator
          */
@@ -46,6 +48,11 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
             $this->loader_helper();
             
             add_action( 'plugins_loaded', array( $this, 'tp_plugin_loaded' ) );
+
+            if ( is_admin() ) {
+                add_filter( 'plugin_action_links_' . TPGB_BASENAME, array( $this, 'tpgb_settings_pro_link' ) );
+                add_filter( 'plugin_row_meta', array( $this, 'tpbg_extra_links_plugin_row_meta' ), 10, 2 );
+            }
         }
         
         /**
@@ -72,12 +79,23 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
 					add_option( $option_name,$value, $deprecated, $autoload );
 				}else{
 					$tpgb_normal_blocks_opts=get_option( 'tpgb_normal_blocks_opts' );
-					$tpgb_normal_blocks_opts['enable_normal_blocks']= array("tp-accordion","tp-breadcrumbs","tp-blockquote","tp-button","tp-countdown","tp-container","tp-creative-image","tp-data-table","tp-draw-svg","tp-empty-space","tp-flipbox","tp-google-map","tp-heading-title","tp-hovercard","tp-infobox","tp-messagebox","tp-number-counter","tp-pricing-list","tp-pricing-table","tp-pro-paragraph","tp-progress-bar","tp-row","tp-stylist-list","tp-social-icons","tp-tabs-tours","tp-testimonials","tp-video");
+                    if($tpgb_normal_blocks_opts === false){
+                        $tpgb_normal_blocks_opts = [];
+                    }
+					$tpgb_normal_blocks_opts['enable_normal_blocks']= array("tp-accordion","tp-breadcrumbs","tp-blockquote","tp-button","tp-countdown","tp-container","tp-creative-image","tp-data-table","tp-draw-svg","tp-empty-space","tp-flipbox","tp-google-map","tp-heading-title","tp-hovercard","tp-infobox","tp-messagebox","tp-number-counter","tp-pricing-list","tp-pricing-table","tp-pro-paragraph","tp-progress-bar","tp-row","tp-stylist-list","tp-social-icons","tp-tabs-tours","tp-testimonials","tp-video","tp-login-register");
 					
 					$deprecated = null;
 					$autoload = 'no';
 					add_option( 'tpgb_normal_blocks_opts',$tpgb_normal_blocks_opts, $deprecated, $autoload );
 					add_option( $option_name,$value, $deprecated, $autoload );
+                    $action_delay = 'tpgb_delay_css_js';
+                    if ( false === get_option($action_delay) ){
+                        add_option( $action_delay, 'true' );
+                    }
+                    $action_defer = 'tpgb_defer_css_js';
+                    if ( false === get_option($action_defer) ){
+                        add_option( $action_defer, 'true' );
+                    }
 				}
 			}
 			
@@ -99,6 +117,8 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
         public function tp_plugin_loaded() {
             $this->load_textdomain();
             require_once TPGB_PATH . 'classes/tp-generate-block-css.php';
+
+            require_once TPGB_PATH . 'classes/tp-get-blocks.php';
             require_once TPGB_PATH . 'classes/tp-core-init-blocks.php';
         }
         
@@ -159,7 +179,56 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
             $get_plugins = get_plugins();
             return isset( $get_plugins[ $plugin_url ] );
         }
+
+        /**
+		 * Adds Links to the plugins page.
+		 * @since 2.0.0
+		 */
+        public function tpgb_settings_pro_link( $links ){
+            // Settings link.
+            if ( current_user_can( 'manage_options' ) ) {
+                $need_help = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url('https://store.posimyth.com/get-support/tpag/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links'), __( 'Need Help?', 'tpgb' ) );
+                $links = (array) $links;
+                $links[] = $need_help;
+            }
+
+            // Upgrade PRO link.
+            if ( ! defined('TPGBP_VERSION') ) {
+                $pro_link = sprintf( '<a href="%s" target="_blank" style="color: #cc0000;font-weight: 700;" rel="noopener noreferrer">%s</a>', esc_url('https://theplusblocks.com/pricing/'), __( 'Upgrade PRO', 'tpgb' ) );
+                $links = (array) $links;
+                $links[] = $pro_link;
+            }
+
+            return $links;
+        }
+
+        /*
+         * Adds Extra Links to the plugins row meta.
+         * @since 2.0.0
+         */
+        public function tpbg_extra_links_plugin_row_meta( $plugin_meta = [], $plugin_file =''){
+
+            if ( strpos( $plugin_file, TPGB_BASENAME ) !== false && current_user_can( 'manage_options' ) ) {
+				$new_links = array(
+						'official-site' => '<a href="'.esc_url('https://theplusblocks.com/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Visit Plugin site', 'tpgb' ).'</a>',
+						'docs' => '<a href="'.esc_url('https://theplusblocks.com/docs?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links').'" target="_blank" rel="noopener noreferrer" style="color:green;">'.esc_html__( 'Docs', 'tpgb' ).'</a>',
+						'video-tutorials' => '<a href="'.esc_url('https://www.youtube.com/c/POSIMYTHInnovations/?sub_confirmation=1').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Video Tutorials', 'tpgb' ).'</a>',
+						'join-community' => '<a href="'.esc_url('https://www.facebook.com/groups/theplus4gutenberg').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Join Community', 'tpgb' ).'</a>',
+						'whats-new' => '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" target="_blank" rel="noopener noreferrer" style="color: orange;">'.esc_html__( 'What\'s New?', 'tpgb' ).'</a>',
+						'req-feature' => '<a href="'.esc_url('https://roadmap.theplusblocks.com/boards/feature-requests').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Request Feature', 'tpgb' ).'</a>',
+						'rate-plugin-star' => '<a href="'.esc_url('https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/reviews/?filter=5').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Rate 5 Stars', 'tpgb' ).'</a>'
+						);
+				 
+				$plugin_meta = array_merge( $plugin_meta, $new_links );
+			}
+			 
+			return $plugin_meta;
+        }
     }
     
     TP_Gutenberg_Loader::get_instance();
+
+    function tpgb_load_data() {
+        return TP_Gutenberg_Loader::get_instance();
+    }
 }

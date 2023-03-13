@@ -1,19 +1,19 @@
 === The Plus Blocks for Block Editor | Gutenberg ===
 Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
 Donate link: https://theplusblocks.com/
-Tags:  blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
+Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.1
-Stable tag: 1.4.8
+Stable tag: 2.0.0
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-The Ultimate Gutenberg Blocks, you will ever need. All-in-one 85+ WordPress Blocks collection of Mega Menu, Data Tables, Media Gallery & more.
+The Ultimate 85+ WordPress Blocks for Gutenberg, you will ever need with a collection of Mega Menu, Data Tables, Media Gallery & more.
 
 == Description ==
 
-In the Vision to Make Best Gutenberg Blocks for WordPress, we step into the new era of WordPress Block Editor with The Plus Addons for Gutenberg. Get more than <strong>85+ Advanced Gutenberg Blocks, 300+ Prebuild UI Blocks & Templates</strong>, along with some of the most powerful functionalities like Blog builder, Woo Builder, Mega Menu, Filtered Gallery, Live Search Bar, Magic Scroll, Responsive Data Tables, Page Loading Animations, Multi-Social Feeds, Google & Facebook Reviews, Vertical & Horizontal Mega Menu, Global Dark Mode, and much more to supercharge your Gutenberg Editor like never before. 
+The Plus Addons for Block Editor  (Gutenberg) comes with <strong>85+ Advanced WordPress Blocks, 300+ Prebuild UI Blocks & Templates</strong>, with powerful functionalities like Blog Builder, WooCommerce Builder, Mega Menu, Gallery Filter, Ajax Live Search Bar, Magic Scroll, Responsive Data Tables, Page Loading Animations, Multi-Social Feeds, Google & Facebook Reviews, Vertical & Horizontal Mega Menu, Global Dark Mode, and much more to supercharge your Gutenberg Editor like never before. 
 
 Enjoy a Complete<strong> No-Code experience</strong> and build everything with your simple mouse clicks. <strong>No Technical knowledge</strong> required, just install and get started. Crafted with care and love to seamlessly integrate for smooth & happy workflow to impress your clients. Perfect for <strong>Bloggers, Freelancers, Marketers, Agency Owners, Designers</strong> and anyone who loves using Gutenberg giving you the freedom to innovate.
 
@@ -31,6 +31,7 @@ https://www.youtube.com/watch?v=UGVlqN9VjIQ
 ### 👑 Exclusive Features of The Plus Addons for Gutenberg
 * <strong>Blog Builder</strong> to customize Blog Single Page, Archive Page, Listing Page, Search Page etc <br><br><br>
 * <strong>Cross Domain Live Copy Pasting</strong> to easily copy any section with images between different domains<br><br><br>
+* Custom <strong>WordPress Login Form Block</strong> with Password Reset Form, Facebook & Google Login, Google reCAPTCHA & Mailchimp integration<br><br><br>
 * <strong>Ajax Search Bar for Gutenberg</strong> with dropdown filters for Blog Post, Custom Post Types & WooCommerce Products<br><br><br>
 * Vertical and Horizontal <strong>Mega Menu Builder</strong> for Gutenberg🔥<br><br><br>
 * <strong>Advanced Carousel for Gutenberg</strong> Convert any section, template into Carousel Slider, and also link as Carousel Remote with Tabs, Accordions, Circular Menu etc🔥<br><br><br>
@@ -45,14 +46,14 @@ https://www.youtube.com/watch?v=UGVlqN9VjIQ
 * <strong>Optimized Code Delivery</strong> with <strong>Ultra Light Modular</strong> backend architecture<br><br><br>
 * <strong>Completely White-label Plugin under your Brand Name, SEO Friendly,  A/B Tested Designs</strong> and <strong>Mobile Friendly</strong><br><br><br>
 * <strong>Custom CSS & JS options</strong> Add Custom Code anywhere on your site for any customization <br><br><br>
-* Compatible with all Popular WordPress themes like <strong>Nexter, Blocksy , Kadence, Astra, OceanWP, GeneratePress, Neve</strong><br><br><br>
+* Compatible with all Popular WordPress themes like <strong>Nexter, Blocksy, Kadence, Astra, OceanWP, GeneratePress, Neve</strong><br><br><br>
 * <strong>Regular Updates & Extended Support</strong> We are always refining the products so that our users have the greatest experience with new trends of web designing 🚀<br><br><br>
 
 and much more, keep scrolling to explore more
 
 <strong>🏆 REVIEWED AND FEATURED BY TOP YOUTUBERS 🏆</strong>
 
-https://www.youtube.com/watch?v=xiaWCmudXhg
+https://youtu.be/xiaWCmudXhg
 
 <em>"Very Very Impressed! If you are ever going to invest in a Gutenberg Addon, i would highly recommend this plugin."<strong> ~ [Web Monkey](https://youtu.be/xiaWCmudXhg)</strong></em>
 
@@ -145,6 +146,7 @@ https://www.youtube.com/watch?v=tBMkpew1Uew&list=PLFRO-irWzXaLLiwxYWM0-FbzAKFHhx
 - <strong>[Advanced Typography](https://theplusblocks.com/plus-blocks/advanced-typography/)</strong> The Ultimate typography tool for WordPress web designers. You can create Stroke effect, Vertical Text, Circular Text Animation, Text Shadow, CSS blur overlay, Marquee Text Scroll, Overlay underline styles, reveal image on hover, image and video fill text background and much more.
 - <strong>[Anything Carousel Remote](https://theplusblocks.com/plus-blocks/carousel-remote/)</strong> - Connect any carousel using unique id to trigger carousel motion
 - <strong>[Anything Carousel ](https://theplusblocks.com/plus-blocks/carousel-anything/)</strong> - An effective way to display different images, videos, and other media in a sequence of slides like Carousel
+- <strong>[Login & Registration Block](https://theplusblocks.com/plus-blocks/registration-form/)</strong> - The Powerful WordPress Login Form, Registration Form & Forgot Password Reset Form Page Maker with Custom Fields, Facebook & Google Login, Google reCAPTCHA. This comes with Mailchimp integration as well.
 - <strong>[Dynamic Devices](https://theplusblocks.com/plus-blocks/dynamic-device/)</strong> - Create your website design mockups in desktop, tablet or mobile screen modes. Use this to show your full website portfolio with scrolling animation on hover.
 - <strong>[Expand](https://theplusblocks.com/plus-blocks/expand/)</strong> - Show or Hide complete info on the page, when it cannot be viewed fully on the initial screen using Expand or Read More options
 - <strong>[Heading Animation](https://theplusblocks.com/plus-blocks/heading-animation/)</strong> - Create Heading text animation based on each word or individual letters
@@ -235,37 +237,7 @@ We respect your privacy, we do not collect or store any information without your
 
 <em> For Elementor Page Builder, check <a href="https://wordpress.org/plugins/the-plus-addons-for-elementor-page-builder/">The Plus Addons for Elementor</a></em>
 
-
-== Screenshots ==
-
-1. All-in-One WordPress 85+ Gutenberg Blocks Collections
-2. Horizontal & Vertical Mega Menu Builder 
-3. Popup, Modal & Off Canvas Builder for Sale & Advertisement
-4. Advanced Table of Contents with Sticky Mode for Sidebar
-5. Image & Video Gallery (Grid, Carousel, Masonry) with Ajax Filters 
-6. WooCommerce Product Ajax Category Filters 
-7. Facebook, Instagram, Twitter, YouTube, Vimeo Feeds 
-8. Responsive Data Tables with Search, Sort & Filters 
-9. Most Advanced Carousel Slider with Remote Connection with Accordion, Tabs, etc.
-10. Real-time Live Ajax Search for Blogs, Woo Products, Dynamic Listing & Filters
-11. Facebook & Google Reviews with 1 Click API Generation
-
 == Frequently Asked Questions ==
-
-= What are the system/hosting requirements for The Plus Addons for Block Editor (Gutenberg)?=
-To make sure things run smoothly with plugin, we would recommend these systems configs
-
-` PHP version: 7.3 +`
-` memory_limit: 256M + ` 
-` max_execution_time: 300 + `
-` MySQL 5.6 + / MariaDB v10.0 + `
-
-You can verify this from Tools → Site Health → Info → Server Tab.
-Facing issue? [Get Support](https://store.posimyth.com/get-support/tpag/)
-
-= Is Gutenberg required to use this plugin ?=
-
-Since [Gutenberg](https://wordpress.org/plugins/gutenberg/) plugin is already included in core WordPress, you don't need the separate plugin installed. The plugin is only there to test experimental early features, which is not recommended in production website
 
 = What Themes are supported with The Plus Addons for Block Editor ? =
 
@@ -295,9 +267,11 @@ But to unlock the complete feature, we suggest upgrading to [PRO](https://theplu
 [Compare FREE Vs PRO blocks](https://theplusblocks.com/free-vs-pro/)
 
 = Does the blocks works with WooCommerce? =
+
 Yes, we have dedicated blocks for WooCommerce product listing with Search & Filters, and very soon we will be having dedicated WooBuilder using which you can customize checkout, cart, product single page and more.
 
 = I am unable to find a block in Gutenberg Panel, How to enable them? =
+
 If you're unable to find any block in the Gutenberg backend panel, please ensure they are enabled from backend.
 Visit The Plus Settings → Plus Blocks → Turn on the Toggle for the block you wish to use
 
@@ -327,6 +301,7 @@ Yes, you can use our blocks with any 3rd party block addon without any conflicts
 Still if you feel any feature missing or have an idea, you can always share us on our Roadmap [Request Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
 = Do you have prebuilt website templates build using The Plus Addons for Gutenberg blocks? =
+
 At present, you can use our [Live Cross Domain Feature](https://theplusblocks.com/plus-extras/live-copy-paste/) to copy any design from our website + you also get access to 300+ UI Blocks 14+ website template build using our blocks. [Check Templates](https://theplusblocks.com/plus-design/)
 
 Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.com/) with 100s of prebuild full-fledge Gutenberg websites, which you can import in few clicks. Make sure to check that :)
@@ -335,7 +310,64 @@ Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.
 
 Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
 
+
+== Screenshots ==
+
+1. All-in-One WordPress 85+ Gutenberg Blocks Collections
+2. Horizontal & Vertical Mega Menu Builder
+3. Popup, Modal & Off Canvas Builder for Sale & Advertisement
+4. Advanced Table of Contents with Sticky Mode for Sidebar
+5. Image & Video Gallery (Grid, Carousel, Masonry) with Ajax Filters
+6. WooCommerce Product Ajax Category Filters
+7. Facebook, Instagram, Twitter, YouTube, Vimeo Feeds
+8. Responsive Data Tables with Search, Sort & Filters
+9. Most Advanced Carousel Slider with Remote Connection with Accordion, Tabs, etc.
+10. Real-time Live Ajax Search for Blogs, Woo Products, Dynamic Listing & Filters
+11. Facebook & Google Reviews with 1 Click API Generation
+
 == Changelog ==
+= 2.0.0 = 13 March 2023
+- Improved: Revamped CSS File Structures and made all assets condition based for all 100+ Blocks and Features to make assets lightweight and improve the performance of the site.
+- Update : Full Site Editing(FSE) : 100+ Blocks and Features : Improved for Compatibility
+- Improved: Revamped CSS & JS Generation Algorithm and Added Two Fresh options for Assets Generation. The first one is Smart Optimized, and the Second one is On Demand Assets Loading.
+- Accessibility: 100+ Blocks and Features: Aria Text and Accessibility related Updates based on Google Lighthouse
+- Update: 100+ Blocks and Features: Responsive Devices compatibility and improvements as required
+- Added: Delay Extra 3rd Party JS Option:  If enabled, It will delay heavy JS like Font Awesome Pro, Google Map, Lottie files and More in future.
+- Added: Defer CSS & JS: If enabled, It will load all CSS & JS of the page with defer method to render HTML Faster.
+- Added: Fluid Typography: Font Size with Clamp Option
+- Improved: Multi-Select Component for all Blocks
+- Update: All TPAG Blocks will be shown first in the Gutenberg Blocks Selection panel
+- Compatibility: LearnPress Initial Compatibility
+- Compatibility: Plus Extra: Display Rules Added Compatibility with selected other block plugins
+- Update: TP Accordions: Hover Triggers improved for responsive setup
+- Update: TP Tabs & Tours: Hover Triggers improved for responsive setup
+- Update: TP Progress Bar: Hover Triggers improved for responsive setup
+- Update: TP Social Feed: Carousel JS Improved to make it Responsive in Backend
+- Update: TP Post Listing: Carousel JS Improved to make it Responsive in Backend
+- Update: TP Testimonials: Carousel JS Improved to make it Responsive in Backend
+- Accessibility: TP Social Embed: aria-label Custom Text Option Added
+- Accessibility: TP Video: aria-label Custom Text Option Added
+- Accessibility: TP Creative Image: aria-label Custom Text Option Added
+- Accessibility: TP Number Counter: aria-label Custom Text Option Added
+- Accessibility: TP Site Logo: aria-label Custom Text Option Added
+- Accessibility: TP Button: aria-label Custom Text Option Added
+- Accessibility: TP Data Table: aria-label Custom Text Option Added
+- Accessibility: TP Tabs & Tours: aria-label Custom Text Option Added
+- Accessibility: TP Container - iFrame: aria-label Custom Text Option Added
+- Accessibility: TP Row: aria-label Custom Text Option Added
+- Accessibility: TP Social Feed: aria-label Custom Text Option Added
+- Update : FSE: TP Post Meta Info: Improved for Compatibility
+- Compatibility : Wp Fastest Cache Plugin : Purge cache compatibility after every page/post save.
+- Compatibility: W3 Total Cache Plugin : Purge cache compatibility after every page/post save.
+- Compatibility : WP Super Cache Plugin : Purge cache compatibility after every page/post save.
+- Added : TP Button: Option for Image
+- Update : Site Logo: Editor Side URL Disabled
+- Update : TP Image : Float Align Option Added
+- Fix: TP Post Content: Post Excerpt bug
+- Fix: TP Message Box: Front JS Bug
+- Fix : TP Post Listing: Post Excerpt bug Fix and JS Bug Fix
+- Fix: Many more bug fixes and Improvements
+
 = 1.4.9 = 21 November 2022
 - Fix : Accordion : JS Bug Fixed and Improved
 - Fix : TP Breadcrumb : Dynamic CSS Frontend loading Bug
@@ -597,3 +629,5 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 
 = 1.0.0 = 09 December 2020
 - Initial Release
+
+== Upgrade Notice ==

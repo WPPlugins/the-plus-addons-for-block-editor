@@ -41,9 +41,9 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	
 	$imgSrc ='';
 	if(!empty($imageName) && !empty($imageName['id'])){
-		$imgSrc = wp_get_attachment_image($imageName['id'] , $imageSize, false, ['class' => 'service-icon']);
+		$imgSrc = wp_get_attachment_image($imageName['id'] , $imageSize, false, ['class' => 'service-icon tpgb-trans-linear']);
 	}else if(!empty($imageName['url'])){
-		$imgSrc = '<img src="'.esc_url($imageName['url']).'" class="service-icon " />';
+		$imgSrc = '<img src="'.esc_url($imageName['url']).'" class="service-icon tpgb-trans-linear" />';
 	}
 	
 	$vcenter='';
@@ -85,18 +85,18 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	if(!empty($iconType)){
 			$getIcon .='<div class="info-icon-content">';
 				if($iconType!='none' && !empty($dispPinText)){
-					$getIcon .='<div class="info-pin-text">'.wp_kses_post($pinText).'</div>';
+					$getIcon .='<div class="info-pin-text tpgb-trans-easeinout">'.wp_kses_post($pinText).'</div>';
 				}
-				$getIcon .='<div class="service-icon-wrap">';
+				$getIcon .='<div class="service-icon-wrap tpgb-trans-linear">';
 				if($iconType=='icon'){
-					$getIcon .='<span class="service-icon '.esc_attr($iconShineShow).' icon-'.esc_attr($iconstyleType).'">';
+					$getIcon .='<span class="service-icon tpgb-trans-linear '.esc_attr($iconShineShow).' icon-'.esc_attr($iconstyleType).'">';
 					$getIcon .='<i class="'.esc_attr($IconName).'"></i>';
 					$getIcon .='</span>';
 				}else if($iconType=='image'){
 					$getIcon .= $imgSrc;
 				}else if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
-					$getIcon .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
+					$getIcon .= '<div class="tpgb-draw-svg tpgb-trans-linear" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
+						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" role="none" data="'.esc_url($svgIcon['url']).'">';
 						$getIcon .= '</object>';
 					$getIcon .= '</div>';
 				}
@@ -108,28 +108,37 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	if(!empty($Title)){
 		if(!$IBoxLinkTgl && !empty($IBoxLink)){
 			$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
-			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title " target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>'.wp_kses_post($Title).'</a>';
+			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title tpgb-trans-linear" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>'.wp_kses_post($Title).'</a>';
 		}else{
-			$getTitle .='<div class="service-title ">'.wp_kses_post($Title).'</div>';
+			$getTitle .='<div class="service-title tpgb-trans-linear">'.wp_kses_post($Title).'</div>';
 		}
 	}
 	
 	$getDesc = '';
-	$getDesc .='<div class="service-desc">'.wp_kses_post($Description).'</div>';
+	$getDesc .='<div class="service-desc tpgb-trans-linear">'.wp_kses_post($Description).'</div>';
 	
 	$getBorder='';
 	$getBorder .='<div class="service-border"></div>';
 	
 	$getbutton = '';
 	$getbutton .= Tpgb_Blocks_Global_Options::load_plusButton_saves($attributes);
+
+	$cnt_hvr_class = $contenthoverEffect;
+		
+	if($contenthoverEffect == 'bounce_in'){
+		$cnt_hvr_class = 'bounce-in';
+	}
+	if($contenthoverEffect == 'radial'){
+		$cnt_hvr_class = 'shadow_radial';
+	}
 	
 	$getInfoBox='';
-	$getInfoBox .='<div class="info-box-inner content_hover_effect  tp-info-nc content_hover_'.esc_attr($contenthoverEffect).'">';
+	$getInfoBox .='<div class="info-box-inner tpgb-trans-linear tpgb_cnt_hvr_effect tpgb-relative-block tp-info-nc cnt_hvr_'.esc_attr($cnt_hvr_class).'">';
 				if(!empty($IBoxLinkTgl) && !empty($IBoxLink)){
 					$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
-					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box '.esc_attr($icnOvrlay).'" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box tpgb-trans-linear '.esc_attr($icnOvrlay).'" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
 				}else{
-					$getInfoBox .='<div class="info-box-bg-box '.esc_attr($icnOvrlay).'">';
+					$getInfoBox .='<div class="info-box-bg-box tpgb-trans-linear '.esc_attr($icnOvrlay).'">';
 				}
 					if($styleType=='style-1'){
 						$getInfoBox .='<div class="service-media text-left '.esc_attr($vcenter).'">';
@@ -256,11 +265,11 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 					$getInfoBox .= '</div>';
 				}
 				
-				$getInfoBox .= '<div class="infobox-overlay-color"></div>';
+				$getInfoBox .= '<div class="infobox-overlay-color tpgb-trans-linear"></div>';
 				
 			$getInfoBox .= '</div>';
 	
-    $output .= '<div class="tpgb-infobox tpgb-block-'.esc_attr($block_id).' info-box-'.esc_attr($styleType).' '.esc_attr($blockClass).'">';
+    $output .= '<div class="tpgb-infobox tpgb-relative-block tpgb-trans-linear tpgb-block-'.esc_attr($block_id).' info-box-'.esc_attr($styleType).' '.esc_attr($blockClass).'">';
 		$output .='<div class="post-inner-loop ">';
 			$output .=$getInfoBox;
 		$output .= '</div>';
@@ -598,7 +607,7 @@ function tpgb_tp_infobox() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover:hover .infobox-overlay-color{ background: {{overlayHvrBG}}; }',
+						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .infobox-overlay-color{ background: {{overlayHvrBG}}; }',
 					],
 				],
 				'scopy' => true,
@@ -703,7 +712,7 @@ function tpgb_tp_infobox() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .info-box-bg-box,{{PLUS_WRAP}} .info-box-inner:hover:hover .infobox-overlay-color{border-radius: {{boxBdrHvrRadius}};}',
+						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .info-box-bg-box,{{PLUS_WRAP}} .info-box-inner:hover .infobox-overlay-color{border-radius: {{boxBdrHvrRadius}};}',
 					],
 				],
 				'scopy' => true,

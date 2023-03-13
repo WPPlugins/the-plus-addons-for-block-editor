@@ -1,21 +1,23 @@
 <?php
 /* Block : BlockQuote
- * @since : 1.3.0
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
 function tpgb_tp_blockquote_callback($attributes, $content) {
 	$output = '';
     $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
+    $quoteIcon = (!empty($attributes['quoteIcon'])) ? $attributes['quoteIcon'] : '' ;
+    $quotecnt = (!empty($attributes['content'])) ? $attributes['content'] : '' ;
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
-    $output ='<div class="tp-blockquote tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+    $output ='<div class="tp-blockquote tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
         $output .='<div class="tpgb-blockquote-inner tpgb-quote-'.esc_attr($attributes['style']).'">';
             if($attributes['style'] == 'style-2') {
-                $output .= '<span class="tpgb-quote-left"><i class="fa fa-quote-left" aria-hidden="true"></i></span>';
+                $output .= '<span class="tpgb-quote-left"><i class=" '.(!empty($quoteIcon) ? $quoteIcon : 'fa fa-quote-left' ).' " aria-hidden="true"></i></span>';
             }
             $output .= '<blockquote class="tpgb-quote-text">';
-            $output .= '<div class="quote-text-wrap">'.wp_kses_post($content).'</div>';
+            $output .= '<div class="quote-text-wrap">'.wp_kses_post($quotecnt).'</div>';
             if($attributes['style'] == 'style-2' && !empty($attributes['authorName'])) {
                 $output .= '<div class="tpgb-quote-author">'.wp_kses_post($attributes['authorName']).'</div>';
             }
@@ -74,7 +76,7 @@ function tpgb_tp_blockquote_render() {
         ],
         'textNormalColor' => [
             'type' => 'string',
-            'default' => '',
+            'default' => '#747474',
             'style' => [
                 (object) [
                     'selector' => '{{PLUS_WRAP}} .tpgb-blockquote-inner .tpgb-quote-text{color: {{textNormalColor}};}',
@@ -116,7 +118,7 @@ function tpgb_tp_blockquote_render() {
         ],
         'quoteColor' => [
             'type' => 'string',
-            'default' => '',
+            'default' => '#888',
             'style' => [
                 (object) [
                     'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-2']],
@@ -312,7 +314,7 @@ function tpgb_tp_blockquote_render() {
         'qiconSize' => [
             'type' => 'object',
             'default' => [ 
-                'md' => '',
+                'md' => '60',
                 "unit" => 'px',
             ],
             'style' => [

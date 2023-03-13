@@ -85,6 +85,8 @@ class Tpgb_Gutenberg_Settings_Options {
      */
     protected $option_metabox = array();
     
+	protected $fields = array();
+	
 	/**
      * Setting Name/Title
      * @var string
@@ -144,6 +146,14 @@ class Tpgb_Gutenberg_Settings_Options {
 				$cacheVal = get_option('tpgb_performance_cache');
 				if( !empty($cacheVal) ){
 					$classes .= ' perf-'.$cacheVal.' ';
+				}
+				$delayVal = get_option('tpgb_delay_css_js');
+				if( $delayVal != '' ){
+					$classes .= ' perf-delay-'.$delayVal.' ';
+				}
+				$deferVal = get_option('tpgb_defer_css_js');
+				if( $deferVal != '' ){
+					$classes .= ' perf-defer-'.$deferVal.' ';
 				}
 			}
 		}
@@ -236,16 +246,30 @@ class Tpgb_Gutenberg_Settings_Options {
 	public function tpgb_performance_opt_cache_save_action(){
 		check_ajax_referer('tpgb-addons', 'security');
 		
-		if(isset($_POST['perf_caching']) && !empty($_POST['perf_caching'])){
+		if((isset($_POST['perf_caching']) && !empty($_POST['perf_caching'])) || isset($_POST['delay_js']) || isset($_POST['defer_js'])){
 			$action_page = 'tpgb_performance_cache';
 			$perf_caching = wp_unslash( sanitize_text_field( $_POST['perf_caching'] ) );
 			if ( FALSE === get_option($action_page) ){
 				add_option( $action_page, $perf_caching );
-				wp_send_json_success();
 			}else{
 				update_option( $action_page, $perf_caching );
-				wp_send_json_success();
 			}
+			
+			$action_page = 'tpgb_delay_css_js';
+			$delay_js = wp_unslash( sanitize_text_field( $_POST['delay_js'] ) );
+			if ( FALSE === get_option($action_page) ){
+				add_option( $action_page, $delay_js );
+			}else{
+				update_option( $action_page, $delay_js );
+			}
+			$action_page = 'tpgb_defer_css_js';
+			$defer_js = wp_unslash( sanitize_text_field( $_POST['defer_js'] ) );
+			if ( FALSE === get_option($action_page) ){
+				add_option( $action_page, $defer_js );
+			}else{
+				update_option( $action_page, $defer_js );
+			}
+			wp_send_json_success();
 		}
 		wp_send_json_error();
 	}
@@ -666,6 +690,15 @@ class Tpgb_Gutenberg_Settings_Options {
 					'tag' => 'free',
 					'icon' => '<svg fill="none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><path fill-rule="evenodd" clip-rule="evenodd" d="M18 30.692c7.01 0 12.692-5.682 12.692-12.692S25.01 5.308 18 5.308 5.308 10.99 5.308 18 10.99 30.692 18 30.692ZM18 33c8.284 0 15-6.716 15-15 0-8.284-6.716-15-15-15C9.716 3 3 9.716 3 18c0 8.284 6.716 15 15 15Z" fill="#5900E7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M27.94 12.041a1.154 1.154 0 0 0-1.577-.422l-6.324 3.652a1.154 1.154 0 1 0 1.154 1.998l6.324-3.651a1.154 1.154 0 0 0 .422-1.577ZM8.08 12.19a1.154 1.154 0 0 1 1.576-.423l6.215 3.589a1.154 1.154 0 1 1-1.154 1.998l-6.215-3.588a1.154 1.154 0 0 1-.423-1.577Z" fill="#1DD8A7"/><path fill-rule="evenodd" clip-rule="evenodd" d="M29.538 12.23a1.154 1.154 0 1 0 0-2.307 1.154 1.154 0 0 0 0 2.308Zm0 2.309a3.462 3.462 0 1 0 0-6.924 3.462 3.462 0 0 0 0 6.924ZM6.462 12.23a1.154 1.154 0 1 0 0-2.307 1.154 1.154 0 0 0 0 2.308Zm0 2.309a3.462 3.462 0 1 0 0-6.924 3.462 3.462 0 0 0 0 6.924Z" fill="#1DD8A7"/><circle cx="18" cy="18" r="2.462" stroke="#5900E7" stroke-width="2"/></svg>',
 					'keyword' => ['interactive circle', 'interactive', 'circle', 'info']
+				],
+				'tp-login-register' => [
+					'label' => esc_html__('Login Register','tpgb'),
+					'demoUrl' => 'https://theplusblocks.com/plus-blocks/lottiefiles-animations/',
+					'docUrl' => '',
+					'videoUrl' => '',
+					'tag' => 'pro',
+					'icon' => '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 36 36" xmlns:v="https://vecta.io/nano"><mask id="A" fill="#fff"><path fill-rule="evenodd" d="M22 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0zm-.178 4.625C23.153 17.525 24 15.861 24 14a6 6 0 1 0-12 0c0 1.861.848 3.525 2.178 4.625a12 12 0 0 0-8.009 9.372l1.972.334A10 10 0 0 1 18.066 20a10 10 0 0 1 9.815 8.46l1.976-.308a12 12 0 0 0-8.035-9.527z"/></mask><path fill-rule="evenodd" d="M22 14a4 4 0 1 1-8 0 4 4 0 1 1 8 0zm-.178 4.625C23.153 17.525 24 15.861 24 14a6 6 0 1 0-12 0c0 1.861.848 3.525 2.178 4.625a12 12 0 0 0-8.009 9.372l1.972.334A10 10 0 0 1 18.066 20a10 10 0 0 1 9.815 8.46l1.976-.308a12 12 0 0 0-8.035-9.527z" fill="#000"/><path d="M21.822 18.625l-1.275-1.541-2.77 2.292 3.408 1.145.637-1.896zm-7.645 0l.637 1.896 3.408-1.145-2.77-2.292-1.275 1.541zm-3.892 2.183L9 19.277h0l1.286 1.532zm-4.117 7.188l-1.972-.334-.334 1.972 1.972.334.334-1.972zm1.972.334l-.334 1.972 1.972.334.334-1.972-1.972-.334zm3.431-5.99l-1.286-1.532h0l1.286 1.532zM18.066 20l.013-2h0l-.013 2zm6.463 2.425l1.306-1.515h0l-1.306 1.515zm3.352 6.035l-1.976.308.308 1.976 1.976-.308-.308-1.976zm1.976-.308l.308 1.976 1.976-.308-.308-1.976-1.976.308zm-4.023-7.242l-1.306 1.515h0l1.306-1.515zM18 20a6 6 0 0 0 6-6h-4a2 2 0 0 1-2 2v4zm-6-6a6 6 0 0 0 6 6v-4a2 2 0 0 1-2-2h-4zm6-6a6 6 0 0 0-6 6h4a2 2 0 0 1 2-2V8zm6 6a6 6 0 0 0-6-6v4a2 2 0 0 1 2 2h4zm-.903 6.166C24.867 18.702 26 16.482 26 14h-4c0 1.24-.562 2.347-1.453 3.084l2.55 3.082zM26 14a8 8 0 0 0-8-8v4a4 4 0 0 1 4 4h4zm-8-8a8 8 0 0 0-8 8h4a4 4 0 0 1 4-4V6zm-8 8c0 2.482 1.133 4.702 2.903 6.166l2.55-3.082C14.562 16.347 14 15.24 14 14h-4zm1.571 8.34a10 10 0 0 1 3.244-1.82l-1.274-3.792A14 14 0 0 0 9 19.277l2.572 3.064zm-3.431 5.99a10 10 0 0 1 3.431-5.99L9 19.277a14 14 0 0 0-4.803 8.386l3.944.668zm.334-1.972l-1.972-.334-.668 3.944 1.972.334.668-3.944zm1.811-5.55a12 12 0 0 0-4.117 7.188l3.944.668a8 8 0 0 1 2.745-4.792l-2.572-3.064zM18.079 18a12 12 0 0 0-7.793 2.808l2.572 3.064A8 8 0 0 1 18.052 22l.026-4zm7.756 2.91A12 12 0 0 0 18.079 18l-.026 4a8 8 0 0 1 5.171 1.94l2.611-3.03zm4.023 7.242a12 12 0 0 0-4.023-7.242l-2.611 3.03a8 8 0 0 1 2.682 4.828l3.952-.616zm-.308-1.976l-1.976.308.616 3.952 1.976-.308-.616-3.952zm-5.02-3.75a10 10 0 0 1 3.352 6.035l3.952-.616a14 14 0 0 0-4.693-8.449l-2.611 3.03zm-3.343-1.904a10 10 0 0 1 3.343 1.904l2.611-3.03a14 14 0 0 0-4.681-2.666l-1.274 3.792z" fill="#1dd8a7" mask="url(#A)"/><path fill-rule="evenodd" d="M18 32c7.732 0 14-6.268 14-14S25.732 4 18 4 4 10.268 4 18s6.268 14 14 14zm0 2c8.837 0 16-7.163 16-16S26.837 2 18 2 2 9.163 2 18s7.163 16 16 16z" fill="#5900e7"/></svg>',
+					'keyword' => ['login', 'register', 'Sign up']
 				],
 				'tp-lottiefiles' => [
 					'label' => esc_html__('LottieFiles Animation','tpgb'),
@@ -1525,7 +1558,6 @@ class Tpgb_Gutenberg_Settings_Options {
 				'show_option_none' => false,
 				'default' => 'enable',
 				'options' => array(
-					'none' => esc_html__('None', 'tpgb'),
 					'enable' => esc_html__('Show', 'tpgb'),
 					'disable' => esc_html__('Hide', 'tpgb'),
 				),
@@ -1557,6 +1589,18 @@ class Tpgb_Gutenberg_Settings_Options {
 				'name' => esc_html__('Beta Version','tpgb'),
 				'desc' => esc_html__('Note : If you enable, You will be considered as a beta user and You will get beta update notice directly in your plugins update area. This works only for Pro Version of plugin, It will available in Free version soon.','tpgb'),
 				'id'   => 'beta_version',
+				'type' => 'select',
+				'show_option_none' => false,
+				'default' => 'disable',
+				'options' => array(
+					'disable' => esc_html__('Disable', 'tpgb'),
+					'enable' => esc_html__('Enable', 'tpgb'),
+				),
+			),
+			array(
+				'name' => esc_html__('Show The Plus Performance in Admin Bar','tpgb'),
+				'desc' => esc_html__('This option will show The Plus Performance option on WordPress top Admin Bar, which allows you to purge assets for individual or all pages directly from any page.','tpgb'),
+				'id'   => 'assets_performance',
 				'type' => 'select',
 				'show_option_none' => false,
 				'default' => 'disable',
@@ -1732,7 +1776,7 @@ class Tpgb_Gutenberg_Settings_Options {
 			function( $item ){
 				return esc_sql( $item );
 			},
-			array( 'publish', 'private', 'pending', 'future', 'draft' ),
+			array( 'publish', 'private', 'pending', 'future', 'draft' )
 		);
 		return "'" . implode( "', '", $statuses ) . "'";
 	}

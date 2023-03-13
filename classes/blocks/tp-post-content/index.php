@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Content
- * @since	: 1.1.3
+ * @since	: 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -64,12 +64,19 @@ function tpgb_tp_post_content_render_callback( $attr, $content, $block) {
 				$content = substr(wp_trim_words( $excerpt ),0, $titleLimit) . ( !empty($chideDots) ? '' : '...' );
 			} else if( !empty($excerpt) ) {
 				$content = $excerpt;
+			}else {
+				$content = get_the_excerpt();
+				if( $limitCountType == 'words' && !empty($content) ){
+					$content = wp_trim_words( $content ,$titleLimit);
+				} else if( $limitCountType == 'letters' && !empty($content) ){
+					$content = substr(wp_trim_words( $content ),0, $titleLimit) . ( !empty($chideDots) ? '' : '...' );
+				}
 			}
 		}
 	}
 
     $output .= '<div class="tpgb-post-content tpgb-block-'.esc_attr($block_id ).' '.esc_attr($blockClass).'" >';
-		$output .= '<div class="tpgb-entry-content">';
+		$output .= '<div class="tpgb-entry-content tpgb-trans-linear">';
 			$output .= $content;
 		$output .= '</div>';
     $output .= "</div>";

@@ -12,16 +12,16 @@
             $firstdesc = implode(" ",array_splice($words, 0, $TextCount));
             $totaldesc = implode(" ",array_splice($words, 0));
         }           
-        echo '<div class="tpgb-message">
+        echo '<div class="tpgb-message tpgb-trans-linear">
                     <div class="showtext">'.wp_kses_post($firstdesc);
                     if($ltn > strlen($firstdesc) && $TextType == 'char' || ($TextType == 'word' && ($ltn > count(explode(" ", $firstdesc))) )) {
                         echo '<span class="sf-dots">'.esc_html($TextDots).'</span>
                                 <div class="moreText" >'.wp_kses_post($totaldesc).'</div>
-                                <a class="readbtn">'.esc_html($TextMore).'</a>';
+                                <a class="readbtn" aria-label="'.esc_attr($TextMore).'">'.esc_html($TextMore).'</a>';
                     }
                     echo'</div>
                 </div>';
     }else{ 
-        echo "<div class='tpgb-message'><div class='showtext'>".wp_kses_post($Massage)."</div></div>";
+        echo "<div class='tpgb-message tpgb-trans-linear'><div class='showtext'>".wp_kses_post($Massage)."</div></div>";
     }
 ?>

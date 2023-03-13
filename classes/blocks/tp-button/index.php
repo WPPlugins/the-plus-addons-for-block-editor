@@ -14,6 +14,8 @@ function tpgb_button_render_callback( $attributes ) {
 	$icnVrtcal = (!empty($attributes['icnVrtcal'])) ? $attributes['icnVrtcal'] : 'icon-top';
 	$iconType = (!empty($attributes['iconType'])) ? $attributes['iconType'] : 'fontAwesome';
 	$fontAwesomeIcon = (!empty($attributes['fontAwesomeIcon'])) ? $attributes['fontAwesomeIcon'] : '';
+	$imageName = (!empty($attributes['imageName']['url'])) ? $attributes['imageName'] : '';
+	$imageSize = (!empty($attributes['imageSize'])) ? $attributes['imageSize'] : 'full';
 	$btnText = (!empty($attributes['btnText'])) ? $attributes['btnText'] : '';
 	$btnTagText = (!empty($attributes['btnTagText'])) ? $attributes['btnTagText'] : '';
 	$hoverText = (!empty($attributes['hoverText'])) ? $attributes['hoverText'] : '';
@@ -21,6 +23,7 @@ function tpgb_button_render_callback( $attributes ) {
 	$target = (!empty($attributes['btnLink']['target'])) ? '_blank' : '';
 	$nofollow = (!empty($attributes['btnLink']['nofollow'])) ? 'nofollow' : '';
 	$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['btnLink']);
+	$ariaLabel = (!empty($attributes['ariaLabel'])) ? $attributes['ariaLabel'] : '';
 	$shakeAnimate = (!empty($attributes['shakeAnimate'])) ? $attributes['shakeAnimate'] : false;
 	$btnHvrCnt = (!empty($attributes['btnHvrCnt'])) ? $attributes['btnHvrCnt'] : false;
 	$selectHvrCnt = (!empty($attributes['selectHvrCnt'])) ? $attributes['selectHvrCnt'] : '';
@@ -42,26 +45,52 @@ function tpgb_button_render_callback( $attributes ) {
 	if($styleType=='style-23'){
 		$s23VrtclCntr .=$icnVrtcal;
 	}
+	$translin = '';
+	if($styleType!='style-10' && $styleType!='style-13'){
+		$translin = 'tpgb-trans-linear';
+	}
 	$getBfrIcon ='';
-	$getBfrIcon .='<span class="btn-icon'.($styleType!='style-17' ? ' button-before' : '').'">';
+	$getBfrIcon .='<span class="btn-icon '.esc_attr($translin).' '.($styleType!='style-17' ? ' button-before' : ' tpgb-rel-flex').'">';
 	$getBfrIcon .='<i class="'.esc_attr($fontAwesomeIcon).'"></i>';
 	$getBfrIcon .='</span>';
 	
 	$getAftrIcon ='';
-	$getAftrIcon .='<span class="btn-icon'.($styleType!='style-17' ? ' button-after' : '').'">';
+	$getAftrIcon .='<span class="btn-icon '.esc_attr($translin).' '.($styleType!='style-17' ? ' button-after' : ' tpgb-rel-flex').'">';
 	$getAftrIcon .='<i class="'.esc_attr($fontAwesomeIcon).'"></i>';
 	$getAftrIcon .='</span>';
+
+
+	$imgSrc ='';
+	if(!empty($imageName) && !empty($imageName['id'])){
+		$imgBfAf = '';
+		if($styleType!='style-17'){
+			if($iconPosition == 'iconBefore'){
+				$imgBfAf = 'button-before';
+			}else if($iconPosition == 'iconAfter'){
+				$imgBfAf = 'button-after';
+			}
+		}else{
+			$imgBfAf = 'tpgb-rel-flex';
+		}
+		$imgSrc = wp_get_attachment_image($imageName['id'] , $imageSize, false, ['class' => 'btn-icon '.esc_attr($translin).' '.$imgBfAf]);
+	}else if(!empty($imageName['url'])){
+		$imgSrc = '<img src="'.esc_url($imageName['url']).'" class="btn-icon '.esc_attr($translin).' '.esc_attr($imgBfAf).'" />';
+	}
 	
 	$getButtonSource='';
 	
-		if($styleType!='style-3' && $styleType!='style-6' && $styleType!='style-7' && $styleType!='style-9' && $styleType!='style-23' && $iconType=='fontAwesome' && $iconPosition=='iconBefore'){
-			$getButtonSource .= $getBfrIcon;
+		if($styleType!='style-3' && $styleType!='style-6' && $styleType!='style-7' && $styleType!='style-9' && $styleType!='style-23' && $iconPosition=='iconBefore'){
+			if($iconType=='fontAwesome'){
+				$getButtonSource .= $getBfrIcon;
+			}else if($iconType=='image'){
+				$getButtonSource .= $imgSrc;
+			}
 		}
 		if($styleType=='style-6'){
 			$getButtonSource .='<span class="btn-left-arrow"><i class="fas fa-chevron-right"></i></span>';
 		}
 		if($styleType=='style-17'){
-			$getButtonSource .='<span>'.wp_kses_post($btnText).'</span>';
+			$getButtonSource .='<span class="tpgb-rel-flex">'.wp_kses_post($btnText).'</span>';
 		}
 		if($styleType!='style-17' && $styleType!='style-23'){
 			$getButtonSource.= wp_kses_post($btnText);
@@ -69,26 +98,42 @@ function tpgb_button_render_callback( $attributes ) {
 		if($styleType=='style-23'){
 			if($icnVrtcal=='icon-top'){
 				$getButtonSource .='<span class="button-tag-hint">';
-					if($iconType=='fontAwesome' && $iconPosition=='iconBefore'){
-						$getButtonSource .= $getBfrIcon;
+					if($iconPosition=='iconBefore'){
+						if($iconType=='fontAwesome'){
+							$getButtonSource .= $getBfrIcon;
+						}else if($iconType=='image'){
+							$getButtonSource .= $imgSrc;
+						}
 					}
 						$getButtonSource .= wp_kses_post($btnTagText);
-					if($iconType=='fontAwesome' && $iconPosition=='iconAfter'){
-						$getButtonSource .= $getAftrIcon;
+					if($iconPosition=='iconAfter'){
+						if($iconType=='fontAwesome'){
+							$getButtonSource .= $getAftrIcon;
+						}else if($iconType=='image'){
+							$getButtonSource .= $imgSrc;
+						}
 					}
 				$getButtonSource .= '</span>';
 				$getButtonSource .='<span>'.wp_kses_post($btnText).'</span>';
 			}
 			if($icnVrtcal=='icon-middle'){
-				if($iconType=='fontAwesome' && $iconPosition=='iconBefore'){
-					$getButtonSource .= $getBfrIcon;
+				if($iconPosition=='iconBefore'){
+					if($iconType=='fontAwesome'){
+						$getButtonSource .= $getBfrIcon;
+					}else if($iconType=='image'){
+						$getButtonSource .= $imgSrc;
+					}
 				}
 				$getButtonSource .='<span>';	
 					$getButtonSource .='<span class="button-tag-hint">'.wp_kses_post($btnTagText).'</span>';
 					$getButtonSource.= wp_kses_post($btnText);
 				$getButtonSource .='</span>';
-				if($iconType=='fontAwesome' && $iconPosition=='iconAfter'){
-					$getButtonSource .= $getAftrIcon;
+				if($iconPosition=='iconAfter'){
+					if($iconType=='fontAwesome'){
+						$getButtonSource .= $getAftrIcon;
+					}else if($iconType=='image'){
+						$getButtonSource .= $imgSrc;
+					}
 				}
 			}
 			if($icnVrtcal=='icon-bottom'){
@@ -96,12 +141,20 @@ function tpgb_button_render_callback( $attributes ) {
 					$getButtonSource .= wp_kses_post($btnTagText);
 				$getButtonSource .= '</span>';
 				$getButtonSource .='<span>';
-				if($iconType=='fontAwesome' && $iconPosition=='iconBefore'){
-					$getButtonSource .= $getBfrIcon;
+				if($iconPosition=='iconBefore'){
+					if($iconType=='fontAwesome'){
+						$getButtonSource .= $getBfrIcon;
+					}else if($iconType=='image'){
+						$getButtonSource .= $imgSrc;
+					}
 				}
 				$getButtonSource .= wp_kses_post($btnText);
-				if($iconType=='fontAwesome' && $iconPosition=='iconAfter'){
-					$getButtonSource .= $getAftrIcon;
+				if($iconPosition=='iconAfter'){
+					if($iconType=='fontAwesome'){
+						$getButtonSource .= $getAftrIcon;
+					}else if($iconType=='image'){
+						$getButtonSource .= $imgSrc;
+					}
 				}
 				$getButtonSource .='</span>';
 			}
@@ -114,14 +167,18 @@ function tpgb_button_render_callback( $attributes ) {
 				$getButtonSource .='<path d="M48.000,4.243 L43.757,8.485 L43.757,5.000 L0.000,5.000 L0.000,4.000 L43.757,4.000 L43.757,0.000 L48.000,4.243 Z" class="cls-1"></path>';
 			$getButtonSource .='</svg>';
 		}
-		if($styleType!='style-3' && $styleType!='style-6' && $styleType!='style-7' && $styleType!='style-9' && $styleType!='style-23' && $iconType=='fontAwesome' && $iconPosition=='iconAfter'){
-			$getButtonSource .= $getAftrIcon;
+		if($styleType!='style-3' && $styleType!='style-6' && $styleType!='style-7' && $styleType!='style-9' && $styleType!='style-23' && $iconPosition=='iconAfter'){
+			if($iconType=='fontAwesome'){
+				$getButtonSource .= $getAftrIcon;
+			}else if($iconType=='image'){
+				$getButtonSource .= $imgSrc;
+			}
 		}
 		if($styleType=='style-7'){
-			$getButtonSource .='<span class="btn-arrow"><span class="btn-right-arrow"><i class="fas fa-chevron-right"></i></span></span>';
+			$getButtonSource .='<span class="btn-arrow '.esc_attr($translin).'"><span class="btn-right-arrow"><i class="fas fa-chevron-right"></i></span></span>';
 		}
 		if($styleType=='style-9'){
-			$getButtonSource .='<span class="btn-arrow">';
+			$getButtonSource .='<span class="btn-arrow '.esc_attr($translin).'">';
 				$getButtonSource .='<i class="btn-show fa fa-chevron-right" aria-hidden="true"></i>';
 				$getButtonSource .='<i class="btn-hide fa fa-chevron-right" aria-hidden="true"></i>';
 			$getButtonSource .='</span>';
@@ -134,9 +191,10 @@ function tpgb_button_render_callback( $attributes ) {
 		$contentHvrClass = ' tpgb_cnt_hvr_effect cnt_hvr_'.esc_attr($selectHvrCnt);
 	}
 
-    $output .= '<div class="tpgb-plus-button tpgb-block-'.esc_attr($block_id).' button-'.esc_attr($styleType).' '.esc_attr($iconHover).' '.esc_attr($blockClass).' ">';
+	$ariaLabelT = (!empty($ariaLabel)) ? esc_attr($ariaLabel) : ((!empty($btnText)) ? esc_attr($btnText) : esc_attr__("Button", 'tpgb'));
+    $output .= '<div class="tpgb-plus-button tpgb-relative-block tpgb-block-'.esc_attr($block_id).' button-'.esc_attr($styleType).' '.esc_attr($iconHover).' '.esc_attr($blockClass).' ">';
 		$output .='<div class="animted-content-inner'.esc_attr($contentHvrClass).'">';
-			$output .='<a href="'.esc_url($btnLink).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="button-link-wrap '.esc_attr($IShakeAnimate).' '.esc_attr($s23VrtclCntr).'" role="button" data-hover="'.wp_kses_post($hoverText).'" '.$link_attr.'>';
+			$output .='<a href="'.esc_url($btnLink).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="button-link-wrap '.esc_attr($translin).' '.esc_attr($IShakeAnimate).' '.esc_attr($s23VrtclCntr).'" role="button" aria-label="'.$ariaLabelT.'" data-hover="'.wp_kses_post($hoverText).'" '.$link_attr.'>';
 				if($styleType != 'style-17' && $styleType != 'style-23'){
 					$output .='<span>'.$getButtonSource.'</span>';
 				}
@@ -215,6 +273,18 @@ function tpgb_tp_button() {
 				'type'=> 'string',
 				'default'=> 'fa fa-chevron-right',
 			],
+			'imageName' => [
+				'type' => 'object',
+				'default' => [],
+			],
+			'imageSize' => [
+				'type' => 'string',
+				'default' => 'full',	
+			],
+			'ariaLabel' => [
+				'type' => 'string',
+				'default' => '',	
+			],
 			'iconPosition' => [
 				'type' => 'string',
 				'default' => 'iconAfter',
@@ -247,12 +317,20 @@ function tpgb_tp_button() {
 				],
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'styleType', 'relation' => '!=', 'value' => ['style-3','style-6','style-7','style-9'] ]],
+						'condition' => [(object) ['key' => 'styleType', 'relation' => '!=', 'value' => ['style-3','style-6','style-7','style-9'] ], ['key' => 'iconType', 'relation' => '==', 'value' => 'fontAwesome']],
 						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .button-link-wrap .btn-icon { font-size: {{iconSize}}; }',
 					],
 					(object) [
-						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-6' ]],
+						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-6' ], ['key' => 'iconType', 'relation' => '==', 'value' => 'fontAwesome']],
 						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-6 .button-link-wrap .btn-left-arrow { font-size: {{iconSize}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'styleType', 'relation' => '!=', 'value' => ['style-3','style-6','style-7','style-9'] ], ['key' => 'iconType', 'relation' => '==', 'value' => 'image']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .button-link-wrap .btn-icon { width: {{iconSize}}; height: {{iconSize}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-6' ], ['key' => 'iconType', 'relation' => '==', 'value' => 'image']],
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-6 .button-link-wrap .btn-left-arrow { width: {{iconSize}}; height: {{iconSize}}; }',
 					],
 				],
 				'scopy' => true,
@@ -330,8 +408,7 @@ function tpgb_tp_button() {
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-7' ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap .btn-arrow{ color: {{btnTextNmlColor}}; }
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap:after{ border-color: {{btnTextNmlColor}};}',
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap .btn-arrow{ color: {{btnTextNmlColor}}; }{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap:after{ border-color: {{btnTextNmlColor}};}',
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-9' ]],
@@ -362,8 +439,7 @@ function tpgb_tp_button() {
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-7' ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap .btn-arrow{ color: {{iconNmlColor}}; }
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap:after{ border-color: {{iconNmlColor}};}',
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap .btn-arrow{ color: {{iconNmlColor}}; }{{PLUS_WRAP}}.tpgb-plus-button.button-style-7 .button-link-wrap:after{ border-color: {{iconNmlColor}};}',
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-9' ]],
@@ -680,9 +756,7 @@ function tpgb_tp_button() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'btnText', 'relation' => '!=', 'value' => '' ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .button-link-wrap:hover{ color: {{btnTextHvrColor}}; }
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-11 .button-link-wrap::before{ color: {{btnTextHvrColor}}; }
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-14 .button-link-wrap::after{ color: {{btnTextHvrColor}}; }',
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .button-link-wrap:hover{ color: {{btnTextHvrColor}}; }{{PLUS_WRAP}}.tpgb-plus-button.button-style-11 .button-link-wrap::before{ color: {{btnTextHvrColor}}; }{{PLUS_WRAP}}.tpgb-plus-button.button-style-14 .button-link-wrap::after{ color: {{btnTextHvrColor}}; }',
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '!=', 'value' => ['style-3','style-6','style-7','style-9'] ],['key' => 'iconType', 'relation' => '==', 'value' => 'fontAwesome' ]],
@@ -744,8 +818,7 @@ function tpgb_tp_button() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => ['style-12','style-18'] ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .button-link-wrap:hover .button_line{ background: {{BHoverColor}}; }
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-18 .button-link-wrap::before{ background: {{BHoverColor}}; }',
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button .button-link-wrap:hover .button_line{ background: {{BHoverColor}}; }{{PLUS_WRAP}}.tpgb-plus-button.button-style-18 .button-link-wrap::before{ background: {{BHoverColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -780,9 +853,7 @@ function tpgb_tp_button() {
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-5' ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-5 .button-link-wrap:hover,
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-5 .button-link-wrap:before,
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-5 .button-link-wrap:after',
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-5 .button-link-wrap:hover,{{PLUS_WRAP}}.tpgb-plus-button.button-style-5 .button-link-wrap:before,{{PLUS_WRAP}}.tpgb-plus-button.button-style-5 .button-link-wrap:after',
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-8' ]],
@@ -798,8 +869,7 @@ function tpgb_tp_button() {
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-13' ]],
-						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-13 .button-link-wrap::before ,
-						{{PLUS_WRAP}}.tpgb-plus-button.button-style-13 .button-link-wrap::after',
+						'selector' => '{{PLUS_WRAP}}.tpgb-plus-button.button-style-13 .button-link-wrap::before ,{{PLUS_WRAP}}.tpgb-plus-button.button-style-13 .button-link-wrap::after',
 					],
 					(object) [
 						'condition' => [(object) ['key' => 'styleType', 'relation' => '==', 'value' => 'style-14' ]],

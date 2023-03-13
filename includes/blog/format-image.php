@@ -20,7 +20,7 @@
 	}
 ?>
 	<div class="tpgb-post-featured-img tpgb-dynamic-tran <?php echo esc_attr($imageHoverStyle); ?>">
-		<a href="<?php echo esc_url(get_the_permalink()); ?>">
+		<a href="<?php echo esc_url(get_the_permalink()); ?>" aria-label="<?php echo esc_attr(get_the_title()); ?>">
 			<?php echo $featured_image; ?>
 		</a>
 	</div>

@@ -24,7 +24,7 @@ class Tp_Blocks_Helper {
 	private static $instance;
 	protected static $get_load_block;
 	
-	protected static $get_block_deactivate;
+	protected static $get_block_deactivate =[];
 	
 	/**
 	 *  Initiator
@@ -854,7 +854,9 @@ class Tp_Blocks_Helper {
 				}
 			} elseif ( !is_single() && !is_page() && get_post_type() != 'post' && !is_404() ) {
                 $post_type = get_post_type_object(get_post_type());
-                $crumbs_output .= $before . esc_html($post_type->labels->singular_name) . $after;
+				if(!empty($post_type) && isset($post_type->labels) && isset($post_type->labels->singular_name)){
+					$crumbs_output .= $before . esc_html($post_type->labels->singular_name) . $after;
+				}
             } elseif ( is_attachment() ) {
                 $parent = get_post($post->post_parent);
                 $cat = get_the_category($parent->ID);
@@ -1282,6 +1284,20 @@ class Tp_Blocks_Helper {
 	 * @since 1.2.0
 	 */
 	public static function tpgb_custom_font(){
+		$system_fonts = [
+			'id' => 'tpgb-system-fonts',
+			'title' => __('System', 'tpgb'),
+			'options' => apply_filters('tpgb-system-fonts-list', [
+				(object)['label' => __('Default','tpgb'), 'value' => '' ],
+				(object)['label' => __('Arial','tpgb'), 'value' => 'Arial' ],
+				(object)['label' => __('Georgia','tpgb'), 'value' => 'Georgia' ],
+				(object)['label' => __('Helvetica','tpgb'), 'value' => 'Helvetica' ],
+				(object)['label' => __('Tahoma','tpgb'), 'value' => 'Tahoma' ],
+				(object)['label' => __('Times New Roman','tpgb'), 'value' => 'Times New Roman' ],
+				(object)['label' => __('Trebuchet MS','tpgb'), 'value' => 'Trebuchet MS' ],
+				(object)['label' => __('Verdana','tpgb'), 'value' => 'Verdana' ],
+			]),
+		];
 		$custom_fonts = [ 
 			'id' => 'tpgb-custom-fonts',
 			'title' => __('Custom Fonts', 'tpgb'),
@@ -1306,7 +1322,9 @@ class Tp_Blocks_Helper {
 			}
 		}
 		if( !empty($custom_fonts['options']) ){
-			return wp_json_encode($custom_fonts);
+			return wp_json_encode(array_merge($system_fonts,$custom_fonts));
+		}else{
+			return wp_json_encode($system_fonts);
 		}
 		return false;
 	}
@@ -1536,82 +1554,82 @@ class Tp_Blocks_Helper {
 			
 			$item = (array) $item;
 
-			$flexChildCss .= ( isset($item['flexShrink']['md']) && !empty($item['flexShrink']['md']) ) ? $childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' }' : '' ;
-			$flexChildCss .= ( isset($item['flexGrow']['md']) && !empty($item['flexGrow']['md']) ) ? $childSele.'{ flex-grow : '.$item['flexGrow']['md'].' }' : '' ;
-			$flexChildCss .= ( isset($item['flexBasis']['md']) && !empty($item['flexBasis']['md']) ) ? $childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' }' : '' ;
-			$flexChildCss .= ( isset($item['flexselfAlign']['md']) && !empty($item['flexselfAlign']['md']) ) ? $childSele.'{ align-self : '.$item['flexselfAlign']['md'].' }' : '' ;
-			$flexChildCss .= ( isset($item['flexOrder']['md']) && !empty($item['flexOrder']['md']) ) ? $childSele.'{ order : '.$item['flexOrder']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexShrink']['md']) && $item['flexShrink']['md']!='' ) ? $childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexGrow']['md']) && $item['flexGrow']['md']!='' ) ? $childSele.'{ flex-grow : '.$item['flexGrow']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexBasis']['md']) && $item['flexBasis']['md']!='' ) ? $childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexselfAlign']['md']) && $item['flexselfAlign']['md']!='' ) ? $childSele.'{ align-self : '.$item['flexselfAlign']['md'].' }' : '' ;
+			$flexChildCss .= ( isset($item['flexOrder']['md']) && $item['flexOrder']['md']!='' ) ? $childSele.'{ order : '.$item['flexOrder']['md'].' }' : '' ;
 			
 			//Tablet Css
-			if( isset($item['flexShrink']['sm']) && !empty($item['flexShrink']['sm']) ){
+			if( isset($item['flexShrink']['sm']) && $item['flexShrink']['sm']!='' ){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['sm'].' } }';
-			} else if( isset($item['flexShrink']['md']) && !empty($item['flexShrink']['md']) ){
+			} else if( isset($item['flexShrink']['md']) && $item['flexShrink']['md']!='' ){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' } }';
 			}
 
-			if(isset($item['flexGrow']['sm']) && !empty($item['flexGrow']['sm'])){
+			if(isset($item['flexGrow']['sm']) && $item['flexGrow']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['sm'].' } }';
-			} else if(isset($item['flexGrow']['md']) && !empty($item['flexGrow']['md'])){
+			} else if(isset($item['flexGrow']['md']) && $item['flexGrow']['md']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['md'].' } }';
 			}
 
-			if(isset($item['flexBasis']['sm']) && !empty($item['flexBasis']['sm'])){
+			if(isset($item['flexBasis']['sm']) && $item['flexBasis']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['sm'].$item['flexBasis']['unit'].' } }';
-			}else if(isset($item['flexBasis']['md']) && !empty($item['flexBasis']['md'])){
+			}else if(isset($item['flexBasis']['md']) && $item['flexBasis']['md']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' } }';
 			}
 
-			if(isset($item['flexselfAlign']['sm']) && !empty($item['flexselfAlign']['sm'])){
+			if(isset($item['flexselfAlign']['sm']) && $item['flexselfAlign']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['sm'].' } }';
-			}else if(isset($item['flexselfAlign']['md']) && !empty($item['flexselfAlign']['md'])){
+			}else if(isset($item['flexselfAlign']['md']) && $item['flexselfAlign']['md']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['md'].' } }';
 			}
 
 
-			if(isset($item['flexOrder']['sm']) && !empty($item['flexOrder']['sm'])){
+			if(isset($item['flexOrder']['sm']) && $item['flexOrder']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ order : '.$item['flexOrder']['sm'].' } }';
-			}else if(isset($item['flexOrder']['md']) && !empty($item['flexOrder']['md'])){
+			}else if(isset($item['flexOrder']['md']) && $item['flexOrder']['md']!=''){
 				$flexChildCss .= '@media (max-width: 1024px) {'.$childSele.'{ order : '.$item['flexOrder']['md'].' } }';
 			}
 
 			// moblie Css
-			if( isset($item['flexShrink']['xs']) && !empty($item['flexShrink']['xs']) ){
+			if( isset($item['flexShrink']['xs']) && $item['flexShrink']['xs']!='' ){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['xs'].' } }';
-			}else if( isset($item['flexShrink']['sm']) && !empty($item['flexShrink']['sm']) ){
+			}else if( isset($item['flexShrink']['sm']) && $item['flexShrink']['sm']!='' ){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['sm'].' } }';
-			} else if( isset($item['flexShrink']['md']) && !empty($item['flexShrink']['md']) ){
+			} else if( isset($item['flexShrink']['md']) && $item['flexShrink']['md']!='' ){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-shrink : '.$item['flexShrink']['md'].' } }';
 			}
 
-			if( isset($item['flexGrow']['xs']) && !empty($item['flexGrow']['xs']) ){
+			if( isset($item['flexGrow']['xs']) && $item['flexGrow']['xs']!='' ){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['xs'].' } }';
-			}else if(isset($item['flexGrow']['sm']) && !empty($item['flexGrow']['sm'])){
+			}else if(isset($item['flexGrow']['sm']) && $item['flexGrow']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['sm'].' } }';
-			} else if(isset($item['flexGrow']['md']) && !empty($item['flexGrow']['md'])){
+			} else if(isset($item['flexGrow']['md']) && $item['flexGrow']['md']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-grow : '.$item['flexGrow']['md'].' } }';
 			}
 
-			if(isset($item['flexBasis']['xs']) && !empty($item['flexBasis']['xs'])){
+			if(isset($item['flexBasis']['xs']) && $item['flexBasis']['xs']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['xs'].$item['flexBasis']['unit'].' } }';
-			}else if(isset($item['flexBasis']['sm']) && !empty($item['flexBasis']['sm'])){
+			}else if(isset($item['flexBasis']['sm']) && $item['flexBasis']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['sm'].$item['flexBasis']['unit'].' } }';
-			}else if(isset($item['flexBasis']['md']) && !empty($item['flexBasis']['md'])){
+			}else if(isset($item['flexBasis']['md']) && $item['flexBasis']['md']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ flex-basis : '.$item['flexBasis']['md'].$item['flexBasis']['unit'].' } }';
 			}
 
-			if(isset($item['flexOrder']['xs']) && !empty($item['flexOrder']['xs'])){
+			if(isset($item['flexOrder']['xs']) && $item['flexOrder']['xs']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ order : '.$item['flexOrder']['xs'].' } }';
-			}else if(isset($item['flexOrder']['sm']) && !empty($item['flexOrder']['sm'])){
+			}else if(isset($item['flexOrder']['sm']) && $item['flexOrder']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ order : '.$item['flexOrder']['sm'].' } }';
-			}else if(isset($item['flexOrder']['md']) && !empty($item['flexOrder']['md'])){
+			}else if(isset($item['flexOrder']['md']) && $item['flexOrder']['md']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ order : '.$item['flexOrder']['md'].' } }';
 			}
 
-			if( isset($item['flexselfAlign']['xs']) && !empty($item['flexselfAlign']['xs'])){
+			if( isset($item['flexselfAlign']['xs']) && $item['flexselfAlign']['xs']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['xs'].' } }';
-			}else if(isset($item['flexselfAlign']['sm']) && !empty($item['flexselfAlign']['sm'])){
+			}else if(isset($item['flexselfAlign']['sm']) && $item['flexselfAlign']['sm']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['sm'].' } }';
-			}else if(isset($item['flexselfAlign']['md']) && !empty($item['flexselfAlign']['md'])){
+			}else if(isset($item['flexselfAlign']['md']) && $item['flexselfAlign']['md']!=''){
 				$flexChildCss .= '@media (max-width: 767px) {'.$childSele.'{ align-self: '.$item['flexselfAlign']['md'].' } }';
 			}
 		}

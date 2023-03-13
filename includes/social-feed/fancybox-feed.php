@@ -24,12 +24,12 @@ if($FancyStyle == 'style-1'){
 				$AImg = ( !empty($fdata['images']) && !empty($fdata['images'][0]['source']) ) ? $fdata['images'][0]['source'] : ''; 
 
 				if($ij == 0){ ?>
-					<a href="<?php echo esc_url($AImg); ?>" <?php echo $FancyBoxJS; ?> >
-						<img class="reference-thumb tpgb-post-thumb" src="<?php echo esc_url($ImageURL); ?>" />
+					<a href="<?php echo esc_url($AImg); ?>" <?php echo $FancyBoxJS; ?> aria-label="<?php echo esc_attr__('Facebook Post','tpgb'); ?>">
+						<img class="reference-thumb tpgb-post-thumb" src="<?php echo esc_url($ImageURL); ?>" alt="<?php echo esc_attr__('Facebook Image','tpgb'); ?>"/>
 					</a>
 				<?php }else{ ?>
-					<a href="<?php echo esc_url($AImg); ?>" <?php echo $FancyBoxJS; ?> >
-						<img class="hidden-image" src="<?php echo esc_url($AImg); ?>" />
+					<a href="<?php echo esc_url($AImg); ?>" <?php echo $FancyBoxJS; ?> aria-label="<?php echo esc_attr__('Facebook Post','tpgb'); ?>">
+						<img class="hidden-image" src="<?php echo esc_url($AImg); ?>" alt="<?php echo esc_attr__('Facebook Image','tpgb'); ?>"/>
 					</a>
 				<?php  }
 				$ij++;
@@ -38,11 +38,11 @@ if($FancyStyle == 'style-1'){
 	}else{
 		if( ($Type == 'video' || $Type == 'photo') && (!empty($ImageURL)) ){
 			if($style == "style-1" || $style == "style-2"){ ?> 
-				<a <?php echo $PopupLink . $PopupTarget . $FancyBoxJS; ?> class="tpgb-soc-img-cls" >
-					<img class="tpgb-post-thumb" src="<?php echo esc_url($ImageURL); ?>" />
+				<a <?php echo $PopupLink . $PopupTarget . $FancyBoxJS; ?> class="tpgb-soc-img-cls tpgb-relative-block" aria-label="<?php echo esc_attr__('Social Media Post','tpgb'); ?>">
+					<img class="tpgb-post-thumb" src="<?php echo esc_url($ImageURL); ?>"  alt="<?php echo esc_attr__('Social Media Image','tpgb'); ?>"/>
 				</a>
 			<?php }else if($style == "style-3" || $style == "style-4"){
-				echo '<a '.$PopupLink . $PopupTarget . $FancyBoxJS.' class="tpgb-image-link"></a>';
+				echo '<a '.$PopupLink . $PopupTarget . $FancyBoxJS.' class="tpgb-image-link" aria-label="'.esc_attr__('Social Media Post','tpgb').'"></a>';
 			}
 		} 
 	}

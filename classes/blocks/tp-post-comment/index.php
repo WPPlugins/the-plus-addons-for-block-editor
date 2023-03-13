@@ -17,7 +17,7 @@ function tpgb_tp_post_comment_render_callback( $attr, $content) {
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attr );
 	
 	ob_start();
-    echo '<div class="tpgb-post-comment tpgb-block-'.esc_attr($block_id ).' '.esc_attr($blockClass).'" >';
+    echo '<div class="tpgb-post-comment tpgb-trans-linear tpgb-block-'.esc_attr($block_id ).' '.esc_attr($blockClass).'" >';
 		echo '<div id="comments" class="comments-area">';
 			if(get_comments_number($post_id) > 0) {
 				echo '<ul class="comment-list">';
@@ -252,7 +252,7 @@ function tpgb_post_comment_content() {
 			],
 			'replyColor' => [
 				'type' => 'string',
-				'default' => '',
+				'default' => '#f18248',
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a{color: {{replyColor}};}',
@@ -262,7 +262,7 @@ function tpgb_post_comment_content() {
             ],
 			'replyHoverColor' => [
 				'type' => 'string',
-				'default' => '',
+				'default' => '#f18248',
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}}.tpgb-post-comment .comment-list .reply a:hover{border-color: {{replyHoverColor}};color: {{replyHoverColor}};}',
@@ -273,7 +273,18 @@ function tpgb_post_comment_content() {
 			'replyBorder' => [
 				'type' => 'object',
 				'default' => (object) [
-					'openBorder' => 0,
+					'openBorder' => 1,
+					'type' => 'solid',
+					'color' => 'rgba(0,0,0,0)',
+					'width' => (object) [
+						'md' => (object)[
+							'top' => '1',
+							'left' => '1',
+							'bottom' => '1',
+							'right' => '1',
+						],
+						'unit' => 'px'
+					],
 				],
 				'style' => [
 					(object) [
@@ -285,14 +296,17 @@ function tpgb_post_comment_content() {
 			'replyBorderHover' => [
 				'type' => 'object',
 				'default' => (object) [
-					'openBorder' => 0,
+					'openBorder' => 1,
+					'type' => 'solid',
+					'color' => '#f18248',
 					'width' => (object) [
 						'md' => (object)[
-							'top' => '',
-							'left' => '',
-							'bottom' => '',
-							'right' => '',
+							'top' => '1',
+							'left' => '1',
+							'bottom' => '1',
+							'right' => '1',
 						],
+						'unit' => 'px'
 					],
 				],
 				'style' => [
@@ -722,8 +736,9 @@ function tpgb_post_comment_content() {
 			'btnBg' => [
 				'type' => 'object',
 				'default' => (object) [
+					'openBg' => 1,
 					'bgType' => 'color',
-					'bgDefaultColor' => '',
+					'bgDefaultColor' => '#6f14f1',
 					'bgGradient' => (object) [
 						"direction" => 90,
 					],

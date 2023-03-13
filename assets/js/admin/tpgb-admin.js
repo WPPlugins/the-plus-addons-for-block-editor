@@ -9,11 +9,24 @@
 			var dynamic_action ='';
 			
 			if(performace_cont.length > 0){
-				var selected = false;
+				var selected = 'combine';
 				if($("body").hasClass("perf-separate")){
-					selected = true;
+					selected = 'separate';
 				}
-				performace_cont.append('<div class="cmb-row tpgb-remove-plus-cache"><div class="cmb-th"><label for="plus_smart_performance">Cache Manager</label></div><div class="tpgb-select-caching-type"><select id="tpgb-cache-opt-performance"><option value="combine" '+(selected ? '' : 'selected="selected"')+'>Smart Optimized Mode</option><option value="separate" '+(selected ? 'selected="selected"' : '')+'>On Demand Assets</option></select><div class="tpgb-perf-save-msg"></div></div><div class="cmb-td performance-combine"><p class="cmb2-metabox-description">In this mode, we scan every individual page where our blocks has been used, then combine & minify them into 1 CSS & 1 JS file. This would lead to only 2 requests from our plugin. The optimized asset is stored at "/wp-content/uploads/theplus_gutenberg"</p><a href="#" id="'+ids+'" class="tpgb-smart-cache-btn">Purge All Cache</a><div class="smart-performace-desc-btn">* Use above button to delete all cache our plugin have generated. It will start creating cache once some one start visiting your website.</div></div><div class="cmb-td performance-separate"><p class="cmb2-metabox-description">In this mode, no optimization is performed from our end, and all the blocks CSS and JS are loaded individually for every page. This results to more no. of requests, therefore having an optimization plugin is important. We would only suggest you to use this method if you have complex cache mechanism and often face frontend and backend design issues on our smart optimized mode.</p></div></div>');
+
+				var ondelayVal = false;
+				if($("body").hasClass("perf-delay-true")){
+					ondelayVal = true;
+				}
+				var delay_js = '<div class="cmb-th tpgb-smart-loader-delay tpgb-remove-dynamic-style"><label>Delay Extra JS <span class="tpgb-tooltip-dynamic">!</span></label><div class="block-check-wrap"><input type="checkbox" class="block-list-checkbox" name="tpgb-smart-loader" id="tp-delay-js-opt" value="'+ondelayVal+'" '+(ondelayVal == true ? 'checked="checked"' : '')+' /><label for="tp-delay-js-opt"></label></div></div>';
+
+				var onDeferVal = false;
+				if($("body").hasClass("perf-defer-true")){
+					onDeferVal = true;
+				}
+				var defer_js = '<div class="cmb-th tpgb-smart-loader-delay tpgb-remove-dynamic-style tpgb-load-defer"><label>Defer CSS & JS <span class="tpgb-tooltip-dynamic">!</span></label><div class="block-check-wrap"><input type="checkbox" class="block-list-checkbox" name="tpgb-smart-loader" id="tp-defer-js-opt" value="'+onDeferVal+'" '+(onDeferVal == true ? 'checked="checked"' : '')+' /><label for="tp-defer-js-opt"></label></div></div>';
+
+				performace_cont.append('<div class="cmb-row tpgb-remove-plus-cache"><div class="cmb-th"><label for="plus_smart_performance">CSS & JS Delivery System</label></div><div class="tpgb-select-caching-type"><select id="tpgb-cache-opt-performance"><option value="combine" '+(selected=='combine' ? 'selected="selected"' : '')+'>Smart Optimized Mode</option><option value="separate" '+(selected=='separate' ? 'selected="selected"' : '')+'>On Demand Assets</option></select><div class="tpgb-perf-save-msg"></div></div><div class="cmb-td performance-combine"><p class="cmb2-metabox-description">On First Load, CSS delivery start from header in minified-combined format and One combined-minified JS in the footer. On Second load, All CSS will be combined-minified in just one single CSS file and loaded on header and JS will be delivered from footer same as First load. The optimized asset is stored at "/wp-content/uploads/theplus_gutenberg"</p><a href="#" id="'+ids+'" class="tpgb-purge-cache-btn">Purge All Assets</a><div class="smart-performace-desc-btn">*Above button will remove all Combined-minified files from "/wp-content/uploads/theplus_gutenberg" and It will regenerate on your page visit.</div></div><div class="cmb-td performance-separate"><p class="cmb2-metabox-description">Based on blocks used on web page, Individual CSS for each block will be loaded from header. All JS will be loaded in footer individually based on blocks used on that page.</p></div>'+delay_js+defer_js+'</div>');
 
 				performace_cont.append('<div class="cmb-row tpgb-default-block-page"><div class="cmb-th"><label>Gutenberg Default Blocks Manager</label></div><div class="cmb-td"><p class="cmb2-metabox-description">You can enable/disable Blocks of Default Gutenberg aka Block Editor. It also having scan feature to auto find used blocks on website and disable rest blocks.</p><a href="'+window.location.pathname+'?page=tpgb_default_load_blocks" class="tpgb-block-manager-btn">Visit Block Manager</a><div class="smart-performace-desc-btn">Note : This is a beta feature. You may enable/disable any blocks as well as scan blocks to auto disable all at once. But, Make sure to have complete backup of site before using this.</div></div></div>');
 
@@ -22,12 +35,22 @@
 				performace_cont.append('<div class="cmb-row tpgb-remove-dynamic-style"><div class="cmb-th"><label for="plus_smart_performance">Regenerate Assets <span class="tpgb-tooltip-dynamic">!</span></label><p class="cmb2-metabox-description">Note : If you find any discrepancy in frontend and backend design, then we would suggest you to click on above button to regenerate the assets dynamically again based on design changes.</p></div><div class="cmb-td"><a href="#" id="'+ids_dynamic+'" class="tpgb-smart-cache-btn">REGENERATE ALL ASSETS</a></div></div>');
 				
 				dynamic_action = "tpgb_all_dynamic_clear_style";
-				tpgb_perf_opt_change(false, $('#tpgb-cache-opt-performance').val());
-				function tpgb_perf_opt_change(onajax=false, cacheVal){
+				var delayJs = document.getElementById('tp-delay-js-opt');
+				var deferJs = document.getElementById('tp-defer-js-opt');
+				var delayJsVal = false;
+				if(delayJs.checked){
+					delayJsVal = true;
+				}
+				var deferJsVal = false;
+				if(deferJs.checked){
+					deferJsVal = true;
+				}
+				tpgb_perf_opt_change(false, $('#tpgb-cache-opt-performance').val(), delayJsVal, deferJsVal);
+				function tpgb_perf_opt_change(onajax=false, cacheVal, delayJsVal, deferJsVal){
 					if(cacheVal=='combine'){
 						$('.cmb-td.performance-combine').show(100);
 						$('.cmb-td.performance-separate').hide(100);
-					}else{
+					}else if(cacheVal=='separate'){
 						$('.cmb-td.performance-combine').hide(100);
 						$('.cmb-td.performance-separate').show(100);
 					}
@@ -40,7 +63,9 @@
 							data: {
 								action: 'tpgb_performance_opt_cache',
 								security: tpgb_admin.tpgb_nonce,
-								perf_caching: cacheVal
+								perf_caching: cacheVal,
+								delay_js: delayJsVal,
+								defer_js: deferJsVal,
 							},
 							beforeSend: function() {
 								 $this.html(
@@ -70,11 +95,50 @@
 					}
 				}
     			$("#tpgb-cache-opt-performance").on('change',function(){
-					tpgb_perf_opt_change(true,$(this).val());
+					var delayJs = document.getElementById('tp-delay-js-opt');
+					var delayVal = false;
+					if(delayJs.checked){
+						delayVal = true;
+					}
+					var deferJs = document.getElementById('tp-defer-js-opt');
+					var deferVal = false;
+					if(deferJs.checked){
+						deferVal = true;
+					}
+					tpgb_perf_opt_change( true, $(this).val(), delayVal, deferVal );
 				})
+				
+				if(delayJs){
+					delayJs.addEventListener('change', (event) => {
+						var chkValue = false;
+						if (event.currentTarget.checked) {
+							chkValue = true;
+						}
+						var deferJs = document.getElementById('tp-defer-js-opt');
+						var deferVal = false;
+						if(deferJs.checked){
+							deferVal = true;
+						}
+						tpgb_perf_opt_change(true,$('#tpgb-cache-opt-performance').val(), chkValue, deferVal);
+					})
+				}
+				if(deferJs){
+					deferJs.addEventListener('change', (event) => {
+						var chkValue = false;
+						if (event.currentTarget.checked) {
+							chkValue = true;
+						}
+						var delayJs = document.getElementById('tp-delay-js-opt');
+						var delayVal = false;
+						if(delayJs.checked){
+							delayVal = true;
+						}
+						tpgb_perf_opt_change(true,$('#tpgb-cache-opt-performance').val(), delayVal, chkValue);
+					})
+				}
 			}
 			
-			$("#"+ids).on("click", function(e) {
+			$(".tpgb-purge-cache-btn").on("click", function(e) {
 				e.preventDefault();
 				if(performace_cont.length > 0){
 					var confirmation = confirm("Are you sure want to remove all cache files? It will remove all cached JS and CSS files from your server. It will generate automatically on your next visit of page.?");

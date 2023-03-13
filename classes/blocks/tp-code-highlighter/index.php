@@ -82,7 +82,7 @@ function tpgb_code_highlighter_render_callback( $attributes, $content) {
 	$codeAttr = htmlspecialchars(json_encode($codeAttr), ENT_QUOTES, 'UTF-8');
 
 	$output = '';
-    $output .= '<div class="tpgb-code-highlighter code-'.esc_attr($themeType).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-code-atr= \'' .$codeAttr. '\'>';
+    $output .= '<div class="tpgb-code-highlighter tpgb-relative-block code-'.esc_attr($themeType).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-code-atr= \'' .$codeAttr. '\'>';
 		$output .='<pre class="language-'.esc_attr($languageType).' '.esc_attr($lineNumClass).'" data-line="'.esc_attr($lineHighlight).'" '.$dwnldBtnClass.' '.$langtext.'>';
 			$output .='<code class="language-'.esc_attr($languageType).'" data-prismjs-copy="'.esc_attr($copyText).'" data-prismjs-copy-error="'.esc_attr($copyErrorText).'" data-prismjs-copy-success="'.esc_attr($copiedText).'">';
 				$output .= esc_html($sourceCode);

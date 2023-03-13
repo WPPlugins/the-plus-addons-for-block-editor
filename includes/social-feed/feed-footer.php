@@ -8,8 +8,8 @@ echo '<div class="tpgb-sf-footer">';
                 if(!empty($showFooterIn) && $style == "style-2" ){
                     echo esc_html__("Like ","tpgb");
                 }else{
-                    echo '<img src="'.esc_url($likeImg).'"/>';
-                    echo '<img src="'.esc_url($ReactionImg).'"/>';
+                    echo '<img src="'.esc_url($likeImg).'" alt="'.esc_attr__('Like','tpgb').'"/>';
+                    echo '<img src="'.esc_url($ReactionImg).'" alt="'.esc_attr__('Reaction','tpgb').'"/>';
                 }
                 echo tpgb_number_short($Fblikes);
             echo '</span>';

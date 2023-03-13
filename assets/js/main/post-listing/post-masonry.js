@@ -53,6 +53,9 @@
 			b.window.on("load resize", function() {
 				c('.tpgb-isotope')
 			}),
+			window.addEventListener('DOMContentLoaded', (event) => {
+				c('.tpgb-isotope')
+			})
 			$(document).ready(function() {
 				c('.tpgb-isotope')
 			}),

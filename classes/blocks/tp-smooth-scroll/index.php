@@ -54,7 +54,7 @@ function tpgb_tp_smooth_scroll_render_callback( $attributes ) {
 	
 	$dataAttr = json_encode($dataAttr);
 
-    $output .= '<div class="tpgb-smooth-scroll tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-scrollAttr= \'' . $dataAttr . '\' >';
+    $output .= '<div class="tpgb-smooth-scroll tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-scrollAttr= \'' . $dataAttr . '\' >';
 		$output .= "<script>var smoothAllowedBrowsers = ".($bro_arr)."</script>";
 	$output .= '</div>';
 	

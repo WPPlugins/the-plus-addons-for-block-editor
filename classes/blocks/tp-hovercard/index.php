@@ -10,7 +10,7 @@ function tpgb_tp_hovercard_render_callback( $attributes, $content) {
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
-    $output .= '<div class="tpgb-hovercard tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+    $output .= '<div class="tpgb-hovercard tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		$output .= '<div class="tpgb-hovercard-wrap">';
 			$output .= tpgb_get_html_structure($attributes,'attr');
 		$output .= "</div>";

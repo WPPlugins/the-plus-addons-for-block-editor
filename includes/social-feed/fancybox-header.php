@@ -6,12 +6,12 @@
         echo '<div class="tpgb-fcb-usercontact">';
             if(!empty($UserName)){
                 echo '<div class="tpgb-fcb-username">
-                        <a href="'.esc_url($UserLink).'" target="_blank" rel="noopener noreferrer">'.wp_kses_post($UserName).'</a>
+                        <a href="'.esc_url($UserLink).'" target="_blank" rel="noopener noreferrer" aria-label="'.esc_attr($UserName).'">'.wp_kses_post($UserName).'</a>
                      </div>';
             } 
             if(!empty($CreatedTime)){ 
                 echo '<div class="tpgb-fcb-time">
-                        <a href="'.esc_url($PostLink).'" target="_blank" rel="noopener noreferrer">'.wp_kses_post($CreatedTime).'</a>
+                        <a href="'.esc_url($PostLink).'" target="_blank" rel="noopener noreferrer" aria-label="'.esc_attr($CreatedTime).'">'.wp_kses_post($CreatedTime).'</a>
                      </div>';
             } 
         echo '</div>';

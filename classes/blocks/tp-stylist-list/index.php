@@ -1,6 +1,6 @@
 <?php
 /* Block : Stylist List
- * @since : 1.1.3
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -31,7 +31,7 @@ function tpgb_tp_stylist_list_render_callback( $attributes, $content) {
 	
 	$i=0;$j=0;
 	
-    $output .= '<div class="tpgb-stylist-list tpgb-block-'.esc_attr($block_id).' '.esc_attr($alignattr).' '.esc_attr($hoverInvertClass).' '.esc_attr($blockClass).'">';
+    $output .= '<div class="tpgb-stylist-list tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($alignattr).' '.esc_attr($hoverInvertClass).' '.esc_attr($blockClass).'">';
 		if(!empty($listsRepeater)){
 		
 			

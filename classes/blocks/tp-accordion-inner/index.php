@@ -1,6 +1,6 @@
 <?php
-/* Block : TP Column
- * @since : 1.3.0
+/* Block : TP Accordion Inner
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -39,8 +39,8 @@ function tpgb_tp_accr_inner_render_callback( $attributes, $content) {
 		$tgicon .= '</div>';
 	}
 
-	$output .= '<div class="tpgb-accordion-item" >';
-		$output .= '<div id="'.esc_attr($hrefLink).'" class="tpgb-accordion-header '.esc_attr($titleAlign).'" role="tab" data-tab="'.esc_attr($index).'" >';
+	$output .= '<div class="tpgb-accor-item tpgb-relative-block" >';
+		$output .= '<div id="'.esc_attr($hrefLink).'" class="tpgb-accordion-header tpgb-trans-linear-before '.esc_attr($titleAlign).'" role="tab" data-tab="'.esc_attr($index).'" >';
 			if($iconAlign == 'start'){
 				$output .= $tgicon;
 			}

@@ -24,7 +24,7 @@ function tpgb_external_form_styler_render_callback( $attributes, $content) {
 		$cf7class = $outerSecStyle;
 	}
 	$output = '';
-	$output .= '<div class="tpgb-external-form-styler tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+	$output .= '<div class="tpgb-external-form-styler tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
 		if($contactForm==''){
 			$output .= '<div class="tpgb-select-form-alert">Please select Form</div>';
 		} else {

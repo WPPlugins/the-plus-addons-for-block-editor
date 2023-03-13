@@ -62,10 +62,10 @@ function tpgb_tp_video_callback( $settings, $content) {
          if ( isset($settings[ 'VideoIcon' ][ 'id' ] ) ) {
             $VideoIcon      = $settings[ 'VideoIcon' ][ 'id' ];
             $img           = wp_get_attachment_image_src( $VideoIcon, $settings[ 'VideoIconSize' ] );
-			$img = ( isset($img[0]) && !empty($img[0]) ) ? $img[0] : TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg' ;
-            $VideoIcon_icon = (isset($settings[ "VideoIcon" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "VideoIcon" ]) : $img;
+			$img =  ( isset($img[0]) && !empty($img[0]) ) ? $img[0] : TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg' ;
+            $VideoIcon_icon = ( isset($settings[ "VideoIcon" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper') ) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "VideoIcon" ]) : $img ;
         } else {
-            $VideoIcon_icon = (isset($settings[ "BannerImg" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "BannerImg" ]) : $settings[ "BannerImg" ][ "url" ];
+            $VideoIcon_icon = (isset($settings[ "BannerImg" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "BannerImg" ]) : (isset($settings[ "BannerImg" ][ "url" ]) ? $settings[ "BannerImg" ][ "url" ] : '');
         }
         $only_image    .= '<img class="ts-video-only-icon" src="'.esc_url($VideoIcon_icon). '" alt="' . esc_attr__( "play-icon", "tpgb" ) . '" />';
     }
@@ -74,7 +74,7 @@ function tpgb_tp_video_callback( $settings, $content) {
         $OverlayIconImg_src = $settings[ 'OverlayIconImg' ][ 'id' ];
         $img             = wp_get_attachment_image_src ( $OverlayIconImg_src, $settings[ 'OverlayIconImgSize' ] );
 		$img = ( isset($img[0]) && !empty($img[0]) ) ? $img[0] : TPGB_ASSETS_URL.'assets/images/tpgb-placeholder.jpg' ;
-		$OverlayIconImg = (isset($settings[ "OverlayIconImg" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "OverlayIconImg" ]) : $img;
+		$OverlayIconImg = (isset($settings[ "OverlayIconImg" ]['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "OverlayIconImg" ]) : $img ;
 
         $image_id  = $settings[ "OverlayIconImg" ][ "id" ];
         $image_alt = get_post_meta ( $image_id, '_wp_attachment_image_alt', TRUE );
@@ -247,11 +247,11 @@ function tpgb_tp_video_callback( $settings, $content) {
                 }
             }
         } else {
-
+			$iframeTitle = (!empty($settings['iframeTitle'])) ? esc_attr($settings['iframeTitle']) : esc_attr__('My Video','tpgb');
             if( $VideoType == 'youtube' ) {
-                $video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $VideoType ) . '"><iframe width="100%"  src="https://www.youtube' . $youtube_privacy . '.com/embed/' . esc_attr( $YoutubeID ) . '?&amp;autohide=1&amp;showtitle=0' . $youtube_frame_attr . '" ' . $youtube_attr . ' frameborder="0" allowfullscreen></iframe></div>';
+                $video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $VideoType ) . '"><iframe width="100%"  src="https://www.youtube' . $youtube_privacy . '.com/embed/' . esc_attr( $YoutubeID ) . '?&amp;autohide=1&amp;showtitle=0' . $youtube_frame_attr . '" ' . $youtube_attr . ' frameborder="0" allowfullscreen title="'.$iframeTitle.'"></iframe></div>';
             } else if( $VideoType == 'vimeo' ) {
-                $video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $VideoType ) . '"><iframe src="https://player.vimeo.com/video/' . $VimeoID . '?html5=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;' . $vimeo_frame_attr . '" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen></iframe></div>';
+                $video_content .= '<div class="ts-video-wrapper embed-container  ts-type-' . esc_attr( $VideoType ) . '"><iframe src="https://player.vimeo.com/video/' . $VimeoID . '?html5=1&amp;title=0&amp;byline=0&amp;portrait=0&amp;' . $vimeo_frame_attr . '" frameborder="0" webkitAllowFullScreen mozallowfullscreen allowFullScreen title="'.$iframeTitle.'"></iframe></div>';
             } else if( $VideoType == 'self-hosted' ) {
                 $video_content .= '<div class="ts-video-wrapper ts-type-' . esc_attr( $VideoType ) . '"><video ' . esc_attr( $self_video_attr ) . '> <source src="' . esc_url( $mp4Url ) . '" type="video/mp4" ></video></div>';
             }
@@ -269,7 +269,7 @@ function tpgb_tp_video_callback( $settings, $content) {
 
     $uid          = uniqid ( 'video_player' );
     $video_player = '<div class="tp-video tpgb-video-box tpgb-block-' . esc_attr($block_id) . ' ' . esc_attr( $uid ) . ' '.esc_attr($blockClass).' ">';
-    $video_player .= '<div class="tpgb_video_player ' . esc_attr( $video_touchable ) . ' ' . esc_attr( $video_space ) . ' text-' . esc_attr( $IconAlign_video ) . '">';
+    $video_player .= '<div class="tpgb_video_player tpgb-relative-block ' . esc_attr( $video_touchable ) . ' ' . esc_attr( $video_space ) . ' text-' . esc_attr( $IconAlign_video ) . '">';
 	$video_player .= $video_content;
     $video_player .= '</div>';
     $video_player .= '</div>';
@@ -405,6 +405,10 @@ function tpgb_tp_video_render() {
 			'type' => 'boolean',
 			'default' => false,	
 		],
+		'iframeTitle' => [
+			'type' => 'string',
+			'default' => '',	
+		],
         'VideoTitleTypo' => [
             'type'=> 'object',
             'default' => (object) [
@@ -495,7 +499,7 @@ function tpgb_tp_video_render() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}}.tpgb-video-box{-webkit-transform:{{Transform}};-ms-transform:{{Transform}};-moz-transform:{{Transform}};-o-transform:{{Transform}};transform:{{Transform}};}',
+					'selector' => '{{PLUS_WRAP}}.tpgb-video-box{transform:{{Transform}};}',
 				],
 			],
 			'scopy' => true,
@@ -553,7 +557,7 @@ function tpgb_tp_video_render() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}}.tpgb-video-box:hover{-webkit-transform:{{TransformH}};-ms-transform:{{TransformH}};-moz-transform:{{TransformH}};-o-transform:{{TransformH}};transform:{{TransformH}};};',
+					'selector' => '{{PLUS_WRAP}}.tpgb-video-box:hover{transform:{{TransformH}};};',
 				],
 			],
 			'scopy' => true,

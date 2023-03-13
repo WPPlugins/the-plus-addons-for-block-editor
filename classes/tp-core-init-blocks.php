@@ -48,7 +48,7 @@ class Tp_Core_Init_Blocks {
 	 */
 	public function __construct() {
 		
-		add_filter( 'block_categories_all', array( $this, 'tp_register_block_category' ), 10, 2 );
+		add_filter( 'block_categories_all', array( $this, 'tp_register_block_category' ), 9999991, 2 );
 		
 		require_once TPGB_PATH.'classes/tp-registered-blocks.php';
 		tpgb_library();
@@ -79,6 +79,8 @@ class Tp_Core_Init_Blocks {
 		if ( class_exists( 'Astra_Target_Rules_Fields' ) ) {
 			add_action( 'wp', array( $this, 'astra_custom_layouts_assets' ) );
 		}
+
+		add_filter( 'tpgb_google_font_load', array( $this,'check_load_google_fonts') );
 	}
 	
 	/**
@@ -118,13 +120,13 @@ class Tp_Core_Init_Blocks {
 	 */
 	public function tp_register_block_category( $categories, $post ) {
 		return array_merge(
-			$categories,
 			array(
 				array(
 					'slug'  => TPGB_CATEGORY,
 					'title' => __( 'The Plus Addons Blocks', 'tpgb' ),
 				),
-			)
+			),
+			$categories
 		);
 	}
 	
@@ -191,26 +193,7 @@ class Tp_Core_Init_Blocks {
 				false
 			); */
 		}else{
-		
-			global $wp_query;
-			
-			if (is_home() || is_singular() || is_archive() || is_search() || (isset( $wp_query ) && (bool) $wp_query->is_posts_page) || is_404()) {
-				$queried_obj = get_queried_object_id();
-				
-				if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
-					$queried_obj = $wp_query->query['post_type'];
-				}
-
-				if(is_search()){
-					$queried_obj = 'search';
-				}
-				if(is_404()){
-					$queried_obj = '404';
-				}
-				$post_type = (is_singular() ? 'post' : 'term');
-				
-				tpgb_library()->enqueue_frontend_load($post_type, $queried_obj);
-			}
+			tpgb_library()->enqueue_frontend_load();
 		}
 		
 		wp_localize_script(
@@ -257,12 +240,7 @@ class Tp_Core_Init_Blocks {
 			$GoogleMap_Api = Tp_Blocks_Helper::get_extra_option('googlemap_api');
 		}
 		
-		$googleFont_Load = Tp_Blocks_Helper::get_extra_option('gfont_load');
-		$googleFonts = false;
-		if( empty($googleFont_Load) || (!empty($googleFont_Load) && $googleFont_Load!='disable') ){
-			$googleFonts = true;
-			$googleFonts = apply_filters( 'tpgb_google_font_load', $googleFonts );
-		}
+		$googleFonts = apply_filters( 'tpgb_google_font_load', true );
 		
 		$googleFonts_list = apply_filters( 'tpgb_custom_fonts_list', [] );
 		if(empty($googleFonts_list)){
@@ -536,8 +514,7 @@ class Tp_Core_Init_Blocks {
 	 * API call Update ThePlus Global Options
 	 * @since 1.0.0
 	 */
-	public function tpgb_update_global_settings($request)
-	{
+	public function tpgb_update_global_settings($request) {
 		try {
 			$params = $request->get_params();
 			if (!isset($params['settings']))
@@ -559,7 +536,7 @@ class Tp_Core_Init_Blocks {
 	
 	/**
 	 * Save block css 
-	 * @since 1.1.3
+	 * @since 2.0.0
 	 */
 	public function  plus_save_block_css($request) {
 		try {
@@ -567,9 +544,9 @@ class Tp_Core_Init_Blocks {
 			if (!$wp_filesystem) {
 				require_once(ABSPATH . 'wp-admin/includes/file.php');
 			}
-
+			
 			$params = $request->get_params();
-			$is_preview = $params['is_preview'];
+			$is_preview = isset($params['is_preview']) ? $params['is_preview'] : false;
 			$post_id = (int) sanitize_text_field($params['post_id']);
 			
 			if($params['is_global']){
@@ -579,36 +556,40 @@ class Tp_Core_Init_Blocks {
 				$upload_dir = wp_upload_dir();
 				$dir = trailingslashit($upload_dir['basedir']) . 'theplus_gutenberg/';
 				
-				$import_global_first = '';
+				$import_global_css = [];
 				if(!empty($params['is_global']) && $params['is_global'] == true && !empty($global_css)){
-					$import_global_first = $this->set_font_import_css($global_css);
+					$import_global_css = $this->exclude_gfont_block_css($global_css);
 				}
 				
 				if($is_preview==true){
 					$globalfilename = "plus-global-preview.css";
+				}else{
+					update_option('_tpgb_global_css', $import_global_css);
 				}
+
 				WP_Filesystem(false, $upload_dir['basedir'], true);
 
 				if (!$wp_filesystem->is_dir($dir)) {
 					$wp_filesystem->mkdir($dir);
 				}
 				
-				if(!empty($params['is_global']) && $params['is_global'] == true){
-					if (!$wp_filesystem->put_contents($dir . $globalfilename, $import_global_first)) {
+				if(!empty($params['is_global']) && $params['is_global'] == true && isset($import_global_css['css'])){
+					if (!$wp_filesystem->put_contents($dir . $globalfilename, $import_global_css['css'])) {
 						throw new Exception(__('CSS can not be load due to permission!!!', 'tpgb'));
 					}
 				}
 			}
-			
 			if ($params['is_block']) {
 				$block_css = $params['block_css'];
 				$filename = "plus-css-{$post_id}.css";
 
 				$upload_dir = wp_upload_dir();
 				$dir = trailingslashit($upload_dir['basedir']) . 'theplus_gutenberg/';
+				$import_css = [];
+				if(!empty($block_css)){
+					$import_css = $this->exclude_gfont_block_css($block_css);
+				}
 				
-				$import_css = $this->set_font_import_css($block_css);
-
 				if($is_preview==true){
 					$filename = "plus-preview-{$post_id}.css";
 				}else{
@@ -622,9 +603,10 @@ class Tp_Core_Init_Blocks {
 				if (!$wp_filesystem->is_dir($dir)) {
 					$wp_filesystem->mkdir($dir);
 				}
-				
-				if (!$wp_filesystem->put_contents($dir . $filename, $import_css)) {
-					throw new Exception(__('CSS can not be load due to permission!!!', 'tpgb'));
+				if(!empty($import_css) && isset($import_css['css'])){
+					if (!$wp_filesystem->put_contents($dir . $filename, $import_css['css'])) {
+						throw new Exception(__('CSS can not be load due to permission!!!', 'tpgb'));
+					}
 				}
 			} else {
 				delete_post_meta($post_id, '_tpgb_css');
@@ -634,9 +616,30 @@ class Tp_Core_Init_Blocks {
 			
 			// set block meta
 			if ($is_preview==false) {
-				return ['success' => true, 'message' => __('Plus block css updated.', 'tpgb'), 'data' => $params];
+
+				// Clear Litespeed cache
+				if(method_exists('LiteSpeed_Cache_API', 'purge_all')){
+					LiteSpeed_Cache_API::purge_all();
+				}
+
+				// W3 Total Cache.
+				if ( function_exists( 'w3tc_flush_all' ) ) {
+					w3tc_flush_all();
+				}
+
+				// WP Fastest Cache.
+				if ( ! empty( $GLOBALS['wp_fastest_cache'] ) && method_exists( $GLOBALS['wp_fastest_cache'], 'deleteCache' ) ) {
+					$GLOBALS['wp_fastest_cache']->deleteCache(true);
+				}
+
+				// WP Super Cache
+				if ( function_exists( 'wp_cache_clean_cache' ) ) {
+					global $file_prefix;
+					wp_cache_clean_cache( $file_prefix, true );
+				}
+				return ['success' => true, 'message' => __('Plus block css updated.', 'tpgb')];
 			}else{
-				return ['success' => true, 'message' => __('Plus block preview css updated.', 'tpgb'), 'data' => $params];
+				return ['success' => true, 'message' => __('Plus block preview css updated.', 'tpgb')];
 			}
 			
 		} catch (Exception $e) {
@@ -648,7 +651,7 @@ class Tp_Core_Init_Blocks {
 	 * Make Dynamic Block Css By Post ID
 	 * @since 1.1.3
 	 */
-	public function make_block_css_by_post_id( $post_id = '' ){
+	public function make_block_css_by_post_id( $post_id = '', $dependency = ['tpgb-plus-block-front-css'] ){
 		if( !empty($post_id) ){
 			
 			global $wp_filesystem;
@@ -665,7 +668,9 @@ class Tp_Core_Init_Blocks {
 				$block_css = $generateClass->generate_dynamic_css( $post_id );
 			}
 			if( !empty($block_css) ){
-				$import_css = $this->set_font_import_css($block_css);
+				$import_css = $this->exclude_gfont_block_css($block_css);
+
+				update_post_meta($post_id, '_tpgb_css', $import_css);
 				
 				WP_Filesystem(false, $upload_dir['basedir'], true);
 
@@ -673,7 +678,11 @@ class Tp_Core_Init_Blocks {
 					$wp_filesystem->mkdir($dir);
 				}
 
-				if (!$wp_filesystem->put_contents($dir . $filename, $import_css)) {
+				if( !empty($import_css) && isset($import_css['font_link']) && !empty($import_css['font_link']) ){
+					$this->tpgb_load_google_fonts($post_id, $import_css['font_link']);
+				}
+
+				if (isset($import_css['css']) && !$wp_filesystem->put_contents($dir . $filename, $import_css['css'])) {
 					throw new Exception(__('CSS can not be load due to permission!!!', 'tpgb'));
 				}else{
 					$css_path = $dir . $filename;
@@ -681,7 +690,7 @@ class Tp_Core_Init_Blocks {
 						$css_url = trailingslashit($upload_dir['baseurl']) . 'theplus_gutenberg/'. $filename;
 						$plus_version=time();
 						update_post_meta($post_id, '_block_css',$plus_version);
-						wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
+						wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), $dependency, $plus_version);
 					}
 				}
 			}
@@ -689,8 +698,51 @@ class Tp_Core_Init_Blocks {
 	}
 	
 	/*
+	 * Check Load Google Font In TPAG
+	 * @since 2.0.0
+	 * */
+	public function check_load_google_fonts(){
+		$check_gfont_load = get_option( 'tpgb_connection_data' );
+		if( !empty($check_gfont_load) && isset($check_gfont_load['gfont_load']) && $check_gfont_load['gfont_load']=== 'disable' ){
+			return false;
+		}
+		return true;
+	}
+
+	/*
+	 * Load Google Font Post Css
+	 * @since 2.0.0
+	 */
+	public function tpgb_load_google_fonts( $post_id= '', $font_link = ''){
+
+		$load_google_fonts = apply_filters( 'tpgb_google_font_load', true );
+
+		if ( ! $load_google_fonts || empty($font_link)) {
+			return;
+		}
+
+		$extra_attr = '';
+
+		$subsets = apply_filters( 'tpgb_font_subset', array() );
+		if ( ! empty( $subsets ) ) {
+			$extra_attr .= '&subset=' . implode( ',', $subsets );
+		} else {
+			$extra_attr .= '&subset=latin';
+		}
+
+		$display = apply_filters( 'tpgb_font_display', 'swap' );
+		if ( ! empty( $display ) ) {
+			$extra_attr .= '&display=' . $display;
+		}
+
+		if(!empty($font_link)){
+			wp_enqueue_style( 'tpgb-gfonts-'.$post_id, $font_link . $extra_attr, array(), TPGB_VERSION, 'all' );
+		}
+	}
+
+	/*
 	 * Frontend Enqueue Scripts
-	 * @since 1.3.0
+	 * @since 2.0.0
 	 **/
 	public function enqueue_load_block_css_js( $check_load = false ){
 		$caching_opt = get_option( 'tpgb_performance_cache' );
@@ -701,19 +753,9 @@ class Tp_Core_Init_Blocks {
             }
         }
 
-		$GoogleMap_Enable = Tp_Blocks_Helper::get_extra_option('gmap_api_switch');
-		$GoogleMap_Api = '';
-		if(!empty($GoogleMap_Enable) && (($GoogleMap_Enable=='enable' && has_block( 'tpgb/tp-google-map' )) || ($GoogleMap_Enable=='enable' && class_exists( 'GeneratePress_Elements_Helper' )))){
-			$GoogleMap_Api = Tp_Blocks_Helper::get_extra_option('googlemap_api');
-			if(!empty($GoogleMap_Api)){
-				wp_enqueue_script( 'gmaps-js','//maps.googleapis.com/maps/api/js?key='.esc_attr($GoogleMap_Api).'&sensor=false', array('jquery'), null, false, true);
-			}
-		}
-		
 		$post_id			= $this->is_tpgb_post_id();
 		$upload_dir			= wp_get_upload_dir();
 		$upload_base_dir 	= trailingslashit($upload_dir['basedir']);
-		$global_path		= $upload_base_dir . "theplus_gutenberg/plus-global.css";
 		$css_path			= $upload_base_dir . "theplus_gutenberg/plus-css-{$post_id}.css";
 		$preview_css_path	= $upload_base_dir . "theplus_gutenberg/plus-preview-{$post_id}.css";
 		
@@ -723,15 +765,18 @@ class Tp_Core_Init_Blocks {
 			update_post_meta($post_id, '_block_css',$plus_version);
 		}
 
+		$plus_css=get_post_meta( $post_id, '_tpgb_css', true );
+		if( !empty($plus_css) && isset($plus_css['font_link']) && !empty($plus_css['font_link']) ){
+			$this->tpgb_load_google_fonts($post_id, $plus_css['font_link']);
+		}
+		
 		$css_file_url = trailingslashit($upload_dir['baseurl']);
-		$this->tpgb_reusable_block_css($this->is_tpgb_post_id());
 		if( isset($_GET['preview']) && $_GET['preview'] == true && file_exists($preview_css_path)){
-			
 			if (file_exists($preview_css_path)) {
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-preview-{$post_id}.css";
 				
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-preview-{$post_id}", tpgb_library()->pathurl_security($css_url), false, $plus_version);
+					wp_enqueue_style("plus-preview-{$post_id}", tpgb_library()->pathurl_security($css_url), false, $plus_version.time());
 				}
 			}
 
@@ -753,35 +798,16 @@ class Tp_Core_Init_Blocks {
 				$this->make_block_css_by_post_id($post_id);
 			}
 		}
-		global $wp_query;
-		$queried_obj = get_queried_object_id();
-		if(isset($wp_query->is_post_type_archive) && !empty($wp_query->is_post_type_archive)){
-			$queried_obj = $wp_query->query['post_type'];
-		}
-		if(is_search()){
-			$queried_obj = 'search';
-		}
-		if(is_404()){
-			$queried_obj = '404';
-		}
 		
-		$optionName = 'tpgb-load-templates-list';
-		$get_opt = get_option($optionName);
-		if(!empty($get_opt) && isset($get_opt[$queried_obj]) && !empty($get_opt[$queried_obj]) ){
-			foreach($get_opt[$queried_obj] as $template_id){
-				$css_path = $upload_base_dir . "theplus_gutenberg/plus-css-{$template_id}.css";
-				if (file_exists($css_path)) {
-					$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$template_id}.css";
-					$plus_version=get_post_meta( $template_id, '_block_css', true );
-					if(empty($plus_version)){
-						$plus_version = TPGB_VERSION;
-					}
-					if (!$this->is_editor_screen()) {
-						wp_enqueue_style("plus-post-{$template_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
-					}
-				}
-			}
-		}
+		//third party plugins compatibility
+		$this->tpgb_compatibility_plugins();
+	}
+	
+	/*
+	 * Compatibility of plugins
+	 * @since 2.0.0
+	 */
+	public function tpgb_compatibility_plugins(){
 		
 		//GeneratePress GP Premium Templates Compatibility
 		global $generate_elements;
@@ -791,6 +817,14 @@ class Tp_Core_Init_Blocks {
 			}
 		}
 
+		//LearnPress Lesson Compatibility 
+		global $lp_course_item;
+		if ( class_exists( 'LearnPress' ) && !empty($lp_course_item) ) {
+			if( $lp_course_item->get_id() ){
+				$this->enqueue_post_css( $lp_course_item->get_id() );
+			}
+		}
+		
 		//Kadence Theme Pro
 		if ( is_admin() || is_singular( 'kadence_element' ) ) {
 			return;
@@ -823,44 +857,19 @@ class Tp_Core_Init_Blocks {
 			}
 		}
 	}
-	
-	/**
-	 * Get Reference ID
-	 * @since 1.1.1
-	 */
-	public function block_reference_id( $res_blocks ) {
-		$ref_id = array();
-		if ( ! empty( $res_blocks ) ) {
-			foreach ( $res_blocks as $key => $block ) {
-				if ( $block['blockName'] == 'core/block' ) {
-					$ref_id[] = $block['attrs']['ref'];
-				}
-				if ( count( $block['innerBlocks'] ) > 0 ) {
-					$ref_id = array_merge( $this->block_reference_id( $block['innerBlocks'] ), $ref_id );
-				}
-			}
-		}
-		return $ref_id;
-	}
-	
+
 	/*
 	 * Frontend Reusable Block Load Css
-	 * @since 1.1.1
+	 * @since 2.0.0
 	 */
 	public function tpgb_reusable_block_css($post_id){
-		
-		if ( $post_id ) {
-			$post_content = get_post( $post_id );
-			if ( isset( $post_content->post_content ) ) {
-				$content = $post_content->post_content;
-				$parse_blocks = parse_blocks( $content );
-				$res_id = $this->block_reference_id( $parse_blocks );
-				if ( is_array( $res_id ) && ! empty( $res_id )) {
-					$res_id = array_unique( $res_id );
-					
-					foreach ( $res_id as $value ) {
-						$this->enqueue_post_css($value);
-					}
+		if ( $post_id && class_exists('Tpgb_Get_Blocks')) {
+			$post_type = (is_singular() ? 'post' : 'term');
+			$load_enqueue = tpgb_get_post_assets( $post_type, $post_id );
+			if ( isset($load_enqueue->templates_ids) && ! empty( $load_enqueue->templates_ids ) && is_array( $load_enqueue->templates_ids ) ) {
+				$res_id = array_unique( $load_enqueue->templates_ids );
+				foreach ( $res_id as $value ) {
+					$this->enqueue_post_css($value);
 				}
 			}
 		}
@@ -868,10 +877,14 @@ class Tp_Core_Init_Blocks {
 
 	/*
 	 * Enqueue Post Id Load Css
-	 * @since 1.1.1
+	 * @since 2.0.0
 	 */
-	public function enqueue_post_css($post_id = ''){
+	public function enqueue_post_css($post_id = '', $dependency = ['tpgb-plus-block-front-css']){
 		if(!empty($post_id)){
+			$post_type = (is_singular() ? 'post' : 'term');
+			if(class_exists('Tpgb_Library') && !empty($dependency)){
+				tpgb_library()->header_init_css_js( $post_type, $post_id );
+			}
 			array_push($this->template_ids, $post_id);
 			$upload_dir			= wp_get_upload_dir();
 			$upload_base_dir 	= trailingslashit($upload_dir['basedir']);
@@ -883,21 +896,25 @@ class Tp_Core_Init_Blocks {
 				$plus_version=time();
 			}
 			
+			$plus_css = get_post_meta( $post_id, '_tpgb_css', true );
+			if( !empty($plus_css) && isset($plus_css['font_link']) && !empty($plus_css['font_link']) ){
+				$this->tpgb_load_google_fonts($post_id, $plus_css['font_link']);
+			}
 			if( isset($_GET['preview']) && $_GET['preview'] == true && file_exists($preview_css_path)){
 				$css_file_url = trailingslashit($upload_dir['baseurl']);
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-preview-{$post_id}.css";
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-preview-{$post_id}", tpgb_library()->pathurl_security($css_url), false, $plus_version);
+					wp_enqueue_style("plus-preview-{$post_id}", tpgb_library()->pathurl_security($css_url), false, $plus_version.time());
 				}
 			}else if (file_exists($css_path)) {
 				
 				$css_file_url = trailingslashit($upload_dir['baseurl']);
 				$css_url     = $css_file_url . "theplus_gutenberg/plus-css-{$post_id}.css";
 				if (!$this->is_editor_screen()) {
-					wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), array('tpgb-plus-block-front-css'), $plus_version);
+					wp_enqueue_style("plus-post-{$post_id}", tpgb_library()->pathurl_security($css_url), $dependency, $plus_version);
 				}
 			}else if(!file_exists($css_path)){
-				$this->make_block_css_by_post_id($post_id);
+				$this->make_block_css_by_post_id($post_id, $dependency);
 			}
 		}
 	}
@@ -1140,41 +1157,78 @@ class Tp_Core_Init_Blocks {
 	}
 	
 	/**
-	 * @since 1.0.0
-	 * Import font set to the CSS file
+	 * Exclude Css Google Import font Url
+	 * @since 2.0.0
 	 */
-	public function set_font_import_css($post_css = ''){
-		$font_css_url = "@import url('https://fonts.googleapis.com/css?family=";
-		$google_font_exists = substr_count($post_css, $font_css_url);
+	public function exclude_gfont_block_css($post_css = ''){
 
-		if ($google_font_exists) {
-			$pattern_url = sprintf(
-				'/%s(.+?)%s/ims',
-				preg_quote($font_css_url, '/'),
-				preg_quote("');", '/')
-			);
+		$pattern_url = '/@import[ ]*[\'\"]{0,}(url\()*[\'\"]*([^;\'\"\)]*)[\'\"\)]*/i';
 
-			if (preg_match_all($pattern_url, $post_css, $matches)) {
-				$fonts = $matches[0];
-				$post_css = str_replace($fonts, '', $post_css);
-				if (preg_match_all('/font-weight[ ]?:[ ]?[\d]{3}[ ]?;/', $post_css, $matche_weight)) { // short out font weight
-					$weight = array_map(function ($val) {
-						$process = trim(str_replace(array('font-weight', ':', ';'), '', $val));
-						if (is_numeric($process)) {
-							return $process;
+		$gFonts = [];
+		$font_link = '';
+		if(preg_match_all($pattern_url, $post_css, $matches, PREG_SET_ORDER, 0)){
+			
+			if(!empty($matches)){
+				
+				$i=0;
+				foreach($matches as $key => $url){
+					if(!empty($url) && isset($url[0]) && !empty($url[0])){
+						$post_css = str_replace($url[0].';', '', $post_css);
+					}
+					if(!empty($url) && isset($url[2]) && !empty($url[2])){
+
+						$get_fonts = '/(?:\?|\&)(?<key>[\w]+)=(?<family>[\w+,-]+)(?:\:?)(?<weight>[\w,]*)/';
+						
+						if(preg_match_all($get_fonts, $url[2], $match_fonts, PREG_SET_ORDER, 0)){
+							if(!empty($match_fonts)){
+								if(isset($match_fonts[0]) && !empty($match_fonts[0])){
+									$font_family = '';
+									$font_weight = '';
+									if(isset($match_fonts[0]['family']) && !empty($match_fonts[0]['family'])){
+										$font_family = str_replace( '+', ' ', $match_fonts[0]['family'] ); 
+									}
+									if(isset($match_fonts[0]['weight']) && !empty($match_fonts[0]['weight'])){
+										$font_weight = $match_fonts[0]['weight']; 
+									}
+									if(!empty($font_family)){
+										if(isset($gFonts[$font_family])){
+											$gFonts[$font_family] = $gFonts[$font_family].",".$font_weight;
+										}else{
+											$gFonts[$font_family] = $font_weight;
+										}
+									}
+								}
+							}
 						}
-					}, $matche_weight[0]);
-					foreach ($fonts as $key => $val) {
-						$fonts[$key] = str_replace("');", '', $val) . ':' . implode(',', $weight) . "');";
+						$i++;
 					}
 				}
-
-				//Multiple same fonts to single font
-				$fonts = array_unique($fonts);
-				$post_css = implode('', $fonts) . $post_css;
 			}
 		}
-		return $post_css;
+
+		if( !empty($gFonts) ){
+			$join_attr = '';
+			foreach ( $gFonts as $family => $weight ) {
+				if ( ! empty( $join_attr ) ) {
+					$join_attr .= '|'; //join multiple font
+				}
+				if(isset($family) && !empty($family)){
+					$join_attr  .= str_replace( ' ', '+', $family );
+				
+					if ( ! empty( $weight ) ) {
+						$join_attr .= ':';
+						$join_attr .= $weight;
+					}
+				}
+			}
+
+			if ( isset( $join_attr ) && ! empty( $join_attr ) ) {
+				$font_link = 'https://fonts.googleapis.com/css?family=' . esc_attr( $join_attr );
+			}
+		}
+
+		$post_css = !empty($post_css) ? trim($post_css) : '';
+		return ['css' => $post_css, 'fonts' => $gFonts, 'font_link' => $font_link ];
 	}
 	
 	/**

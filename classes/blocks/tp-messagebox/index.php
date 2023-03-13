@@ -21,6 +21,9 @@ function tpgb_tp_messagebox_render_callback( $attributes, $content) {
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
+	$tnslin = 'tpgb-trans-linear';
+	$tnslinaftr = 'tpgb-trans-linear-after';
+	$disflex = 'tpgb-rel-flex';
 	$arrow='';
 	if(!empty($msgArrow)){
 		$arrow .= 'msg-arrow-'.esc_attr($icnPosition);
@@ -34,39 +37,39 @@ function tpgb_tp_messagebox_render_callback( $attributes, $content) {
 		$iconPostfixCss .= 'main-icon-postfix';
 	}
 	$getIcon = '';
-		$getIcon .='<div class="msg-icon-content '.esc_attr($iconPostfixCss).'">';
-			$getIcon .='<span class="msg-icon '.esc_attr($arrow).'">';
+		$getIcon .='<div class="msg-icon-content '.esc_attr($iconPostfixCss).' '.esc_attr($tnslin).'">';
+			$getIcon .='<span class="msg-icon '.esc_attr($disflex).' '.esc_attr($arrow).' '.esc_attr($tnslin).' '.esc_attr($tnslinaftr).'">';
 				$getIcon .='<i class="'.esc_attr($IconName).'"></i>';
 			$getIcon .='</span>';
 		$getIcon .='</div>';
 	
 	$getDismiss = '';
-		$getDismiss .='<div class="msg-dismiss-content">';
-			$getDismiss .='<span class="dismiss-icon">';
+		$getDismiss .='<div class="msg-dismiss-content '.esc_attr($tnslin).'">';
+			$getDismiss .='<span class="dismiss-icon '.esc_attr($disflex).' '.esc_attr($tnslin).'">';
 				$getDismiss .='<i class="'.esc_attr($dismsIcon).'"></i>';
 			$getDismiss .='</span>';
 		$getDismiss .='</div>';
 	
 	$getTitle = '';
 	if(!empty($Title)){
-		$getTitle .='<div class="msg-title ">'.wp_kses_post($Title).'</div>';
+		$getTitle .='<div class="msg-title '.esc_attr($tnslin).'">'.wp_kses_post($Title).'</div>';
 	}
 	
 	$getDesc = '';
 	if(!empty($Description) && !empty($descText)){
-		$getDesc .='<div class="msg-desc">'.wp_kses_post($descText).'</div>';
+		$getDesc .='<div class="msg-desc '.esc_attr($tnslin).'">'.wp_kses_post($descText).'</div>';
 	}
 	
 	$getbutton = '';
 	$getbutton .= Tpgb_Blocks_Global_Options::load_plusButton_saves($attributes);
 	
-    $output .= '<div class="tpgb-messagebox tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
-				$output .='<div class="messagebox-bg-box ">';
-					$output .='<div class="message-media ">';
+    $output .= '<div class="tpgb-messagebox tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+				$output .='<div class="messagebox-bg-box  tpgb-relative-block '.esc_attr($tnslin).'">';
+					$output .='<div class="message-media '.esc_attr($tnslin).'">';
 						if(!empty($icon) && $icnPosition=='prefix'){
 							$output .=$getIcon;
 						}
-						$output .='<div class="msg-content">';
+						$output .='<div class="msg-content '.esc_attr($tnslin).'">';
 							$output .= '<div class="msg-inner-body '.esc_attr($withBtnCss).'">';
 								$output .= $getTitle;
 								if(!empty($extBtnshow)){

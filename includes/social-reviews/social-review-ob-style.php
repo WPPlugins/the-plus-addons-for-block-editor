@@ -1,7 +1,7 @@
 <?php 
 	 $Description_HTML='';
     ob_start();
-        echo '<div class="tpgb-sr-content">';
+        echo '<div class="tpgb-sr-content tpgb-trans-linear">';
             include TPGB_INCLUDES_URL. "social-reviews/social-review-showmore.php";
         echo '</div>';
     $Description_HTML .= ob_get_clean();
@@ -16,15 +16,15 @@
 
     // Username
         $UserName_HTML='';
-        $UserName_HTML .= '<div class="tpgb-sr-username">';
-            $UserName_HTML .= '<a href="'.esc_url($ULink).'" target="_blank">'.esc_html($UName).'</a>';
+        $UserName_HTML .= '<div class="tpgb-sr-username tpgb-trans-linear">';
+            $UserName_HTML .= '<a class="tpgb-trans-linear" href="'.esc_url($ULink).'" target="_blank" aria-label="'.esc_attr__( 'Review URL', 'tpgb' ).'">'.esc_html($UName).'</a>';
         $UserName_HTML .= '</div>';
 
     // logo Image
-        $Logo_HTML = '<a href="'.esc_url($PageLink).'" target="_blank"><img class="tpgb-sr-logo" src="'.esc_url($Logo).'"  alt="'.esc_html__( 'tpgb_sepIcon', 'tpgb' ).'" /></a>';
+        $Logo_HTML = '<a href="'.esc_url($PageLink).'" target="_blank" aria-label="'.esc_attr__( 'Page URL', 'tpgb' ).'"><img class="tpgb-sr-logo" src="'.esc_url($Logo).'" alt="'.esc_html__( 'Social Logo', 'tpgb' ).'" /></a>';
 
     // Time
-        $Time_HTML = '<div class="tpgb-sr-time">'.esc_html($Time).'</div>';
+        $Time_HTML = '<div class="tpgb-sr-time tpgb-trans-linear">'.esc_html($Time).'</div>';
     
     // Profile
-        $Profile_HTML = '<img class="tpgb-sr-profile" src="'.esc_url($UImage).'" />';
+        $Profile_HTML = '<img class="tpgb-sr-profile" src="'.esc_url($UImage).'" alt="'.esc_attr__( 'User Profile', 'tpgb' ).'"/>';

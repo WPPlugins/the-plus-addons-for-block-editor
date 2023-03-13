@@ -45,7 +45,7 @@ function tpgb_tp_countdown_callback( $attributes, $content) {
         $dataAttr .= 'data-day="'.esc_attr($daysText).'" data-hour="'.esc_attr($hoursText).'" data-min="'.esc_attr($minutesText).'" data-sec="'.esc_attr($secondsText).'"';
     }
 
-    $output .= '<div class="tp-countdown tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' countdown-'.esc_attr($style).'" data-id="tpgb-block-'.esc_attr($block_id).'" data-style="'.esc_attr($style).'" data-offset="'.esc_attr($offset_time).'" data-expiry="'.esc_attr($attributes['countdownExpiry']).'" data-redirect="'.esc_url($encodedUrl).'" '.$dataAttr.'>';
+    $output .= '<div class="tp-countdown tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' countdown-'.esc_attr($style).'" data-id="tpgb-block-'.esc_attr($block_id).'" data-style="'.esc_attr($style).'" data-offset="'.esc_attr($offset_time).'" data-expiry="'.esc_attr($attributes['countdownExpiry']).'" data-redirect="'.esc_url($encodedUrl).'" '.$dataAttr.'>';
     
     if($countdownSelection == 'normal') {
 
@@ -482,6 +482,42 @@ function tpgb_tp_countdown_render() {
                 ],
             ],
 			'scopy' => true,
+        ],
+        'labelpadding' => [
+            'type' => 'object',
+            'default' => (object) [ 
+                'md' => [
+                    "top" => '',
+                    "right" => '',
+                    "bottom" => '',
+                    "left" => '',
+                ],
+                "unit" => 'px',
+            ],
+            'style' => [
+                (object) [
+                    'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-1']],
+                    'selector' => '{{PLUS_WRAP}} .tpgb-countdown-counter .days_ref,{{PLUS_WRAP}} .tpgb-countdown-counter .hours_ref,{{PLUS_WRAP}} .tpgb-countdown-counter .minutes_ref,{{PLUS_WRAP}} .tpgb-countdown-counter .seconds_ref{ padding : {{labelpadding}} }',
+                ],
+            ],
+        ],
+        'labelMargin' => [
+            'type' => 'object',
+            'default' => (object) [ 
+                'md' => [
+                    "top" => '',
+                    "right" => '',
+                    "bottom" => '',
+                    "left" => '',
+                ],
+                "unit" => 'px',
+            ],
+            'style' => [
+                (object) [
+                    'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-1']],
+                    'selector' => '{{PLUS_WRAP}} .tpgb-countdown-counter .days_ref,{{PLUS_WRAP}} .tpgb-countdown-counter .hours_ref,{{PLUS_WRAP}} .tpgb-countdown-counter .minutes_ref,{{PLUS_WRAP}} .tpgb-countdown-counter .seconds_ref{ margin : {{labelMargin}} }',
+                ],
+            ],
         ],
     ];
     

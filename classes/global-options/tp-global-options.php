@@ -1240,8 +1240,9 @@ class Tpgb_Blocks_Global_Options {
 			if( (!empty($attributes['globalClasses'])) ){
 				$wrapClass .= $attributes['globalClasses'];
 			}
-			$wrapClass .= (!empty($attributes['align'])) ? ' align'.$attributes['align'] : '';
-			
+			if( !isset($attributes['contentWidth']) ){
+				$wrapClass .= (!empty($attributes['align'])) ? ' align'.$attributes['align'] : '';
+			}
 			$wrapID = '';
 			if( (!empty($attributes['globalId'])) ){
 				$wrapID .= 'id="'.esc_attr($attributes['globalId']).'"';
@@ -1250,6 +1251,9 @@ class Tpgb_Blocks_Global_Options {
 			$hasWrapper =false;
 			if(!empty($wrapID) || !empty($wrapClass) || !empty($attributes['globalCustomCss']) || !empty($animationEffect) || !empty($animationOutEffect['check']) || ( !empty($attributes['globalPosition']) && ( ( isset($attributes['globalPosition']['md']) && !empty($attributes['globalPosition']['md']) ) || ( isset($attributes['globalPosition']['sm']) && !empty($attributes['globalPosition']['sm']) ) || ( isset($attributes['globalPosition']['xs']) && !empty($attributes['globalPosition']['xs']) ) ) ) ){
 				$hasWrapper = true;
+				if(isset($attributes['contentWidth']) && !empty($attributes['contentWidth'])){
+					$wrapClass .= ' alignfull';
+				}
 			}
 			
 			$positionCss = ''; 

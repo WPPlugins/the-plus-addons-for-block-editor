@@ -1,4 +1,4 @@
-<div class="tpgb-sf-feed tpgb-d-flex tpgb-flex-row">
+<div class="tpgb-sf-feed tpgb-trans-linear tpgb-d-flex tpgb-flex-row">
 	<?php 
 		$imghideclass='';
 		if(empty($ImageURL)){

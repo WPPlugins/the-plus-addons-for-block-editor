@@ -76,7 +76,7 @@ function tpgb_social_reviews_callback($attributes, $content) {
 	   $txtlimitData = json_encode($txtlimitDataa, true);
 	}
 
-    $reviews .= '<div class="tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' tpgb-social-reviews '.esc_attr($list_layout).'" id="'.esc_attr($block_id).'" data-style="'.esc_attr($style).'" data-layout="'.esc_attr($layout).'" data-id="'.esc_attr($block_id).'" data-rid="'.esc_attr($review_id).'" data-scroll-normal="'.esc_attr($NormalScroll).'" data-textlimit="'.esc_attr($txtlimitData).'">';
+    $reviews .= '<div class="tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' tpgb-social-reviews tpgb-relative-block '.esc_attr($list_layout).'" id="'.esc_attr($block_id).'" data-style="'.esc_attr($style).'" data-layout="'.esc_attr($layout).'" data-id="'.esc_attr($block_id).'" data-rid="'.esc_attr($review_id).'" data-scroll-normal="'.esc_attr($NormalScroll).'" data-textlimit="'.esc_attr($txtlimitData).'">';
 
         if( $layout == 'carousel' &&  ( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) )){
             if(isset($showArrows) && !empty($showArrows)){
@@ -182,12 +182,14 @@ function tpgb_Facebook_Reviews($RData,$attr){
     $GetTime = get_transient("Fb-R-Time-$Key");
     if( $GetAPI != $API || $GetTime != $TimeFrq ){
         $Fbdata = tpgb_Review_Api($API);
+        $Fbdata = json_encode($Fbdata);
         set_transient("Fb-R-Url-$Key", $API, $TimeFrq);
         set_transient("Fb-R-Data-$Key", $Fbdata, $TimeFrq);
         set_transient("Fb-R-Time-$Key", $TimeFrq, $TimeFrq);
     }else{
         $Fbdata = get_transient("Fb-R-Data-$Key");
     }
+    $Fbdata = json_decode($Fbdata,true);
 
     $Fb_status = (!empty($Fbdata['HTTP_CODE']) ? $Fbdata['HTTP_CODE'] : 400);
     if($Fb_status == 200){

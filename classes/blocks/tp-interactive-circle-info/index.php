@@ -26,7 +26,7 @@ function tpgb_tp_interactive_circle_info_render_callback( $attributes, $content)
 	endforeach;
 
 	if(!empty($outAnimation)){
-		$animationClass = 'interactive-circle-animation-'.$selAnimation;
+		$animationClass = 'ia-circle-animation-'.$selAnimation;
 	}
 	if(!empty($extIndicator) && !empty($extIndicator['tpgbReset'])){
 		$indicatClass = 'indicator-'.$extIndicator['indiStyle'];
@@ -50,10 +50,10 @@ function tpgb_tp_interactive_circle_info_render_callback( $attributes, $content)
 	}
 	
 	$output = '';
-    $output .= '<div class="tpgb-interactive-circle-info circle-'.esc_attr($styleType).' '.esc_attr($animationClass).' '.esc_attr($indicatClass).' '.esc_attr($contiRotateClass).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-trigger="'.esc_attr($mouseTrigger).'" '.$dAutoTimeAttr.' id="'.esc_attr($connect_id).'" data-connection="'.esc_attr($connect_carousel).'" data-eventtype="'.esc_attr($connection_hover_click).'">';
-		$output .= '<div class="interactive-circle-wrap">';
-			$output .= '<div class="interactive-circle-inner-wrap" data-total="'.esc_attr($totalItems).'">';
-				$output .= '<div class="interactive-circle-inner">';
+    $output .= '<div class="tpgb-ia-circle-info tpgb-relative-block circle-'.esc_attr($styleType).' '.esc_attr($animationClass).' '.esc_attr($indicatClass).' '.esc_attr($contiRotateClass).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-trigger="'.esc_attr($mouseTrigger).'" '.$dAutoTimeAttr.' id="'.esc_attr($connect_id).'" data-connection="'.esc_attr($connect_carousel).'" data-eventtype="'.esc_attr($connection_hover_click).'">';
+		$output .= '<div class="ia-circle-wrap tpgb-rel-flex">';
+			$output .= '<div class="ia-circle-inner-wrap" data-total="'.esc_attr($totalItems).'">';
+				$output .= '<div class="ia-circle-inner tpgb-trans-linear">';
 					foreach ( $intCircle as $index => $item ):
 						$itemCount = $defActive = '';
 						if(1+(int)$index==$defaultActive){
@@ -62,9 +62,9 @@ function tpgb_tp_interactive_circle_info_render_callback( $attributes, $content)
 						$imgSrc ='';
 						$itemCount = 1+(int)$index;
 
-						$output .= '<div class="tpgb-interactive-circle-item tpgb-circle-item-'.esc_attr($itemCount).' tp-repeater-item-'.esc_attr($item['_key']).' '.esc_attr($defActive).'" data-index="'.esc_attr($itemCount).'">';
-							$output .= '<div class="tpgb-circle-icon-wrap">';
-								$output .= '<div class="circle-icon-inner">';
+						$output .= '<div class="tpgb-ia-circle-item tpgb-circle-item-'.esc_attr($itemCount).' tp-repeater-item-'.esc_attr($item['_key']).' '.esc_attr($defActive).'" data-index="'.esc_attr($itemCount).'">';
+							$output .= '<div class="tpgb-circle-icon-wrap tpgb-trans-linear">';
+								$output .= '<div class="circle-icon-inner tpgb-rel-flex tpgb-trans-linear">';
 									if($item['iconType']=='icon' && !empty($item['iconStore'])){
 										$output .= '<i class="'.esc_attr($item['iconStore']).' tpgb-in-circle-icon" aria-hidden="true"></i>';
 									}else if($item['iconType']=='image' && !empty($item['imageName'])){
@@ -88,8 +88,8 @@ function tpgb_tp_interactive_circle_info_render_callback( $attributes, $content)
 								}
 								
 							$output .= '</div>';
-							$output .= '<div class="tpgb-circle-content-wrap">';
-								$output .= '<div class="circle-content-inner">';
+							$output .= '<div class="tpgb-circle-content-wrap tpgb-abs-flex">';
+								$output .= '<div class="circle-content-inner tpgb-rel-flex">';
 									if(!empty($item['conTitle'])){
 										$output .= '<div class="circle-content-title">'.wp_kses_post($item['conTitle']).'</div>';
 									}
@@ -176,7 +176,7 @@ function tpgb_tp_interactive_circle_info() {
 						'style' => [
 							(object) [
 								'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon']],
-								'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item{{TP_REPEAT_ID}}.active .tpgb-in-circle-icon{ color: {{iconAColor}}; }',
+								'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item{{TP_REPEAT_ID}}.active .tpgb-in-circle-icon{ color: {{iconAColor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -209,7 +209,7 @@ function tpgb_tp_interactive_circle_info() {
 						'style' => [
 							(object) [
 								'condition' => [(object) ['key' => 'iconTitle', 'relation' => '!=', 'value' => '']],
-								'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item{{TP_REPEAT_ID}}.active .circle-icon-title{ color: {{iTitleAColor}}; }',
+								'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item{{TP_REPEAT_ID}}.active .circle-icon-title{ color: {{iTitleAColor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -221,7 +221,7 @@ function tpgb_tp_interactive_circle_info() {
 						],
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap {{TP_REPEAT_ID}} .tpgb-circle-icon-wrap',
+								'selector' => '{{PLUS_WRAP}} .ia-circle-wrap {{TP_REPEAT_ID}} .tpgb-circle-icon-wrap',
 							],
 						],
 						'scopy' => true,
@@ -233,7 +233,7 @@ function tpgb_tp_interactive_circle_info() {
 						],
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap {{TP_REPEAT_ID}} .tpgb-circle-icon-wrap:hover',
+								'selector' => '{{PLUS_WRAP}} .ia-circle-wrap {{TP_REPEAT_ID}} .tpgb-circle-icon-wrap:hover',
 							],
 						],
 						'scopy' => true,
@@ -245,7 +245,7 @@ function tpgb_tp_interactive_circle_info() {
 						],
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item{{TP_REPEAT_ID}}.active .tpgb-circle-icon-wrap',
+								'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item{{TP_REPEAT_ID}}.active .tpgb-circle-icon-wrap',
 							],
 						],
 						'scopy' => true,
@@ -275,7 +275,7 @@ function tpgb_tp_interactive_circle_info() {
 						'default' => '',
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item{{TP_REPEAT_ID}}.active .tpgb-circle-icon-wrap { border-color: {{iconABcolor}}; }',
+								'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item{{TP_REPEAT_ID}}.active .tpgb-circle-icon-wrap { border-color: {{iconABcolor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -447,16 +447,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'condition' => [(object) ['key' => 'Alignment', 'relation' => '==', 'value' => 'left' ]],
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap{ justify-content: flex-start; }',
-				],
-				(object) [
-					'condition' => [(object) ['key' => 'Alignment', 'relation' => '==', 'value' => 'center' ]],
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap{ justify-content: center; }',
-				],
-				(object) [
-					'condition' => [(object) ['key' => 'Alignment', 'relation' => '==', 'value' => 'right' ]],
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap{ justify-content: flex-end; }',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap{ justify-content: {{Alignment}}; }',
 				],
 			],
 			'scopy' => true,
@@ -495,7 +486,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => ["md" => "","unit" => "px"],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner{ width: {{circleWidth}}; height: {{circleWidth}}; }',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner{ width: {{circleWidth}}; height: {{circleWidth}}; }',
 				],
 			],
 			'scopy' => true,
@@ -507,7 +498,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner',
 				],
 			],
 			'scopy' => true,
@@ -519,7 +510,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner:hover',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner:hover',
 				],
 			],
 			'scopy' => true,
@@ -544,7 +535,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner',
 				],
 			],
 			'scopy' => true,
@@ -569,7 +560,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner:hover',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner:hover',
 				],
 			],
 			'scopy' => true,
@@ -587,7 +578,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner {border-radius: {{circleNRadius}};}',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner {border-radius: {{circleNRadius}};}',
 				],
 			],
 			'scopy' => true,
@@ -605,7 +596,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner:hover {border-radius: {{circleHRadius}};}',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner:hover {border-radius: {{circleHRadius}};}',
 				],
 			],
 			'scopy' => true,
@@ -623,7 +614,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner',
 				],
 			],
 			'scopy' => true,
@@ -641,7 +632,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-inner:hover',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-inner:hover',
 				],
 			],
 			'scopy' => true,
@@ -652,7 +643,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => ["md" => "","unit" => "px"],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap{ width: {{iconWidth}}; height: {{iconWidth}}; }',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap{ width: {{iconWidth}}; height: {{iconWidth}}; }',
 				],
 			],
 			'scopy' => true,
@@ -725,7 +716,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-in-circle-icon{ color: {{iconAColor}}; }',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-in-circle-icon{ color: {{iconAColor}}; }',
 				],
 			],
 			'scopy' => true,
@@ -755,7 +746,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-icon-title{ color: {{iTitleAColor}}; }',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-icon-title{ color: {{iTitleAColor}}; }',
 				],
 			],
 			'scopy' => true,
@@ -767,7 +758,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap',
 				],
 			],
 			'scopy' => true,
@@ -779,7 +770,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap:hover',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap:hover',
 				],
 			],
 			'scopy' => true,
@@ -791,7 +782,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-circle-icon-wrap',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-circle-icon-wrap',
 				],
 			],
 			'scopy' => true,
@@ -816,7 +807,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap',
 				],
 			],
 			'scopy' => true,
@@ -841,7 +832,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap:hover',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap:hover',
 				],
 			],
 			'scopy' => true,
@@ -866,7 +857,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-circle-icon-wrap',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-circle-icon-wrap',
 				],
 			],
 			'scopy' => true,
@@ -884,7 +875,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap {border-radius: {{iconNRadius}};}',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap {border-radius: {{iconNRadius}};}',
 				],
 			],
 			'scopy' => true,
@@ -902,7 +893,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap:hover {border-radius: {{iconNRadius}};}',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap:hover {border-radius: {{iconNRadius}};}',
 				],
 			],
 			'scopy' => true,
@@ -920,7 +911,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-circle-icon-wrap {border-radius: {{iconARadius}};}',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-circle-icon-wrap {border-radius: {{iconARadius}};}',
 				],
 			],
 			'scopy' => true,
@@ -938,7 +929,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap',
 				],
 			],
 			'scopy' => true,
@@ -956,7 +947,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .interactive-circle-wrap .tpgb-circle-icon-wrap:hover',
+					'selector' => '{{PLUS_WRAP}} .ia-circle-wrap .tpgb-circle-icon-wrap:hover',
 				],
 			],
 			'scopy' => true,
@@ -974,7 +965,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-circle-icon-wrap',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-circle-icon-wrap',
 				],
 			],
 			'scopy' => true,
@@ -1077,7 +1068,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-content-title{ color: {{cTitleAColor}}; }',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-content-title{ color: {{cTitleAColor}}; }',
 				],
 			],
 			'scopy' => true,
@@ -1107,7 +1098,7 @@ function tpgb_tp_interactive_circle_info() {
 			'default' => '',
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-content-desc { color: {{cDescAColor}}; }',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-content-desc { color: {{cDescAColor}}; }',
 				],
 			],
 			'scopy' => true,
@@ -1143,7 +1134,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-content-inner',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-content-inner',
 				],
 			],
 			'scopy' => true,
@@ -1218,7 +1209,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-content-inner',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-content-inner',
 				],
 			],
 			'scopy' => true,
@@ -1272,7 +1263,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-content-inner, {{PLUS_WRAP}}.circle-style-1 .tpgb-interactive-circle-item.active .tpgb-circle-content-wrap {border-radius: {{contentARadius}};}',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-content-inner, {{PLUS_WRAP}}.circle-style-1 .tpgb-ia-circle-item.active .tpgb-circle-content-wrap {border-radius: {{contentARadius}};}',
 				],
 			],
 			'scopy' => true,
@@ -1326,7 +1317,7 @@ function tpgb_tp_interactive_circle_info() {
 			],
 			'style' => [
 				(object) [
-					'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .circle-content-inner, {{PLUS_WRAP}}.circle-style-1 .tpgb-interactive-circle-item.active .tpgb-circle-content-wrap',
+					'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .circle-content-inner, {{PLUS_WRAP}}.circle-style-1 .tpgb-ia-circle-item.active .tpgb-circle-content-wrap',
 				],
 			],
 			'scopy' => true,
@@ -1405,7 +1396,7 @@ function tpgb_tp_interactive_circle_info() {
 						'default' => '',
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-wrap { background: {{lineAColor}}; }',
+								'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-wrap { background: {{lineAColor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -1425,7 +1416,7 @@ function tpgb_tp_interactive_circle_info() {
 						'default' => '',
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}} .tpgb-interactive-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-inner { background: {{edgeAColor}}; }',
+								'selector' => '{{PLUS_WRAP}} .tpgb-ia-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-inner { background: {{edgeAColor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -1445,7 +1436,7 @@ function tpgb_tp_interactive_circle_info() {
 						'default' => '',
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}}.indicator-style-5 .tpgb-interactive-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-wrap::before { background: {{dotAColor}}; }',
+								'selector' => '{{PLUS_WRAP}}.indicator-style-5 .tpgb-ia-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-wrap::before { background: {{dotAColor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -1465,7 +1456,7 @@ function tpgb_tp_interactive_circle_info() {
 						'default' => '',
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}}.indicator-style-5 .tpgb-interactive-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-inner { border-color: {{circleAColor}}; }',
+								'selector' => '{{PLUS_WRAP}}.indicator-style-5 .tpgb-ia-circle-item.active .tpgb-circle-ext-indicator .tpgb-circle-shape-inner { border-color: {{circleAColor}}; }',
 							],
 						],
 						'scopy' => true,
@@ -1503,7 +1494,7 @@ function tpgb_tp_interactive_circle_info() {
 						'default' => ["md" => "","unit" => "s"],
 						'style' => [
 							(object) [
-								'selector' => '{{PLUS_WRAP}}.circle-continue-rotate .interactive-circle-inner, {{PLUS_WRAP}}.circle-continue-rotate .interactive-circle-inner .tpgb-circle-icon-wrap .circle-icon-inner, {{PLUS_WRAP}}.circle-continue-rotate .interactive-circle-inner .tpgb-circle-content-wrap { animation-duration: {{contiRotateSpeed}}; -moz-animation-duration: {{contiRotateSpeed}}; -webkit-animation-duration: {{contiRotateSpeed}}; }',
+								'selector' => '{{PLUS_WRAP}}.circle-continue-rotate .ia-circle-inner, {{PLUS_WRAP}}.circle-continue-rotate .ia-circle-inner .tpgb-circle-icon-wrap .circle-icon-inner, {{PLUS_WRAP}}.circle-continue-rotate .ia-circle-inner .tpgb-circle-content-wrap { animation-duration: {{contiRotateSpeed}}; -moz-animation-duration: {{contiRotateSpeed}}; -webkit-animation-duration: {{contiRotateSpeed}}; }',
 							],
 						],
 						'scopy' => true,

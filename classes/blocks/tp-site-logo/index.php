@@ -38,30 +38,30 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 	
 	$imgSrc ='';
 	if(!empty($imageStore) && !empty($imageStore['id'])){
-		$imgSrc = wp_get_attachment_image($imageStore['id'] , $imageSize, false, ['class' => 'image-logo-wrap normal-image '.esc_attr($sticky_class) ] );
-		$imgSrc = (!empty($imgSrc)) ? $imgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap normal-image '.esc_attr($sticky_class).'"/>';
+		$imgSrc = wp_get_attachment_image($imageStore['id'] , $imageSize, false, ['class' => 'image-logo-wrap tpgb-trans-ease normal-image '.esc_attr($sticky_class) ] );
+		$imgSrc = (!empty($imgSrc)) ? $imgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap tpgb-trans-ease normal-image '.esc_attr($sticky_class).'" alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}else if(!empty($imageStore['url'])){
 		$imgUrl = (isset($imageStore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($imageStore) : $imageStore['url'];
-		$imgSrc = '<img src="'.esc_url($imgUrl).'" class="image-logo-wrap normal-image '.esc_attr($sticky_class).'"/>';
+		$imgSrc = '<img src="'.esc_url($imgUrl).'" class="image-logo-wrap normal-image tpgb-trans-ease '.esc_attr($sticky_class).'" alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}
 	
 	$hImgSrc = '';
 	if(!empty($hvrImageStore) && !empty($hvrImageStore['id'])){
-		$hImgSrc = wp_get_attachment_image($hvrImageStore['id'] , $hvrImageSize, false, ['class' => 'image-logo-wrap' ] );
-		$hImgSrc = (!empty($hImgSrc)) ? $hImgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
+		$hImgSrc = wp_get_attachment_image($hvrImageStore['id'] , $hvrImageSize, false, ['class' => 'image-logo-wrap tpgb-trans-ease' ] );
+		$hImgSrc = (!empty($hImgSrc)) ? $hImgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap tpgb-trans-ease"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}else if(!empty($hvrImageStore['url'])){
 		$hvrimgUrl = (isset($hvrImageStore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($hvrImageStore) : $hvrImageStore['url'];
-		$hImgSrc = '<img src="'.esc_url($hvrimgUrl).'" class="image-logo-wrap"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
+		$hImgSrc = '<img src="'.esc_url($hvrimgUrl).'" class="image-logo-wrap tpgb-trans-ease"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}
 	
 	$sImgSrc = '';
 	if(!empty($stickyImg) && !empty($stickyImg['id'])){
 		$site_sImg = $stickyImg['id'];
-		$sImgSrc = wp_get_attachment_image($site_sImg , $sImgSize, false, ['class' => 'image-logo-wrap sticky-image' ] );
-		$sImgSrc = (!empty($sImgSrc)) ? $sImgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap sticky-image"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
+		$sImgSrc = wp_get_attachment_image($site_sImg , $sImgSize, false, ['class' => 'image-logo-wrap tpgb-trans-ease sticky-image' ] );
+		$sImgSrc = (!empty($sImgSrc)) ? $sImgSrc : '<img src="'.esc_url($default_img).'" class="image-logo-wrap tpgb-trans-ease sticky-image"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}else if(!empty($stickyImg['url'])){
 		$stImgSrc = (isset($stickyImg['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($stickyImg) : $stickyImg['url'];
-		$sImgSrc = '<img src="'.esc_url($stImgSrc).'" class="image-logo-wrap sticky-image"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
+		$sImgSrc = '<img src="'.esc_url($stImgSrc).'" class="image-logo-wrap tpgb-trans-ease sticky-image"  alt="'.esc_attr__('Site Logo','tpgb').'"/>';
 	}
 	
 	$url_link = $target = $nofollow = $link_attr = '';
@@ -73,21 +73,21 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 		$nofollow = (!empty($attributes['customURL']['nofollow'])) ? 'nofollow' : '';
 		$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['customURL']);
 	}
-	
+	$ariaLabel = (!empty($attributes['ariaLabel'])) ? esc_attr($attributes['ariaLabel']) : esc_attr__("Site Logo", 'tpgb');
 	$output = '';
-	$output .= '<div class="tpgb-site-logo tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
-		$output .= '<div class="site-logo-wrap '.esc_attr($normal_hover).'">';
+	$output .= '<div class="tpgb-site-logo tpgb-relative-block tpgb-trans-linear tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+		$output .= '<div class="site-logo-wrap tpgb-trans-ease '.esc_attr($normal_hover).'">';
 		if($logoType=='img'){
 			if(!empty($imageStore)){
 				
-				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo" '.$link_attr.'>';
+				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 					$output .= $imgSrc;
 					if(!empty($stickyLogo)){
 						$output .= $sImgSrc;
 					}
 				$output .= '</a>';
 				if($logoNmlDbl=='double' && !empty($hvrImageStore)){
-					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo hover-logo" '.$link_attr.'>';
+					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo image-logo hover-logo" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 						$output .= $hImgSrc;
 					$output .= '</a>';
 				}
@@ -95,18 +95,18 @@ function tpgb_tp_site_logo_render_callback( $attributes, $content) {
 		}
 		if($logoType=='svg'){
 			if(!empty($svgStore)){
-				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo" '.$link_attr.'>';
+				$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 					$svgUrl = (isset($svgStore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($svgStore) : $svgStore['url'];
 					$output .= '<img src="'.esc_url($svgUrl).'" class="image-logo-wrap normal-image '.esc_attr($sticky_class).'"/>';
 					if(!empty($stickyLogo)){
 						$stsvgUrl = (isset($stickySvg['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($stickySvg) : $stickySvg['url'];
-						$output .= '<img src="'.esc_url($stsvgUrl).'" class="image-logo-wrap sticky-image"/>';
+						$output .= '<img src="'.esc_url($stsvgUrl).'" class="image-logo-wrap tpgb-trans-ease sticky-image"/>';
 					}
 				$output .= '</a>';
 				if($logoNmlDbl=='double' && !empty($hvrSvgStore)){
 					$hvrsvgUrl = (isset($hvrSvgStore['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($hvrSvgStore) : $hvrSvgStore['url'];
-					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo hover-logo" '.$link_attr.'>';
-						$output .= '<img src="'.esc_url($hvrsvgUrl).'" class="image-logo-wrap"/>';
+					$output .= '<a href="'.esc_url($url_link).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" class="site-normal-logo svg-logo hover-logo" '.$link_attr.' aria-label="'.$ariaLabel.'">';
+						$output .= '<img src="'.esc_url($hvrsvgUrl).'" class="image-logo-wrap tpgb-trans-ease"/>';
 					$output .= '</a>';
 				}
 			}
@@ -277,6 +277,10 @@ function tpgb_site_logo() {
 		'markupSch' => [
 			'type' => 'boolean',
 			'default' => false,	
+		],
+		'ariaLabel' => [
+			'type' => 'string',
+			'default' => '',	
 		],
 	);
 	$attributesOptions = array_merge($attributesOptions	, $globalBgOption, $globalpositioningOption, $globalPlusExtrasOption);

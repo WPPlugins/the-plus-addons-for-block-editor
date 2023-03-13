@@ -3,16 +3,6 @@
 .tpgb-pricing-table .pricing-table-button{
 	text-align: center;
 }
-.tpgb-pricing-table {
-    position: relative;
-    display: block;
-    width: 100%;
-    -webkit-transition: all 0.3s;
-    -moz-transition: all 0.3s;
-    -o-transition: all 0.3s;
-    -ms-transition: all 0.3s;
-    transition: all 0.3s
-}
 .tpgb-pricing-table-widget {
     position: relative;
     display: block
@@ -23,19 +13,10 @@
     width: 100%;
     border-width: 0;
     border-style: solid;
-    -webkit-transition: all 0.3s;
-    -moz-transition: all 0.3s;
-    -o-transition: all 0.3s;
-    -ms-transition: all 0.3s;
     transition: all 0.3s
 }
 .tpgb-pricing-table .pricing-table-inner:hover {
     z-index: 1
-}
-.pricing-title-content {
-    position: relative;
-    display: block;
-    width: 100%
 }
 .pricing-title-content.style-1 {
     display: block;
@@ -60,7 +41,6 @@
     bottom: 0;
     right: 0;
     background-color: transparent;
-    transition: all 0.3s ease-in-out;
     z-index: -1
 }
 .tpgb-pricing-table .content-overlay-bg-color {
@@ -70,7 +50,6 @@
     bottom: 0;
     right: 0;
     background-color: transparent;
-    transition: all 0.3s ease-in-out;
     z-index: -1
 }
 .tpgb-pricing-table.hover_fadein .pricing-overlay-color {
@@ -90,7 +69,7 @@
 .tpgb-pricing-table.hover_slide_left .pricing-table-inner,.tpgb-pricing-table.hover_slide_right .pricing-table-inner,.tpgb-pricing-table.hover_slide_top .pricing-table-inner,.tpgb-pricing-table.hover_slide_bottom .pricing-table-inner {
     overflow: hidden
 }
-.tpgb-pricing-table.hover_slide_left .pricing-overlay-color,.tpgb-pricing-table.hover_slide_right .pricing-overlay-color,.tpgb-pricing-table.hover_slide_top .pricing-overlay-color,.tpgb-pricing-table.hover_slide_bottom .pricing-overlay-color {
+.tpgb-pricing-table.hover_slide_left .pricing-overlay-color, .tpgb-pricing-table.hover_slide_right .pricing-overlay-color, .tpgb-pricing-table.hover_slide_top .pricing-overlay-color, .tpgb-pricing-table.hover_slide_bottom .pricing-overlay-color {
     display: block;
     content: '';
     position: absolute;
@@ -100,7 +79,6 @@
     bottom: 0;
     width: 100%;
     height: 100%;
-    transition: 0.3s ease-out;
     background: transparent
 }
 .tpgb-pricing-table.hover_slide_left .pricing-overlay-color {
@@ -128,41 +106,6 @@
 }
 .tpgb-pricing-table.hover_slide_bottom:hover .pricing-overlay-color {
     bottom: 0
-}
-/* Stylish style-1 start */
-.pricing-content-wrap.listing-content.style-1 {
-	position: relative;
-	display: block;
-}
-.pricing-content-wrap.listing-content.style-1 .tpgb-icon-list-item {
-	margin-bottom: 5px;
-	display: -webkit-box;
-	display: -webkit-flex;
-	display: -ms-flexbox;
-	display: flex;
-	-webkit-box-align: start;
-	-webkit-align-items: flex-start;
-	-ms-flex-align: start;
-	align-items: flex-start;
-}
-.pricing-content-wrap.listing-content .tpgb-icon-list-item p {
-    margin-bottom: 0
-}
-.pricing-content-wrap.listing-content.style-1 .tpgb-icon-list-item:last-child {
-    margin-bottom: 0px!important
-}
-/* Stylish style-2 start */
-.pricing-content-wrap.listing-content.style-2 {
-    text-align: center;
-    display: block;
-    position: relative
-}
-.pricing-content-wrap.listing-content.style-2 .tpgb-icon-list-items .tpgb-icon-list-item {
-    border-bottom: 1px solid #d3d3d3;
-    padding: 5px
-}
-.pricing-content-wrap.listing-content.style-2 .tpgb-icon-list-items .tpgb-icon-list-item:last-child {
-    border-bottom: 0
 }
 .pricing-content-wrap.content-desc p {
     margin-bottom: 10px
@@ -235,13 +178,7 @@
     text-decoration: line-through!important;
     font-size: 20px
 }
-.tpgb-pricing-table .pricing-title,.tpgb-pricing-table .pricing-subtitle,.tpgb-pricing-table .pricing-icon,.pricing-price-wrap span.price-postfix-text,.pricing-price-wrap span.price-prefix-text,.pricing-price-wrap .pricing-price,.pricing-previous-price-wrap,.tpgb-pricing-table .pricing-content-wrap.listing-content .tpgb-icon-list-item,.tpgb-pricing-table .pricing-content-wrap.listing-content .tpgb-icon-list-item span.tpgb-icon-list-text,.tpgb-pricing-table .pricing-content-wrap.listing-content .tpgb-icon-list-item span.tpgb-icon-list-icon{
-    -webkit-transition: all 0.3s;
-    moz-transition: all 0.3s;
-    -o-transition: all 0.3s;
-    -ms-transition: all 0.3s;
-    transition: all 0.3s
-}
+
 /* pricing style-1 start */
 .tpgb-pricing-table.pricing-style-1 .pricing-table-inner {
     background: #fff;

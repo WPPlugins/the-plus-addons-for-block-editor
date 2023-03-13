@@ -57,7 +57,7 @@ function tpgb_tp_grid_render_callback( $attributes, $content) {
 	// Set Flex child css
 	if(!empty($showchild) ){
 		if(!empty($flexChild)){
-			$flexChildCss = Tp_Blocks_Helper::tpgb_flex_child_css( $flexChild , '.tpgb-block-'.esc_attr($block_id).'.tpgb-container-col div:nth-child' );
+			$flexChildCss = Tp_Blocks_Helper::tpgb_flex_child_css( $flexChild , '.tpgb-block-'.esc_attr($block_id).'.tpgb-container-col > *:nth-child' );
 		}
 	}
 
@@ -469,22 +469,14 @@ function tpgb_tp_grid() {
 							'default' => [
 								'md' => '',
 							],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-col-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ flex-shrink : {{flexShrink}} }',
-								],
-							],
+							'scopy' => true,
 						],
 						'flexGrow' => [
 							'type' => 'object',
 							'default' => [
 								'md' => '',
 							],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-col-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ flex-grow : {{flexGrow}} }',
-								],
-							],
+							'scopy' => true,
 						],
 						'flexBasis' => [
 							'type' => 'object',
@@ -492,30 +484,16 @@ function tpgb_tp_grid() {
 								'md' => '',
 								"unit" => '%',
 							],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-col-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ flex-basis : {{flexBasis}}% }',
-								],
-							],
+							'scopy' => true,
 						],
 						'flexselfAlign' => [
 							'type' => 'object',
 							'default' => [ 'md' => 'auto', 'sm' =>  '', 'xs' =>  '' ],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-col-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ align-self : {{flexselfAlign}} }',
-								],
-							],
 							'scopy' => true,
 						],
 						'flexOrder' => [
 							'type' => 'object',
 							'default' => [ 'md' => '', 'sm' =>  '', 'xs' =>  '' ],
-							'style' => [
-								(object) [ 
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-col-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ order : {{flexOrder}} }',
-								],
-							],
 							'scopy' => true,
 						],
 					],

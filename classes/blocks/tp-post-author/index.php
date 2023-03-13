@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Author
- * @since	: 1.3.0
+ * @since	: 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -27,13 +27,14 @@ function tpgb_tp_post_author_render_callback( $attr, $content) {
 		$author_bio =  get_the_author_meta('user_description',$post->post_author);
 		if( !empty( $ShowName ) ){
 			$author_name = get_the_author_meta('display_name', $post->post_author);
-			$outputname .='<a href="'.esc_url($author_page_url).'" class="author-name tpgb-author-trans" rel="'.esc_attr__('author','tpgb').'" >'.wp_kses_post($titleLabel).esc_html($author_name).'</a>';
+			$outputname .='<a href="'.esc_url($author_page_url).'" class="author-name tpgb-trans-linear" rel="'.esc_attr__('author','tpgb').'" >'.wp_kses_post($titleLabel).esc_html($author_name).'</a>';
 		}
 		if(!empty($ShowAvatar)){
-			$outputavatar .= '<a href="'.esc_url($author_page_url).'" rel="'.esc_attr__('author','tpgb').'" class="author-avatar tpgb-author-trans">'.get_avatar( get_the_author_meta('email',$post->post_author), 130 ).'</a>';
+			$author_name = get_the_author_meta('display_name', $post->post_author);
+			$outputavatar .= '<a href="'.esc_url($author_page_url).'" rel="'.esc_attr__('author','tpgb').'" aria-label="'.esc_attr($author_name).'" class="author-avatar tpgb-trans-linear">'.get_avatar( get_the_author_meta('email',$post->post_author), 130 ).'</a>';
 		}
 		if(!empty($ShowBio)){
-			$outputbio .= '<div class="author-bio tpgb-author-trans" >'.esc_html($author_bio).'</div>';
+			$outputbio .= '<div class="author-bio tpgb-trans-linear" >'.esc_html($author_bio).'</div>';
 		}
 
 		$user_meta=get_the_author_meta('roles',$post->post_author);
@@ -50,19 +51,19 @@ function tpgb_tp_post_author_render_callback( $attr, $content) {
 			$author_instagram = get_the_author_meta('author_instagram', $post->post_author);
 			$authorsocial .= '<div class="author-social">';
 				if(!empty($author_website)){
-					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_website).'" rel="'.esc_attr__("website","tpgb").'" target="_blank"><i class="fas fa-globe-asia"></i></a></div>';
+					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_website).'" aria-label="'.esc_attr__("website","tpgb").'" target="_blank"><i class="fas fa-globe-asia"></i></a></div>';
 				}
 				if(!empty($author_email)){
-					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_email).'" rel="'.esc_attr__("Email","tpgb").'" target="_blank"><i class="fas fa-envelope"></i></a></div>';
+					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_email).'" aria-label="'.esc_attr__("Email","tpgb").'" target="_blank"><i class="fas fa-envelope"></i></a></div>';
 				}
 				if(!empty($author_facebook)){
-					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_facebook).'" rel="'.esc_attr__("facebook","tpgb").'" target="_blank"><i class="fab fa-facebook-f"></i></a></div>';
+					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_facebook).'" aria-label="'.esc_attr__("facebook","tpgb").'" target="_blank"><i class="fab fa-facebook-f"></i></a></div>';
 				}
 				if(!empty($author_twitter)){
-					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_twitter).'" rel="'.esc_attr__("twitter","tpgb").'" target="_blank"><i class="fab fa-twitter" ></i></a></div>';
+					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_twitter).'" aria-label="'.esc_attr__("twitter","tpgb").'" target="_blank"><i class="fab fa-twitter" ></i></a></div>';
 				}
 				if(!empty($author_instagram)){
-					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_instagram).'" rel="'.esc_attr__("instagram","tpgb").'" target="_blank"><i class="fab fa-instagram"></i></a></div>';
+					$authorsocial .= '<div class="tpgb-author-social-list" ><a href="'.esc_url($author_instagram).'" aria-label="'.esc_attr__("instagram","tpgb").'" target="_blank"><i class="fab fa-instagram"></i></a></div>';
 				}
 			$authorsocial .='</div>';
 		}
@@ -202,7 +203,7 @@ function tpgb_post_author_content() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'ShowBio', 'relation' => '==', 'value' => true]],
+						'condition' => [(object) ['key' => 'ShowRole', 'relation' => '==', 'value' => true]],
 						'selector' => '{{PLUS_WRAP}} .tpgb-post-inner .author-role{color: {{roleColor}};}',
 					],
 				],
@@ -213,7 +214,7 @@ function tpgb_post_author_content() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'ShowBio', 'relation' => '==', 'value' => true]],
+						'condition' => [(object) ['key' => 'ShowRole', 'relation' => '==', 'value' => true]],
 						'selector' => '{{PLUS_WRAP}} .tpgb-post-inner:hover .author-role{color: {{roleHvrColor}};}',
 					],
 				],
@@ -392,7 +393,18 @@ function tpgb_post_author_content() {
 			'boxBorder' => [
 				'type' => 'object',
 				'default' => (object) [
-					'openBorder' => 0,
+					'openBorder' => 1,
+					'type' => 'solid',
+					'color' => '#f4f4f4',
+					'width' => (object) [
+						'md' => (object)[
+							'top' => '2',
+							'left' => '2',
+							'bottom' => '2',
+							'right' => '2',
+						],
+						'unit' => 'px',
+					],
 				],
 				'style' => [
 					(object) [

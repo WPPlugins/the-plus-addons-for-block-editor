@@ -310,7 +310,7 @@ class Tp_Generate_Blocks_Css {
 														if($matches){
 															if( !empty($output_array[1]) ){
 																foreach( $output_array[1] as $newKey ){
-																	if(gettype($block_value[$newKey]['value']['md']) == 'object' || gettype($block_value[$newKey]['value']['md']) == 'array'){
+																	if( (isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['md']) ) && (gettype($block_value[$newKey]['value']['md']) == 'object' || gettype($block_value[$newKey]['value']['md']) == 'array')){
 																		$dimension = $this->tp_objectField($block_value[$newKey]['value']['md'])['data'];
 																	}else{
 																		$dimension = $block_value[$newKey]['value']['md'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
@@ -339,7 +339,7 @@ class Tp_Generate_Blocks_Css {
 														if($matches){
 															if( !empty($output_array[1]) ){
 																foreach( $output_array[1] as $newKey ){
-																	if(gettype($block_value[$newKey]['value']['sm']) == 'object' || gettype($block_value[$newKey]['value']['sm']) == 'array'){
+																	if( (isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['sm'])) && (gettype($block_value[$newKey]['value']['sm']) == 'object' || gettype($block_value[$newKey]['value']['sm']) == 'array')){
 																		$dimension = $this->tp_objectField($block_value[$newKey]['value']['sm'])['data'];
 																	}else{
 																		$dimension = $block_value[$newKey]['value']['sm'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
@@ -368,9 +368,9 @@ class Tp_Generate_Blocks_Css {
 														if($matches){
 															if( !empty($output_array[1]) ){
 																foreach( $output_array[1] as $newKey ){
-																	if(gettype($block_value[$newKey]['value']['xs']) == 'object' || gettype($block_value[$newKey]['value']['xs']) == 'array'){
+																	if(isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['xs']) && (gettype($block_value[$newKey]['value']['xs']) == 'object' || gettype($block_value[$newKey]['value']['xs']) == 'array')){
 																		$dimension = $this->tp_objectField($block_value[$newKey]['value']['xs'])['data'];
-																	}else{
+																	}else if(isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['xs'])){
 																		$dimension = $block_value[$newKey]['value']['xs'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
 																	}
 																	$SelectorData = $this->singleField($SelectorData[0], $blockID, $newKey, $dimension,'tpgb');
@@ -441,7 +441,7 @@ class Tp_Generate_Blocks_Css {
 													$xs = array_merge($xs, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
 												}
 											} else {
-												if ($block_value[$attr_key]['value']) {
+												if ($block_value[$attr_key]['value'] != '') {
 													$isDynamic = false;
 													if( gettype($block_value[$attr_key]['value']) == 'string' && preg_match_all( '/<span data-tpgb-dynamic=(.*?)>(.*?)<\/span>/' , $block_value[$attr_key]['value'], $matches )){
 														if( isset($matches[1]) && !empty($matches[1]) ){
@@ -463,7 +463,7 @@ class Tp_Generate_Blocks_Css {
 									foreach($itemData as $attrKey => $attrValue) {
 										
 										if( isset( $attrValue['style'] ) && !empty( $attrValue['style'] ) ){
-												
+											
 											foreach($attrValue['style'] as $indexStyle => $selectData) {
 												$selectData = (array)$selectData;
 												$cssSelecor = isset($selectData['selector']) ? $selectData['selector'] : '';
@@ -571,15 +571,15 @@ class Tp_Generate_Blocks_Css {
 															}
 														}
 													}else{
-														if ($itemData[$attrKey]['value']) {
+														if ($itemData[$attrKey]['value'] != '') {
+															
 															$objectCss = $this->singleField($cssSelecor, $blockID, $attrKey, $itemData[$attrKey]['value'], 'tpgb', $itemData['_key']['value'] );
-															if(strpos($objectCss[0], '{{')){
+															if(isset($objectCss[0]) && strpos($objectCss[0], '{{')){
 																$matches = preg_match_all('/\{{(.*?)\}}/', $objectCss[0], $output_array);
 																if($matches){
 																	if( !empty($output_array[1]) ){
 																		foreach( $output_array[1] as $newKey ){
-																			if(gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array'){
-																			
+																			if(isset($block_value[$newKey]['value']) && (gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array')){
 																				$dimension = $this->tp_objectField($block_value[$newKey]['value'])['data'];
 																			}else{
 																				$dimension = $block_value[$newKey]['value'];
@@ -710,14 +710,14 @@ class Tp_Generate_Blocks_Css {
 															}
 														}
 													}else{
-														if ($itemData['value']) {
+														if ($itemData['value'] != '') {
 															$objectCss = $this->singleField($cssSelecor, $blockID, $itemIndex, $itemData['value'], 'tpgb' );
-															if(strpos($objectCss[0], '{{')){
+															if(isset($objectCss[0]) && strpos($objectCss[0], '{{')){
 																$matches = preg_match_all('/\{{(.*?)\}}/', $objectCss[0], $output_array);
 																if($matches){
 																	if( !empty($output_array[1]) ){
 																		foreach( $output_array[1] as $newKey ){
-																			if(gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array'){
+																			if(isset($block_value[$newKey]['value']) && (gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array')){
 																			
 																				$dimension = $this->tp_objectField($block_value[$newKey]['value'])['data'];
 																			}else{
@@ -779,7 +779,7 @@ class Tp_Generate_Blocks_Css {
 	/*
 	 * Condition attribute Style
 	 */
-	public function conditions_styling( $settings = [], $selectData= [], $key='', $indexStyle='' ){
+	public function conditions_styling( $settings = [], $selectData=[], $key='', $indexStyle='' ){
 		$check = true;
 			
 			$selectData = (array)$selectData;
@@ -801,7 +801,7 @@ class Tp_Generate_Blocks_Css {
 								}else if( gettype( $settings[$objData['key']]['value'] ) == 'object' || gettype( $settings[$objData['key']]['value'] ) == 'array' ){
 									$select = false;
 									
-									if( ($settings[$objData['key']]['value']['md'] == $objData['value']) || (isset($settings[$objData['key']]['value']['sm']) && $settings[$objData['key']]['value']['sm'] == $objData['value']) || (isset($settings[$objData['key']]['value']['xs']) && $settings[$objData['key']]['value']['xs'] == $objData['value']) ){
+									if( (isset($settings[$objData['key']]['value']['md']) && $settings[$objData['key']]['value']['md'] == $objData['value']) || (isset($settings[$objData['key']]['value']['sm']) && $settings[$objData['key']]['value']['sm'] == $objData['value']) || (isset($settings[$objData['key']]['value']['xs']) && $settings[$objData['key']]['value']['xs'] == $objData['value']) ){
 										$select = true;
 									}
 									
@@ -927,6 +927,7 @@ class Tp_Generate_Blocks_Css {
 		return $selector;
 	}
 
+
 	/*
 	 * Single Field Check
 	 */
@@ -934,7 +935,7 @@ class Tp_Generate_Blocks_Css {
 		$value = (gettype($value) === 'undefined' ? 'undefined' : gettype($value)) != 'object' ? $value : $this->tp_objectField($value)['data'];
 		if (gettype($style) == 'string') {
 			if ( !empty($style) ) {
-				if ( !empty($value) ) {
+				if ( $value != '' ) {
 					
 					$warpData = $this->replaceWarp($style, $blockID, $category);
 					if( $repeater!='' ){
@@ -1163,7 +1164,7 @@ class Tp_Generate_Blocks_Css {
 		if(isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='' && isset($val['fontFamily']['customFont']) && $val['fontFamily']['customFont'] !=''){
 		}else if (isset($val['fontFamily']) && $val['fontFamily']!='' && isset($val['fontFamily']['family']) && $val['fontFamily']['family'] !='' && $this->google_font_load()) {
 			if ( !in_array($val['fontFamily']['family'], ['Arial', 'Tahoma', 'Verdana', 'Helvetica', 'Times New Roman', 'Trebuchet MS', 'Georgia']) ) {
-				$cssfont = '@import url(https://fonts.googleapis.com/css?family=' . preg_replace('/\s/i', '+', $val['fontFamily']['family']) . ':' . (isset($val['fontFamily']['fontWeight']) ? $val['fontFamily']['fontWeight'] : 400) . ');';
+				$cssfont = '@import url(https://fonts.googleapis.com/css?family=' . preg_replace('/\s/i', '+', $val['fontFamily']['family']) . ':' . (isset($val['fontFamily']['fontWeight']) ? $val['fontFamily']['fontWeight'] : 400) . '&display=swap);';
 			}
 		}
 		$data = [ 'md' => [], 'sm' => [], 'xs' => [] ];
@@ -1338,14 +1339,19 @@ class Tp_Generate_Blocks_Css {
 	public function _device( $val, $selector ){
 		$val = (array) $val;
 		$data = [];
+
+		$unit = '';
+		if(!empty($val) && isset($val['unit']) && !empty($val['unit']) && $val['unit']!='c'){
+			$unit = $val['unit'];
+		}
 		if ($val && isset($val['md']) && $val['md']!='') {
-			$data['md'] =  str_replace('{{key}}', $val['md'] . (!empty($val['unit']) ? $val['unit'] : ''), $selector);
+			$data['md'] =  str_replace('{{key}}', $val['md'] . $unit, $selector);
 		}
 		if ($val && isset($val['sm']) && $val['sm']!='') {
-			$data['sm'] = str_replace('{{key}}', $val['sm'] . (!empty($val['unit']) ? $val['unit'] : ''), $selector);
+			$data['sm'] = str_replace('{{key}}', $val['sm'] . $unit, $selector);
 		}
 		if ($val && isset($val['xs']) && $val['xs']!='') {
-			$data['xs'] = str_replace('{{key}}', $val['xs'] . (!empty($val['unit']) ? $val['unit'] : ''), $selector);
+			$data['xs'] = str_replace('{{key}}', $val['xs'] . $unit, $selector);
 		}
 		return $data;
 	}
@@ -1370,7 +1376,7 @@ class Tp_Generate_Blocks_Css {
 	 * minify Style Css
 	 */
 	public function minify_css( $css ){
-		if(trim($css) === "") return $css;
+		if(trim((string) $css) === "") return $css;
 		return preg_replace(
 			array(
 				// Remove comment(s)

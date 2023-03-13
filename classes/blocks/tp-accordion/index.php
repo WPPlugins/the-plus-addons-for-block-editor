@@ -1,6 +1,6 @@
 <?php
 /* Block : Accordion
- * @since : 1.2.0
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -53,8 +53,8 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 				$active = 'active';
 			}
 
-			$loop_content .= '<div class="tpgb-accordion-item">';
-				$loop_content .= '<div id="'.(!empty($item['UniqueId']) ? esc_attr($item['UniqueId']) :'' ).'" class="tpgb-accordion-header '.esc_attr($titleAlign).' '.esc_attr($active).'"  role="tab" data-tab="'.esc_attr($i).'" >';
+			$loop_content .= '<div class="tpgb-accor-item tpgb-relative-block">';
+				$loop_content .= '<div id="'.(!empty($item['UniqueId']) ? esc_attr($item['UniqueId']) : 'tpag-tab-title-'.esc_attr($block_id).esc_attr($i) ).'" class="tpgb-accordion-header tpgb-trans-linear-before '.esc_attr($titleAlign).' '.esc_attr($active).'" role="tab" data-tab="'.esc_attr($i).'" aria-controls="tpag-tab-content-'.esc_attr($block_id).esc_attr($i).'">';
 					if($iconAlign == 'start'){
 						$loop_content .= $tgicon;
 					}
@@ -75,7 +75,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 
 				$loop_content .= '</div>';
 
-				$loop_content .= '<div class="tpgb-accordion-content '.esc_attr($active).'" role="tabpanel" data-tab="'.esc_attr($i).'" >';
+				$loop_content .= '<div id="tpag-tab-content-'.esc_attr($block_id).esc_attr($i).'" class="tpgb-accordion-content '.esc_attr($active).'" role="tabpanel" data-tab="'.esc_attr($i).'" aria-labelledby="'.(!empty($item['UniqueId']) ? esc_attr($item['UniqueId']) : 'tpag-tab-title-'.esc_attr($block_id).esc_attr($i) ).'">';
 					$loop_content .= '<div class="tpgb-content-editor '.esc_attr($descAlign).'">';
 						if( !empty($item['contentType']) && $item['contentType'] == 'content'){
 							$loop_content .= wp_kses_post($item['desc']);
@@ -87,7 +87,7 @@ function tpgb_tp_accordion_render_callback( $attributes, $content) {
 	}
 	
 	$output .= '<div class="tpgb-accordion tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
-		$output .= '<div class="tpgb-accordion-wrapper " data-type="accordion">';
+		$output .= '<div class="tpgb-accor-wrap " data-type="accordion" role="tablist">';
 			if( $accorType == 'editor' ){
 				$output .= $content;
 			}else{
@@ -296,7 +296,7 @@ function tpgb_tp_accordion() {
 			'tgiconGap' => [
 				'type' => 'object',
 				'default' => [ 
-					'md' => '',
+					'md' => '20',
 					"unit" => 'px',
 				],
 				'style' => [
@@ -355,7 +355,7 @@ function tpgb_tp_accordion() {
 			],
 			'titleActcolor' => [
 				'type' => 'string',
-				'default' => '',
+				'default' => '#6f14f1',
 				'style' => [
 					(object) [
 						'selector' => '{{PLUS_WRAP}} .tpgb-accordion-header.active .accordion-title{color : {{titleActcolor}}}',
@@ -376,7 +376,7 @@ function tpgb_tp_accordion() {
 			'titlePadding' => [
 				'type' => 'object',
 				'default' => (object) [ 
-					'md' => ['top' => '', 'bottom' => '', 'left' => '', 'right' => ''],
+					'md' => ['top' => '10', 'bottom' => '10', 'left' => '10', 'right' => '10'],
 					"unit" => 'px',
 				],
 				'style' => [
@@ -394,7 +394,7 @@ function tpgb_tp_accordion() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-accordion-wrapper .tpgb-accordion-item{ margin-bottom : {{accorBetspace}}}',
+						'selector' => '{{PLUS_WRAP}} .tpgb-accor-wrap .tpgb-accor-item{ margin-bottom : {{accorBetspace}}}',
 					]
 				],
 				'scopy' => true,
@@ -483,8 +483,9 @@ function tpgb_tp_accordion() {
 			'titleActbgtype' => [
 				'type' => 'object',
 				'default' => (object) [
-					'openBg'=> 0,
+					'openBg'=> 1,
 					'bgType' => 'color',
+					'bgDefaultColor' => '#f7f7f7'
 				],
 				'style' => [
 					(object) [

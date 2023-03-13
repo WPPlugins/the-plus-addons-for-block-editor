@@ -1,6 +1,6 @@
 <?php
 /* Block : Flip Box
- * @since : 1.3.0
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -62,7 +62,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 	}
 			
 	$output = '';
-    $output .= '<div class="tpgb-flipbox '.esc_attr($Sliderclass).' list-'.esc_attr($layoutType).' flip-box-style-1 tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-splide=\'' . json_encode($carousel_settings) . '\'>';
+    $output .= '<div class="tpgb-flipbox tpgb-relative-block '.esc_attr($Sliderclass).' list-'.esc_attr($layoutType).' flip-box-style-1 tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-splide=\'' . json_encode($carousel_settings) . '\'>';
 		if($layoutType=='listing'){
 			$output .= '<div class="flip-box-inner content_hover_effect ">';
 				$output .= '<div class="flip-box-bg-box">';
@@ -71,7 +71,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 							$output .= '<div class="service-flipbox-front bezier-1 no-backface origin-center">';
 								$output .= '<div class="service-flipbox-content width-full">';
 									if($iconType=='icon'){
-										$output .= '<span class="service-icon icon-'.esc_attr($iconStyle).'">';
+										$output .= '<span class="service-icon tpgb-trans-linear icon-'.esc_attr($iconStyle).'">';
 											$output .= '<i class="'.esc_attr($iconStore).'"></i>';
 										$output .= '</span>';
 									}
@@ -80,24 +80,24 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 									}
 									if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url']) ){
 										$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
+											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" role="none" data="'.esc_url($svgIcon['url']).'">';
 											$output .= '</object>';
 										$output .= '</div>';
 									}
 									$output .= '<div class="service-content">';
-										$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="service-title">'.wp_kses_post($title).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
+										$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="service-title tpgb-trans-linear">'.wp_kses_post($title).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
 									$output .= '</div>';
 								$output .= '</div>';
-								$output .= '<div class="flipbox-front-overlay"></div>';
+								$output .= '<div class="flipbox-front-overlay tpgb-trans-linear"></div>';
 							$output .= '</div>';
 							$output .= '<div class="service-flipbox-back fold-back-'.esc_attr($flipType).' no-backface bezier-1 origin-center text-'.esc_attr($backAlign).'">';
 								$output .= '<div class="service-flipbox-content width-full">';
-									$output .= '<div class="service-desc">'.wp_kses_post($description).'</div>';
+									$output .= '<div class="service-desc tpgb-trans-linear">'.wp_kses_post($description).'</div>';
 									if(!empty($backBtn)){
 										$output .= tpgb_getButtonRender($attributes);
 									}
 								$output .= '</div>';
-								$output .= '<div class="flipbox-back-overlay"></div>';
+								$output .= '<div class="flipbox-back-overlay tpgb-trans-linear"></div>';
 							$output .= '</div>';
 						$output .= '</div>';
 					$output .= '</div>';
@@ -120,7 +120,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 									$output .= '<div class="service-flipbox-front bezier-1 no-backface origin-center">';
 										$output .= '<div class="service-flipbox-content width-full">';
 											if($item['iconType']=='icon'){
-												$output .= '<span class="service-icon icon-'.esc_attr($iconStyle).'"></i>';
+												$output .= '<span class="service-icon tpgb-trans-linear icon-'.esc_attr($iconStyle).'"></i>';
 													$output .= '<i class="'.esc_attr($item['iconStore']).'"></i>';
 												$output .= '</span>';
 											}
@@ -136,24 +136,24 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 											}
 											if($item['iconType']=='svg' && isset($item['svgFIcon']) && isset($item['svgFIcon']['url'])){
 												$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($item['_key']).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-													$output .= '<object id="service-svg-'.esc_attr($item['_key']).'" type="image/svg+xml" data="'.$item['svgFIcon']['url'].'">';
+													$output .= '<object id="service-svg-'.esc_attr($item['_key']).'" type="image/svg+xml" role="none" data="'.$item['svgFIcon']['url'].'">';
 													$output .= '</object>';
 												$output .= '</div>';
 											}
 											$output .= '<div class="service-content">';
-												$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="service-title">'.wp_kses_post($item['title']).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
+												$output .= '<'.Tp_Blocks_Helper::validate_html_tag($titleTag).' class="service-title tpgb-trans-linear">'.wp_kses_post($item['title']).'</'.Tp_Blocks_Helper::validate_html_tag($titleTag).'>';
 											$output .= '</div>';
 										$output .= '</div>';
-										$output .= '<div class="flipbox-front-overlay"></div>';
+										$output .= '<div class="flipbox-front-overlay tpgb-trans-linear"></div>';
 									$output .= '</div>';
 									$output .= '<div class="service-flipbox-back fold-back-'.esc_attr($flipType).' no-backface bezier-1 origin-center text-'.esc_attr($backAlign).'">';
 										$output .= '<div class="service-flipbox-content width-full">';
-											$output .= '<div class="service-desc">'.wp_kses_post($item['description']).'</div>';
+											$output .= '<div class="service-desc tpgb-trans-linear">'.wp_kses_post($item['description']).'</div>';
 											if(!empty($backCarouselBtn)){
 												$output .=tpgb_getButtonRender($attributes,$item['btnUrl'],$item['btnText']);
 											}
 										$output .= '</div>';
-										$output .= '<div class="flipbox-back-overlay"></div>';
+										$output .= '<div class="flipbox-back-overlay tpgb-trans-linear"></div>';
 									$output .= '</div>';
 								$output .= '</div>';
 							$output .= '</div>';
@@ -187,7 +187,7 @@ function tpgb_getButtonRender($attributes,$itemBtnUrl='',$itemBtnText=''){
 	$btnUrl = (!empty($attributes['btnUrl'])) ? $attributes['btnUrl'] : '';
 	
 	$NewBtnText = ($layoutType=='carousel') ? $itemBtnText : $btnText;
-	$getBtnText = '<div class="btn-text">'.esc_html($NewBtnText).'</div>';
+	$getBtnText = '<div class="btn-text">'.wp_kses_post($NewBtnText).'</div>';
 	
 	$getbutton = '';
 	
@@ -821,7 +821,7 @@ function tpgb_flipbox() {
 		],
 		'titleNmlColor' => [
 			'type' => 'string',
-			'default' => '',
+			'default' => '#313131',
 			'style' => [
 				(object) [
 					'condition' => [(object) ['key' => 'title', 'relation' => '!=', 'value' => '' ]],
@@ -1322,13 +1322,13 @@ function tpgb_flipbox() {
 		'bgNmlShadow' => [
 			'type' => 'object',
 			'default' => (object) [
-				'openShadow' => 0,
+				'openShadow' => true,
 				'inset' => 0,
-				'horizontal' => 0,
-				'vertical' => 4,
-				'blur' => 8,
+				'horizontal' => 2,
+				'vertical' => 1,
+				'blur' => 30,
 				'spread' => 0,
-				'color' => "rgba(0,0,0,0.40)",
+				'color' => "rgba(0,0,0,0.10)",
 			],
 			'style' => [
 				(object) [
@@ -1340,13 +1340,13 @@ function tpgb_flipbox() {
 		'bgHvrShadow' => [
 			'type' => 'object',
 			'default' => (object) [
-				'openShadow' => 0,
+				'openShadow' => true,
 				'inset' => 0,
-				'horizontal' => 0,
-				'vertical' => 4,
-				'blur' => 8,
+				'horizontal' => 2,
+				'vertical' => 1,
+				'blur' => 30,
 				'spread' => 0,
-				'color' => "rgba(0,0,0,0.40)",
+				'color' => "rgba(0,0,0,0.10)",
 			],
 			'style' => [
 				(object) [

@@ -1382,7 +1382,7 @@ a.tpgb-panel-social {
     padding: 0;
     font-style: normal;
 	margin: 0 auto;
-    max-width: 85%;
+    max-width: 92%;
 }
 #tpgb_performance .smart-performace-desc-btn {
     font-size: 13px;
@@ -1400,6 +1400,14 @@ a.tpgb-panel-social {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+}
+#cmb2-metabox-tpgb_performance .cmb-th.tpgb-smart-loader-delay {
+    border-radius: 3px;
+    width: 42%;
+    flex-wrap: wrap;
+    margin: 15px 5px 0;
+    padding: 8px 10px;
+    font-size: 14px;
 }
 .tpgb-select-caching-type {
     display: block;
@@ -1467,8 +1475,19 @@ select#tpgb-cache-opt-performance {
     visibility: hidden;
     transition: all .3s ease;
     width: 400px;
-    z-index: 1;}
+    z-index: 11;
+}
 
+.tpgb-smart-loader-delay .tpgb-tooltip-dynamic:after {
+    content: 'Note : If this option enabled, Some 3rd party JS like FontAwesome Pro, Google Map, Lottiefiles will be delayed. It will be loaded based on Mouse event by user after page load.';
+    white-space: normal;
+    width: 300px;
+}
+.tpgb-smart-loader-delay.tpgb-load-defer .tpgb-tooltip-dynamic:after {
+    content: 'Note : If you enable this option, Your JS and CSS will be loaded with Defer Attribute. It will make HTML render of page faster and help getting better scores in Google Page Speed.';
+    white-space: normal;
+    width: 300px;
+}
 .tpgb-remove-dynamic-style  .tpgb-tooltip-dynamic:hover:after {
     opacity: 1;
     visibility: visible;
@@ -1495,7 +1514,9 @@ select#tpgb-cache-opt-performance {
     max-width: initial;
     text-align: left;
     margin-top: 10px;
-	}
+    line-height: 22px;
+    font-size: 14px;
+}
 #cmb2-metabox-tpgb_performance .tpgb-remove-dynamic-style .cmb-td {
     float: none;
     margin-top: 0;
@@ -1711,6 +1732,7 @@ form#tpgb_activate input.button-primary.tpgb-deactivate-btn:hover, form#tpgb_act
     margin: 0 0 25px;
     font-size: 14px;
 }
+
 /*Default Gutenberg Block*/
 /*Extra option rollback*/
 .tpgb-rollback-wrapper {

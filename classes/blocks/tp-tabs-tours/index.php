@@ -1,6 +1,6 @@
 <?php
 /* Block : Tabs And Tours
- * @since : 1.1.3
+ * @since : 2.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -72,11 +72,11 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 			}
 
 			$nav_loop .= '<div class="tpgb-tab-li">';
-				$nav_loop .= '<div class="tpgb-tab-header '.esc_attr($active).'" data-tab="'.esc_attr($j).'" role="tab" >';
+				$nav_loop .= '<div id="'.(!empty($item['uniqueId']) ? esc_attr($item['uniqueId']) : 'tpag-tab-title-'.esc_attr($block_id).esc_attr($j) ).'" class="tpgb-tab-header tpgb-trans-linear '.esc_attr($active).'" data-tab="'.esc_attr($j).'" role="tab" aria-controls="tpag-tab-content-'.esc_attr($block_id).esc_attr($j).'">';
 					if(!empty($item['innerIcon'])){
 						$nav_loop .= '<span class="tab-icon-wrap">';
 							if($item['iconFonts'] == 'font_awesome') {
-								$nav_loop .= '<i class="tab-icon '.esc_attr($item['innericonName']).'"> </i>';
+								$nav_loop .= '<i class="tab-icon tpgb-trans-linear '.esc_attr($item['innericonName']).'"> </i>';
 							}else if($item['iconFonts'] == 'image'){
 								if( !empty($item['iconImage']['id']) ){
 									$nav_loop .= wp_get_attachment_image($item['iconImage']['id'],$item['iconimageSize']);
@@ -85,7 +85,7 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 						$nav_loop .= '</span>';
 					}
 					if(!empty($titleShow)){
-						$nav_loop .= '<span>' .esc_html($item['tabTitle']). '</span>';
+						$nav_loop .= '<span>' .wp_kses_post($item['tabTitle']). '</span>';
 					}
 					
 				$nav_loop .= '</div>';
@@ -94,14 +94,14 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 		endforeach;
 	}
 	$tab_nav .= '<div class="tpgb-tabs-nav-wrapper '.esc_attr($navAlign).' '.($tabLayout=='vertical' ? esc_attr($alignclass) : '').' ">';
-		$tab_nav .= '<div class="tpgb-tabs-nav '.esc_attr($full_icon_class).'  '.esc_attr($full_width_nav).' '.esc_attr($underline_class).' ">';
+		$tab_nav .= '<div class="tpgb-tabs-nav tpgb-trans-linear '.esc_attr($full_icon_class).'  '.esc_attr($full_width_nav).' '.esc_attr($underline_class).' " role="tablist">';
 			$tab_nav .= $nav_loop;
 		$tab_nav .= '</div>';
 	$tab_nav .= '</div>';
 	
 	//Output tab content
 	$content_loop = '';
-	if(!empty($tablistRepeater)){
+	if(!empty($tablistRepeater)){ 
 		if($tabType == 'editor' ){
 			$content_loop .= $content;
 		}else{
@@ -115,11 +115,11 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 				}
 
 				// Set Tab Title For responsive accordian
-				$content_loop .= '<div class="tab-mobile-title '.esc_attr($active).' '.esc_attr($navAlign).'" data-tab="'.esc_attr($i).'" role="tab">';
+				$content_loop .= '<div class="tab-mobile-title '.esc_attr($active).' '.esc_attr($navAlign).'" data-tab="'.esc_attr($i).'">';
 					if(!empty($item['innerIcon'])){
 						$content_loop .= '<span class="tab-icon-wrap">';
 							if($item['iconFonts'] == 'font_awesome') {
-									$content_loop .= '<i class="tab-icon '.esc_attr($item['innericonName']).'"> </i>';
+									$content_loop .= '<i class="tab-icon tpgb-trans-linear '.esc_attr($item['innericonName']).'"> </i>';
 							}else if($item['iconFonts'] == 'image'){
 								if(!empty($item['iconImage']['id'])){
 									$content_loop .= wp_get_attachment_image($item['iconImage']['id'],$item['iconimageSize']);
@@ -127,10 +127,10 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 							} 
 						$content_loop .= '</span>';
 					}
-					$content_loop .= '<span>'.esc_attr($item['tabTitle']).'</span>';
+					$content_loop .= '<span>'.wp_kses_post($item['tabTitle']).'</span>';
 				$content_loop .= '</div>';
 
-				$content_loop .= '<div class="tpgb-tab-content '.esc_attr($active).'" data-tab="'.esc_attr($i).'"  role="tabpanel" >';
+				$content_loop .= '<div id="tpag-tab-content-'.esc_attr($block_id).esc_attr($i).'" class="tpgb-tab-content '.esc_attr($active).'" data-tab="'.esc_attr($i).'"  role="tabpanel" aria-labelledby="'.(!empty($item['UniqueId']) ? esc_attr($item['UniqueId']) : 'tpag-tab-title-'.esc_attr($block_id).esc_attr($i) ).'">';
 					$content_loop .= '<div class ="tpgb-content-editor" >';
 						if( !empty($item['contentType']) && $item['contentType'] == 'content'){
 							$content_loop .= wp_kses_post($item['tabDescription']);
@@ -142,10 +142,10 @@ function tpgb_tp_tabs_tours_render_callback( $attributes, $content) {
 		}
 	}
 
-	$tab_content .= '<div class="tpgb-tabs-content-wrapper" >' .$content_loop. '</div>';
+	$tab_content .= '<div class="tpgb-tabs-content-wrapper tpgb-trans-linear" >' .$content_loop. '</div>';
 	
 	$output .= '<div class="tpgb-tabs-tours tpgb-block-'.esc_attr($block_id).'  tab-view-'.esc_attr($tabLayout).' '.esc_attr($blockClass).'">';
-		$output .= '<div class="tpgb-tabs-wrapper '.esc_attr($responsive_class).' "    data-tab-default="1" data-tab-hover="no" >';
+		$output .= '<div class="tpgb-tabs-wrapper tpgb-relative-block '.esc_attr($responsive_class).' "    data-tab-default="1" data-tab-hover="no" >';
 			if($navPosition == 'top' || $navPosition == 'left'  ){
 				$output .= $tab_nav.$tab_content;
 			}else{
@@ -279,7 +279,7 @@ function tpgb_tp_tabs_tours() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-tabs-nav-wrapper .tpgb-tab-header  .tab-icon-wrap { font-size: {{iconSize}};}{{PLUS_WRAP}} .tpgb-tabs-nav-wrapper .tpgb-tab-header  .tab-icon-wrap img { max-width: {{iconSize}};}{{PLUS_WRAP}} .mobile-accordion .tab-mobile-title .tab-icon-wrap{ font-size: {{iconSize}}; }{{PLUS_WRAP}} .mobile-accordion .tab-mobile-title .tab-icon-wrap img{ max-width: {{iconSize}};}',
+						'selector' => '{{PLUS_WRAP}} .tpgb-tabs-nav-wrapper .tpgb-tab-header  .tab-icon-wrap { font-size: {{iconSize}};}{{PLUS_WRAP}} .tpgb-tabs-nav-wrapper .tpgb-tab-header .tab-icon-wrap img { max-width: {{iconSize}};}{{PLUS_WRAP}} .mobile-accordion .tab-mobile-title .tab-icon-wrap{ font-size: {{iconSize}}; }{{PLUS_WRAP}} .mobile-accordion .tab-mobile-title .tab-icon-wrap img{ max-width: {{iconSize}};}',
 					],
 				],
 				'scopy' => true,
@@ -289,8 +289,7 @@ function tpgb_tp_tabs_tours() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}} .tpgb-tabs-nav-wrapper .tpgb-tab-header  .tab-icon-wrap {color: {{iconColor}};}
-						{{PLUS_WRAP}} .mobile-accordion .tab-mobile-title .tab-icon-wrap{color: {{iconColor}};}',
+						'selector' => '{{PLUS_WRAP}} .tpgb-tabs-nav-wrapper .tpgb-tab-header  .tab-icon-wrap {color: {{iconColor}};}{{PLUS_WRAP}} .mobile-accordion .tab-mobile-title .tab-icon-wrap{color: {{iconColor}};}',
 					],
 				],
 				'scopy' => true,
@@ -482,7 +481,7 @@ function tpgb_tp_tabs_tours() {
 			'tabPadding' => [
 				'type' => 'object',
 				'default' => (object) [ 
-					'md' => (object) ['top' => '','bottom' => '', 'left'=> '','right' => ''],
+					'md' => (object) ['top' => 15,'bottom' => 15, 'left'=> 15,'right' => 15],
 					"unit" => 'px',
 				],
 				'style' =>[

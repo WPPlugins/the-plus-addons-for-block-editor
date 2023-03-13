@@ -8,8 +8,14 @@ function tpgb_tp_creative_image_callback( $settings, $content) {
 	
 	$block_id	= !empty($settings['block_id']) ? $settings['block_id'] : '';
 	$fancyBox = (!empty($settings['fancyBox'])) ? $settings['fancyBox'] : false;
+	$floatAlign = !empty($settings['floatAlign']) ? $settings['floatAlign'] : '';
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $settings );
 	
+	// Float Align Class
+	if(!empty($floatAlign) && $floatAlign!='none'){
+		$blockClass .= 'tpgb-image-'.esc_attr($floatAlign);
+	}
+
 	$contentImage = $imgID ='';
 	if ( isset( $settings['SelectImg']['id'] ) && !empty($settings['SelectImg']['id'])) {
 		$imgID = $settings['SelectImg']['id'];
@@ -64,7 +70,8 @@ function tpgb_tp_creative_image_callback( $settings, $content) {
 	
 	if ( ! empty( $settings['link']['url'] ) ) {
 		$link_attr = Tp_Blocks_Helper::add_link_attributes($settings['link']);
-		$html = '<a href="'.esc_url($href).'" '.$target.' '.$rel.' class="'.esc_attr($wrapperClass).'" '.$link_attr.'>' .$contentImage. '</a>';
+		$ariaLabelT = (!empty($settings['ariaLabel'])) ? esc_attr($settings['ariaLabel']) : esc_attr__('Creative Image','tpgb');
+		$html = '<a href="'.esc_url($href).'" '.$target.' '.$rel.' class="'.esc_attr($wrapperClass).'" '.$link_attr.' aria-label="'.$ariaLabelT.'">' .$contentImage. '</a>';
 	} else {
 		$tag = !empty($fancyBox) && empty($settings['ScrollParallax']) ? 'a' : 'div';
 		$fancyAttr =  !empty($fancyBox) ? 'href= "'.esc_url($fancyImg).'" data-fancybox="fancyImg-'.esc_attr($block_id).'"' : '';
@@ -84,8 +91,8 @@ function tpgb_tp_creative_image_callback( $settings, $content) {
 	$cssClass .= (!empty($settings["Alignment"]['xs'])) ? ' text-mobile-' . esc_attr($settings["Alignment"]['xs']) : '';
 
 	$uidWidget = uniqid("plus");
-	$output = '<div id="'.esc_attr($uidWidget).'" class="tpgb-creative-image tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
-		$output .= '<div class="tpgb-anim-img-parallax" >';
+	$output = '<div id="'.esc_attr($uidWidget).'" class="tpgb-creative-image tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+		$output .= '<div class="tpgb-anim-img-parallax tpgb-relative-block" >';
 			$output .= '<div class="tpgb-animate-image '.esc_attr($uid).' ' . trim( $cssClass ) . ' '.(!empty($fancyBox) ? 'tpgb-fancy-add' : '').'" '.$data_settings.'>
 				<figure>' . $html . '</figure>
 				</div>';
@@ -141,6 +148,10 @@ function tpgb_tp_creative_image_render() {
 					'nofollow' => ''
 				],
 			],
+			'ariaLabel' => [
+				'type' => 'string',
+				'default' => '',	
+			],
 			'ImgWidth' => [
 				'type' => 'object',
 				'default' => ['md' => '',"unit" => 'px'],
@@ -162,6 +173,10 @@ function tpgb_tp_creative_image_render() {
 			'showMaskImg' => [
 				'type' => 'boolean',
 				'default' => false,	
+			],
+			'floatAlign' => [
+				'type' => 'string',
+				'default' => 'none',
 			],
 			'MaskImg' => [
 				'type' => 'object',

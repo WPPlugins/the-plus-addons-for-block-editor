@@ -231,7 +231,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$dataattr['Postype_Def'] = $Defa_Postype;
 	$dataattr = htmlspecialchars(json_encode($dataattr), ENT_QUOTES, 'UTF-8');
 
-	$output .= '<div class="tpgb-search-bar tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-id="'.esc_attr($block_id).'" data-ajax_search= \'' .$dataattr. '\' data-result-setting= \''.$ResultOnOff.'\' data-genericfilter='.$GFarray.' data-pagination-data= \''.$PageJson.'\' data-acfdata='.esc_attr($AcfData).' data-default-data= \''.$DefaultSetting.'\'>';
+	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-id="'.esc_attr($block_id).'" data-ajax_search= \'' .$dataattr. '\' data-result-setting= \''.$ResultOnOff.'\' data-genericfilter='.$GFarray.' data-pagination-data= \''.$PageJson.'\' data-acfdata='.esc_attr($AcfData).' data-default-data= \''.$DefaultSetting.'\'>';
 		
 		if(!empty($overlayTgl)){
 			$output .= '<div class="tpgb-rental-overlay"></div>';
@@ -243,7 +243,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 				
 					$output .= '<div class="tpgb-input-label-field">';
 						if(!empty($searchLabel)){
-							$output .= '<label class="tpgb-search-label">'.esc_html__( $searchLabel, 'tpgb' ).'</label>';
+							$output .= '<label class="tpgb-search-label tpgb-trans-linear">'.esc_html( $searchLabel ).'</label>';
 						}
 					$output .= '</div>';
 					
@@ -272,7 +272,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 							$output .= '<button class="tpgb-search-btn" name="submit" >';
 								$output .= ($searchBtn['sIconPos'] == 'before') ? $GetMedia : '';
 								if(!empty($searchBtn['sBtnText'])){
-									$output .= '<span class="tpgb-search-btn-txt '.esc_attr($searchBtn['sIconPos']).'">'.esc_html__($searchBtn['sBtnText']).'</span>';
+									$output .= '<span class="tpgb-search-btn-txt '.esc_attr($searchBtn['sIconPos']).'">'.esc_html($searchBtn['sBtnText']).'</span>';
 								}
 								$output .= ($searchBtn['sIconPos'] == 'after') ? $GetMedia : '';
 							$output .= '</button>';
@@ -287,7 +287,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 		
 		$output .= '<div class="tpgb-search-area '.esc_attr($resultStyle).'">';
 			$output .= '<div class="tpgb-search-error"></div>';
-			$output .= '<div class="tpgb-search-header">';
+			$output .= '<div class="tpgb-search-header tpgb-trans-linear">';
 				if(!empty($resultVisSet['enTcount'])){
 					$output .= '<div class="tpgb-search-resultcount"></div>';
 				}
@@ -4349,7 +4349,7 @@ function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater){
 		$select .= '<input name="taxonomy" type="hidden" value="'.esc_attr($taxo).'">';
 	}
 	if(!empty($label)){
-		$select .= '<label class="tpgb-search-label">'.esc_html__( $label , 'tpgb' ).'</label>';
+		$select .= '<label class="tpgb-search-label tpgb-trans-linear">'.esc_html( $label ).'</label>';
 	}
 	
 	$DatName='';
@@ -4361,20 +4361,20 @@ function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater){
 	
 	$select .= '<div class="tpgb-sbar-dropdown">';
 		$select .= '<div class="tpgb-select">';
-			$select .= '<span class="search-selected-text">'.esc_html__($placeH).'</span><span class="tpgb-dd-icon"><i class="fas fa-chevron-down"></i></span>';
+			$select .= '<span class="search-selected-text">'.esc_html($placeH).'</span><span class="tpgb-dd-icon tpgb-trans-easeinout"><i class="fas fa-chevron-down"></i></span>';
 		$select .= '</div>';
 		$select .= '<input type="hidden" name="'.esc_attr($DatName).'" id="'.esc_attr($DatName).'" >';
 		$select .= '<ul class="tpgb-sbar-dropdown-menu">';
-			$select .= '<li id="" class="tpgb-searchbar-li">'.esc_html__($placeH).'</li>';
+			$select .= '<li id="" class="tpgb-searchbar-li">'.esc_html($placeH).'</li>';
 			foreach($data as $key => $label){
 				$LName = !empty($label['name']) ? $label['name'] : '';
 				$Lcount = !empty($label['count']) ? $label['count'] : 0;
 
 				$select .= '<li id="'.$key.'" class="tpgb-searchbar-li" >';
 					if($showCnt=='yes') {
-						$select .= esc_html__($LName) .' ('.esc_html__($Lcount).')';
+						$select .= esc_html($LName) .' ('.esc_html($Lcount).')';
 					}else {
-						$select .= esc_html__($LName);
+						$select .= esc_html($LName);
 					}
 					
 				$select .= '</li>';

@@ -1,9 +1,9 @@
 window.addEventListener('DOMContentLoaded', (event) => {
-  let allAccordion = document.querySelectorAll('.tpgb-accordion-wrapper');
+  let allAccordion = document.querySelectorAll('.tpgb-accor-wrap');
   if(allAccordion){
         allAccordion.forEach((el)=>{
           let accType = el.getAttribute('data-type'),
-              accrodionList = el.querySelectorAll('.tpgb-accordion-item');
+              accrodionList = el.querySelectorAll('.tpgb-accor-item');
 
           accrodionList.forEach((al)=>{
               let acBtn = al.querySelector('.tpgb-accordion-header');
@@ -57,8 +57,8 @@ window.addEventListener('DOMContentLoaded', (event) => {
             var hashOffset = getHash.getBoundingClientRect();
             window.scrollTo({top : hashOffset.top, behavior : "smooth"});
 
-            let mainAc = getHash.closest('.tpgb-accordion-wrapper'),
-                acList = mainAc.querySelectorAll('.tpgb-accordion-item');
+            let mainAc = getHash.closest('.tpgb-accor-wrap'),
+                acList = mainAc.querySelectorAll('.tpgb-accor-item');
             toggleFun(getHash, acList);
           }
           

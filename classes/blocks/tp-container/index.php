@@ -20,6 +20,11 @@ function tpgb_tp_container_render_callback( $attributes, $content) {
 	$colDir = (!empty($attributes['colDir'])) ? $attributes['colDir'] : '';
 
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
+	
+	if( !empty($contentWidth) && $contentWidth=='wide' && strpos($blockClass, 'alignwide') !== false ){
+		$blockClass = str_replace("alignwide","", $blockClass);
+	}
+
 	$sectionClass = '';
 	if( !empty( $height ) ){
 		$sectionClass .= ' tpgb-section-height-'.$height;
@@ -50,7 +55,7 @@ function tpgb_tp_container_render_callback( $attributes, $content) {
 	// Set Flex child css
 	if(!empty($showchild) ){
 		if(!empty($flexChild)){
-			$flexChildCss = Tp_Blocks_Helper::tpgb_flex_child_css( $flexChild , '.tpgb-block-'.esc_attr($block_id).'.tpgb-container-row .tpgb-container-col:nth-child'  );
+			$flexChildCss = Tp_Blocks_Helper::tpgb_flex_child_css( $flexChild , '.tpgb-block-'.esc_attr($block_id).'.tpgb-container-row > *:nth-child'  );
 		}
 	}
 
@@ -98,6 +103,10 @@ function tpgb_tp_container_row() {
 				'default' => '',
 			],
 			'contentWidth' => [
+				'type' => 'string',
+				'default' => 'wide',
+			],
+			'align' => [
 				'type' => 'string',
 				'default' => 'wide',
 			],
@@ -160,7 +169,7 @@ function tpgb_tp_container_row() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}.tpgb-container-row .tpgb-container-col{ padding: {{gutterSpace}}; }',
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-row > .tpgb-container-col{ padding: {{gutterSpace}}; }',
 					],
 				],
 			],
@@ -540,22 +549,14 @@ function tpgb_tp_container_row() {
 							'default' => [ 
 								'md' => '',
 							],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-row,{{PLUS_WRAP}}.tpgb-container-row-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ flex-shrink : {{flexShrink}} }',
-								],
-							],
+							'scopy' => true,
 						],
 						'flexGrow' => [
 							'type' => 'object',
 							'default' => [ 
 								'md' => '',
 							],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-row,{{PLUS_WRAP}}.tpgb-container-row-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ flex-grow : {{flexGrow}} }',
-								],
-							],
+							'scopy' => true,
 						],
 						'flexBasis' => [
 							'type' => 'object',
@@ -563,30 +564,16 @@ function tpgb_tp_container_row() {
 								'md' => '',
 								"unit" => '%',
 							],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-row,{{PLUS_WRAP}}.tpgb-container-row-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ flex-basis : {{flexBasis}}% }',
-								],
-							],
+							'scopy' => true,
 						],
 						'flexselfAlign' => [
 							'type' => 'object',
 							'default' => [ 'md' => 'auto', 'sm' =>  '', 'xs' =>  '' ],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-row,{{PLUS_WRAP}}.tpgb-container-row-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ align-self : {{flexselfAlign}} }',
-								],
-							],
 							'scopy' => true,
 						],
 						'flexOrder' => [
 							'type' => 'object',
 							'default' => [ 'md' => '', 'sm' =>  '', 'xs' =>  '' ],
-							'style' => [
-								(object) [
-									'selector' => '{{PLUS_WRAP}}.tpgb-container-row,{{PLUS_WRAP}}.tpgb-container-row-editor > .block-editor-inner-blocks > .block-editor-block-list__layout{ order : {{flexOrder}} }',
-								],
-							],
 							'scopy' => true,
 						],
 					],

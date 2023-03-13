@@ -57,9 +57,10 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	if($style=='style-2'){
 		$alignment=$style2Align;
 	}
+	$tranease = 'tpgb-trans-ease';
 		
 	$getCounterNo = '';
-	$getCounterNo .= '<h5 class="nc-counter-number">';
+	$getCounterNo .= '<h5 class="nc-counter-number '.esc_attr($tranease).'">';
 		if( (!empty($symbol) && $symbolPos=='before') || (!empty($preSymbol) && $symbolPos=='both') ){
 			$getCounterNo .= '<span class="counter-symbol-text">'.( (!empty($preSymbol) && $symbolPos=='both') ? wp_kses_post($preSymbol) : wp_kses_post($symbol)).'</span>';
 		}
@@ -78,20 +79,21 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	
 	$getTitle = '';
 	$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['linkURL']);
+	$ariaLabel = (!empty($attributes['ariaLabel'])) ? esc_attr($attributes['ariaLabel']) : ((!empty($title)) ? esc_attr($title) : esc_attr__("Number Counter", 'tpgb'));
 	if(!empty($linkURL)){
-		$getTitle .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+		$getTitle .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.' aria-label="'.esc_attr($title).'">';
 	}
-	$getTitle .= '<h6 class="counter-title">'.wp_kses_post($title).'</h6>';
+	$getTitle .= '<h6 class="counter-title '.esc_attr($tranease).'">'.wp_kses_post($title).'</h6>';
 	if(!empty($linkURL)){
 		$getTitle .= '</a>';
 	}
 	
 	$getIcon = '';
 	if(!empty($linkURL)){
-		$getIcon .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+		$getIcon .='<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 	}
-			$getIcon .= '<div class="counter-icon-inner shape-icon-'.esc_attr($iconStyle).'">';
-				$getIcon .= '<span class="counter-icon">';
+			$getIcon .= '<div class="counter-icon-inner shape-icon-'.esc_attr($iconStyle).' '.esc_attr($tranease).'">';
+				$getIcon .= '<span class="counter-icon '.esc_attr($tranease).'">';
 					$getIcon .= '<i class="'.esc_attr($iconStore).'"></i>';
 				$getIcon .= '</span>';
 			$getIcon .= '</div>';
@@ -101,9 +103,9 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	
 	$getImg = '';
 	if(!empty($linkURL)){
-		$getImg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+		$getImg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 	}
-			$getImg .= '<div class="counter-image-inner">';
+			$getImg .= '<div class="counter-image-inner '.esc_attr($tranease).'">';
 				$getImg .= $imgSrc;
 			$getImg .= '</div>';
 	if(!empty($linkURL)){
@@ -113,20 +115,19 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 	$getsvg = '';
 	$getsvg .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
 	if(!empty($linkURL)){
-		$getsvg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+		$getsvg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 	}
 		
-		$getsvg .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+		$getsvg .= '<object id="service-svg-'.esc_attr($block_id).'" role="none" type="image/svg+xml" data="'.$svgIcon['url'].'">';
 		$getsvg .= '</object>';
 
 	if(!empty($linkURL)){
 		$getsvg .= '</a>';
 	}
 	$getsvg .= '</div>';
-	
 	$output = '';
-    $output .= '<div class="tpgb-number-counter counter-'.esc_attr($style).' '.esc_attr($alignment).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
-		$output .= '<div class="number-counter-inner '.esc_attr($vCenter).'">';
+    $output .= '<div class="tpgb-number-counter tpgb-relative-block counter-'.esc_attr($style).' '.esc_attr($alignment).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+		$output .= '<div class="number-counter-inner tpgb-relative-block '.esc_attr($tranease).' '.esc_attr($vCenter).'">';
 			if($style=='style-1'){
 				$output .= '<div class="counter-wrap-content">';
 					if($iconType=='icon'){
@@ -207,6 +208,10 @@ function tpgb_number_counter() {
 				'target' => '',
 				'nofollow' => ''
 			],
+		],
+		'ariaLabel' => [
+			'type' => 'string',
+			'default' => '',	
 		],
 		'numValue' => [
 			'type' => 'string',

@@ -99,7 +99,7 @@ function tpgb_tp_post_listing_render_callback( $attributes ) {
 	if ( ! $query->have_posts() ) {
 		$output .='<h3 class="tpgb-no-posts-found">'.esc_html__( "No Posts found", "tpgb" ).'</h3>';
 	}else{
-		$output .= '<div id="'.esc_attr($block_id).'" class="tpgb-post-listing '.esc_attr($blockClass).' '.esc_attr($classattr).' " data-id="'.esc_attr($block_id).'" data-style="'.esc_attr($list_style).'"  data-layout="'.esc_attr($layout).'"  data-connection="tpgb_search"  >';
+		$output .= '<div id="'.esc_attr($block_id).'" class="tpgb-post-listing tpgb-relative-block  '.esc_attr($blockClass).' '.esc_attr($classattr).' " data-id="'.esc_attr($block_id).'" data-style="'.esc_attr($list_style).'"  data-layout="'.esc_attr($layout).'"  data-connection="tpgb_search"  >';
 			
 			$output .= '<div id="tpgb_list" class="tpgb-row post-loop-inner" >';
 				while ( $query->have_posts() ) {
@@ -663,9 +663,7 @@ function tpgb_tp_post_listing() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}.tpgb-post-listing.dynamic-style-1 .dynamic-list-content .tpgb-content-bottom, 
-										{{PLUS_WRAP}}.tpgb-post-listing.dynamic-style-2 .dynamic-list-content .tpgb-content-bottom,
-										{{PLUS_WRAP}}.tpgb-post-listing.dynamic-style-3 .dynamic-list-content .tpgb-content-bottom',
+						'selector' => '{{PLUS_WRAP}}.tpgb-post-listing.dynamic-style-1 .dynamic-list-content .tpgb-content-bottom, {{PLUS_WRAP}}.tpgb-post-listing.dynamic-style-2 .dynamic-list-content .tpgb-content-bottom,{{PLUS_WRAP}}.tpgb-post-listing.dynamic-style-3 .dynamic-list-content .tpgb-content-bottom',
 					],
 				],
 				'scopy' => true,

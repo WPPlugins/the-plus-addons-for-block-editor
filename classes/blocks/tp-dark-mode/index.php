@@ -25,7 +25,7 @@ function tpgb_tp_dark_mode_render_callback( $attributes, $content) {
 		$fixPosClass = 'fix-'.$fixedPos;
 	}
 	
-	$output .= '<div class="tpgb-dark-mode dark-pos-'.esc_attr($dmPosition).' darkmode-'.esc_attr($dmStyle).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-id="tpgb-block-'.esc_attr($block_id).'" data-save-cookies="'.esc_attr($saveCookies).'" data-match-os="'.esc_attr($matchOsTheme).'">';
+	$output .= '<div class="tpgb-dark-mode tpgb-relative-block dark-pos-'.esc_attr($dmPosition).' darkmode-'.esc_attr($dmStyle).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'" data-id="tpgb-block-'.esc_attr($block_id).'" data-save-cookies="'.esc_attr($saveCookies).'" data-match-os="'.esc_attr($matchOsTheme).'">';
 		$output .= '<div class="tpgb-dark-mode-wrap">';
 			
 			$output .= '<div class="tpgb-darkmode-toggle '.esc_attr($fixPosClass).'">';

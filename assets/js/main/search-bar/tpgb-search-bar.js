@@ -103,11 +103,13 @@
                             Headerclass = main[0].querySelector('.tpgb-search-header');
 
                         if(response.data.error && ErrorHtml.length > 0){
+                            ErrorHtml[0].style.cssText = "display:block";
                             ErrorHtml[0].innerHTML = response.data.message;
                             Headerclass.style.cssText = "display:none";
                             searcharea.slideDown(100);
                             return;
                         }else{
+                            ErrorHtml[0].style.cssText = "display:none";
                             Headerclass.style.cssText = "display:flex";
                             ErrorHtml[0].innerHTML = '';
                         }
@@ -158,6 +160,7 @@
 									}
                                 }
                         }else{
+                            ErrorHtml[0].style.cssText = "display:block";
                             ErrorHtml[0].innerHTML = Rsetting.errormsg;
                             Headerclass.style.cssText = "display:none";
                             searcharea.slideDown(400);
@@ -216,8 +219,8 @@
                     }
                 }
                 
-            output += '<div class="tpgb-ser-item '+ajaxsearch.styleColumn+'">';
-                output += '<a class="tpgb-serpost-link" '+Resultlink+' '+Resultlinktarget+' >';
+            output += '<div class="tpgb-ser-item tpgb-trans-linear '+ajaxsearch.styleColumn+'">';
+                output += '<a class="tpgb-serpost-link tpgb-trans-easeinout" '+Resultlink+' '+Resultlinktarget+' >';
     
                     if(Rsetting.ONThumb && data.thumb){
                         output += '<div class="tpgb-serpost-thumb">';

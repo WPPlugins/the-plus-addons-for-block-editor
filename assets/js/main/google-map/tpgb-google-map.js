@@ -1,5 +1,7 @@
-( function( $ ) {
+function tpgbInitMap() {
 	"use strict";
+    jQuery( document ).ready(function() {
+        var $ = jQuery;
 		var elements = document.querySelectorAll('.tpgb-adv-map');
 		Array.prototype.forEach.call(elements, function(el) {
 			var $this = $(el),
@@ -94,5 +96,5 @@
 			}
 			
 		});
-		
-})(jQuery);
+	});
+} 

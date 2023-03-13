@@ -46,15 +46,16 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	$i = 0;
 	// Overlay
 	$contentOverlay = '';
-	$contentOverlay .= '<div class="content-overlay-bg-color"></div>';
+	$contentOverlay .= '<div class="content-overlay-bg-color tpgb-trans-easeinout"></div>';
 	
 	//Get Icon
 	$getPriceIcon = '';
 	$icon_style = '';
+	$trlinr = 'tpgb-trans-linear';
 	if($iconType=='icon'){
 		$icon_style = $iconStyle ;
 	}
-	$getPriceIcon .= '<div class=" '.($iconType=='svg' ? ' tpgb-draw-svg' : ' pricing-icon' ).' icon-'.esc_attr($icon_style).'" '.($iconType=='svg' ? 'data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes"': '' ).' >';
+	$getPriceIcon .= '<div class=" '.($iconType=='svg' ? ' tpgb-draw-svg' : ' pricing-icon '.esc_attr($trlinr) ).' icon-'.esc_attr($icon_style).'" '.($iconType=='svg' ? 'data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes"': '' ).' >';
 		if($iconType=='icon'){
 			$getPriceIcon .= '<i class="'.esc_attr($iconStore).'"></i>';
 		}
@@ -67,7 +68,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 			$getPriceIcon .= $imgSrc;
 		}
 		if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
-			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
+			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" role="none" data="'.esc_url($svgIcon['url']).'">';
 			$getPriceIcon .= '</object>';
 		}
 	$getPriceIcon .= '</div>';
@@ -76,7 +77,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	$getPriceTitle = '';
 	if(!empty($title)){
 		$getPriceTitle .= '<div class="pricing-title-wrap">';
-			$getPriceTitle .= '<div class="pricing-title">'.wp_kses_post($title).'</div>';
+			$getPriceTitle .= '<div class="pricing-title '.esc_attr($trlinr).'">'.wp_kses_post($title).'</div>';
 		$getPriceTitle .= '</div>';
 	}
 	
@@ -84,13 +85,13 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	$getPriceSubTitle = '';
 	if(!empty($subTitle)){
 		$getPriceSubTitle .= '<div class="pricing-subtitle-wrap">';
-			$getPriceSubTitle .= '<div class="pricing-subtitle">'.wp_kses_post($subTitle).'</div>';
+			$getPriceSubTitle .= '<div class="pricing-subtitle '.esc_attr($trlinr).'">'.wp_kses_post($subTitle).'</div>';
 		$getPriceSubTitle .= '</div>'; 
 	}
 	
 	//Get Title-SubTitle Content
 	$getTitleContent = '';
-	$getTitleContent .= '<div class="pricing-title-content '.esc_attr($titleStyle).'">';
+	$getTitleContent .= '<div class="pricing-title-content tpgb-relative-block '.esc_attr($titleStyle).'">';
 		if($iconType!='none'){
 			$getTitleContent .= $getPriceIcon;
 		}
@@ -102,20 +103,20 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	$getPriceContent = '';
 	$getPriceContent .= '<div class="pricing-price-wrap '.esc_attr($priceStyle).'">';
 		if(!empty($disPrePrice)){
-			$getPriceContent .= '<span class="pricing-previous-price-wrap">';
+			$getPriceContent .= '<span class="pricing-previous-price-wrap '.esc_attr($trlinr).'">';
 				$getPriceContent .= wp_kses_post($prevPreText);
 				$getPriceContent .= wp_kses_post($prevPriceValue);
 				$getPriceContent .= wp_kses_post($prevPostText);
 			$getPriceContent .='</span>';
 		}
 		if(!empty($preText)){
-			$getPriceContent .= '<span class="price-prefix-text">'.wp_kses_post($preText).'</span>';
+			$getPriceContent .= '<span class="price-prefix-text '.esc_attr($trlinr).'">'.wp_kses_post($preText).'</span>';
 		}
 		if(isset($priceValue) && $priceValue!=''){
-			$getPriceContent .= '<span class="pricing-price">'.wp_kses_post($priceValue).'</span>'; 
+			$getPriceContent .= '<span class="pricing-price '.esc_attr($trlinr).'">'.wp_kses_post($priceValue).'</span>'; 
 		}
 		if(!empty($postText)){
-			$getPriceContent .= '<span class="price-postfix-text">'.wp_kses_post($postText).'</span>';
+			$getPriceContent .= '<span class="price-postfix-text '.esc_attr($trlinr).'">'.wp_kses_post($postText).'</span>';
 		}
 	$getPriceContent .= '</div>';
 		
@@ -140,14 +141,14 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 	}
 		
 	$output = '';
-    $output .= '<div class="tpgb-pricing-table pricing-'.esc_attr($style).' '.esc_attr($hoverStyle).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
-		 $output .= '<div class="pricing-table-inner">';
+    $output .= '<div class="tpgb-pricing-table tpgb-relative-block '.esc_attr($trlinr).' pricing-'.esc_attr($style).' '.esc_attr($hoverStyle).' tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).'">';
+		 $output .= '<div class="pricing-table-inner '.esc_attr($trlinr).'">';
 		if($style=='style-1'){
 			$output .= $getTitleContent;
 			$output .= $getPriceContent;
 			$output .= $getBtnCta;
 			$output .= $getWysiwygContent;
-			$output .= '<div class="pricing-overlay-color"></div>';
+			$output .= '<div class="pricing-overlay-color tpgb-trans-easeinout"></div>';
 		}
 		
 		$output .= '</div>';
