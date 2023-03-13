@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.1
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -326,6 +326,10 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 2.0.1 = 13 March 2023
+- Fix : TP Social Reviews : Minor Bug
+- Fix : TP Post Listing : Minor Bug
+
 = 2.0.0 = 13 March 2023
 - Improved: Revamped CSS File Structures and made all assets condition based for all 100+ Blocks and Features to make assets lightweight and improve the performance of the site.
 - Update : Full Site Editing(FSE) : 100+ Blocks and Features : Improved for Compatibility

@@ -99,28 +99,27 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 				
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('13 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.1','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Fix : TP Social Reviews : Minor Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : TP Post Listing : Minor Bug','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('13 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.0','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Accessibility: 100+ Blocks and Features: Aria Text and Accessibility related Updates based on Google Lighthouse','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update: 100+ Blocks and Features: Responsive Devices compatibility and improvements as required','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added: Fluid Typography: Font Size with Clamp Option','tpgb').'</li>';
+					echo '</ul>';
+					echo '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" title="'.esc_attr__('Change log','tpgb').'" target="_blank" rel="noopener noreferrer" style="color: #6f14f1;text-decoration: blink;margin-top: 10px;display: inline-block;">'.esc_html__('More Updates...','tpgb').'</a>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('27 Dec 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.4','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Fix : Core/Calender Block : Display Rules Attribute bug fix','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-				
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('24 Dec 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.3','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Update : Number Counter : Update Option of Prefix & Postfix Both Together','tpgb').'</li>';
-						echo '<li>'.esc_html__('Update : Latest version of Splide JS for Carousels- Update : Carousel Slider added Option : MouseWheel & Keyboard Accessibility','tpgb').'</li>';
-						echo '<li>'.esc_html__('Update : FlipBox Block : Back Side Alignment option Added','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Post Listing Block : Select Child Terms Fix','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Blocks Frontend CSS Bug','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-				
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('20 Nov 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.2','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Fix : Stylish List : Edit Page Error Bug','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Global Spacing : Save Bug','tpgb').'</li>';
 					echo '</ul>';
 				echo '</div>';
 				

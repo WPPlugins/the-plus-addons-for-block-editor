@@ -1,7 +1,7 @@
 <?php
 /**
  * Block : Social Reviews
- * @since 1.3.0.1
+ * @since 2.0.1
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -189,7 +189,10 @@ function tpgb_Facebook_Reviews($RData,$attr){
     }else{
         $Fbdata = get_transient("Fb-R-Data-$Key");
     }
-    $Fbdata = json_decode($Fbdata,true);
+    
+    if(!is_array($Fbdata)){
+        $Fbdata = json_decode($Fbdata,true);
+    }
 
     $Fb_status = (!empty($Fbdata['HTTP_CODE']) ? $Fbdata['HTTP_CODE'] : 400);
     if($Fb_status == 200){

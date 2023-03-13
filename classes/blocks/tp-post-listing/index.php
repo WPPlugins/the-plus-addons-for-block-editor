@@ -1161,12 +1161,12 @@ function tpgb_post_query($attr){
 	if(!empty($attr["postListing"]) && $attr["postListing"]=='related_post'){
 		global $post;
 		
-		if($post->post_type =='post'){
+		if(isset($post->post_type) && $post->post_type =='post'){
 			$tag_slug = 'term_id';
 			$tags = wp_get_post_tags($post->ID);
 		}else{
 			$tag_slug = 'slug';
-			$tags = wp_get_post_terms($post->ID,$attr['taxonomySlug']);
+			$tags = isset($post->ID) ? wp_get_post_terms($post->ID,$attr['taxonomySlug']) : [];
 		}
 		if ($tags && !empty($attr["postListing"]) && ($attr["relatedPost"]=='both' || $attr["relatedPost"]=='tags')) {	
 			$tag_ids = array();
@@ -1174,7 +1174,7 @@ function tpgb_post_query($attr){
 			foreach($tags as $individual_tag) $tag_ids[] = $individual_tag->$tag_slug;
 			
 			$query_args['post__not_in'] = array($post->ID);
-			 if($post->post_type =='post'){
+			if(isset($post->post_type) && $post->post_type =='post'){
 				$query_args['tag__in'] = $tag_ids;
 			}else{
 				$query_args['tax_query'] = array(						
@@ -1186,12 +1186,12 @@ function tpgb_post_query($attr){
 				);
 			}
 		}
-		if($post->post_type =='post'){
+		if(isset($post->post_type) && $post->post_type =='post'){
 			$categories_slug = 'cat_ID';
 			$categories = get_the_category($post->ID);
 		}else{
 			$categories_slug = 'slug';
-			$categories = wp_get_post_terms($post->ID,$attr['taxonomySlug']);
+			$categories = isset($post->ID) ? wp_get_post_terms($post->ID,$attr['taxonomySlug']) : [];
 		}
 
 		if ($categories && !empty($attr["relatedPost"]) && ($attr["relatedPost"]=='both' || $attr["relatedPost"]=='category')) {	
@@ -1200,7 +1200,7 @@ function tpgb_post_query($attr){
 			
 			$query_args['post__not_in'] = array($post->ID);
 
-			if($post->post_type =='post'){
+			if(isset($post->post_type) && $post->post_type =='post'){
 				$query_args['category__in'] = $category_ids;
 			}else{
 				$query_args['tax_query'] = array(						
