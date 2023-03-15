@@ -830,11 +830,17 @@ class Tp_Core_Init_Blocks {
 			return;
 		}
 
-		if(!class_exists('Kadence_Pro') && !class_exists('Kadence_Pro\Elements_Post_Type_Controller')){
+		if(!class_exists('Kadence_Pro') && !class_exists('Kadence_Pro\Elements_Controller') && !class_exists('Kadence_Pro\Elements_Post_Type_Controller')){
 			return;
 		}
+		
+		$kadence_element = [];
+		if(class_exists('Kadence_Pro\Elements_Post_Type_Controller')){
+			$kadence_element = Kadence_Pro\Elements_Post_Type_Controller::get_instance();
+		}else if(class_exists('Kadence_Pro\Elements_Controller')){
+			$kadence_element = Kadence_Pro\Elements_Controller::get_instance();
+		}
 
-		$kadence_element = Kadence_Pro\Elements_Post_Type_Controller::get_instance();
 		$kadence_args = array(
 			'post_type'              => 'kadence_element',
 			'no_found_rows'          => true,
@@ -848,7 +854,7 @@ class Tp_Core_Init_Blocks {
 
 		$kadence_posts = get_posts( $kadence_args );
 
-		if( !empty($kadence_posts) ){
+		if( !empty($kadence_posts) && !empty($kadence_element) ){
 			foreach ( $kadence_posts as $post ) {
 				$meta = $kadence_element->get_post_meta_array( $post );
 				if ( apply_filters( 'kadence_element_display', $kadence_element->check_element_conditionals( $post, $meta ), $post, $meta ) ) {

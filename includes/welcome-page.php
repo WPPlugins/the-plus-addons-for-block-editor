@@ -99,6 +99,15 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 				
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('14 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.2','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Compatibility: TP Container: Astra, Kadence, OceanWP, GeneratePress, Neve, Blocsy, BlockPress, and Twenty Twenty-Three Themes Testing, Improvement and Compatibility','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix: TP Draw SVG: Firefox Browser CSS Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Compatibility: Kadence Pro Plugin: Latest V1.0.9 compatibility','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('13 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.1','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Fix : TP Social Reviews : Minor Bug','tpgb').'</li>';
@@ -116,13 +125,6 @@ echo '<div class="tpgb-panel-welcome-page">';
 					echo '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" title="'.esc_attr__('Change log','tpgb').'" target="_blank" rel="noopener noreferrer" style="color: #6f14f1;text-decoration: blink;margin-top: 10px;display: inline-block;">'.esc_html__('More Updates...','tpgb').'</a>';
 				echo '</div>';
 
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('27 Dec 2021','tpgb').' <span class="changelog-version">'.esc_html__('1.2.4','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Fix : Core/Calender Block : Display Rules Attribute bug fix','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-				
 				echo '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" class="tpgb-panel-btn tpgb-mt-8" title="'.esc_attr__('change log','tpgb').'" target="_blank" rel="noopener noreferrer">'.esc_html__('Full Change log','tpgb').'</a>';
 			echo '</div>';
 			/*Welcome Change log*/

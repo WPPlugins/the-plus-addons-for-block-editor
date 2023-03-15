@@ -2328,28 +2328,33 @@ Class Tpgb_Library {
 				update_option( $option_name, $versions );
 			}
 
-			//2.0.1
-			if( version_compare( TPGB_VERSION, '2.0.1', '==' ) && !in_array( '2.0.1', $get_version ) ){
+			//2.0.2
+			if( version_compare( TPGB_VERSION, '2.0.2', '==' ) && !in_array( '2.0.2', $get_version ) ){
 				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$this->remove_dir_dynamic_style_files(TPGB_ASSET_PATH);
 				$versions = array_unique( array_merge( $get_version, $versions ) );
 				update_option('tpgb_save_updated_at', strtotime('now'),false);
 				update_option( $option_name, $versions );
-				//exiting plugin default on login register block
-				if(get_option( 'default_tpgb_load_opt' ) !== false){
-					$tpgb_normal_blocks_opts = get_option( 'tpgb_normal_blocks_opts' );
-					if( $tpgb_normal_blocks_opts !== false && isset($tpgb_normal_blocks_opts['enable_normal_blocks']) ){
-						$tpgb_normal_blocks_opts['enable_normal_blocks'] = array_merge($tpgb_normal_blocks_opts['enable_normal_blocks'], ['tp-login-register']);
-						update_option( 'tpgb_normal_blocks_opts', $tpgb_normal_blocks_opts );
-					}
+				
+				// Clear Litespeed cache
+				if(method_exists('LiteSpeed_Cache_API', 'purge_all')){
+					LiteSpeed_Cache_API::purge_all();
 				}
-				$action_delay = 'tpgb_delay_css_js';
-				if ( false === get_option($action_delay) ){
-					add_option( $action_delay, 'true' );
+
+				// W3 Total Cache.
+				if ( function_exists( 'w3tc_flush_all' ) ) {
+					w3tc_flush_all();
 				}
-				$action_defer = 'tpgb_defer_css_js';
-				if ( false === get_option($action_defer) ){
-					add_option( $action_defer, 'true' );
+
+				// WP Fastest Cache.
+				if ( ! empty( $GLOBALS['wp_fastest_cache'] ) && method_exists( $GLOBALS['wp_fastest_cache'], 'deleteCache' ) ) {
+					$GLOBALS['wp_fastest_cache']->deleteCache(true);
+				}
+
+				// WP Super Cache
+				if ( function_exists( 'wp_cache_clean_cache' ) ) {
+					global $file_prefix;
+					wp_cache_clean_cache( $file_prefix, true );
 				}
 			}
 			

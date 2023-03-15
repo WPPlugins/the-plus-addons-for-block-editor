@@ -109,6 +109,9 @@ h3.tpgb-posts-not-found{
 .page .entry .tpgb-section.alignfull{
     max-width: initial;
 }
+.page .entry .tpgb-container-row.alignfull {
+    max-width: none !important;
+}
 .single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button), .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button),.single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button):hover, .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button):hover,.single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button):focus, .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button):focus,.single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button):focus:not(.wp-block-button__link):not(.wp-block-file__button), .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button):focus:not(.wp-block-button__link):not(.wp-block-file__button){
     text-decoration: none;
 }
@@ -121,8 +124,11 @@ h3.tpgb-posts-not-found{
 .theme-astra .tpgb-product-listing article.product {
     padding: 0
 }
-.ast-single-post .entry-content .tpgb-section a {
+.ast-single-post .entry-content .tpgb-section a,.ast-single-post .entry-content .tpgb-container-row a {
     text-decoration: none
+}
+.entry-content[ast-blocks-layout] .tpgb-container-row.alignfull, .ast-no-sidebar .entry-content .alignfull {
+    max-width: initial !important;
 }
 /* Astra Theme*/
 
@@ -145,7 +151,21 @@ h3.tpgb-posts-not-found{
 .content-area .tpgb-circle-menu ul li,.content-area .tpgb-toc-wrap ul li,.excerpt-wrap .tpgb-circle-menu li,.excerpt-wrap .tpgb-toc-wrap li,.nv-content-wrap .tpgb-circle-menu li,.nv-content-wrap .tpgb-toc-wrap li {
     margin: 0
 }
+#neve_body .tpgb-container-row.alignfull {
+    max-width: initial !important;
+    width: 100vw;
+}
 /* Neve Theme */
+/* Kadence Theme */
+.wrap.kt-clear .tpgb-container-row.alignfull{
+    max-width: initial !important;
+}
+/* Kadence Theme */
+/* BlockPress Theme */
+.wp-site-blocks .tpgb-container-row.alignfull{
+    max-width: initial !important;
+}
+/* BlockPress Theme */
 /* Theme Compatibility Css */
 
 /* Global Position Css */
