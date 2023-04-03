@@ -1047,6 +1047,7 @@ Class Tpgb_Library {
 	public $transient_blocks = [];
 
 	public $post_assets_object = [];
+	public $block_ids = [];
 	
 	public $plus_uid = null;
 	public $requires_update;
@@ -1402,7 +1403,7 @@ Class Tpgb_Library {
 	public function plus_template_load_parse_blocks($blocks){
 		
 		$parse_content_template =[];
-		if(!empty($blocks) && isset($blocks) && !empty($this->plus_template_blocks)){
+		if(!$this->is_preview_mode() && !empty($blocks) && isset($blocks) && !empty($this->plus_template_blocks)){
 			if($this->plus_template_blocks){
 				$template_post_id = array_unique($this->plus_template_blocks);
 				
@@ -1428,7 +1429,7 @@ Class Tpgb_Library {
 	 * @since 1.1.2
 	 */
 	public function plus_do_block($post_id=''){
-		if(!empty($post_id) && isset($post_id)){
+		if(!$this->is_preview_mode() && !empty($post_id) && isset($post_id)){
 			$block_post = get_post( $post_id );
 			if ( ! is_wp_error( $block_post ) ) {
 				$this->plus_template_blocks[] = $post_id;
@@ -1690,7 +1691,6 @@ Class Tpgb_Library {
 		}
 		
 		//delay js like fontawesome,google map, lottiefiles
-
 		if(has_filter('tpgb_onloader_scripts')) {
 			$scripts_loader = apply_filters('tpgb_onloader_scripts', $scripts_loader, $elements, $plus_version);
 		}
@@ -1883,6 +1883,32 @@ Class Tpgb_Library {
 		}
     }
 	
+	/**
+	 * Enqueue FSE Theme
+	 *
+	 * @since 2.0.3
+	 */
+	public function assets_fse_theme() {
+		global $_wp_current_template_content;
+		if ( $_wp_current_template_content ) {
+			$dynamic_id	= get_queried_object_id();
+			$blocks = parse_blocks( $_wp_current_template_content );
+			if(!empty($blocks) && class_exists('Tpgb_Get_Blocks')){
+				$post_obj = new Tpgb_Get_Blocks( 'post', $dynamic_id );
+				$templates = $post_obj->block_reference_id($blocks);
+				$post_obj->tpgb_post_block_css('post', $dynamic_id);
+				if(isset($post_obj->transient_blocks) && !empty($post_obj->transient_blocks)){
+					$post_obj->enqueue_scripts( $this->dependency );
+				}
+				if(!empty($templates)){
+					foreach($templates as $temp_id){
+						$this->header_init_css_js('post', $temp_id );
+					}
+				}
+			}
+		}
+	}
+
 	/*
 	 * Frontend Load Plus Styles and Scripts
 	 * @since 2.0.0
@@ -1909,6 +1935,8 @@ Class Tpgb_Library {
 					if (empty($elements)) {
 						return;
 					}
+				}else if ( wp_is_block_theme() ) {
+					$this->assets_fse_theme();
 				}
 				
 
@@ -2329,7 +2357,7 @@ Class Tpgb_Library {
 			}
 
 			//2.0.2
-			if( version_compare( TPGB_VERSION, '2.0.2', '==' ) && !in_array( '2.0.2', $get_version ) ){
+			if( version_compare( TPGB_VERSION, '2.0.3', '==' ) && !in_array( '2.0.0', $get_version ) && !in_array( '2.0.1', $get_version ) && !in_array( '2.0.2', $get_version ) && !in_array( '2.0.3', $get_version ) ){
 				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$this->remove_dir_dynamic_style_files(TPGB_ASSET_PATH);
 				$versions = array_unique( array_merge( $get_version, $versions ) );
@@ -2384,11 +2412,17 @@ Class Tpgb_Library {
 	 */
 	public function render_block( $block_content, $block ) {
 		
+		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+			return $block_content;
+		}
 		if ( $block['blockName'] ) {
 			$options = (!empty($block['attrs'])) ? $block['attrs'] : '';
-			if(class_exists('Tpgb_Get_Blocks')){
-				$new_blocks = Tpgb_Get_Blocks::get_instance()->plus_blocks_options( $options, $block['blockName'] );
-				$this->transient_blocks = array_merge($this->transient_blocks, $new_blocks);
+			if(!empty($options) && class_exists('Tpgb_Get_Blocks') && $this->check_generate_script()===true){
+				if( isset($options['block_id']) && !in_array($options['block_id'], $this->block_ids) ){
+					$new_blocks = Tpgb_Get_Blocks::get_instance()->plus_blocks_options( $options, $block['blockName'] );
+					$this->transient_blocks = array_merge($this->transient_blocks, $new_blocks);
+					$this->block_ids[] = $options['block_id'];
+				}
 			}
 			
 			$this->transient_blocks[] = $block['blockName'];
@@ -2584,8 +2618,8 @@ Class Tpgb_Library {
 	public function __construct() {
 		$this->get_registered_blocks();
 		$this->plus_template_blocks = [];
-		
 		add_filter( 'render_block', [ $this, 'render_block' ], 1000, 2 );
+		
 		add_filter('plus_template_parse_blocks', [ $this, 'plus_template_load_parse_blocks']);
 		add_action('wp_footer', array($this, 'generate_scripts_frontend')); //wp_print_footer_scripts
 

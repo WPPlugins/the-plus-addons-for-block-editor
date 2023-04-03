@@ -187,6 +187,9 @@ if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
         public function tpgb_settings_pro_link( $links ){
             // Settings link.
             if ( current_user_can( 'manage_options' ) ) {
+                $free_vs_pro = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url('https://theplusblocks.com/free-vs-pro/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links'), __( 'FREE vs Pro', 'tpgb' ) );
+                $links = (array) $links;
+                $links[] = $free_vs_pro;
                 $need_help = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url('https://store.posimyth.com/get-support/tpag/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links'), __( 'Need Help?', 'tpgb' ) );
                 $links = (array) $links;
                 $links[] = $need_help;

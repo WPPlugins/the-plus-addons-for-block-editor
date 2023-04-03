@@ -99,30 +99,29 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 				
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('03 April 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.3','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : TP Search Bar : Query Include/Exclude terms from search result','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : TP Pricing List : Add RichText for Price Field','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : Social Review : Add Disable option for Social Icon and Profile','tpgb').'</li>';
+						echo '<li>'.esc_html__('Compatibility : FSE Block Theme ','tpgb').'</li>';
+						echo '<li>'.esc_html__('Compatibility : WordPress 6.2','tpgb').'</li>';
+						echo '<li>'.esc_html__('Compatibility : TP Container : GeneratePress Theme','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Gravity Form : Display Rules Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Frontend  Caching Performance code 80% Improvement','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Backend Editor Reusable blocks use Loop Listing improve loading Performance Editor Side','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Accordion : Minor JS Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : More Improvements and Bugs Fixes','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('14 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.2','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Compatibility: TP Container: Astra, Kadence, OceanWP, GeneratePress, Neve, Blocsy, BlockPress, and Twenty Twenty-Three Themes Testing, Improvement and Compatibility','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix: TP Draw SVG: Firefox Browser CSS Bug','tpgb').'</li>';
 						echo '<li>'.esc_html__('Compatibility: Kadence Pro Plugin: Latest V1.0.9 compatibility','tpgb').'</li>';
 					echo '</ul>';
-				echo '</div>';
-
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('13 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.1','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Fix : TP Social Reviews : Minor Bug','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : TP Post Listing : Minor Bug','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('13 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.0','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Accessibility: 100+ Blocks and Features: Aria Text and Accessibility related Updates based on Google Lighthouse','tpgb').'</li>';
-						echo '<li>'.esc_html__('Update: 100+ Blocks and Features: Responsive Devices compatibility and improvements as required','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added: Fluid Typography: Font Size with Clamp Option','tpgb').'</li>';
-					echo '</ul>';
-					echo '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" title="'.esc_attr__('Change log','tpgb').'" target="_blank" rel="noopener noreferrer" style="color: #6f14f1;text-decoration: blink;margin-top: 10px;display: inline-block;">'.esc_html__('More Updates...','tpgb').'</a>';
 				echo '</div>';
 
 				echo '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" class="tpgb-panel-btn tpgb-mt-8" title="'.esc_attr__('change log','tpgb').'" target="_blank" rel="noopener noreferrer">'.esc_html__('Full Change log','tpgb').'</a>';

@@ -237,6 +237,16 @@ class Tp_Generate_Blocks_Css {
 							$dynamicAttr[$key] = $val;
 						}
 					}
+					if ( isset($attributes['ref']) && !empty( $attributes['ref'] ) ) {
+						$post_data = get_post( $attributes['ref'] );
+						$content = (isset($post_data->post_content)) ? $post_data->post_content : ''; 
+						$parse_blocks = parse_blocks( $content );
+						if(!empty($parse_blocks)){
+							foreach ($parse_blocks as $block) {
+								self::$all_attributes = $this->parse_block_settings($block, $dynamic);
+							}
+						}
+					}
 					$attributes = $dynamicAttr;
 				}
 				
@@ -310,10 +320,13 @@ class Tp_Generate_Blocks_Css {
 														if($matches){
 															if( !empty($output_array[1]) ){
 																foreach( $output_array[1] as $newKey ){
+																	if(gettype($block_value[$newKey]['value']) == 'object'){
+																		$block_value[$newKey]['value'] = (array)$block_value[$newKey]['value'];
+																	}
 																	if( (isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['md']) ) && (gettype($block_value[$newKey]['value']['md']) == 'object' || gettype($block_value[$newKey]['value']['md']) == 'array')){
 																		$dimension = $this->tp_objectField($block_value[$newKey]['value']['md'])['data'];
-																	}else{
-																		$dimension = $block_value[$newKey]['value']['md'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
+																	}else if(isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['md'])){
+																			$dimension = $block_value[$newKey]['value']['md'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
 																	}
 																	$SelectorData = $this->singleField($SelectorData[0], $blockID, $newKey, $dimension,'tpgb');
 																}
@@ -339,10 +352,13 @@ class Tp_Generate_Blocks_Css {
 														if($matches){
 															if( !empty($output_array[1]) ){
 																foreach( $output_array[1] as $newKey ){
+																	if(gettype($block_value[$newKey]['value']) == 'object'){
+																		$block_value[$newKey]['value'] = (array)$block_value[$newKey]['value'];
+																	}
 																	if( (isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['sm'])) && (gettype($block_value[$newKey]['value']['sm']) == 'object' || gettype($block_value[$newKey]['value']['sm']) == 'array')){
 																		$dimension = $this->tp_objectField($block_value[$newKey]['value']['sm'])['data'];
-																	}else{
-																		$dimension = $block_value[$newKey]['value']['sm'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
+																	}else if(isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['sm'])){
+																			$dimension = $block_value[$newKey]['value']['sm'] . (isset($block_value[$newKey]['value']['unit']) ? $block_value[$newKey]['value']['unit'] : '');
 																	}
 																	$SelectorData = $this->singleField($SelectorData[0], $blockID, $newKey, $dimension,'tpgb');
 																}
@@ -368,6 +384,9 @@ class Tp_Generate_Blocks_Css {
 														if($matches){
 															if( !empty($output_array[1]) ){
 																foreach( $output_array[1] as $newKey ){
+																	if(gettype($block_value[$newKey]['value']) == 'object'){
+																		$block_value[$newKey]['value'] = (array)$block_value[$newKey]['value'];
+																	}
 																	if(isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['xs']) && (gettype($block_value[$newKey]['value']['xs']) == 'object' || gettype($block_value[$newKey]['value']['xs']) == 'array')){
 																		$dimension = $this->tp_objectField($block_value[$newKey]['value']['xs'])['data'];
 																	}else if(isset($block_value[$newKey]['value']) && isset($block_value[$newKey]['value']['xs'])){
@@ -579,6 +598,9 @@ class Tp_Generate_Blocks_Css {
 																if($matches){
 																	if( !empty($output_array[1]) ){
 																		foreach( $output_array[1] as $newKey ){
+																			if(gettype($block_value[$newKey]['value']) == 'object'){
+																				$block_value[$newKey]['value'] = (array)$block_value[$newKey]['value'];
+																			}
 																			if(isset($block_value[$newKey]['value']) && (gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array')){
 																				$dimension = $this->tp_objectField($block_value[$newKey]['value'])['data'];
 																			}else{
@@ -717,6 +739,9 @@ class Tp_Generate_Blocks_Css {
 																if($matches){
 																	if( !empty($output_array[1]) ){
 																		foreach( $output_array[1] as $newKey ){
+																			if(gettype($block_value[$newKey]['value']) == 'object'){
+																				$block_value[$newKey]['value'] = (array)$block_value[$newKey]['value'];
+																			}
 																			if(isset($block_value[$newKey]['value']) && (gettype($block_value[$newKey]['value']) == 'object' || gettype($block_value[$newKey]['value']) == 'array')){
 																			
 																				$dimension = $this->tp_objectField($block_value[$newKey]['value'])['data'];

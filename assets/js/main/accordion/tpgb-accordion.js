@@ -1,4 +1,4 @@
-window.addEventListener('DOMContentLoaded', (event) => {
+document.addEventListener('DOMContentLoaded', (event) => {
   let allAccordion = document.querySelectorAll('.tpgb-accor-wrap');
   if(allAccordion){
         allAccordion.forEach((el)=>{
@@ -49,7 +49,7 @@ window.addEventListener('DOMContentLoaded', (event) => {
       }
 
       var hash = window.location.hash;
-      window.addEventListener("DOMContentLoaded", () =>{
+      document.addEventListener("DOMContentLoaded", () =>{
         if(hash!='' && hash!=undefined){
           let getHash = document.querySelector(hash);
 

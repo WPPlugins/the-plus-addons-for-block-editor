@@ -25,6 +25,10 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$preSuggest = (!empty($attr['preSuggest'])) ? $attr['preSuggest'] : false;
 	$suggestText = (!empty($attr['suggestText'])) ? $attr['suggestText'] : '';
 	$overlayTgl = (!empty($attr['overlayTgl'])) ? $attr['overlayTgl'] : false;
+
+	$includeTerms = (!empty($attr['includeTerms'])) ? json_decode($attr['includeTerms']) : '';
+	$excludeTerms = (!empty($attr['excludeTerms'])) ? json_decode($attr['excludeTerms']) : '';
+	$taxonomySlug = (!empty($attr['taxonomySlug'])) ? $attr['taxonomySlug'] : '';
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attr );
 
@@ -194,6 +198,9 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 		'Def_Tex' => '',
 		'SpecialCTP' => $SpecialCTP,
 		'SpecialCTPType' => $SpecialCTPType,
+		'excludeTerms' => $excludeTerms,
+		'includeTerms' => $includeTerms,
+		'taxonomySlug' => $taxonomySlug,
 	);
 	$DefaultSetting = json_encode( $DefaultSettingg, true);
 	
@@ -544,6 +551,18 @@ function tpgb_search_bar() {
 					],
 				],
 				'scopy' => true,
+			],
+			'taxonomySlug' => [
+				'type' => 'string',
+				'default' => '',
+			],
+			'includeTerms' => [
+				'type' => 'string',
+        		'default' => '[]',
+			],
+			'excludeTerms' => [
+				'type' => 'string',
+        		'default' => '[]',
 			],
 			'ajaxsearch' => [
 				'type' => 'boolean',
@@ -4062,7 +4081,7 @@ function tpgb_search(){
 			$AllData=$GTitle=$GExcerpt=$Gcontent=$GName=$PCat=$PTag=$ACFData=[];
 			
 			$Result = ($GFSType == 'fullMatch') ? "{$wpdb->esc_like($sqlContent)}" : "%{$wpdb->esc_like($sqlContent)}%";
-			
+
 			$Publish = $wpdb->prepare(" AND {$wpdb->posts}.post_status= %s ", 'publish');
 			
 			$DType='';
@@ -4187,7 +4206,7 @@ function tpgb_search(){
 			
 		}
 	}
-	
+	$tax_query = [];
 	if($PostType == 'product'){
 		$tax_query = ['relation' => 'AND',
 			[
@@ -4207,6 +4226,45 @@ function tpgb_search(){
 			]
 		];
 	}
+
+	if(!empty($DefaultData['includeTerms']) && !empty($DefaultData['taxonomySlug'])){
+		$cat_arr = [];
+		if (is_array($DefaultData['includeTerms']) || is_object($DefaultData['includeTerms'])) {
+			foreach ($DefaultData['includeTerms'] as $inValue) {
+				$cat_arr[] = $inValue['value'];
+			}
+		}
+
+		if(!empty($cat_arr)){
+			$tax_query[] = array(
+				'taxonomy' => $DefaultData['taxonomySlug'],
+				'field' => 'term_id',
+				'terms' => $cat_arr,
+				'include_children' => true, 
+				'operator' => 'IN'
+			);
+		}
+	}
+	if(!empty($DefaultData['excludeTerms']) && !empty($DefaultData['taxonomySlug']) ){
+		$excat_arr = [];
+		if (is_array($DefaultData['excludeTerms']) || is_object($DefaultData['excludeTerms'])) {
+			foreach ($DefaultData['excludeTerms'] as $inValue) {
+				$excat_arr[] = $inValue['value'];
+			}
+		}
+		
+		if(!empty($excat_arr)){
+			$tax_query[] = array(
+				'taxonomy' => $DefaultData['taxonomySlug'],
+				'field' => 'term_id',
+				'terms' => $excat_arr,
+				'include_children' => true, 
+				'operator' => 'NOT IN'
+			);
+		}
+		
+	}
+
 	if(!empty($tax_query) ){
 		$query_args['tax_query'] = [ 'relation' => 'AND', $tax_query ];
 	}

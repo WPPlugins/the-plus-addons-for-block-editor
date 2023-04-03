@@ -107,30 +107,31 @@ class Tpgb_Gutenberg_Settings_Options {
      */
     public function __construct()
     {
+		if( is_admin() ){
+			add_action( 'admin_enqueue_scripts', [ $this,'tpgb_options_scripts'] );
+			
+			if(defined('TPGBP_VERSION')){
+				$options = get_option( 'tpgb_white_label' );
+				$this->setting_name = (!empty($options['tpgb_plugin_name'])) ? $options['tpgb_plugin_name'] : __('The Plus Settings','tpgb');
+			}else{
+				$this->setting_name = esc_html__('The Plus Settings', 'tpgb');
+			}
 		
-        add_action( 'admin_enqueue_scripts', [ $this,'tpgb_options_scripts'] );
-		
-		if(defined('TPGBP_VERSION')){
-			$options = get_option( 'tpgb_white_label' );
-			$this->setting_name = (!empty($options['tpgb_plugin_name'])) ? $options['tpgb_plugin_name'] : __('The Plus Settings','tpgb');
-		}else{
-			$this->setting_name = esc_html__('The Plus Settings', 'tpgb');
-		}
-		
-        require_once TPGB_PATH.'includes/metabox/cmb2-conditionals.php';
-        // Set our CMB fields
-        $this->fields = array();
-		$this->block_listout();
-		add_action( 'admin_post_tpgb_blocks_opts_save', array( $this,'tpgb_blocks_opts_save_action') );
-		add_action('wp_ajax_tpgb_block_search', array($this, 'tpgb_block_search'));
-		
-		add_action( 'wp_ajax_tpgb_is_block_used_not', array( $this, 'tpgb_is_block_used_not_fun' ) );
-		add_action( 'wp_ajax_tpgb_unused_disable_block', array( $this, 'tpgb_disable_unsed_block_fun' ) );
-		
-		add_action( 'admin_post_tpgb_default_blocks_opts_save', array( $this,'tpgb_default_blocks_opts_save_action') );
+			require_once TPGB_PATH.'includes/metabox/cmb2-conditionals.php';
+			// Set our CMB fields
+			$this->fields = array();
+			$this->block_listout();
+			add_action( 'admin_post_tpgb_blocks_opts_save', array( $this,'tpgb_blocks_opts_save_action') );
+			add_action('wp_ajax_tpgb_block_search', array($this, 'tpgb_block_search'));
+			
+			add_action( 'wp_ajax_tpgb_is_block_used_not', array( $this, 'tpgb_is_block_used_not_fun' ) );
+			add_action( 'wp_ajax_tpgb_unused_disable_block', array( $this, 'tpgb_disable_unsed_block_fun' ) );
+			
+			add_action( 'admin_post_tpgb_default_blocks_opts_save', array( $this,'tpgb_default_blocks_opts_save_action') );
 
-		add_action( 'wp_ajax_tpgb_performance_opt_cache', array( $this,'tpgb_performance_opt_cache_save_action') );
-		add_filter( 'admin_body_class', array( $this,'tpgb_performance_admin_classes' ) );
+			add_action( 'wp_ajax_tpgb_performance_opt_cache', array( $this,'tpgb_performance_opt_cache_save_action') );
+			add_filter( 'admin_body_class', array( $this,'tpgb_performance_admin_classes' ) );
+		}
     }
 	
 	/*
@@ -173,10 +174,11 @@ class Tpgb_Gutenberg_Settings_Options {
      * Initiate our hooks
      * @since 1.0.0
      */
-	public function hooks()
-    {
-        add_action('admin_init', array( $this,'init' ) );
-        add_action('admin_menu', array( $this, 'add_options_page' ));
+	public function hooks() {
+		if( is_admin() ){
+       		add_action('admin_init', array( $this,'init' ) );
+        	add_action('admin_menu', array( $this, 'add_options_page' ));
+		}
     }
 	
 	/**

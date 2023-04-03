@@ -50,6 +50,23 @@ Class Tpgb_Get_Blocks {
 	}
 
 	/**
+	 * get ids for all wp template part
+	 * @since 2.0.3
+	 */
+	public function get_fse_template_part( $block ) {
+		if(!empty($block['attrs']) && !empty($block['attrs']['slug']) ){
+			$slug = $block['attrs']['slug'];
+			$templates_parts = get_block_templates( array( 'slugs__in' => $slug ), 'wp_template_part' );
+			foreach ( $templates_parts as $templates_part ) {
+				if ( $slug === $templates_part->slug ) {
+					$temp_id = $templates_part->wp_id;
+					return $temp_id;
+				}
+			}
+		}
+	}
+
+	/**
 	 * Get Reference ID
 	 * @since 1.1.1
 	 */
@@ -59,6 +76,11 @@ Class Tpgb_Get_Blocks {
 			foreach ( $res_blocks as $key => $block ) {
 				if ( $block['blockName'] == 'core/block' ) {
 					$ref_id[] = $block['attrs']['ref'];
+				}else if ( $block['blockName'] === 'core/template-part') {
+					$temp_id = $this->get_fse_template_part( $block );
+					if ( !empty($temp_id) ) {
+						$ref_id[] = $temp_id;
+					}
 				}
 				$this->render_block($block);
 				if ( count( $block['innerBlocks'] ) > 0 ) {

@@ -43,15 +43,19 @@ class Tp_Blocks_Helper {
 		add_action('plugins_loaded', array($this, 'init_blocks_load'));
 		add_action('wp_head', array($this,'custom_css_js_load'));
 		add_filter('upload_mimes', array($this,'tpgb_mime_types') );
-		add_action( 'wp_ajax_tpgb_cross_cp_import', array( $this, 'cross_copy_paste_media_import' ) );
+		if(is_admin()){
+			add_action( 'wp_ajax_tpgb_cross_cp_import', array( $this, 'cross_copy_paste_media_import' ) );
+		}
 
 		/*Get Social Reviews Api Token*/
 		add_action('wp_ajax_tpgb_f_socialreview_Gettoken', array($this, 'tpgb_f_socialreview_Gettoken'));
 		add_action('wp_ajax_nopriv_tpgb_f_socialreview_Gettoken', array($this, 'tpgb_f_socialreview_Gettoken'));
 
 		/*Remove Cache Transient*/
-		add_action('wp_ajax_Tp_f_delete_transient', array($this, 'Tp_f_delete_transient'));
-		add_action('wp_ajax_nopriv_Tp_f_delete_transient', array($this, 'Tp_f_delete_transient'));
+		if(is_admin()){
+			add_action('wp_ajax_Tp_f_delete_transient', array($this, 'Tp_f_delete_transient'));
+			add_action('wp_ajax_nopriv_Tp_f_delete_transient', array($this, 'Tp_f_delete_transient'));
+		}
 	}
 	
 	/* Load Custom Css and Js
@@ -441,6 +445,7 @@ class Tp_Blocks_Helper {
 	
 	/*-gravity form start-*/
 	public static function get_gravity_form_post() {
+		$g_form_options = [];
 		if ( class_exists( 'GFCommon' ) ) {
 		 $gravity_forms = \RGFormsModel::get_forms( null, 'title' );
 			$g_form_options [0]  = ['', esc_html__( 'Select Form', 'tpgb' )];

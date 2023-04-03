@@ -62,9 +62,13 @@ class Tp_Core_Init_Blocks {
 		add_action('after_setup_theme', array($this, 'plus_add_image_size'));
 		add_filter( 'image_resize_dimensions', array($this,'tpgb_thumbnail_upscale'), 10, 6 );
 		//Load Css/Js File blocks
-		add_action('wp_enqueue_scripts', array($this, 'enqueue_load_block_css_js'));
-		add_action('wp_enqueue_scripts', array($this, 'enqueue_post_css'));
-		add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_css_js'));
+		if(!is_admin()){
+			add_action('wp_enqueue_scripts', array($this, 'enqueue_load_block_css_js'));
+			add_action('wp_enqueue_scripts', array($this, 'enqueue_post_css'));
+		}
+		if(is_admin()){
+			add_action('admin_enqueue_scripts', array($this, 'admin_enqueue_css_js'));
+		}
 		
 		//Blocksy Compatibility
 		add_action('blocksy:pro:content-blocks:pre-output', array($this, 'tpgb_blocksy_content_blocks'), 10, 1);

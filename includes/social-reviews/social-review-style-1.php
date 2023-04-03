@@ -4,7 +4,9 @@
     <div class="tpgb-review tpgb-trans-linear <?php echo esc_attr($ErrClass); ?>">
         <?php 
             echo '<div class="tpgb-sr-header tpgb-trans-linear">';
-                echo $Profile_HTML;
+                if(empty($disProfileIcon)){
+                    echo $Profile_HTML;
+                }
 				echo '<div class="header-inner-content">';
 					echo $UserName_HTML;
 					echo $Star_HTML;
@@ -15,7 +17,11 @@
 
         <div class="tpgb-sr-bottom tpgb-trans-linear">
 			<div class="bottom-left-content">
-				<?php echo $Logo_HTML; ?>
+				<?php 
+                    if(empty($disSocialIcon)){  
+                        echo $Logo_HTML;
+                    }
+                ?>
 				<div class="tpgb-sr-logotext tpgb-trans-linear">
 					<span class="tpgb-newline tpgb-trans-linear"><?php echo esc_html__("Posted On ","tpgb"); ?></span>
 					<span class="tpgb-newline tpgb-trans-linear"><?php echo esc_html($PlatformName); ?></span>

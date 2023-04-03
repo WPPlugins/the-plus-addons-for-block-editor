@@ -3,8 +3,8 @@ Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
 Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
-Tested up to: 6.1
-Stable tag: 2.0.2
+Tested up to: 6.2
+Stable tag: 2.0.3
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -326,6 +326,19 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 2.0.3 = 03 April 2023
+- Added : TP Search Bar : Query Include/Exclude terms from search result
+- Added : TP Pricing List : Add RichText for Price Field
+- Added : Social Review : Add Disable option for Social Icon and Profile
+- Compatibility : FSE Block Theme
+- Compatibility : WordPress 6.2
+- Compatibility : TP Container : GeneratePress Theme
+- Fix : Gravity Form : Display Rules Bug
+- Fix : Frontend  Caching Performance code 80% Improvement
+- Fix : Backend Editor Reusable blocks use Loop Listing improve loading Performance Editor Side
+- Fix : Accordion : Minor JS Bug
+- Fix : More Improvements and Bugs Fixes
+
 = 2.0.2 = 14 March 2023
 - Compatibility: TP Container: Astra, Kadence, OceanWP, GeneratePress, Neve, Blocsy, BlockPress, and Twenty Twenty-Three Themes Testing, Improvement and Compatibility
 - Fix: TP Draw SVG: Firefox Browser CSS Bug

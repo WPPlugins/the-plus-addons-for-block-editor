@@ -1,7 +1,7 @@
 <?php
 /**
  * Block : Social Reviews
- * @since 2.0.1
+ * @since 2.0.2
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -32,7 +32,9 @@ function tpgb_social_reviews_callback($attributes, $content) {
 	$TextDots = (!empty($attributes['TextDots']) ? '...' : '' );
 	$UserFooter = (!empty($attributes['s2Layout']) ? $attributes['s2Layout'] : 'layout-1' );
 
-	$Performance = !empty($settings['perf_manage']) ? $settings['perf_manage'] : false;
+	$Performance = !empty($attributes['perf_manage']) ? $attributes['perf_manage'] : false;
+    $disSocialIcon = !empty($attributes['disSocialIcon']) ? $attributes['disSocialIcon'] : false;
+	$disProfileIcon = !empty($attributes['disProfileIcon']) ? $attributes['disProfileIcon'] : false;
 
     $blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
@@ -450,6 +452,14 @@ function tpgb_social_reviews() {
 		'scrlHeight' => [
             'type' => 'string',
             'default' => '',
+        ],
+        'disSocialIcon' => [
+            'type' => 'boolean',
+            'default' => false,
+        ],
+        'disProfileIcon' => [
+            'type' => 'boolean',
+            'default' => false,
         ],
 		/* Review Extra Option End*/
 		'perf_manage' => [

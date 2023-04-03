@@ -109,7 +109,7 @@ h3.tpgb-posts-not-found{
 .page .entry .tpgb-section.alignfull{
     max-width: initial;
 }
-.page .entry .tpgb-container-row.alignfull {
+.page .entry .tpgb-container-row.alignfull,.no-sidebar .entry-content .tpgb-container-row.alignfull,body:not(.no-sidebar) .entry-content .tpgb-container-row.alignfull { /*generatePress theme*/
     max-width: none !important;
 }
 .single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button), .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button),.single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button):hover, .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button):hover,.single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button):focus, .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button):focus,.single-post:not(.elementor-page) .single-page-article .entry-content a:not(.wp-block-button__link):not(.wp-block-file__button):focus:not(.wp-block-button__link):not(.wp-block-file__button), .page:not(.elementor-page):not(.woocommerce-page) .single-page-article .entry a:not(.wp-block-button__link):not(.wp-block-file__button):focus:not(.wp-block-button__link):not(.wp-block-file__button){
@@ -166,6 +166,12 @@ h3.tpgb-posts-not-found{
     max-width: initial !important;
 }
 /* BlockPress Theme */
+/*hestia*/
+.main.main-raised .tpgb-container-row.alignfull {
+    max-width: unset !important;
+    width: unset !important;
+}
+/*hestia*/
 /* Theme Compatibility Css */
 
 /* Global Position Css */
@@ -215,3 +221,9 @@ h3.tpgb-posts-not-found{
     }
 }
 /* Global Position Css */
+/*  Pop Up Builder Button Css */
+.theme-geeks .toggle-button-style .btn-icon{
+	width : auto;
+	height : auto;
+	font-weight : 900;
+}

@@ -5,12 +5,16 @@
 			echo '<div class="tpgb-review tpgb-trans-linear '.esc_attr($ErrClass).'">';
 				echo '<div class="review-top-area">'; 
 					echo $Star_HTML;
-					echo $Logo_HTML;
+					if(empty($disSocialIcon)){  
+                        echo $Logo_HTML;
+                    }
 				echo '</div>'; 
 				echo $Description_HTML;
 			echo '</div>'; 
 			echo '<div class="tpgb-sr-header tpgb-trans-linear">';
-				echo $Profile_HTML;
+				if(empty($disProfileIcon)){
+					echo $Profile_HTML;
+				}
 				echo '<div class="tpgb-sr-separator">';
 					echo $UserName_HTML; 
 					echo $Time_HTML;
