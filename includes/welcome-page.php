@@ -99,6 +99,18 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 				
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('13 April 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.4','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : TP Data Table : Table Header Alignment Option','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : TP Container : Front End Tag Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Frontend Preview : Global Load CSS Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Backend Responsive Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Responsive Device Page Crash Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : More Improvements and Bugs Fixes','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('03 April 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.3','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Added : TP Search Bar : Query Include/Exclude terms from search result','tpgb').'</li>';
@@ -112,15 +124,6 @@ echo '<div class="tpgb-panel-welcome-page">';
 						echo '<li>'.esc_html__('Fix : Backend Editor Reusable blocks use Loop Listing improve loading Performance Editor Side','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : Accordion : Minor JS Bug','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : More Improvements and Bugs Fixes','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('14 March 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.2','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Compatibility: TP Container: Astra, Kadence, OceanWP, GeneratePress, Neve, Blocsy, BlockPress, and Twenty Twenty-Three Themes Testing, Improvement and Compatibility','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix: TP Draw SVG: Firefox Browser CSS Bug','tpgb').'</li>';
-						echo '<li>'.esc_html__('Compatibility: Kadence Pro Plugin: Latest V1.0.9 compatibility','tpgb').'</li>';
 					echo '</ul>';
 				echo '</div>';
 

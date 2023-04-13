@@ -75,7 +75,9 @@ Class Tpgb_Get_Blocks {
 		if ( ! empty( $res_blocks ) ) {
 			foreach ( $res_blocks as $key => $block ) {
 				if ( $block['blockName'] == 'core/block' ) {
-					$ref_id[] = $block['attrs']['ref'];
+					if(isset($block['attrs']['ref'])){
+						$ref_id[] = $block['attrs']['ref'];
+					}
 				}else if ( $block['blockName'] === 'core/template-part') {
 					$temp_id = $this->get_fse_template_part( $block );
 					if ( !empty($temp_id) ) {

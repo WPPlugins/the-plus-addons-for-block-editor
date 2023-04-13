@@ -182,7 +182,8 @@ span.sort-style {
     margin-left: 5px;
     position: relative;
     height: 15px;
-    width: 15px
+    width: 15px;
+    display: none
 }
 
 .sorting .tpgb-sort-icon .down-icon,.sorting .tpgb-sort-icon .up-icon {

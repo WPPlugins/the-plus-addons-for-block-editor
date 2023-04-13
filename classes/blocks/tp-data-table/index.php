@@ -255,6 +255,16 @@ function tpgb_tp_datatable_render() {
                             ],
                         ],
                     ],
+                    'ThTextAlignment' => [
+                        'type' => 'string',
+                        'default' => 'center',
+                        'style' => [
+                            (object) [
+                                'selector' => '{{PLUS_WRAP}} thead th.tpgb-table-col{{TP_REPEAT_ID}}, {{PLUS_WRAP}} thead tr th{{TP_REPEAT_ID}} {text-align:{{ThTextAlignment}};}',
+                                            
+                            ],
+                        ],
+                    ],
                     'thColor' => [
                         'type' => 'string',
                         'default' => '',
@@ -406,7 +416,13 @@ function tpgb_tp_datatable_render() {
         ],
         'TbSort' => [
             'type' => 'boolean',
-            'default' => false,	
+            'default' => false,
+            'style' => [
+                (object) [
+                    'selector' => '{{PLUS_WRAP}} .tpgb-sort-icon{ display : block }',
+                ],
+            ],
+            'scopy' => true,
         ],
         'TbFilter' => [
             'type' => 'boolean',

@@ -2027,7 +2027,7 @@ Class Tpgb_Library {
 			$global_path = $upload_base_dir . "theplus_gutenberg/plus-global-preview.css";
 			if (file_exists($global_path) && !$this->is_editor_screen()) {
 				$global_url = $css_file_url . "theplus_gutenberg/plus-global-preview.css";
-				wp_enqueue_style("plus-global-preview", $this->pathurl_security($global_url), false, $plus_version);
+				wp_enqueue_style("plus-global", $this->pathurl_security($global_url), false, $plus_version);
 			}else if (file_exists($upload_base_dir . "theplus_gutenberg/plus-global.css") && !$this->is_editor_screen()) {
 				$global_url = $css_file_url . "theplus_gutenberg/plus-global.css";
 				wp_enqueue_style("plus-global", $this->pathurl_security($global_url), false, $plus_version);
@@ -2356,8 +2356,8 @@ Class Tpgb_Library {
 				update_option( $option_name, $versions );
 			}
 
-			//2.0.2
-			if( version_compare( TPGB_VERSION, '2.0.3', '==' ) && !in_array( '2.0.0', $get_version ) && !in_array( '2.0.1', $get_version ) && !in_array( '2.0.2', $get_version ) && !in_array( '2.0.3', $get_version ) ){
+			//2.0.4
+			if( version_compare( TPGB_VERSION, '2.0.4', '==' ) && !in_array( '2.0.0', $get_version ) && !in_array( '2.0.1', $get_version ) && !in_array( '2.0.2', $get_version ) && !in_array( '2.0.3', $get_version ) && !in_array( '2.0.4', $get_version ) ){
 				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$this->remove_dir_dynamic_style_files(TPGB_ASSET_PATH);
 				$versions = array_unique( array_merge( $get_version, $versions ) );

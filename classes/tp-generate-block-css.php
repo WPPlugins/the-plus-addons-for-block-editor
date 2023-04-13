@@ -271,7 +271,6 @@ class Tp_Generate_Blocks_Css {
 	 * The Plus Dynamic Css Generator
 	 */
 	public function tpgb_cssGenerator(){
-		$isInline = false;
 		$Make_CSS ='';
 		$md = [];
 		$sm = [];
@@ -451,14 +450,12 @@ class Tp_Generate_Blocks_Css {
 												}
 											}
 										} else {
-											if ($attr_key == 'hideTablet') {
-												if ($isInline) {
-													$sm = array_merge($sm, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
-												}
-											} else if ($attr_key == 'hideMobile') {
-												if ($isInline) {
-													$xs = array_merge($xs, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
-												}
+											if ($attr_key == 'hideDesktop' || $attr_key == 'globalHideDesktop') {
+												$notResponsiveCss = array_merge($notResponsiveCss, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
+											}else if ($attr_key == 'hideTablet' || $attr_key == 'globalHideTablet') {
+												$notResponsiveCss = array_merge($notResponsiveCss, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
+											} else if ($attr_key == 'hideMobile' || $attr_key == 'globalHideMobile') {
+												$notResponsiveCss = array_merge($notResponsiveCss, $this->singleField($cssSelecor, $blockID, $attr_key, $block_value[$attr_key]['value'], 'tpgb'));
 											} else {
 												if ($block_value[$attr_key]['value'] != '') {
 													$isDynamic = false;
@@ -1440,6 +1437,7 @@ class Tp_Generate_Blocks_Css {
 				'$1$2'
 			),
 		$css);
+
 	}
 	
 	/**

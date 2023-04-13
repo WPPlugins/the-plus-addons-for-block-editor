@@ -641,6 +641,7 @@ class Tp_Core_Init_Blocks {
 					global $file_prefix;
 					wp_cache_clean_cache( $file_prefix, true );
 				}
+				
 				return ['success' => true, 'message' => __('Plus block css updated.', 'tpgb')];
 			}else{
 				return ['success' => true, 'message' => __('Plus block preview css updated.', 'tpgb')];

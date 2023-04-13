@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -326,6 +326,14 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 2.0.4 = 13 April 2023
+- Added : TP Data Table : Table Header Alignment Option
+- Fix : TP Container : Front End Tag Bug Fix
+- Fix : Frontend Preview : Global Load CSS Bug Fix
+- Fix : Backend Responsive Bug Fix
+- Fix : Responsive Device Page Crash Bug Fix
+- Fix : More Improvements and Bugs Fixes
+
 = 2.0.3 = 03 April 2023
 - Added : TP Search Bar : Query Include/Exclude terms from search result
 - Added : TP Pricing List : Add RichText for Price Field
