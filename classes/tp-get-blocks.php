@@ -57,8 +57,16 @@ Class Tpgb_Get_Blocks {
 		if(!empty($block['attrs']) && !empty($block['attrs']['slug']) ){
 			$slug = $block['attrs']['slug'];
 			$templates_parts = get_block_templates( array( 'slugs__in' => $slug ), 'wp_template_part' );
+			$lang_slug = '';
+			if(function_exists('pll_current_language')){
+				$lang = pll_current_language();
+				if( !empty($lang) ){
+					$lang_slug = $slug.'___'.$lang;
+				}
+			}
+
 			foreach ( $templates_parts as $templates_part ) {
-				if ( $slug === $templates_part->slug ) {
+				if ( $slug === $templates_part->slug || $lang_slug === $templates_part->slug ) {
 					$temp_id = $templates_part->wp_id;
 					return $temp_id;
 				}
@@ -169,6 +177,8 @@ Class Tpgb_Get_Blocks {
 					$dependency = ['tpgb-plus-block-front-css'];
 				}
 				wp_enqueue_style( $enqueue_name,tpgb_library()->pathurl_security($css_file), $dependency, $plus_version );
+			}else if($dependency == false){
+				wp_enqueue_style( 'tpgb-plus-block-front-css',tpgb_library()->pathurl_security( TPGB_URL . "/assets/css/main/general/tpgb-common.css" ), ['plus-global'], $plus_version );
 			}
 		}else if(tpgb_library()->get_caching_option() == 'separate'){
 			$tpgb_path = TPGB_PATH . DIRECTORY_SEPARATOR;

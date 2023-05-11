@@ -127,7 +127,7 @@ class Tp_Core_Init_Blocks {
 			array(
 				array(
 					'slug'  => TPGB_CATEGORY,
-					'title' => __( 'The Plus Addons Blocks', 'tpgb' ),
+					'title' => __( 'The Plus Blocks', 'tpgb' ),
 				),
 			),
 			$categories
@@ -267,7 +267,6 @@ class Tp_Core_Init_Blocks {
 			'googlefont_list' => $googleFonts_list,
 			'fontawesome' => false,
 			'contactform_list' => Tp_Blocks_Helper::get_contact_form_post(),
-			'calderaform_list' => Tp_Blocks_Helper::get_caldera_forms_post(),
 			'everestform_list' => Tp_Blocks_Helper::get_everest_form_post(),
 			'gravityform_list' => Tp_Blocks_Helper::get_gravity_form_post(),
 			'ninjaform_list' => Tp_Blocks_Helper::get_ninja_form_post(),
@@ -626,6 +625,19 @@ class Tp_Core_Init_Blocks {
 					LiteSpeed_Cache_API::purge_all();
 				}
 
+				// Purge WP-Optimize
+				if (class_exists('WP_Optimize')) {
+					$wpop = new WP_Optimize();
+					if (is_callable(array($wpop, 'get_page_cache'))) {
+						WP_Optimize()->get_page_cache()->purge();
+					}
+				}
+				
+				// Site ground
+				if (class_exists('SG_CachePress_Supercacher') && method_exists('SG_CachePress_Supercacher ', 'purge_cache')) {
+					SG_CachePress_Supercacher::purge_cache(true);
+				}
+				
 				// W3 Total Cache.
 				if ( function_exists( 'w3tc_flush_all' ) ) {
 					w3tc_flush_all();
@@ -642,6 +654,52 @@ class Tp_Core_Init_Blocks {
 					wp_cache_clean_cache( $file_prefix, true );
 				}
 				
+				// Purge WP Engine
+				if (class_exists("WpeCommon")) {
+					if (method_exists('WpeCommon', 'purge_memcached')) {
+						WpeCommon::purge_memcached();
+					}
+					if (method_exists('WpeCommon', 'clear_maxcdn_cache')) {
+						WpeCommon::clear_maxcdn_cache();
+					}
+					if (method_exists('WpeCommon', 'purge_varnish_cache')) {
+						WpeCommon::purge_varnish_cache();
+					}
+				}
+
+				// Purge Pagely
+				if (class_exists('PagelyCachePurge')) {
+					$purge_pagely = new PagelyCachePurge();
+					if (is_callable(array($purge_pagely, 'purgeAll'))) {
+						$purge_pagely->purgeAll();
+					}
+				}
+
+				if ( function_exists( 'rocket_clean_post' ) ) {
+					rocket_clean_post( $post_id );
+				}
+				if ( function_exists( 'rocket_clean_minify' ) ) {
+					rocket_clean_minify();
+				}
+
+				$all_clear_cache = array(
+					'W3 Total Cache' => 'w3tc_pgcache_flush',
+					'WP Fastest Cache' => 'wpfc_clear_all_cache',
+					'WP Rocket' => 'rocket_clean_domain',
+					'Cachify' => 'cachify_flush_cache',
+					'Comet Cache' => array('comet_cache', 'clear'),
+					'SG Optimizer' => 'sg_cachepress_purge_cache',
+					'Pantheon' => 'pantheon_wp_clear_edge_all',
+					'Zen Cache' => array('zencache', 'clear'),
+					'Breeze' => array('Breeze_PurgeCache', 'breeze_cache_flush'),
+					'Swift Performance' => array('Swift_Performance_Cache', 'clear_all_cache'),
+				);
+				
+				foreach ($all_clear_cache as $plugin => $method) {
+					if (is_callable($method)) {
+						call_user_func($method);
+					}
+				}
 				return ['success' => true, 'message' => __('Plus block css updated.', 'tpgb')];
 			}else{
 				return ['success' => true, 'message' => __('Plus block preview css updated.', 'tpgb')];

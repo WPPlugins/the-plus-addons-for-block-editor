@@ -30,6 +30,10 @@ function tpgb_button_render_callback( $attributes ) {
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
+	if(class_exists('Tpgbp_Pro_Blocks_Helper')){
+		$btnLink = (isset($attributes['btnLink']['dynamic'])) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($attributes['btnLink']) : (!empty($attributes['btnLink']['url']) ? $attributes['btnLink']['url'] : '');
+	}
+
 	$IShakeAnimate='';
 	if(!empty($shakeAnimate)){
 		$IShakeAnimate='shake_animate';

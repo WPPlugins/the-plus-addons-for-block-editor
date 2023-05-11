@@ -336,7 +336,7 @@ class Tp_Blocks_Helper {
 		$post_types = get_post_types( $args, 'objects' );
 		$options = array();
 		foreach ( $post_types  as $post_type ) {
-			$exclude = array( 'attachment', 'elementor_library' );
+			$exclude = array( 'attachment', 'elementor_library' , 'e-landing-page' , 'nxt_builder' );
 			if( TRUE === in_array( $post_type->name, $exclude ) )
 			  continue;
 		  
@@ -407,25 +407,6 @@ class Tp_Blocks_Helper {
 		return $contact_forms;
 	}
 	/*-contact form 7 end-*/
-	
-	/*caldera forms start*/
-	public static function get_caldera_forms_post() {
-		if ( class_exists( 'Caldera_Forms' ) ) {
-			$caldera_forms = \Caldera_Forms_Forms::get_forms( true, true );
-			$form_options[0]  = ['' , esc_html__( 'Select Form', 'tpgb' )];
-			if ( ! empty( $caldera_forms ) && ! is_wp_error( $caldera_forms ) ) {
-				foreach ( $caldera_forms as $form ) {
-					if ( isset($form['ID']) and isset($form['name'])) {
-						$form_options[] = [$form['ID'], $form['name']];
-					}   
-				}
-			}
-		} else {
-			$form_options[0] = ['', esc_html__( 'Form Not Found!', 'tpgb' ) ];
-		} 
-		return $form_options;
-	}
-	/*caldera forms end*/
 	
 	/*-everest form start-*/
 	public static function get_everest_form_post() {
@@ -975,9 +956,16 @@ class Tp_Blocks_Helper {
 		$cat_list = array();
 		$cat_list[] = ['' , 'Select Taxonomy'];
 		$taxonomies = get_taxonomies( $args, $output, $operator );
-		if ( $taxonomies ) {		
+		if ( $taxonomies ) {
+			
 			foreach ( $taxonomies  as $taxonomy ) {
+				$exclude = array( 'nxt_builder_category' );
+				if( TRUE === in_array( $taxonomy->name, $exclude ) )
+					continue;
+					
 				$cat_list[] = [ $taxonomy->name , $taxonomy->label ];
+				
+				
 			}
 			
 		}

@@ -39,7 +39,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 		$terms = get_the_terms( $post_id, $taxonomySlug, array("hide_empty" => true) );
 		$category_list ='';
 		if ( ! empty( $terms ) && ! is_wp_error( $terms ) ) {
-			$i = 0;
+			$i = 1;
 			$category_list .= '<span class="tpgb-meta-category-list">';
 			foreach ( $terms as $term ) {
 				if($cateDisplayNo >= $i){
@@ -326,7 +326,7 @@ function tpgb_post_meta_content() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'showCategory', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .tpgb-meta-category a,{{PLUS_WRAP}}.tpgb-post-meta .tpgb-meta-category:after{color: {{cateColor}};}',
+						'selector' => '{{PLUS_WRAP}} .tpgb-meta-info .tpgb-meta-category a,{{PLUS_WRAP}}.tpgb-post-meta .tpgb-meta-category:after{color: {{cateColor}};}',
 					],
 				],
 				'scopy' => true,

@@ -21,6 +21,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$acfFilter =  (!empty($attr['acfFilter'])) ? $attr['acfFilter'] : [];
 	$genericFilter =  (!empty($attr['genericFilter'])) ? $attr['genericFilter'] : [];
 	$searchLabel = (!empty($attr['searchLabel'])) ? $attr['searchLabel'] : '';
+	$inputDis = (!empty($attr['inputDis'])) ? $attr['inputDis'] : false;
 	$postNFmessage = (!empty($attr['postNFmessage'])) ? $attr['postNFmessage'] : '';
 	$preSuggest = (!empty($attr['preSuggest'])) ? $attr['preSuggest'] : false;
 	$suggestText = (!empty($attr['suggestText'])) ? $attr['suggestText'] : '';
@@ -31,6 +32,8 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$taxonomySlug = (!empty($attr['taxonomySlug'])) ? $attr['taxonomySlug'] : '';
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attr );
+
+	$disInputClass = (!empty($inputDis)) ? 'tpgb-ser-input-dis' : '';
 
 	// Set Field In Filter Area
 	$filterField = '';
@@ -53,7 +56,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 				if(!empty($DataArray)){
 					//$tDataA = count($DataArray);
 					//if($tDataA > 1){
-						$FieldValue .= tpgb_search_drop_down($DataArray, 'post', $block_id, $taxonomy='', $item);
+						$FieldValue .= tpgb_search_drop_down($DataArray, 'post', $block_id, $taxonomy='', $item, $inputDis);
 					//}
 				}
 				
@@ -89,7 +92,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 				}
 				if(!empty($DataArray)){
 					
-					$FieldValue .= tpgb_search_drop_down($DataArray, 'category', $block_id, $taxonomy=$taxonomyData, $item);
+					$FieldValue .= tpgb_search_drop_down($DataArray, 'category', $block_id, $taxonomy=$taxonomyData, $item, $inputDis);
 				}
 			}
 			if(!empty($FieldValue)){
@@ -238,7 +241,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$dataattr['Postype_Def'] = $Defa_Postype;
 	$dataattr = htmlspecialchars(json_encode($dataattr), ENT_QUOTES, 'UTF-8');
 
-	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-id="'.esc_attr($block_id).'" data-ajax_search= \'' .$dataattr. '\' data-result-setting= \''.$ResultOnOff.'\' data-genericfilter='.$GFarray.' data-pagination-data= \''.$PageJson.'\' data-acfdata='.esc_attr($AcfData).' data-default-data= \''.$DefaultSetting.'\'>';
+	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($disInputClass).'" data-id="'.esc_attr($block_id).'" data-ajax_search= \'' .$dataattr. '\' data-result-setting= \''.$ResultOnOff.'\' data-genericfilter='.$GFarray.' data-pagination-data= \''.$PageJson.'\' data-acfdata='.esc_attr($AcfData).' data-default-data= \''.$DefaultSetting.'\'>';
 		
 		if(!empty($overlayTgl)){
 			$output .= '<div class="tpgb-rental-overlay"></div>';
@@ -246,24 +249,24 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	
 		$output .= '<form class="tpgb-search-form" method="get" action="'.esc_url(site_url()).'">';
 			$output .= '<div class="tpgb-form-field tpgb-row">';
-				$output .= '<div class="tpgb-input-field">';
-				
-					$output .= '<div class="tpgb-input-label-field">';
-						if(!empty($searchLabel)){
-							$output .= '<label class="tpgb-search-label tpgb-trans-linear">'.esc_html( $searchLabel ).'</label>';
-						}
+				if(empty($inputDis)){
+					$output .= '<div class="tpgb-input-field">';
+						$output .= '<div class="tpgb-input-label-field">';
+							if(!empty($searchLabel)){
+								$output .= '<label class="tpgb-search-label tpgb-trans-linear">'.esc_html( $searchLabel ).'</label>';
+							}
+						$output .= '</div>';
+						$output .= '<div class="tpgb-input-inner-field">';
+							$output .= '<input name="s" '.$suggestlist.' id="seatxt-'.esc_attr($block_id).'" class="tpgb-search-input" type="text" name="search" placeholder="'.esc_attr($placeholder).'" autocomplete="off" />';
+							$output .= $suggest;
+							if($iconType=='fontAwesome' && !empty($searchIcon)) {
+								$output .= '<span class="tpgb-search-input-icon"><i class="'.esc_attr($searchIcon).'"></i></span>';
+							}
+							$output .= '<div class="tpgb-ajx-loading"><div class="tpgb-spinner-loader"></div></div>';
+							$output .= '<span class="tpgb-close-btn"><i class="fas fa-times-circle"></i></span>';
+						$output .= '</div>';
 					$output .= '</div>';
-					
-					$output .= '<div class="tpgb-input-inner-field">';
-						$output .= '<input name="s" '.$suggestlist.' id="seatxt-'.esc_attr($block_id).'" class="tpgb-search-input" type="text" name="search" placeholder="'.esc_attr($placeholder).'" autocomplete="off" />';
-						$output .= $suggest;
-						if($iconType=='fontAwesome' && !empty($searchIcon)) {
-							$output .= '<span class="tpgb-search-input-icon"><i class="'.esc_attr($searchIcon).'"></i></span>';
-						}
-						$output .= '<div class="tpgb-ajx-loading"><div class="tpgb-spinner-loader"></div></div>';
-						$output .= '<span class="tpgb-close-btn"><i class="fas fa-times-circle"></i></span>';
-					$output .= '</div>';
-				$output .= '</div>';
+				}
 				
 				$output .= $filterField;
 				
@@ -386,6 +389,10 @@ function tpgb_search_bar() {
 					"unit" => 'px',
 				],
 			],
+			'inputDis' => [
+				'type' => 'boolean',
+        		'default' => false,
+			],
 			'searchLabel' => [
 				'type' => 'string',
         		'default' => '',
@@ -422,8 +429,8 @@ function tpgb_search_bar() {
         		'default' => 'style-1',
 			],
 			'postCount' => [
-				'type' => 'number',
-        		'default' => 3,
+				'type' => 'string',
+        		'default' => '3',
 			],
 			'columns' => [
 				'type' => 'object',
@@ -1222,6 +1229,65 @@ function tpgb_search_bar() {
 					],
 				],
 				'scopy' => true,
+			],
+			'selSpinIcon' => [
+				'type' => 'object',
+				'groupField' => [
+					(object) [
+						'cIconSize' => [
+							'type' => 'object',
+							'default' => [
+								'md' => '',
+								"unit" => 'px',
+							],
+							'style' => [
+								(object) [
+									'selector' => '{{PLUS_WRAP}}.tpgb-ser-input-dis .tpgb-search-form .tpgb-close-btn{ font-size: {{cIconSize}}; }',
+								],
+							],
+							'scopy' => true,
+						],
+						'cIconColor' => [
+							'type' => 'string',
+							'default' => '',
+							'style' => [
+								(object) [
+									'selector' => '{{PLUS_WRAP}}.tpgb-ser-input-dis .tpgb-search-form .tpgb-close-btn{ color: {{cIconColor}}; } ',
+								],
+							],
+							'scopy' => true,
+						],
+						'spinnerSize' => [
+							'type' => 'object',
+							'default' => [ 
+								'md' => '',
+								"unit" => 'px',
+							],
+							'style' => [
+								(object) [
+									'selector' => '{{PLUS_WRAP}}.tpgb-ser-input-dis .tpgb-ajx-loading .tpgb-spinner-loader{ width: {{spinnerSize}}; height: {{spinnerSize}}; }',
+								],
+							],
+							'scopy' => true,
+						],
+						'spinnerColor' => [
+							'type' => 'string',
+							'default' => '',
+							'style' => [
+								(object) [
+									'selector' => '{{PLUS_WRAP}}.tpgb-ser-input-dis .tpgb-ajx-loading .tpgb-spinner-loader{ border-top-color: {{spinnerColor}}; } ',
+								],
+							],
+							'scopy' => true,
+						],
+					],
+				],
+				'default' => [
+					'cIconSize' => ['md' => '', 'unit'=> 'px'],
+					'cIconColor' => '',
+					'spinnerSize' => ['md' => '', 'unit'=> 'px'],
+					'spinnerColor' => ''
+				],	
 			],
 			'selectPadding' => [
 				'type' => 'object',
@@ -2621,7 +2687,7 @@ function tpgb_search_bar() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'ajaxsearch', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .tpgb-search-area:hover .tpgb-serpost-title{ color: {{titleHColor}}; }',
+						'selector' => '{{PLUS_WRAP}} .tpgb-ser-item:hover .tpgb-serpost-title{ color: {{titleHColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -2643,7 +2709,7 @@ function tpgb_search_bar() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'ajaxsearch', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .tpgb-search-area:hover .tpgb-serpost-excerpt{ color: {{contentHColor}}; }',
+						'selector' => '{{PLUS_WRAP}} .tpgb-ser-item:hover .tpgb-serpost-excerpt{ color: {{contentHColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -2665,7 +2731,7 @@ function tpgb_search_bar() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'ajaxsearch', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .tpgb-search-area:hover .tpgb-serpost-price{ color: {{wPriceHColor}}; }',
+						'selector' => '{{PLUS_WRAP}} .tpgb-ser-item:hover .tpgb-serpost-price{ color: {{wPriceHColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -2687,7 +2753,7 @@ function tpgb_search_bar() {
 				'style' => [
 					(object) [
 						'condition' => [(object) ['key' => 'ajaxsearch', 'relation' => '==', 'value' => true]],
-						'selector' => '{{PLUS_WRAP}} .tpgb-search-area:hover .tpgb-serpost-shortDesc{ color: {{wShortDescHColor}}; }',
+						'selector' => '{{PLUS_WRAP}} .tpgb-ser-item:hover .tpgb-serpost-shortDesc{ color: {{wShortDescHColor}}; }',
 					],
 				],
 				'scopy' => true,
@@ -4397,7 +4463,7 @@ add_action('wp_ajax_tpgb_search', 'tpgb_search');
 add_action('wp_ajax_nopriv_tpgb_search', 'tpgb_search');
 
 // Dynamic Select Down
-function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater){
+function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater, $inputDis){
 	$select = '';
 	$showCnt = !empty($repeater['showCount']) ? 'yes' : 'no';
 	$label = !empty($repeater['fieldLabel']) ? $repeater['fieldLabel'] : '';
@@ -4416,10 +4482,16 @@ function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater){
 	}else if($name == 'category'){
 		$DatName = 'cat';
 	}
+
+	$selectLoader = '';
+	if(!empty($inputDis)){
+		$selectLoader = '<div class="tpgb-ajx-loading"><div class="tpgb-spinner-loader"></div></div><span class="tpgb-close-btn"><i class="fas fa-times-circle" aria-hidden="true"></i></span>';
+	}
 	
 	$select .= '<div class="tpgb-sbar-dropdown">';
 		$select .= '<div class="tpgb-select">';
 			$select .= '<span class="search-selected-text">'.esc_html($placeH).'</span><span class="tpgb-dd-icon tpgb-trans-easeinout"><i class="fas fa-chevron-down"></i></span>';
+			$select .= $selectLoader;
 		$select .= '</div>';
 		$select .= '<input type="hidden" name="'.esc_attr($DatName).'" id="'.esc_attr($DatName).'" >';
 		$select .= '<ul class="tpgb-sbar-dropdown-menu">';

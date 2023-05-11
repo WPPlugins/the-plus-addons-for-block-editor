@@ -580,6 +580,7 @@ a.tpgb-panel-social {
     cursor: pointer;
     border-radius: 4px;
     box-shadow: 0 3px 6px rgb(186 186 186 / 0.16);
+    margin-top: 0;
 }
 .panel-block-filters .blocks-filter:hover{
 	color: #6f14f1;

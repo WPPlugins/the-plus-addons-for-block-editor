@@ -47,6 +47,15 @@
 				SpecialCTP = (Defsetting && Defsetting.SpecialCTP) ? Defsetting.SpecialCTP : 0,
                 $Searhlimit = (ajaxsearch && ajaxsearch.ajaxsearchCharLimit) ? ajaxsearch.ajaxsearchCharLimit : 0;
 
+                $(form).on("keypress", function(e){
+                    var code = e.keyCode || e.which;
+                    if(e.key == 'Enter' || code == 13){
+                        e.stopPropagation();
+                        e.preventDefault();
+                        return false;
+                    }
+                });
+
             var timeoutID = null;
             $(main[0]).on("change keyup", function(e){
                 let EvnetType = e.type,
@@ -54,15 +63,18 @@
                     post = $("input[name=post_type]", $(this)).val(),
                     tax = $("input[name=taxonomy]", $(this)).val(),
                     cat = $("input[name=cat]", $(this)).val();
+                if( (EvnetType == 'keyup' && serText && serText.length >= $Searhlimit) || (EvnetType == 'change' && (post && SpecialCTP == 0) || ((post && serText && serText.length >= $Searhlimit) || (post=='' && serText.length >= $Searhlimit)) || (cat && SpecialCTP == 0) || (cat && serText && serText.length >= $Searhlimit) || (cat=='' && serText && serText.length >= $Searhlimit)) ){
 
-                if( (EvnetType == 'keyup' && serText.length >= $Searhlimit) 
-                    || (EvnetType == 'change'
-                        && (post && SpecialCTP == 0) || ((post && serText.length >= $Searhlimit) || (post=='' && serText.length >= $Searhlimit)) 
-                        || (cat && SpecialCTP == 0) || (cat && serText.length >= $Searhlimit) || (cat=='' && serText.length >= $Searhlimit)) ){
-
-                    main[0].querySelector('.tpgb-close-btn').style.cssText = "display:none";
-                    main[0].querySelector('.tpgb-ajx-loading').style.cssText = "display:flex";
-
+                    var tCloseBtn = main[0].querySelector('.tpgb-close-btn'), tajaxload = main[0].querySelector('.tpgb-ajx-loading'), serInArrow = main[0].querySelector('.tpgb-dd-icon');
+                    if(tCloseBtn){
+                        tCloseBtn.style.cssText = "display:none";
+                    }
+                    if(main[0].classList.contains('tpgb-ser-input-dis')){
+                        serInArrow.style.cssText = "display:none";
+                    }
+                    if(tajaxload){
+                        tajaxload.style.cssText = "display:flex";
+                    }
                     clearTimeout(timeoutID);
                     timeoutID = setTimeout(tpgb_block_searchbar.bind(undefined, e.target.value), 400);
                 }else{                   
@@ -180,8 +192,15 @@
                     },
                 }).then(function(e) {
                     setTimeout(function(){ 
-                        main[0].querySelector('.tpgb-ajx-loading').style.cssText = "display:none";
-                        main[0].querySelector('.tpgb-close-btn').style.cssText = "display:flex";
+                        var tCloseBtn = main[0].querySelector('.tpgb-close-btn'), tajaxload = main[0].querySelector('.tpgb-ajx-loading');
+                        if(tajaxload){
+                            tajaxload.style.cssText = "display:none";
+                        }
+                        if(tCloseBtn){
+                            tCloseBtn.style.cssText = "display:flex";
+                        }
+                        
+
                     }, 500);                        
                     tp_Close_result()
                 });
@@ -625,14 +644,21 @@
             let Area = main[0].querySelector('.tpgb-search-area'),
                 input= main[0].querySelector('input[name=s]'),
                 overlay = main[0].querySelectorAll('.tpgb-rental-overlay'),
-                closebtn = main[0].querySelector('.tpgb-close-btn');
+                closebtn = main[0].querySelector('.tpgb-close-btn'),
+                serInArrow = main[0].querySelector('.tpgb-dd-icon');
                 $(closebtn).on('click', function() {
-                    input.value='';
+                    if(input){
+                        input.value='';
+                    }
                     $(this).hide();
                     $(Area).slideUp();
 
                     if(overlay.length > 0){
                         overlay[0].style.cssText = "visibility:hidden;opacity:0;";
+                    }
+
+                    if(main[0].classList.contains('tpgb-ser-input-dis')){
+                        serInArrow.style.cssText = "display:flex";
                     }
                 })
 

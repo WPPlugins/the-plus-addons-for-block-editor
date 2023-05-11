@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -326,6 +326,18 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 2.0.5 = 11 May 2023
+- Added : TP Info Box : Dynamic Heading Tag option for Title and Description Fields
+- Added : TP Data Table : Responsive Column Width Option for Table Header
+- Added : TP Search Bar : Disable option for Input Search Field
+- Compatibility : Polylang plugin : Site Editor Templates
+- Compatibility : WP Rocket : Generate Cache Exclude Dynamic CSS
+- Revamped : TP External Form Styler : Made it jQuery Free and converted in Vanilla JS for Top notch performance.
+- Deprecated : TP External Form Styler : Caldera Form Style Options deprecated
+- Fix : Caching : On Demand Assets Cache bug fix template load
+- Fix : Caching : Smart Optimized bug fix
+- Fix : Responsive CSS Bug Fix
+
 = 2.0.4 = 13 April 2023
 - Added : TP Data Table : Table Header Alignment Option
 - Fix : TP Container : Front End Tag Bug Fix

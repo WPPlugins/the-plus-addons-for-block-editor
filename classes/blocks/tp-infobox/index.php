@@ -36,6 +36,9 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$svgstroColor = (!empty($attributes['svgstroColor'])) ? $attributes['svgstroColor'] : '';
 	$svgfillColor = (!empty($attributes['svgfillColor'])) ? $attributes['svgfillColor'] : 'none';
 	$svgDura = (!empty($attributes['svgDura'])) ? $attributes['svgDura'] : 90;
+
+	$titleType = (!empty($attributes['titleType'])) ? $attributes['titleType'] : 'div';
+	$descType = (!empty($attributes['descType'])) ? $attributes['descType'] : 'div';
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
@@ -44,6 +47,9 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 		$imgSrc = wp_get_attachment_image($imageName['id'] , $imageSize, false, ['class' => 'service-icon tpgb-trans-linear']);
 	}else if(!empty($imageName['url'])){
 		$imgSrc = '<img src="'.esc_url($imageName['url']).'" class="service-icon tpgb-trans-linear" />';
+	}
+	if(class_exists('Tpgbp_Pro_Blocks_Helper')){
+		$IBoxLink = (isset($attributes['IBoxLink']['dynamic'])) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($attributes['IBoxLink']) : (!empty($attributes['IBoxLink']['url']) ? $attributes['IBoxLink']['url'] : '');
 	}
 	
 	$vcenter='';
@@ -110,12 +116,16 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 			$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
 			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title tpgb-trans-linear" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>'.wp_kses_post($Title).'</a>';
 		}else{
-			$getTitle .='<div class="service-title tpgb-trans-linear">'.wp_kses_post($Title).'</div>';
+			$getTitle .='<'.Tp_Blocks_Helper::validate_html_tag($titleType).' class="service-title tpgb-trans-linear">';
+				$getTitle .= wp_kses_post($Title);
+			$getTitle .='</'.Tp_Blocks_Helper::validate_html_tag($titleType).'>';
 		}
 	}
 	
 	$getDesc = '';
-	$getDesc .='<div class="service-desc tpgb-trans-linear">'.wp_kses_post($Description).'</div>';
+	$getDesc .='<'.Tp_Blocks_Helper::validate_html_tag($descType).' class="service-desc tpgb-trans-linear">';
+		$getDesc .= wp_kses_post($Description);
+	$getDesc .='</'.Tp_Blocks_Helper::validate_html_tag($descType).'>';
 	
 	$getBorder='';
 	$getBorder .='<div class="service-border"></div>';
@@ -426,6 +436,11 @@ function tpgb_tp_infobox() {
 				'type' => 'boolean',
 				'default' => false,	
 			],
+			'titleType' => [
+				'type' => 'string',
+				'default' => 'div',
+				'scopy' => true,
+			],
 			'titleTypo' => [
 				'type'=> 'object',
 				'default'=> (object) [
@@ -525,11 +540,16 @@ function tpgb_tp_infobox() {
 				'type' => 'string',
 				'default' => '',
 				'style' => [
-						(object) [
+					(object) [
 						'condition' => [(object) ['key' => 'displayBorder', 'relation' => '==', 'value' => true ]],
 						'selector' => '{{PLUS_WRAP}} .service-border{ border-color: {{borderColor}}; }',
 					],
 				],
+				'scopy' => true,
+			],
+			'descType' => [
+				'type' => 'string',
+				'default' => 'div',
 				'scopy' => true,
 			],
 			'descTypo' => [
