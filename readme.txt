@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -326,6 +326,10 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 2.0.6 = 12 May 2023
+- Update : TP Post Content : Bug fix
+- Component : Repeater : Bug fix
+
 = 2.0.5 = 11 May 2023
 - Added : TP Info Box : Dynamic Heading Tag option for Title and Description Fields
 - Added : TP Data Table : Responsive Column Width Option for Table Header

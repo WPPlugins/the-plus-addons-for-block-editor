@@ -97,7 +97,15 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-title">'.esc_html__('What’s New?','tpgb').'</div>';
 				echo '<div class="tpgb-sec-subtitle">'.esc_html__('Stay tuned at this place as We are working day and night for new blocks, features, design layouts, bug fixes and compatibility with WordPress Eco System.','tpgb').'</div>';
 				echo '<div class="tpgb-sec-border"></div>';
-				
+
+				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('12 May 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.6','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Update : TP Post Content : Bug fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Component : Repeater : Bug fix','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
 				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('11 May 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.5','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
