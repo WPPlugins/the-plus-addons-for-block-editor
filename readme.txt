@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 2.0.6
+Stable tag: 2.0.7
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -326,6 +326,17 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 2.0.7 = 30 May 2023
+- Improved : Plus Paste : Live Copy to Paste Content Import Media Improvements
+- Added : TP Button : Add Fancy Box Popup options.
+- Added : TP Search Bar : Reusable Block layout for search result
+- Compatibility : TP Post Image : Background Compatible With TP Container.
+- Revamped : TP Heading Title : Made it jQuery Free and converted in Vanilla JS for Top notch performance.
+- Revamped : TP Progress Bar : Progress type Made it jQuery Free and converted in Vanilla JS for Top notch performance.
+- Revamped : TP Smooth Scroll : Made it jQuery Free and converted in Vanilla JS for Top notch performance.
+- Fix : TP Heading Title : Title Limit Bug Fix
+- Fix : TP Social Icons : Tooltip JS Bug Fix
+
 = 2.0.6 = 12 May 2023
 - Update : TP Post Content : Bug fix
 - Component : Repeater : Bug fix

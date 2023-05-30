@@ -95,13 +95,17 @@
                         postper : ajaxsearch.post_page,
                         GFilter : Generic,
                         ACFilter : acfData,
+                        styleColumn : ajaxsearch.styleColumn,
+                        style : ajaxsearch.style,
+                        tempId : ajaxsearch.tempid,
                         ResultData : pagesetting,
                         DefaultData : Defsetting,
+                        resultSetting : Rsetting,
                         nonce : ajaxsearch.nonce,
                     };
 
                 $.ajax({
-                    url: tpgb_load.ajaxUrl,
+                    url: ( tpgb_config && tpgb_config.ajax_url ) ? tpgb_config.ajax_url : tpgb_load.ajaxUrl,
                     method: 'post',
                     async: true,
                     data: AjaxData,  
@@ -126,7 +130,6 @@
                             ErrorHtml[0].innerHTML = '';
                         }
 
-                        //var responseData = response.data;
 						var responseData = (response.data) ? response.data : '';
                         if (responseData && responseData.post_count !== 0) {
                             let posts = responseData.posts,
@@ -137,7 +140,7 @@
                                 searcharea.slideDown(100);
                         
                                 for (post in posts) {
-                                    listItemHtml += getSearchhtml(posts[post]);
+                                    listItemHtml += posts[post];
 
                                     if((parseInt(post) + 1) % responseData.limit_query == 0 || parseInt(post) === posts.length - 1) {
                                         outputHtml += listHtml.replace('%s', listItemHtml);
@@ -199,76 +202,11 @@
                         if(tCloseBtn){
                             tCloseBtn.style.cssText = "display:flex";
                         }
-                        
-
                     }, 500);                        
                     tp_Close_result()
                 });
             }
-
         }
-		
-		var getSearchhtml = function(data) {
-            let output = '',
-                Title = (data.title) ? data.title : '',
-                Content = (data.content) ? data.content : '',
-                LinkEnale = (Rsetting && Rsetting.ResultlinkOn) ? Rsetting.ResultlinkOn : '',
-                Resultlinktarget = (LinkEnale && Rsetting && Rsetting.Resultlinktarget) ? 'target="'+Rsetting.Resultlinktarget+'"' : '',
-                Resultlink = (LinkEnale && data && data.link) ? 'href="'+data.link+'"' : '';
-                
-                if(Rsetting.textlimit){
-                    if(Rsetting.TxtTitle){
-                        let txtCount = (Rsetting.textcount) ? Rsetting.textcount : 100,
-                            txtdot = (Rsetting.textdots) ? Rsetting.textdots : '';
-                        if(Rsetting.texttype == "char"){
-                            Title = Title.substring(0, txtCount) + txtdot; 
-                        }else if(Rsetting.texttype == "word"){
-                            Title = Title.split(" ", txtCount).toString().replace(/,/g, " ") + txtdot;
-                        }
-                    }
-
-                    if(Rsetting.Txtcont){
-                        let contcount = (Rsetting.ContCount) ? Rsetting.ContCount : 100,
-                            txtdotc = (Rsetting.ContDots) ? Rsetting.ContDots : '';
-                        if(Rsetting.ContType == "char"){
-                            Content = Content.substring(0, contcount) + txtdotc;
-                        }else if(Rsetting.ContType == "word"){
-                            Content = Content.split(" ", contcount).toString().replace(/,/g, " ") + txtdotc;
-                        }
-                    }
-                }
-                
-            output += '<div class="tpgb-ser-item tpgb-trans-linear '+ajaxsearch.styleColumn+'">';
-                output += '<a class="tpgb-serpost-link tpgb-trans-easeinout" '+Resultlink+' '+Resultlinktarget+' >';
-    
-                    if(Rsetting.ONThumb && data.thumb){
-                        output += '<div class="tpgb-serpost-thumb">';
-							output += '<img class="tpgb-item-image" src=' + data.thumb + '>';
-                        output += '</div>';
-                    }
-        
-                    output += '<div class="tpgb-serpost-wrap">';
-                        if( (Rsetting.ONTitle && Title) || (Rsetting.ONPrice && data.Wo_Price) ){
-                            output += '<div class="tpgb-serpost-inner-wrap">';
-                                if(Rsetting.ONTitle && Title){
-                                    output += '<div class="tpgb-serpost-title">'+Title+'</div>';
-                                }
-                                if(Rsetting.ONPrice && data.Wo_Price){
-                                    output += '<div class="tpgb-serpost-price">'+data.Wo_Price+'</div>';
-                                }
-                            output += '</div>';
-                        }
-                        if(Rsetting.ONContent && Content){
-                            output += '<div class="tpgb-serpost-excerpt">'+Content+'</div>';
-                        }
-                        if(Rsetting.ONShortDesc && data.Wo_shortDesc){
-                            output += '<div class="tpgb-serpost-shortDesc">'+ data.Wo_shortDesc +'</div>';
-                        }
-                    output += '</div>';
-                output += '</a>';
-            output += '</div>';
-        return output;
-        };
 		
 		var tp_loadmore_ajax = function(listHtml, innerlist, responseData, ajaxData) {
             let loadclass = main[0].querySelectorAll('.post-load-more'),
@@ -288,7 +226,7 @@
                             ajaxData.loadNumpost = pagesetting.loadnumber;
 
                             jQuery.ajax({
-                                url: tpgb_load.ajaxUrl,
+                                url: ( tpgb_config && tpgb_config.ajax_url ) ? tpgb_config.ajax_url : tpgb_load.ajaxUrl,
                                 method: 'post',
                                 async: true,
                                 data: ajaxData,
@@ -303,7 +241,7 @@
                                         listItemHtml ='';
 
                                         for(post in posts){
-                                            listItemHtml += getSearchhtml(posts[post]);
+                                            listItemHtml += posts[post];
                                         }
                                        
                                         $(Postclass).append(listItemHtml);
@@ -366,7 +304,7 @@
                                     lazyFeed_click.data('requestRunning', true);
 
                                 jQuery.ajax({
-                                    url: tpgb_load.ajaxUrl,
+                                    url: ( tpgb_config && tpgb_config.ajax_url ) ? tpgb_config.ajax_url : tpgb_load.ajaxUrl,
                                     method: 'post',
                                     async: true,
                                     data: ajaxData,
@@ -379,7 +317,7 @@
                                             listItemHtml ='';
 
                                             for(post in posts){
-                                                listItemHtml += getSearchhtml(posts[post]);
+                                                listItemHtml += posts[post];
                                             }
                                             
                                             $(Postclass).append(listItemHtml);
@@ -441,7 +379,7 @@
                                     }
 
                                 jQuery.ajax({
-                                    url: tpgb_load.ajaxUrl,
+                                    url: ( tpgb_config && tpgb_config.ajax_url ) ? tpgb_config.ajax_url : tpgb_load.ajaxUrl,
                                     method: 'post',
                                     async: true,
                                     data: ajaxData,
@@ -453,7 +391,7 @@
                                             listItemHtml ='';
 
                                             for(post in posts){
-                                                listItemHtml += getSearchhtml(posts[post]);
+                                                listItemHtml += posts[post];
                                             }
 
                                             $(ajaxclass[0]).append(listItemHtml);
@@ -508,7 +446,7 @@
                                 }
 
                                 jQuery.ajax({
-                                    url: tpgb_load.ajaxUrl,
+                                    url: ( tpgb_config && tpgb_config.ajax_url ) ? tpgb_config.ajax_url : tpgb_load.ajaxUrl,
                                     method: 'post',
                                     async: true,
                                     data: ajaxData,
@@ -520,7 +458,7 @@
                                             listItemHtml ='';
 
                                             for(post in posts){
-                                                listItemHtml += getSearchhtml(posts[post]);
+                                                listItemHtml += posts[post];
                                             }
 
                                             $(ajaxclass[0]).append(listItemHtml);
@@ -574,7 +512,7 @@
                                 }
 
                                 jQuery.ajax({
-                                    url: tpgb_load.ajaxUrl,
+                                    url: ( tpgb_config && tpgb_config.ajax_url ) ? tpgb_config.ajax_url : tpgb_load.ajaxUrl,
                                     method: 'post',
                                     async: true,
                                     data: ajaxData,
@@ -586,7 +524,7 @@
                                             listItemHtml ='';
 
                                             for(post in posts){
-                                                listItemHtml += getSearchhtml(posts[post]);
+                                                listItemHtml += posts[post];
                                             }
 
                                             $(ajaxclass[0]).append(listItemHtml);

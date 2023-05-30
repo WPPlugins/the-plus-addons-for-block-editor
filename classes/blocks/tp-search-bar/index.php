@@ -102,30 +102,37 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	}
 	
 	// Result Attributes
-	$ResultOnOff = json_encode( array(
-		'ONTitle' => !empty($resultVisSet['enTitle']) ? 1 : 0,
-		'ONContent' => !empty($resultVisSet['enContent']) ? 1 : 0,
-		'ONThumb' => !empty($resultVisSet['enThumb']) ? 1 : 0,
-		'ONPrice' => !empty($resultVisSet['enPrice']) ? 1 : 0,
-		'ONShortDesc' => !empty($resultVisSet['enSdesc']) ? 1 : 0,
-		'TotalResult' => !empty($resultVisSet['enTcount']) ? 1 : 0,
-		'TotalResultTxt' => (!empty($resultVisSet['enTcount']) && !empty($resultVisSet['tResText'])) ? $resultVisSet['tResText'] : '',
-
-		'ResultlinkOn' => !empty($resAreaLink['resLinkEn']) ? 1 : 0,
-		'Resultlinktarget' => !empty($resAreaLink['resLinkTarget']) ? $resAreaLink['resLinkTarget'] : '',
-
-		'textlimit' => !empty($textLimit['textLimit']) ? 1 : 0,
-		'TxtTitle' => !empty($textLimit['titleLimit']) ? 1 : 0,
-		'texttype' => !empty($textLimit['limitOnTitle']) ? $textLimit['limitOnTitle'] : '',
-		'textcount' => !empty($textLimit['titleLmtCnt']) ? $textLimit['titleLmtCnt'] : 100,
-		'textdots'=> !empty($textLimit['titleDisplayDot']) ? $textLimit['titleDisplayDot'] : '',
-		'Txtcont' => !empty($textLimit['contentLimit']) ? 1 : 0,
-		'ContType' => !empty($textLimit['limitOnContent']) ? $textLimit['limitOnContent'] : '',
-		'ContCount' => !empty($textLimit['contentLmtCnt']) ? $textLimit['contentLmtCnt'] : 100,
-		'ContDots'=> !empty($textLimit['contentDisplayDot']) ? $textLimit['contentDisplayDot'] : '',
-
-		'errormsg' => !empty($postNFmessage) ? $postNFmessage : 'Sorry, But Nothing Matched Your Search Terms.',
-	),true);
+	$ResultOnOff = [];
+	if($resultStyle=='custom'){
+		$ResultOnOff = [
+			'errormsg' => !empty($postNFmessage) ? $postNFmessage : 'Sorry, But Nothing Matched Your Search Terms.'
+		];
+	}else{
+		$ResultOnOff = [
+			'ONTitle' => !empty($resultVisSet['enTitle']) ? 1 : 0,
+			'ONContent' => !empty($resultVisSet['enContent']) ? 1 : 0,
+			'ONThumb' => !empty($resultVisSet['enThumb']) ? 1 : 0,
+			'ONPrice' => !empty($resultVisSet['enPrice']) ? 1 : 0,
+			'ONShortDesc' => !empty($resultVisSet['enSdesc']) ? 1 : 0,
+			'TotalResult' => !empty($resultVisSet['enTcount']) ? 1 : 0,
+			'TotalResultTxt' => (!empty($resultVisSet['enTcount']) && !empty($resultVisSet['tResText'])) ? $resultVisSet['tResText'] : '',
+	
+			'ResultlinkOn' => !empty($resAreaLink['resLinkEn']) ? 1 : 0,
+			'Resultlinktarget' => !empty($resAreaLink['resLinkTarget']) ? $resAreaLink['resLinkTarget'] : '',
+	
+			'TxtTitle' => !empty($textLimit['titleLimit']) ? 1 : 0,
+			'texttype' => !empty($textLimit['limitOnTitle']) ? $textLimit['limitOnTitle'] : 'char',
+			'textcount' => !empty($textLimit['titleLmtCnt']) ? $textLimit['titleLmtCnt'] : 100,
+			'textdots'=> !empty($textLimit['titleDisplayDot']) ? $textLimit['titleDisplayDot'] : '',
+			'Txtcont' => !empty($textLimit['contentLimit']) ? 1 : 0,
+			'ContType' => !empty($textLimit['limitOnContent']) ? $textLimit['limitOnContent'] : 'char',
+			'ContCount' => !empty($textLimit['contentLmtCnt']) ? $textLimit['contentLmtCnt'] : 100,
+			'ContDots'=> !empty($textLimit['contentDisplayDot']) ? $textLimit['contentDisplayDot'] : '',
+	
+			'errormsg' => !empty($postNFmessage) ? $postNFmessage : 'Sorry, But Nothing Matched Your Search Terms.'
+		];
+	}
+	$ResultOnOff = htmlspecialchars(json_encode($ResultOnOff), ENT_QUOTES, 'UTF-8');
 	
 	$AcfData = json_encode(array(
 		'ACFEnable' => !empty($acfFilter) ? 1 : 0,
@@ -220,7 +227,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	
 	$scrollclass = !empty($attr['scrollBar']) ? 'tpgb-search-scrollbar' : '';
 	$Rcolumn='';
-	if($resultStyle=='style-2'){
+	if($resultStyle=='style-2' || $resultStyle=='custom'){
 		$Rcolumn = 'tpgb-col-12 ';
 		$Rcolumn .= isset($attr['columns']['md']) ? " tpgb-col-lg-".$attr['columns']['md'] : ' tpgb-col-lg-3';
 		$Rcolumn .= isset($attr['columns']['sm']) ? " tpgb-col-md-".$attr['columns']['sm'] : ' tpgb-col-md-4';
@@ -236,6 +243,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$dataattr['ajaxsearchCharLimit'] = !empty($attr['searchClimit']) ? $attr['searchClimit'] : 2;
 	$dataattr['nonce'] = wp_create_nonce("tpgb-searchbar");
 	$dataattr['style'] = $resultStyle;
+	$dataattr['tempid'] = (!empty($attr['blockTemplate'])) ? $attr['blockTemplate'] : '';
 	$dataattr['styleColumn'] = $Rcolumn;
 	$dataattr['post_page'] = (!empty($attr['postCount'])) ? (int)$attr['postCount'] : 3;
 	$dataattr['Postype_Def'] = $Defa_Postype;
@@ -428,6 +436,10 @@ function tpgb_search_bar() {
 				'type' => 'string',
         		'default' => 'style-1',
 			],
+			'blockTemplate' => [
+				'type' => 'string',
+				'default' => '',
+			],
 			'postCount' => [
 				'type' => 'string',
         		'default' => '3',
@@ -451,6 +463,7 @@ function tpgb_search_bar() {
 			'textLimit' => [
 				'type' => 'object',
 				'default' => [
+					'open' => 0,
 					'titleLimit' => false,
 					'contentLimit' => false,
 				],	
@@ -4085,6 +4098,9 @@ function tpgb_search(){
 		die ('Security checked!');
 	}
 	
+	$style = !empty($_POST['style']) ? $_POST['style'] : 'style-1';
+	$tempId = !empty($_POST['tempId']) ? $_POST['tempId'] : '';
+	$styleColumn = !empty($_POST['styleColumn']) ? $_POST['styleColumn'] : 'tpgb-col-12 tpgb-col-lg-12 tpgb-col-md-12 tpgb-col-sm-12 tpgb-col-12';
 	$DefaultData = !empty($_POST['DefaultData']) ? $_POST['DefaultData'] : '';
 	$SpecialCTP = (!empty($DefaultData) && !empty($DefaultData['specificCTP'])) ? 1 : 0;
 	if( !empty($DefaultData) && !empty($DefaultData['Def_Post']) ){
@@ -4119,7 +4135,7 @@ function tpgb_search(){
 		wp_send_json_success($response);
 		die();
 	}
-	
+	$resultSetting = !empty($_POST['resultSetting']) ? $_POST['resultSetting'] : [];
 	$ResultData = !empty($_POST['ResultData']) ? $_POST['ResultData'] : [];
 	$Pagestyle = !empty($ResultData['Pagestyle']) ? $ResultData['Pagestyle'] : 'none';
 	
@@ -4129,6 +4145,17 @@ function tpgb_search(){
 		'message' => '',
 		'posts' => null,
 	);
+
+	if(isset($searchData['taxonomy']) && !empty($searchData['taxonomy'])){
+		$taxonomy_name = $searchData['taxonomy'];
+		$taxonomy = get_taxonomy( $taxonomy_name );
+		if ( $taxonomy && ! empty( $taxonomy->object_type ) ) {
+			$post_types = $taxonomy->object_type;
+			$PostType = $post_types[0];
+		} else {
+			$PostType = 'any';
+		}
+	}
 	
 	$query_args = array(
 		'post_type' => $PostType,
@@ -4266,7 +4293,6 @@ function tpgb_search(){
 			}else{
 				$query_args['post__in'] = [0];
 			}
-			
 		}else{
 			$query_args['s'] = $sqlContent;
 			
@@ -4328,7 +4354,6 @@ function tpgb_search(){
 				'operator' => 'NOT IN'
 			);
 		}
-		
 	}
 
 	if(!empty($tax_query) ){
@@ -4352,13 +4377,14 @@ function tpgb_search(){
 	}
 	
 	$seaposts = new WP_Query($query_args);
+	$totalFind = $seaposts->found_posts;
 	
 	$response['posts']  = array();
 	$response['limit_query'] = $postper;
 	
-	$response['columns']  = ceil($seaposts->found_posts / $postper);
-	$response['post_count']  = $seaposts->found_posts;
-	$response['total_count']  = $seaposts->found_posts;
+	$response['columns']  = ceil($totalFind / $postper);
+	$response['post_count']  = $totalFind;
+	$response['total_count']  = $totalFind;
 	
 	if($Pagestyle == 'pagination' && $response['limit_query'] < $response['post_count']){
 		$response['pagination'] = '';
@@ -4425,8 +4451,12 @@ function tpgb_search(){
 			$PageHtml = '';
 			$Pagetxt = !empty($ResultData['loadPagetxt']) ? $ResultData['loadPagetxt'] : '';
 			$loadnumber = !empty($ResultData['loadnumber']) ? $ResultData['loadnumber'] : $postper;
-			//$Numbcount = ceil($seaposts->found_posts / $loadnumber);
-			$Numbcount = ceil( ($seaposts->found_posts - $postper) / $loadnumber ) + 1;
+			//$Numbcount = ceil($totalFind / $loadnumber);
+			if($totalFind == 1){
+				$Numbcount = 1;
+			}else{
+				$Numbcount = ceil( ($totalFind - $postper) / $loadnumber ) + 1;
+			}
 
 			$PageHtml .= '<span class="tpgb-page-link" >'.esc_html($Pagetxt).'</span>';
 			$PageHtml .= '<button class="tpgb-pagelink tpgb-load-page" data-page="1" ><span class="tpgb-load-number" > 1 </span> / '.esc_html(abs($Numbcount)).' </button>';
@@ -4437,24 +4467,122 @@ function tpgb_search(){
 		$response['lazymore'] = '<a class="post-lazy-load" data-page="1"><div class="tpgb-spin-ring"><div></div><div></div><div></div><div></div></div></a>';
 	}
 	
-	foreach ($seaposts->posts as $key => $post){
-		$product='';
-		if($PostType == 'product'){
-			$product = wc_get_product($post->ID);
-		}
+	$ci = 0;
+	if($style == 'custom'){
+		if(!empty($tempId)){
+			if ( $seaposts->have_posts() ) {
+				while ($seaposts->have_posts()) {
+					ob_start();
+					$seaposts->the_post();
+					echo '<div class="tpgb-ser-item tpgb-trans-linear '.esc_attr($styleColumn).'">';
+						echo Tpgb_Library()->plus_do_block($tempId);
+					echo '</div>';
+	
+					$searchPostOp = ob_get_contents();
+					ob_end_clean();
+					$response['posts'][$ci] = $searchPostOp;
+					$ci++;
+				}
+			}
+		}else{
+			$searchReusError = '<div class="tpgb-ser-item tpgb-trans-linear '.esc_attr($styleColumn).'">';
+				$searchReusError .= 'You have '.esc_html($totalFind).' result(s) but select reusable block for layout';
+			$searchReusError .= '</div>';
 
-		$url = wp_get_attachment_url(get_post_thumbnail_id($post->ID), 'thumbnail');
-		$response['posts'][$key] = array(
-			'title'       => !empty($post) ? $post->post_title : '',
-			'content'     => !empty($post) ? $post->post_title : '',
-			'link'        => !empty($post) ? get_permalink($post) : '',
-			'content'     => !empty($post) ? $post->post_excerpt : '',
-			'thumb'		  => $url,
-			'PostType'	  => $PostType,
-			'Wo_Price'	  => !empty($product) ? $product->get_price_html() : '',
-			'Wo_shortDesc'=> !empty($product) ? $product->get_short_description() : '',
-		);
+			$response['posts'][$ci] = $searchReusError;
+		}
+	}else{
+		foreach ($seaposts->posts as $key => $post){
+			$product='';
+			if($PostType == 'product'){
+				$product = wc_get_product($post->ID);
+			}
+
+			$url = wp_get_attachment_url(get_post_thumbnail_id($post->ID), 'thumbnail');
+
+			$postTitle       	= !empty($post) ? $post->post_title : '';
+			$postLink        	= !empty($post) ? get_permalink($post) : '';
+			$postContent     	= !empty($post) ? $post->post_excerpt : '';
+			$postThumb		 	= $url;
+			$postType		 	= $PostType;
+			$postWo_Price	 	= !empty($product) ? $product->get_price_html() : '';
+			$postWo_shortDesc	= !empty($product) ? $product->get_short_description() : '';
+
+			$LinkEnale = ($resultSetting && $resultSetting['ResultlinkOn']) ? $resultSetting['ResultlinkOn'] : '';
+			$Resultlinktarget = ($LinkEnale && $resultSetting && $resultSetting['Resultlinktarget']) ? 'target="'.esc_attr($resultSetting['Resultlinktarget']).'"' : '';
+			$Resultlink = ($LinkEnale && $postLink) ? 'href="'.esc_url($postLink).'"' : '';
+
+			if(!empty($resultSetting['TxtTitle'])){
+				$txtCount = (!empty($resultSetting['textcount'])) ? $resultSetting['textcount'] : 100;
+				$txtdot = (!empty($resultSetting['textdots'])) ? $resultSetting['textdots'] : '';
+					
+				if($resultSetting['texttype'] == "char"){
+					$ttlDots = '';
+					if(strlen($postTitle) > $txtCount){
+						$ttlDots = '...';
+					}
+					$postTitle = substr($postTitle,0,$txtCount).$ttlDots;
+				}else if($resultSetting['texttype'] == "word"){
+					$ttlDots = '';
+					if(str_word_count($postTitle) > $txtCount){
+						$ttlDots = '...';
+					}
+					$words = explode(" ",$postTitle);
+					$postTitle = implode(" ",array_splice($words,0,$txtCount)).$ttlDots;
+				}
+			}
+
+			if(!empty($resultSetting['Txtcont'])){
+				$contcount = (!empty($resultSetting['ContCount'])) ? $resultSetting['ContCount'] : 100;
+				$txtdotc = (!empty($resultSetting['ContDots'])) ? $resultSetting['ContDots'] : '';
+				if($resultSetting['ContType'] == "char"){
+					$cntDots = '';
+					if(str_word_count($postContent) > $contcount){
+						$cntDots = '...';
+					}
+					$postContent = substr($postContent,0,$contcount).$cntDots;
+				}else if($resultSetting['ContType'] == "word"){
+					$cntDots = '';
+					if(str_word_count($postContent) > $contcount){
+						$cntDots = '...';
+					}
+					$words = explode(" ",$postContent);
+					$postContent = implode(" ",array_splice($words,0,$contcount)).$cntDots;
+				}
+			}
+
+			$searchPostOp = '<div class="tpgb-ser-item tpgb-trans-linear '.esc_attr($styleColumn).'">';
+				$searchPostOp .= '<a class="tpgb-serpost-link tpgb-trans-easeinout" '.$Resultlink.' '.$Resultlinktarget.' >';
+					if(!empty($resultSetting['ONThumb']) && !empty($postThumb)){
+						$searchPostOp .= '<div class="tpgb-serpost-thumb">';
+							$searchPostOp .= '<img class="tpgb-item-image" src='.esc_url($postThumb).'>';
+						$searchPostOp .= '</div>';
+					}
+					$searchPostOp .= '<div class="tpgb-serpost-wrap">';
+						if( (!empty($resultSetting['ONTitle']) && !empty($postTitle)) || (!empty($resultSetting['ONPrice']) && !empty($postWo_Price)) ){
+							$searchPostOp .= '<div class="tpgb-serpost-inner-wrap">';
+								if(!empty($resultSetting['ONTitle']) && !empty($postTitle)){
+									$searchPostOp .= '<div class="tpgb-serpost-title">'.wp_kses_post($postTitle).'</div>';
+								}
+								if(!empty($resultSetting['ONPrice']) && !empty($postWo_Price)){
+									$searchPostOp .= '<div class="tpgb-serpost-price">'.wp_kses_post($postWo_Price).'</div>';
+								}
+							$searchPostOp .= '</div>';
+						}
+						if(!empty($resultSetting['ONContent']) && !empty($postContent)){
+							$searchPostOp .= '<div class="tpgb-serpost-excerpt">'.wp_kses_post($postContent).'</div>';
+						}
+						if(!empty($resultSetting['ONShortDesc']) && !empty($postWo_shortDesc)){
+							$searchPostOp .= '<div class="tpgb-serpost-shortDesc">'.wp_kses_post($postWo_shortDesc).'</div>';
+						}
+					$searchPostOp .= '</div>';
+				$searchPostOp .= '</a>';
+			$searchPostOp .= '</div>';
+
+			$response['posts'][$key] = $searchPostOp;
+		}
 	}
+
 	wp_reset_postdata();
 	wp_send_json_success($response);
 

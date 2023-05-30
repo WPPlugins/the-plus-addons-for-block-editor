@@ -416,6 +416,16 @@ Class Tpgb_Get_Blocks {
 			}else{
 				$this->transient_blocks[] = 'tpx-button-style-1';
 			}
+
+			if(!empty($options) && isset($options['fancyBox']) && !empty($options['fancyBox']) ){
+				$this->transient_blocks[] = 'tpgb-fancy-box';
+				$this->transient_blocks[] = 'tpgb-fancy-custom';
+			}
+
+			/** Shake Animation */
+			if(!empty($options) && !empty($options['shakeAnimate'])){
+				$this->transient_blocks[] = 'tpx-button-shake-ani';
+			}
 		}
 
 		/* Breadcrumb */

@@ -3,7 +3,7 @@
 * Plugin Name: The Plus Addons for Block Editor
 * Plugin URI: https://theplusblocks.com/
 * Description: Highly Customizable 85+ Advanced WordPress Blocks for Performance-Driven Website.
-* Version: 2.0.6
+* Version: 2.0.7
 * Author: POSIMYTH
 * Author URI: https://posimyth.com
 * Text Domain: tpgb
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-defined( 'TPGB_VERSION' ) or define( 'TPGB_VERSION', '2.0.6' );
+defined( 'TPGB_VERSION' ) or define( 'TPGB_VERSION', '2.0.7' );
 define( 'TPGB_FILE__', __FILE__ );
 
 define( 'TPGB_PATH', plugin_dir_path( __FILE__ ) );

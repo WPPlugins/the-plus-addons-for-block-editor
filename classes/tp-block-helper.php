@@ -760,6 +760,12 @@ class Tp_Blocks_Helper {
 							);
                         }else{
                             $crumbs_output .='';
+							$schemaArr['itemListElement'][] = array(
+								"@type" => "ListItem",
+								"position"=> ++$breadposi,
+								"name" =>get_the_title(),
+								"item" => get_the_permalink()
+							);
                         }						
                         
                         if($letterLimitCurrent != '0'){
@@ -1209,24 +1215,42 @@ class Tp_Blocks_Helper {
 		if ( $block_data['name'] && $block_data['clientId'] && $block_data['attributes'] ) {
 		
 			foreach($block_data['attributes'] as $block_key => $block_val) {
+				
 				if( isset( $block_val['url'] ) && isset( $block_val['id'] ) && !empty( $block_val['url'] ) ){
+					$new_media = Tpgb_Import_Images::media_import( $block_val );
+					$block_data['attributes'][$block_key] = $new_media;
+				}else if(isset( $block_val['url'] ) && !empty( $block_val['url'] ) && preg_match('/\.(jpg|png|jpeg|gif|svg|webp)$/', $block_val['url'])) {
 					$new_media = Tpgb_Import_Images::media_import( $block_val );
 					$block_data['attributes'][$block_key] = $new_media;
 				}else if(is_array($block_val) && !empty($block_val)){
 					if( !array_key_exists("md",$block_val) && !array_key_exists("openTypography",$block_val) && !array_key_exists("openBorder",$block_val) && !array_key_exists("openShadow",$block_val) && !array_key_exists("openFilter",$block_val)  ){
-						
 						foreach($block_val as $key => $val) {
 							if(is_array($val) && !empty($val)){
+								
 								if( isset( $val['url'] ) && ( isset( $val['Id'] ) || isset( $val['id'] ) ) && !empty( $val['url'] ) ){
-									if( isset( $sub_val['url'] ) && ( isset( $sub_val['Id'] ) || isset( $sub_val['id'] ) ) && !empty( $sub_val['url'] ) ){
-										$new_media = Tpgb_Import_Images::media_import( $sub_val );
-										$block_data['attributes'][$block_key][$key][$sub_key] = $new_media;
-									}
+									$new_media = Tpgb_Import_Images::media_import( $val );
+									$block_data['attributes'][$block_key][$key] = $new_media;
+								}else if( isset( $val['url'] ) && !empty( $val['url'] ) && preg_match('/\.(jpg|png|jpeg|gif|svg|webp)$/', $val['url']) ) {
+									$new_media = Tpgb_Import_Images::media_import( $val );
+									$block_data['attributes'][$block_key][$key] = $new_media;
 								}else{
 									foreach($val as $sub_key => $sub_val) {
 										if( isset( $sub_val['url'] ) && ( isset( $sub_val['Id'] ) || isset( $sub_val['id'] ) ) && !empty( $sub_val['url'] ) ){
 											$new_media = Tpgb_Import_Images::media_import( $sub_val );
 											$block_data['attributes'][$block_key][$key][$sub_key] = $new_media;
+										}else if( isset( $sub_val['url'] ) && !empty( $sub_val['url'] ) && preg_match('/\.(jpg|png|jpeg|gif|svg|webp)$/', $sub_val['url'])) {
+											$new_media = Tpgb_Import_Images::media_import( $sub_val );
+											$block_data['attributes'][$block_key][$key][$sub_key] = $new_media;
+										}else if(is_array($sub_val) && !empty($sub_val)){
+											foreach($sub_val as $sub_key1 => $sub_val1) {
+												if( isset( $sub_val1['url'] ) && ( isset( $sub_val1['Id'] ) || isset( $sub_val1['id'] ) ) && !empty( $sub_val1['url'] ) ){
+													$new_media = Tpgb_Import_Images::media_import( $sub_val1 );
+													$block_data['attributes'][$block_key][$key][$sub_key][$sub_key1] = $new_media;
+												}else if( isset( $sub_val1['url'] ) && !empty( $sub_val1['url'] ) && preg_match('/\.(jpg|png|jpeg|gif|svg|webp)$/', $sub_val1['url'])) {
+													$new_media = Tpgb_Import_Images::media_import( $sub_val1 );
+													$block_data['attributes'][$block_key][$key][$sub_key][$sub_key1] = $new_media;
+												}
+											}
 										}
 									}
 								}

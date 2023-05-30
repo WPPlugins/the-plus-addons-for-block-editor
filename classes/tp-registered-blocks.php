@@ -244,6 +244,11 @@ function tpgb_registered_blocks(){
 				$tpgb_free .'classes/blocks/tp-button/style/style-23.css',
 			],
 		],
+		'tpx-button-shake-ani' => [
+			'css' => [
+				$tpgb_free .'classes/blocks/tp-button/shake-ani.css',
+			],
+		],
 		TPGB_CATEGORY.'/tp-countdown' => [
 			'css' => [
 				$tpgb_free .'classes/blocks/tp-countdown/style.css',
@@ -783,6 +788,7 @@ function tpgb_registered_blocks(){
 			],
 			'js' => [
 				$tpgb_free . 'assets/js/extra/isotope.pkgd.min.js',
+				$tpgb_free .'assets/js/main/common-created/tpgb-slidetoggle-block.min.js',
 				$tpgb_free . 'assets/js/main/post-listing/post-masonry.min.js',
 				$tpgb_free . 'assets/js/main/post-listing/post-listing.min.js',
 			],
@@ -1001,6 +1007,11 @@ function tpgb_registered_blocks(){
 			],
 			'js' => [
 				$tpgb_free . 'assets/js/extra/jquery.fancybox.min.js',
+			],
+		],
+		'tpgb-fancy-custom' => [
+			'js' => [
+				$tpgb_free . 'assets/js/main/fancy-box/tpgb-fancy-box.min.js',
 			],
 		],
 		'tpgb-row-column-link' => [
@@ -2379,8 +2390,8 @@ Class Tpgb_Library {
 				update_option( $option_name, $versions );
 			}
 
-			//2.0.6
-			if( version_compare( TPGB_VERSION, '2.0.6', '==' ) && !in_array( '2.0.2', $get_version ) && !in_array( '2.0.5', $get_version ) && !in_array( '2.0.4', $get_version ) && !in_array( '2.0.6', $get_version ) ){
+			//2.0.7
+			if( version_compare( TPGB_VERSION, '2.0.7', '==' ) && !in_array( '2.0.4', $get_version ) && !in_array( '2.0.5', $get_version ) && !in_array( '2.0.6', $get_version ) && !in_array( '2.0.7', $get_version ) ){
 				$this->remove_dir_files(TPGB_ASSET_PATH);
 				$this->remove_dir_dynamic_style_files(TPGB_ASSET_PATH);
 				$versions = array_unique( array_merge( $get_version, $versions ) );
