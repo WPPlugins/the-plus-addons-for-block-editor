@@ -99,6 +99,22 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('17 JUNE 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.0','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : Progress Tracker : New Block','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : Reusable Block : Add Shortcode Support.','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : The Plus Settings : On Boarding Process','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : Remove All Block Title "TP" word','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : Components : Responsive Mode Change Unit value (px to em) Range Slider and Dimension Fields','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : External Form Styler : Container block Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Social Feed : Feed Image URL change to Feed Post URL','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Tab Tours : CSS Bug','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : More Improvements and Bugs Fixed','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Security Update Bug Fix','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('30 May 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.7','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Improved : Plus Paste : Live Copy to Paste Content Import Media Improvements','tpgb').'</li>';
@@ -110,30 +126,6 @@ echo '<div class="tpgb-panel-welcome-page">';
 						echo '<li>'.esc_html__('Revamped : TP Smooth Scroll : Made it jQuery Free and converted in Vanilla JS for Top notch performance.','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : TP Heading Title : Title Limit Bug Fix','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : TP Social Icons : Tooltip JS Bug Fix','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('12 May 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.6','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Update : TP Post Content : Bug fix','tpgb').'</li>';
-						echo '<li>'.esc_html__('Component : Repeater : Bug fix','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-				
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('11 May 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.5','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Added : TP Info Box : Dynamic Heading Tag option for Title and Description Fields','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added : TP Data Table : Responsive Column Width Option for Table Header','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added : TP Search Bar : Disable option for Input Search Field','tpgb').'</li>';
-						echo '<li>'.esc_html__('Compatibility : Polylang plugin : Site Editor Templates','tpgb').'</li>';
-						echo '<li>'.esc_html__('Compatibility : WP Rocket : Generate Cache Exclude Dynamic CSS','tpgb').'</li>';
-						echo '<li>'.esc_html__('Revamped : TP External Form Styler : Made it jQuery Free and converted in Vanilla JS for Top notch performance.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Deprecated : TP External Form Styler : Caldera Form Style Options deprecated','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Caching : On Demand Assets Cache bug fix template load','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Caching : Smart Optimized bug Fix','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Responsive CSS Bug Fix','tpgb').'</li>';
 					echo '</ul>';
 				echo '</div>';
 

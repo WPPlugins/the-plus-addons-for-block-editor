@@ -1928,7 +1928,8 @@ function tpgb_tp_social_feed_render_callback( $attributes, $content) {
 					}
 					$ImageURL=$videoURL="";
 					if($Type == 'video' || $Type == 'photo'){
-						$videoURL = $PostLink;
+						$fbPostRD = 'https://www.facebook.com/'.esc_attr($PostId);
+						$videoURL = ($selectFeed == 'Facebook' && $PopupOption == 'GoWebsite') ? $fbPostRD : $PostLink;
 						$ImageURL = $PostImage;
 					}
 					if(!empty($FbAlbum)){
@@ -1938,7 +1939,7 @@ function tpgb_tp_social_feed_render_callback( $attributes, $content) {
 					if( (!in_array($PostId,$FeedId) && $F_index < $TotalPost) && ( ($MediaFilter == 'default') || ($MediaFilter == 'ompost' && !empty($PostLink) && !empty($PostImage)) || ($MediaFilter == 'hmcontent' &&  empty($PostLink) && empty($PostImage) )) ){
 						$SocialFeed .= '<div class="grid-item splide__slide '.esc_attr('feed-'.$selectFeed.' '.$desktop_class .' '.$RKey.' ').'" data-index="'.esc_attr($selectFeed).esc_attr($F_index).'" >';
 							ob_start();
-								include TPGB_INCLUDES_URL. "social-feed/social-feed-{$style}.php"; 
+								include TPGB_INCLUDES_URL. "social-feed/social-feed-".sanitize_file_name($style).".php"; 
 								$SocialFeed .= ob_get_contents();
 							ob_end_clean();
 						$SocialFeed .= '</div>';

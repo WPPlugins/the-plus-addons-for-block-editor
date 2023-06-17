@@ -249,6 +249,10 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$dataattr['Postype_Def'] = $Defa_Postype;
 	$dataattr = htmlspecialchars(json_encode($dataattr), ENT_QUOTES, 'UTF-8');
 
+	if(!empty($resultStyle) && $resultStyle=='custom' && isset($attr['blockTemplate']) && !empty($attr['blockTemplate'])){
+		Tpgb_Library()->plus_do_block($attr['blockTemplate']);
+	}
+
 	$output .= '<div class="tpgb-search-bar tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' '.esc_attr($disInputClass).'" data-id="'.esc_attr($block_id).'" data-ajax_search= \'' .$dataattr. '\' data-result-setting= \''.$ResultOnOff.'\' data-genericfilter='.$GFarray.' data-pagination-data= \''.$PageJson.'\' data-acfdata='.esc_attr($AcfData).' data-default-data= \''.$DefaultSetting.'\'>';
 		
 		if(!empty($overlayTgl)){

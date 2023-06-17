@@ -154,6 +154,7 @@ class Tp_Blocks_Helper {
 			'tp-pricing-table' => TPGB_CATEGORY.'/tp-pricing-table',
 			'tp-pro-paragraph' => TPGB_CATEGORY.'/tp-pro-paragraph',
 			'tp-progress-bar' => TPGB_CATEGORY.'/tp-progress-bar',
+			'tp-progress-tracker' => TPGB_CATEGORY.'/tp-progress-tracker',
 			'tp-row' => TPGB_CATEGORY.'/tp-row',
 			'tp-search-bar' => TPGB_CATEGORY.'/tp-search-bar',
 			'tp-site-logo' => TPGB_CATEGORY.'/tp-site-logo',

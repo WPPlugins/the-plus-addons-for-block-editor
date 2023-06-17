@@ -632,6 +632,25 @@ function tpgb_tp_pricing_list() {
 			],
 			'scopy' => true,
 		],
+		'bgPadding' => [
+			'type' => 'object',
+			'default' => (object) [ 
+				'md' => [
+					"top" => '',
+					"right" => '',
+					"bottom" => '',
+					"left" => '',
+				],
+				"unit" => 'px',
+			],
+			'style' => [
+				(object) [
+					'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-3' ]],
+					'selector' => '{{PLUS_WRAP}} .food-menu-box {padding: {{bgPadding}};}',
+				],
+			],
+			'scopy' => true,
+		],
 		'normalBG' => [
 			'type' => 'object',
 			'default' => (object) [

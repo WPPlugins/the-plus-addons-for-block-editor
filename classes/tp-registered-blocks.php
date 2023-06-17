@@ -471,6 +471,14 @@ function tpgb_registered_blocks(){
 				$tpgb_free .'assets/js/main/progress-bar/plus-piechart.min.js',
 			],
 		],
+		TPGB_CATEGORY.'/tp-progress-tracker' => [
+			'css' => [		
+				$tpgb_free .'classes/blocks/tp-progress-tracker/style.css',
+			],
+			'js' => [
+				$tpgb_free . 'assets/js/main/progress-tracker/tpgb-progress-tracker.min.js',
+			],
+		],
 		TPGB_CATEGORY.'/tp-pricing-list' => [
 			'css' => [
 				$tpgb_free .'classes/blocks/tp-pricing-list/style.css',
@@ -1165,6 +1173,7 @@ Class Tpgb_Library {
 			TPGB_CATEGORY.'/tp-pricing-table' => TPGB_CATEGORY.'/tp-pricing-table',
 			TPGB_CATEGORY.'/tp-pro-paragraph' => TPGB_CATEGORY.'/tp-pro-paragraph',
 			TPGB_CATEGORY.'/tp-progress-bar' => TPGB_CATEGORY.'/tp-progress-bar',
+			TPGB_CATEGORY.'/tp-progress-tracker' => TPGB_CATEGORY.'/tp-progress-tracker',
 			TPGB_CATEGORY.'/tp-row' => TPGB_CATEGORY.'/tp-row',
 			TPGB_CATEGORY.'/tp-search-bar' => TPGB_CATEGORY.'/tp-search-bar',
 			TPGB_CATEGORY.'/tp-stylist-list' => TPGB_CATEGORY.'/tp-stylist-list',
