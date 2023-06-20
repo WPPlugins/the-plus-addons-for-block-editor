@@ -226,7 +226,6 @@ function tpgb_onboarding_content_func(){
 							echo '<div class="tpgb-theme-left tpgb-wd-45 mt-15">';
 								echo '<div class="left-title tpgb-wd-80">'.esc_html__('Progressive CSS & JS delivery','tpgb').'</div>';
 								echo '<div class="left-content tpgb-wd-95 mt-15">'.esc_html__('Regardless of any no of blocks you use, our plugin will load only 1 CSS and 1 JS file dynamically for each page. This reduces the overall request counts and guarantees better speed.','tpgb').'</div>';
-								echo '<div class="left-redefine-text mt-15">'.esc_html__('Learn More','tpgb').'<svg xmlns="http://www.w3.org/2000/svg" width="6" height="8" fill="none"><path stroke="#EFEBF9" stroke-linecap="round" stroke-linejoin="round" d="M1 .5 4.5 4 1 7.5"/></svg></div>';
 							echo '</div>';
 							echo '<div class="tpgb-theme-right tpgb-wd-55">';
 								echo '<img class="design-img" src="'.esc_url(TPGB_URL .'assets/images/on-boarding/slider3.png').'" />';
@@ -329,7 +328,7 @@ function tpgb_onboarding_content_func(){
 								echo '<div class="help-box">';
 									echo '<div class="title">'.esc_html__('Get Support','tpgb').'</div>';
 									echo '<div class="content">'.esc_html__('Facing issue? Feel free to reach us at helpdesk, our team will get back to you typically within 24 working hours','tpgb').'</div>';
-									echo '<a href="'.esc_url('https://store.posimyth.com/').'" class="hs-btn">'.esc_html__('RAISE A TICKET','tpgb').'</a>';
+									echo '<a href="'.esc_url('https://store.posimyth.com/helpdesk').'" class="hs-btn">'.esc_html__('RAISE A TICKET','tpgb').'</a>';
 								echo '</div>';
 								echo '<div class="help-box">';
 									echo '<div class="title">'.esc_html__('Suggest Feature','tpgb').'</div>';
@@ -464,7 +463,7 @@ function tpgb_onboarding_content_func(){
 											echo '<li>'.esc_html__('Email' , 'tpgb').'</li>';
 										echo '</ul>';
 
-										echo '<span class="collect-txt">'.esc_html__('These details will help us serve you better, and will not be shared with any 3rd-party or use to spam you anyway.','tpgb').'</span>';
+										echo '<span class="collect-txt">'.esc_html__('The following details will help us serve you better, and will not be shared with any third-party or used to spam you in anyway.','tpgb').'</span>';
 									echo '</div>';
 								echo '</div>';
 							echo '</div>';

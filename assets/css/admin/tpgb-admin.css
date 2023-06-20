@@ -831,7 +831,9 @@ a.tpgb-panel-social {
 .block-group-info,.tpgb-show-details {
     cursor: pointer;
 }
-
+.tpgb-show-details {
+    text-decoration: underline;
+}
 .block-hover-details.block-info-demo:before {
 	content: 'Demo';
 	position: absolute;

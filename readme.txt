@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -328,6 +328,12 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 3.0.1 = 20 June 2023
+- Added : Post Meta Info : Post Reading Time Add Option & Custom Meta Field Repeater Option Add
+- Component : Range Field : Unit Value bug fix
+- Update : The Plus Settings : On Boarding Process update text
+- Fix : More Improvement and Bug Fix
+
 = 3.0.0 = 17 June 2023
 - Added : Progress Tracker : New Block
 - Added : Reusable Block : Add Shortcode Support.

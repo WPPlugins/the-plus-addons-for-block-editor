@@ -99,7 +99,17 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 
 				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('17 JUNE 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.0','tpgb').'</span></div>';
+					echo '<div class="changelog-date">'.esc_html__('19 June 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.1','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : Post Meta Info : Post Reading Time Add Option & Custom Meta Field Repeater Option','tpgb').'</li>';
+						echo '<li>'.esc_html__('Update : The Plus Settings : On Boarding Process update text','tpgb').'</li>';
+						echo '<li>'.esc_html__('Component : Range Field : Unit Value Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : More Improvement and Bug Fix','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('17 June 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.0','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Added : Progress Tracker : New Block','tpgb').'</li>';
 						echo '<li>'.esc_html__('Added : Reusable Block : Add Shortcode Support.','tpgb').'</li>';
@@ -111,21 +121,6 @@ echo '<div class="tpgb-panel-welcome-page">';
 						echo '<li>'.esc_html__('Fix : Tab Tours : CSS Bug','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : More Improvements and Bugs Fixed','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : Security Update Bug Fix','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('30 May 2023','tpgb').' <span class="changelog-version">'.esc_html__('2.0.7','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Improved : Plus Paste : Live Copy to Paste Content Import Media Improvements','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added : TP Button : Add Fancy Box Popup options.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added : TP Search Bar : Reusable Block layout for search result','tpgb').'</li>';
-						echo '<li>'.esc_html__('Compatibility : TP Post Image : Background Compatible With TP Container.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Revamped : TP Heading Title : Made it jQuery Free and converted in Vanilla JS for Top notch performance.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Revamped : TP Progress Bar : Progress type Made it jQuery Free and converted in Vanilla JS for Top notch performance.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Revamped : TP Smooth Scroll : Made it jQuery Free and converted in Vanilla JS for Top notch performance.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : TP Heading Title : Title Limit Bug Fix','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : TP Social Icons : Tooltip JS Bug Fix','tpgb').'</li>';
 					echo '</ul>';
 				echo '</div>';
 

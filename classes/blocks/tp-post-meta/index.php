@@ -1,6 +1,6 @@
 <?php
 /* Tp Block : Post Meta
- * @since	: 1.3.0
+ * @since	: 3.0.0
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -25,6 +25,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	$taxonomySlug = (!empty($attr['taxonomySlug'])) ? $attr['taxonomySlug'] : 'category';
 	$metafieldRep = (!empty($attr['metafieldRep'])) ? $attr['metafieldRep'] : [] ;
     $readPrefix = (!empty($attr['readPrefix'])) ? $attr['readPrefix'] : '';
+	$showreadTime = (!empty($attr['showreadTime'])) ? $attr['showreadTime'] : false;
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attr );
 	
 	$outputDate='';
@@ -111,24 +112,26 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	}
 
 	$postRead = '';
-	$content = get_the_content();
-	$average_reading_rate = 189;
-	$word_count_type = tpgb_get_word_count_type();
-	$minutes_to_read = max( 1, (int) round( tpgb_word_count( $content, $word_count_type ) / $average_reading_rate ) );
-	$minutes_to_read_string = sprintf(
-		_n( '%s minute', '%s minutes', $minutes_to_read ),
-		$minutes_to_read
-	);
+	if($showreadTime){
+		$content = get_the_content();
+		$average_reading_rate = 189;
+		$word_count_type = tpgb_get_word_count_type();
+		$minutes_to_read = max( 1, (int) round( tpgb_word_count( $content, $word_count_type ) / $average_reading_rate ) );
+		$minutes_to_read_string = sprintf(
+			_n( '%s minute', '%s minutes', $minutes_to_read ),
+			$minutes_to_read
+		);
 
+		$postRead .= '<span class="tpgb-meta-read" >';
+			if(!empty($readPrefix)){
+				$postRead .= '<span class="tpgb-meta-read-label">';
+					$postRead .= $readPrefix;
+				$postRead .= '</span>';
+			}
+			$postRead .= $minutes_to_read_string;
+		$postRead .= '</span>';
+	}
 	
-	$postRead .= '<span class="tpgb-meta-read" >';
-		if(!empty($readPrefix)){
-			$postRead .= '<span class="tpgb-meta-read-label">';
-				$postRead .= $readPrefix;
-			$postRead .= '</span>';
-		}
-		$postRead .= $minutes_to_read_string;
-	$postRead .= '</span>';
 
 
     $output .= '<div class="tpgb-post-meta tpgb-block-'.esc_attr($block_id ).' '.esc_attr($blockClass).'" >';
