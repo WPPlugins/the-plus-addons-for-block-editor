@@ -57,6 +57,17 @@
                 });
 
             var timeoutID = null;
+
+if(GetDropDown && GetDropDown.length){
+let getFli = GetDropDown[0].querySelectorAll('.tpgb-searchbar-li');
+            if(getFli && getFli.length){
+                let getallId = (getFli[0]) ? getFli[0].getAttribute('id') : '';
+                if(getallId && getallId=='all'){
+                    clearTimeout(timeoutID);
+                    tpgb_block_searchbar()
+                }
+            }
+}
             $(main[0]).on("change keyup", function(e){
                 let EvnetType = e.type,
                     serText = $("input[name=s]", $(this)).val(),
@@ -158,15 +169,20 @@
                                 if(responseData.pagination) {
                                     main[0].querySelector('.tpgb-search-pagina').innerHTML = responseData.pagination;
                                     tp_pagination_ajax(resultList, resultsinnerList, responseData, AjaxData)
-                                }else if(responseData.loadmore) {
-									if( responseData.total_count > responseData.limit_query ){
-                                        main[0].querySelector('.tpgb-load-more').innerHTML = responseData.loadmore;
-                                        tp_loadmore_ajax(resultList, resultsinnerList, responseData, AjaxData)
-                                    }else{
-                                        let Paginaclass = main[0].querySelectorAll('.tpgb-search-pagina');
-                                        if(Paginaclass.length > 0){
-                                            Paginaclass[0].innerHTML = responseData.loadmore_page;
+                                }else if(responseData.loadmore!=undefined) {
+                                    let loadmEl = main[0].querySelector('.tpgb-load-more');
+                                    if(responseData.loadmore){
+                                        if( responseData.total_count > responseData.limit_query ){
+                                            loadmEl.innerHTML = responseData.loadmore;
+                                            tp_loadmore_ajax(resultList, resultsinnerList, responseData, AjaxData)
+                                        }else{
+                                            let Paginaclass = main[0].querySelectorAll('.tpgb-search-pagina');
+                                            if(Paginaclass.length > 0){
+                                                Paginaclass[0].innerHTML = responseData.loadmore_page;
+                                            }
                                         }
+                                    }else{
+                                        loadmEl.innerHTML = '';
                                     }
                                 }else if(responseData.lazymore) {
 									if( responseData.total_count > responseData.limit_query ){

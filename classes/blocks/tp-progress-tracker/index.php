@@ -58,8 +58,7 @@ function tpgb_progress_tracker_render_callback( $attributes, $content) {
 		}
 		$output .= '</div>';
 	$output .= '</div>';
-
-	$output .= '<style>body.admin-bar .tpgb-progress-tracker.type-horizontal .tpgb-progress-track.pos-top, body.admin-bar .tpgb-progress-tracker.type-vertical .tpgb-progress-track { top: 32px; }</style>';
+	
 	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
 	
     return $output;

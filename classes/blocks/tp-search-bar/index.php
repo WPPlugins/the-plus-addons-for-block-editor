@@ -367,6 +367,10 @@ function tpgb_search_bar() {
 							'type' => 'string',
         					'default' => 'All Post',
 						],
+						'phAllResult' => [
+							'type' => 'boolean',
+							'default' => false,
+						],
 						'taxonomy' => [
 							'type' => 'string',
 							'default' => '',
@@ -382,7 +386,7 @@ function tpgb_search_bar() {
 					],
 				],
 				'default' => [ 
-					[ 'sourceType' => '', 'fieldTitle' => '' , 'postType' => '', 'fieldPlaceH' => 'All Post' , 'taxonomy' => '' , 'layout' => 'drop_down' , 'showCount' => true ]
+					[ 'sourceType' => '', 'fieldTitle' => '' , 'postType' => '', 'fieldPlaceH' => 'All Post', 'phAllResult' => false, 'taxonomy' => '' , 'layout' => 'drop_down' , 'showCount' => true ]
 				],
 			],
 			'columns' => [
@@ -4313,7 +4317,7 @@ function tpgb_search(){
 			],
 		];
 	}
-	if(!empty($searchData['taxonomy']) && !empty($searchData['cat']) ){
+	if(!empty($searchData['taxonomy']) && !empty($searchData['cat']) && $searchData['cat']!='all' ){
 		$tax_query = [
 			[
 				'taxonomy' => $searchData['taxonomy'],
@@ -4381,6 +4385,7 @@ function tpgb_search(){
 	}
 	
 	$seaposts = new WP_Query($query_args);
+	
 	$totalFind = $seaposts->found_posts;
 	
 	$response['posts']  = array();
@@ -4449,7 +4454,7 @@ function tpgb_search(){
 		}
 	}else if($Pagestyle == 'load_more'){
 		$BtnTxt = !empty($ResultData['loadbtntxt']) ? $ResultData['loadbtntxt'] : 0;
-		$response['loadmore'] = '<a class="post-load-more" data-page="1" >'.esc_html($BtnTxt).'</a>';
+		$response['loadmore'] = ($totalFind > $postper) ? '<a class="post-load-more" data-page="1" >'.esc_html($BtnTxt).'</a>' : '';
 		$LoadPage = !empty($ResultData['loadpage']) ? $ResultData['loadpage'] : 0;
 		if(!empty($LoadPage)){
 			$PageHtml = '';
@@ -4600,6 +4605,8 @@ function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater, $inputDis){
 	$showCnt = !empty($repeater['showCount']) ? 'yes' : 'no';
 	$label = !empty($repeater['fieldLabel']) ? $repeater['fieldLabel'] : '';
 	$placeH = !empty($repeater['fieldPlaceH']) ? $repeater['fieldPlaceH'] : '';
+	$phAllResult = !empty($repeater['phAllResult']) ? $repeater['phAllResult'] : false;
+	$sourceType = !empty($repeater['sourceType']) ? $repeater['sourceType'] : '';
 	
 	if($taxo != ''){
 		$select .= '<input name="taxonomy" type="hidden" value="'.esc_attr($taxo).'">';
@@ -4619,6 +4626,7 @@ function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater, $inputDis){
 	if(!empty($inputDis)){
 		$selectLoader = '<div class="tpgb-ajx-loading"><div class="tpgb-spinner-loader"></div></div><span class="tpgb-close-btn"><i class="fas fa-times-circle" aria-hidden="true"></i></span>';
 	}
+	$allResId = (!empty($phAllResult) && $sourceType == 'taxonomy') ? 'all' : '';
 	
 	$select .= '<div class="tpgb-sbar-dropdown">';
 		$select .= '<div class="tpgb-select">';
@@ -4627,7 +4635,7 @@ function tpgb_search_drop_down($data, $name, $id, $taxo, $repeater, $inputDis){
 		$select .= '</div>';
 		$select .= '<input type="hidden" name="'.esc_attr($DatName).'" id="'.esc_attr($DatName).'" >';
 		$select .= '<ul class="tpgb-sbar-dropdown-menu">';
-			$select .= '<li id="" class="tpgb-searchbar-li">'.esc_html($placeH).'</li>';
+			$select .= '<li id="'.esc_attr($allResId).'" class="tpgb-searchbar-li">'.esc_html($placeH).'</li>';
 			foreach($data as $key => $label){
 				$LName = !empty($label['name']) ? $label['name'] : '';
 				$Lcount = !empty($label['count']) ? $label['count'] : 0;

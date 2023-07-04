@@ -90,7 +90,6 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 	}
 	
 	$metaExtra = '';
-
 	// Extra Field 
 	if(!empty($metafieldRep)){
 		foreach ($metafieldRep as $item ) {
@@ -100,8 +99,8 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 						$metaExtra .= '<span class="tpgb-meta-extra-label">'.wp_kses_post($item['metaLabel']).'</span>';
 					}
 					
-					$metaExtra .= '<span class="tpgb-meta-value">'.wp_kses_post( get_field( $item['metaDynamic'] , $post_id ) ).'</span>';
-					
+					$metaExtra .= '<span class="tpgb-meta-value">'.wp_kses_post( $item['metaDynamic'] ).'</span>';
+
 					if(isset( $item['metapostfix'] ) && !empty( $item['metapostfix'] ) ){
 						$metaExtra .= '<span class="tpgb-meta-epostfix">'.wp_kses_post($item['metapostfix']).'</span>';
 					}
@@ -143,6 +142,7 @@ function tpgb_tp_post_meta_render_callback( $attr, $content) {
 				if($value == 'Comments') { $output .= $outputComment;  }
 				if($value == 'Post Reading Time') { $output .= $postRead;  }
 			}
+		$output .= $metaExtra;
 		$output .= '</div>';
     $output .= '</div>';
 	

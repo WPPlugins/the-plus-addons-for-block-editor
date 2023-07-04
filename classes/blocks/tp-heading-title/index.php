@@ -261,13 +261,12 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 				$output .= wp_kses_post($Title);
 			$output .='</'.Tp_Blocks_Helper::validate_html_tag($titleType).'>';
 		}
+		if(!empty($styleCss)){
+			$output .= '<style>'.$styleCss.'</style>';
+		}
 	$output .= '</div>';
 	
 	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
-
-	if(!empty($styleCss)){
-		$output .= '<style>'.$styleCss.'</style>';
-	}
 	
     return $output;
 }

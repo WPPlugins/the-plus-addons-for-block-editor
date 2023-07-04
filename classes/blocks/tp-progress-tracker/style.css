@@ -167,3 +167,8 @@ circle.tpgb-pt-circle-st1, circle.tpgb-pt-circle-st2 {
 .tpgb-progress-tracker.tracker-rel-sel .tpgb-progress-track{
     position: sticky;
 }
+
+/* Admin Bar Css */
+body.admin-bar .tpgb-progress-tracker.type-horizontal .tpgb-progress-track.pos-top, body.admin-bar .tpgb-progress-tracker.type-vertical .tpgb-progress-track { 
+    top: 32px
+}

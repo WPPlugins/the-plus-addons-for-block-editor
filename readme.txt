@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.2
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -328,7 +328,19 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
-= 3.0.1 = 20 June 2023
+= 3.0.2 = 04 July 2023
+- Added : Container : New Property Align Item normal & Justify content Space Evenly Options add.
+- Added : Container : Add Reverse Column Options with Responsive.
+- Added : Info box : Add Padding Option for Title and Description
+- Added : Search Bar : Add Option for Selected Taxonomy All result on load
+- Added : Social Icons : Add Padding Option for Style-1, Style-2 and Style-14
+- Fix : Container : Equal Column Bug Fix in Backend
+- Fix : Post Meta : Dynamic Field Bug Fix
+- Fix : Social Feed : Post URL Bug Fix
+- Fix : Core Blocks : RSS, Archives, Latest Comments, Tag Cloud Bug Fix
+- Fix : More Improvement and Bug Fix
+
+= 3.0.1 = 19 June 2023
 - Added : Post Meta Info : Post Reading Time Add Option & Custom Meta Field Repeater Option Add
 - Component : Range Field : Unit Value bug fix
 - Update : The Plus Settings : On Boarding Process update text

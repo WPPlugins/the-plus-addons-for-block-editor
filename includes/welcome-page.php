@@ -99,28 +99,27 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('04 July 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.2','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : Container : New Property Align Item normal & Justify content Space Evenly Options add.','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : Container : Add Reverse Column Options with Responsive.','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : Info box : Add Padding Option for Title and Description','tpgb').'</li>';
+						echo '<li>'.esc_html__('Added : Social Icons : Add Padding Option for Style-1, Style-2 and Style-14','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Container : Equal Column Bug Fix in Backend','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Post Meta : Dynamic Field Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Social Feed : Post URL Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : Core Blocks : RSS, Archives, Latest Comments, Tag Cloud Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : More Improvement and Bug Fix','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('19 June 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.1','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Added : Post Meta Info : Post Reading Time Add Option & Custom Meta Field Repeater Option','tpgb').'</li>';
 						echo '<li>'.esc_html__('Update : The Plus Settings : On Boarding Process update text','tpgb').'</li>';
 						echo '<li>'.esc_html__('Component : Range Field : Unit Value Bug Fix','tpgb').'</li>';
 						echo '<li>'.esc_html__('Fix : More Improvement and Bug Fix','tpgb').'</li>';
-					echo '</ul>';
-				echo '</div>';
-
-				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('17 June 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.0','tpgb').'</span></div>';
-					echo '<ul class="changelog-list">';
-						echo '<li>'.esc_html__('Added : Progress Tracker : New Block','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added : Reusable Block : Add Shortcode Support.','tpgb').'</li>';
-						echo '<li>'.esc_html__('Added : The Plus Settings : On Boarding Process','tpgb').'</li>';
-						echo '<li>'.esc_html__('Update : Remove All Block Title "TP" word','tpgb').'</li>';
-						echo '<li>'.esc_html__('Update : Components : Responsive Mode Change Unit value (px to em) Range Slider and Dimension Fields','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : External Form Styler : Container block Bug','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Social Feed : Feed Image URL change to Feed Post URL','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Tab Tours : CSS Bug','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : More Improvements and Bugs Fixed','tpgb').'</li>';
-						echo '<li>'.esc_html__('Fix : Security Update Bug Fix','tpgb').'</li>';
 					echo '</ul>';
 				echo '</div>';
 

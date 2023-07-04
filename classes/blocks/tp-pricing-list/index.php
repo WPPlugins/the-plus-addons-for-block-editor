@@ -112,13 +112,13 @@ function tpgb_pricing_list( $attributes, $content) {
 									$output .=$getDesc;
 					$output .='</div></div></div>';
 				}
-		$output .='</div></div>';
+			$output .='</div>';
+			if(!empty($cssData)){
+				$output .= '<style>'.$cssData.'</style>';
+			}
+		$output .='</div>';
 		
 		$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
-		
-		if(!empty($cssData)){
-			$output .= '<style>'.$cssData.'</style>';
-		}
 		
   	return $output;
 }

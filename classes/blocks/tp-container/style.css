@@ -6,7 +6,9 @@
     position: relative;
     align-items: inherit;
     justify-content: inherit;
-    align-content: inherit
+    align-content: inherit;
+    --tpgb-padding-top : 0;
+    --tpgb-padding-bottom : 0
 }
 .tpgb-container-wide {
     --tpgb-padding-left: 0px;
