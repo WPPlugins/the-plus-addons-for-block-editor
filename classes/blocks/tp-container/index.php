@@ -133,7 +133,7 @@ function tpgb_tp_container_row() {
 				'style' => [
 					(object) [
 						'condition' => [ (object) ['key' => 'contentWidth', 'relation' => '==', 'value' => 'full']],
-						'selector' => '{{PLUS_WRAP}}.tpgb-container-row{ --content-width : {{containerFull}}; } {{PLUS_WRAP}}.tpgb-container-full{ max-width : {{containerFull}} !important; width : 100% }',
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-row{ --content-width : {{containerFull}}; } {{PLUS_WRAP}}.tpgb-container-full{ max-width : {{containerFull}} !important; width : {{containerFull}} }',
 					],
 				],
 			],

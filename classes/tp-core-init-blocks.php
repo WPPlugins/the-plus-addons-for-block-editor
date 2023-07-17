@@ -85,6 +85,7 @@ class Tp_Core_Init_Blocks {
 		}
 
 		add_filter( 'tpgb_google_font_load', array( $this,'check_load_google_fonts') );
+		add_filter( 'tpgb_global_css_load', array( $this,'check_load_global_css') );
 	}
 	
 	/**
@@ -245,6 +246,7 @@ class Tp_Core_Init_Blocks {
 		}
 		
 		$googleFonts = apply_filters( 'tpgb_google_font_load', true );
+		$globalCSS = apply_filters( 'tpgb_global_css_load', true );
 		
 		$googleFonts_list = apply_filters( 'tpgb_custom_fonts_list', [] );
 		if(empty($googleFonts_list)){
@@ -264,6 +266,7 @@ class Tp_Core_Init_Blocks {
 			'image_sizes' => Tp_Blocks_Helper::get_image_sizes(),
 			'googlemap_api' => $GoogleMap_Api,
 			'googlefont_load' => $googleFonts,
+			'globalcss_load' => $globalCSS,
 			'googlefont_list' => $googleFonts_list,
 			'fontawesome' => false,
 			'contactform_list' => Tp_Blocks_Helper::get_contact_form_post(),
@@ -765,11 +768,23 @@ class Tp_Core_Init_Blocks {
 	 * @since 2.0.0
 	 * */
 	public function check_load_google_fonts(){
-		$check_gfont_load = get_option( 'tpgb_connection_data' );
-		if( !empty($check_gfont_load) && isset($check_gfont_load['gfont_load']) && $check_gfont_load['gfont_load']=== 'disable' ){
+		$check_gfont_load = Tp_Blocks_Helper::get_extra_option('gfont_load');
+		if( !empty($check_gfont_load) && $check_gfont_load === 'disable' ){
 			return false;
 		}
 		return true;
+	}
+
+	/*
+	 * Check Global CSS In TPAG
+	 * @since 2.0.9
+	 * */
+	public function check_load_global_css( $data = true ){
+		$check_global_css = Tp_Blocks_Helper::get_extra_option('gbl_css');
+		if( !empty($check_global_css) && $check_global_css === 'disable' ){
+			$data = false;
+		}
+		return $data;
 	}
 
 	/*
@@ -888,6 +903,17 @@ class Tp_Core_Init_Blocks {
 			}
 		}
 		
+		//MemberPress Lesson Compatibility
+		if (class_exists('memberpress\courses\models\Course') && class_exists('memberpress\courses\models\Lesson')) {
+			global $post;
+			if($post instanceof \WP_Post && is_single() && in_array($post->post_type, \memberpress\courses\models\Lesson::lesson_cpts(), true)) {
+				$current_lesson = new \memberpress\courses\models\Lesson($post->ID);
+				if(!empty($current_lesson)){
+					$this->enqueue_post_css( $post->ID );
+				}
+			}
+		}
+
 		//Kadence Theme Pro
 		if ( is_admin() || is_singular( 'kadence_element' ) ) {
 			return;

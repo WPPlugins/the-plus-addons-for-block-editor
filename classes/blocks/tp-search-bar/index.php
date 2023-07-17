@@ -27,6 +27,11 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$suggestText = (!empty($attr['suggestText'])) ? $attr['suggestText'] : '';
 	$overlayTgl = (!empty($attr['overlayTgl'])) ? $attr['overlayTgl'] : false;
 
+	$ttlResText = (!empty($resultVisSet['enTcount']) && !empty($resultVisSet['tResText'])) ? $resultVisSet['tResText'] : '';
+
+	$postCount = (!empty($attr['postCount'])) ? (int)$attr['postCount'] : 3;
+	$blockTemplate = (!empty($attr['blockTemplate'])) ? $attr['blockTemplate'] : '';
+
 	$includeTerms = (!empty($attr['includeTerms'])) ? json_decode($attr['includeTerms']) : '';
 	$excludeTerms = (!empty($attr['excludeTerms'])) ? json_decode($attr['excludeTerms']) : '';
 	$taxonomySlug = (!empty($attr['taxonomySlug'])) ? $attr['taxonomySlug'] : '';
@@ -34,6 +39,9 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attr );
 
 	$disInputClass = (!empty($inputDis)) ? 'tpgb-ser-input-dis' : '';
+
+	$allResultLoad = false;
+	$onLoadAttr = $lsearchData = [];
 
 	// Set Field In Filter Area
 	$filterField = '';
@@ -44,6 +52,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 			$PostData = !empty($item['postType']) ? $item['postType'] : array('post');
 			$taxonomyData = !empty($item['taxonomy']) ? $item['taxonomy'] : '';
 			$showsubcat = !empty($item['showSubCat']) ? $item['showSubCat'] : '';
+			$phAllResult = !empty($item['phAllResult']) ? $item['phAllResult'] : false;
 			$DataArray=[];
 			
 			if(($sourceType == 'post') && !empty($item['postType']) && (!empty($PostData) && is_array($PostData) || is_object($PostData))){
@@ -63,6 +72,15 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 			}else if($sourceType == 'taxonomy' && !empty($taxonomyData)) {
 				$cat_args = ['taxonomy'=>$taxonomyData, 'parent' => 0, 'hide_empty'=>false];
 				$tax_terms = get_categories($cat_args);
+
+				if(!empty($phAllResult)){
+					$allResultLoad = true;
+					$lsearchData = [
+						's' => '',
+						'taxonomy' => $taxonomyData,
+						'cat' => 'all'
+					];
+				}
 				
 				foreach ($tax_terms as $index => $value) {
 					$Name = !empty($value->name) ? $value->name : '';
@@ -115,7 +133,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 			'ONPrice' => !empty($resultVisSet['enPrice']) ? 1 : 0,
 			'ONShortDesc' => !empty($resultVisSet['enSdesc']) ? 1 : 0,
 			'TotalResult' => !empty($resultVisSet['enTcount']) ? 1 : 0,
-			'TotalResultTxt' => (!empty($resultVisSet['enTcount']) && !empty($resultVisSet['tResText'])) ? $resultVisSet['tResText'] : '',
+			'TotalResultTxt' => $ttlResText,
 	
 			'ResultlinkOn' => !empty($resAreaLink['resLinkEn']) ? 1 : 0,
 			'Resultlinktarget' => !empty($resAreaLink['resLinkTarget']) ? $resAreaLink['resLinkTarget'] : '',
@@ -132,12 +150,15 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 			'errormsg' => !empty($postNFmessage) ? $postNFmessage : 'Sorry, But Nothing Matched Your Search Terms.'
 		];
 	}
+	$lresultSetting = $ResultOnOff;
 	$ResultOnOff = htmlspecialchars(json_encode($ResultOnOff), ENT_QUOTES, 'UTF-8');
 	
-	$AcfData = json_encode(array(
+	$AcfData = [
 		'ACFEnable' => !empty($acfFilter) ? 1 : 0,
 		'ACFkey' => !empty($acfFilter['acfKey']) ? $acfFilter['acfKey'] : '',
-	),true);
+	];
+	$lacfData = $AcfData;
+	$AcfData = json_encode($AcfData, true);
 
 	$PageStyle = isset($attr['loadOptions']) ? $attr['loadOptions'] : 'none';
 	$LoadPage = !empty($attr['loadMoreCounter']) ? 1 : 0;
@@ -167,6 +188,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 			'loadPagetxt' => !empty($attr['counterText']) ? $attr['counterText'] : '',
 		);
 	}
+	$lpagesetting = $PageData;
 	$PageJson = json_encode($PageData, true);
 
 	$GFilter=[];
@@ -183,7 +205,8 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 		);
 	}else{
 		$GFilter = array('GFEnable'=> 0,'GFSType' => $searchType);
-	}		
+	}
+	$lGFilter = $GFilter;
 	$GFarray = json_encode($GFilter, true);
 	
 	$SpecialCTP = !empty($attr['specificCTP']) ? 1 : 0;
@@ -212,6 +235,7 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 		'includeTerms' => $includeTerms,
 		'taxonomySlug' => $taxonomySlug,
 	);
+	$lDefaultData = $DefaultSettingg;
 	$DefaultSetting = json_encode( $DefaultSettingg, true);
 	
 	$suggest=$suggestlist="";
@@ -243,9 +267,9 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 	$dataattr['ajaxsearchCharLimit'] = !empty($attr['searchClimit']) ? $attr['searchClimit'] : 2;
 	$dataattr['nonce'] = wp_create_nonce("tpgb-searchbar");
 	$dataattr['style'] = $resultStyle;
-	$dataattr['tempid'] = (!empty($attr['blockTemplate'])) ? $attr['blockTemplate'] : '';
+	$dataattr['tempid'] = $blockTemplate;
 	$dataattr['styleColumn'] = $Rcolumn;
-	$dataattr['post_page'] = (!empty($attr['postCount'])) ? (int)$attr['postCount'] : 3;
+	$dataattr['post_page'] = $postCount;
 	$dataattr['Postype_Def'] = $Defa_Postype;
 	$dataattr = htmlspecialchars(json_encode($dataattr), ENT_QUOTES, 'UTF-8');
 
@@ -306,24 +330,70 @@ function tpgb_tp_search_bar_render_callback( $attr, $content) {
 				}
 			$output .= '</div>';
 		$output .= '</form>';
+
+		$onLoadData = $lSearchRes = $lPagnation = $pageColumn = $lloadmore = $lloadmorepage = $llazyload = $ttlPostCount = '';
+		$lStyle = '';
+		if(!empty($allResultLoad)){
+			$onLoadAttr = [
+				'searchData' => $lsearchData,
+				'text' => '',
+				'postper' => $postCount,
+				'GFilter' => $lGFilter,
+				'ACFilter' => $lacfData,
+				'styleColumn' => $Rcolumn,
+				'style' => $resultStyle,
+				'tempId' => $blockTemplate,
+				'ResultData' => $lpagesetting,
+				'DefaultData' => $lDefaultData,
+				'resultSetting' => $lresultSetting
+			];
+			$onLoadData = tpgb_search($onLoadAttr);
+			if(!empty($onLoadData) && !empty($onLoadData['posts'])){
+				$lStyle = 'style="display: block"';
+				$itemPost = '';
+				foreach ( $onLoadData['posts'] as $index => $post ) :
+					$itemPost .= $post;
+				endforeach;
+				$lSearchRes .='<div class="tpgb-search-slider tpgb-row">'.$itemPost.'</div>';
+
+				if(isset($onLoadData['pagination']) && !empty($onLoadData['pagination'])){
+					$lPagnation = $onLoadData['pagination'];
+					$pageColumn = 'data-pageColumn="'.esc_attr($onLoadData['columns']).'"';
+
+				}
+				if(isset($onLoadData['lazymore']) && !empty($onLoadData['lazymore'])){
+					$llazyload = $onLoadData['lazymore'];
+				}
+				if(isset($onLoadData['loadmore']) && !empty($onLoadData['loadmore'])){
+					$lloadmore = $onLoadData['loadmore'];
+				}
+				if(isset($onLoadData['loadmore_page']) && !empty($onLoadData['loadmore_page'])){
+					$lloadmorepage = $onLoadData['loadmore_page'];
+				}
+
+				if(isset($onLoadData['post_count']) && !empty($onLoadData['post_count'])){
+					$ttlPostCount = $onLoadData['post_count'].' '.$ttlResText;
+				}
+			}
+		}
 		
-		$output .= '<div class="tpgb-search-area '.esc_attr($resultStyle).'">';
+		$output .= '<div class="tpgb-search-area '.esc_attr($resultStyle).'" '.$lStyle.'>';
 			$output .= '<div class="tpgb-search-error"></div>';
 			$output .= '<div class="tpgb-search-header tpgb-trans-linear">';
 				if(!empty($resultVisSet['enTcount'])){
-					$output .= '<div class="tpgb-search-resultcount"></div>';
+					$output .= '<div class="tpgb-search-resultcount">'.wp_kses_post($ttlPostCount).'</div>';
 				}
 				if( ($PageStyle == 'pagination') || ($PageStyle == 'load_more' && !empty($LoadPage)) ){
-					$output .= '<div class="tpgb-search-pagina"></div>';
+					$output .= '<div class="tpgb-search-pagina" '.$pageColumn.'>'.wp_kses_post($lloadmorepage).wp_kses_post($lPagnation).'</div>';
 				}
 			$output .= '</div>';
 			$output .= '<div class="tpgb-search-list">';
-				$output .= '<div class="tpgb-search-list-inner '.esc_attr($scrollclass).'"></div>';
+				$output .= '<div class="tpgb-search-list-inner '.esc_attr($scrollclass).'">'.wp_kses_post($lSearchRes).'</div>';
 			$output .= '</div>';
 			if($PageStyle == 'load_more'){
-				$output .= '<div class="tpgb-load-more"></div>';
+				$output .= '<div class="tpgb-load-more">'.wp_kses_post($lloadmore).'</div>';
 			}else if($PageStyle == 'lazy_load'){
-				$output .= '<div class="tpgb-lazy-load"></div>';
+				$output .= '<div class="tpgb-lazy-load">'.wp_kses_post($llazyload).'</div>';
 			}
 		$output .= '</div>';
 		
@@ -4098,18 +4168,25 @@ function tpgb_search_bar() {
 add_action( 'init', 'tpgb_search_bar' );
 
 //Get Html For Select Drop Down
-function tpgb_search(){
+function tpgb_search($onLoadAttr = []){
+	$new_Post = (!empty($onLoadAttr)) ? $onLoadAttr : $_POST;
+
 	$searchData=[];	
-	parse_str($_POST['searchData'], $searchData);
+	if(!empty($onLoadAttr)){
+		$searchData = $new_Post['searchData'];	
+	}else{
+		parse_str($new_Post['searchData'], $searchData);
 	
-	if(!isset($_POST['nonce']) || empty($_POST['nonce']) || ! wp_verify_nonce( $_POST['nonce'], 'tpgb-searchbar' )){	
-		die ('Security checked!');
+		if(!isset($new_Post['nonce']) || empty($new_Post['nonce']) || ! wp_verify_nonce( $new_Post['nonce'], 'tpgb-searchbar' )){	
+			die ('Security checked!');
+		}
 	}
 	
-	$style = !empty($_POST['style']) ? $_POST['style'] : 'style-1';
-	$tempId = !empty($_POST['tempId']) ? $_POST['tempId'] : '';
-	$styleColumn = !empty($_POST['styleColumn']) ? $_POST['styleColumn'] : 'tpgb-col-12 tpgb-col-lg-12 tpgb-col-md-12 tpgb-col-sm-12 tpgb-col-12';
-	$DefaultData = !empty($_POST['DefaultData']) ? $_POST['DefaultData'] : '';
+	$style = !empty($new_Post['style']) ? $new_Post['style'] : 'style-1';
+	$tempId = !empty($new_Post['tempId']) ? $new_Post['tempId'] : '';
+	$styleColumn = !empty($new_Post['styleColumn']) ? $new_Post['styleColumn'] : 'tpgb-col-12 tpgb-col-lg-12 tpgb-col-md-12 tpgb-col-sm-12 tpgb-col-12';
+	$DefaultData = !empty($new_Post['DefaultData']) ? $new_Post['DefaultData'] : '';
+
 	$SpecialCTP = (!empty($DefaultData) && !empty($DefaultData['specificCTP'])) ? 1 : 0;
 	if( !empty($DefaultData) && !empty($DefaultData['Def_Post']) ){
 		$Def_post = $DefaultData['Def_Post'];
@@ -4128,14 +4205,14 @@ function tpgb_search(){
 		$PostType = $Def_post;
 	}
 	
-	$PostType = (!empty($searchData) && !empty($searchData['post_type'])) ? sanitize_text_field($searchData['post_type']) : $Def_post;
-	$postper = !empty($_POST['postper']) ? intval($_POST['postper']) : 3;
+	// $PostType = (!empty($searchData) && !empty($searchData['post_type'])) ? sanitize_text_field($searchData['post_type']) : $Def_post;
+	$postper = !empty($new_Post['postper']) ? intval($new_Post['postper']) : 3;
 	
-	$GFilter = !empty($_POST['GFilter']) ? $_POST['GFilter'] : [];
+	$GFilter = !empty($new_Post['GFilter']) ? $new_Post['GFilter'] : [];
 	$GFSType = !empty($GFilter['GFSType']) ? sanitize_text_field($GFilter['GFSType']) : 'otheroption';
 
-	$ACFEnable = !empty($_POST['ACFilter']['ACFEnable']) ? $_POST['ACFilter']['ACFEnable'] : 0;
-	$ACF_Key = !empty($_POST['ACFilter']['ACFkey']) ? $_POST['ACFilter']['ACFkey'] : '';
+	$ACFEnable = !empty($new_Post['ACFilter']['ACFEnable']) ? $new_Post['ACFilter']['ACFEnable'] : 0;
+	$ACF_Key = !empty($new_Post['ACFilter']['ACFkey']) ? $new_Post['ACFilter']['ACFkey'] : '';
 	
 	if($PostType == 'product' && !class_exists('woocommerce')){
 		$response['error'] = 1;
@@ -4143,8 +4220,8 @@ function tpgb_search(){
 		wp_send_json_success($response);
 		die();
 	}
-	$resultSetting = !empty($_POST['resultSetting']) ? $_POST['resultSetting'] : [];
-	$ResultData = !empty($_POST['ResultData']) ? $_POST['ResultData'] : [];
+	$resultSetting = !empty($new_Post['resultSetting']) ? $new_Post['resultSetting'] : [];
+	$ResultData = !empty($new_Post['ResultData']) ? $new_Post['ResultData'] : [];
 	$Pagestyle = !empty($ResultData['Pagestyle']) ? $ResultData['Pagestyle'] : 'none';
 	
 	$response = array(
@@ -4175,9 +4252,9 @@ function tpgb_search(){
 	);
 	
 	$seaposts=[];
-	if(!empty($_POST['text'])){
+	if(!empty($new_Post['text'])){
 		global $wpdb;
-		$sqlContent = $_POST['text'];
+		$sqlContent = $new_Post['text'];
 		if( !empty($ACFEnable) || (!empty($GFilter['GFEnable']) )){
 			$AllData=$GTitle=$GExcerpt=$Gcontent=$GName=$PCat=$PTag=$ACFData=[];
 			
@@ -4368,8 +4445,8 @@ function tpgb_search(){
 		$query_args['tax_query'] = [ 'relation' => 'AND', $tax_query ];
 	}
 	if($Pagestyle !== 'none'){
-		$offset = !empty($_POST['offset']) ? $_POST['offset'] : '';
-		$loadmore_Post = !empty($_POST['loadNumpost']) ? $_POST['loadNumpost'] : $postper;
+		$offset = !empty($new_Post['offset']) ? $new_Post['offset'] : '';
+		$loadmore_Post = !empty($new_Post['loadNumpost']) ? $new_Post['loadNumpost'] : $postper;
 		
 		$query_args['offset'] = $offset;
 		if($Pagestyle == 'pagination'){
@@ -4592,9 +4669,12 @@ function tpgb_search(){
 		}
 	}
 
-	wp_reset_postdata();
-	wp_send_json_success($response);
-
+	if(!empty($onLoadAttr)){
+		return $response;
+	}else{
+		wp_reset_postdata();
+		wp_send_json_success($response);
+	}
 }
 add_action('wp_ajax_tpgb_search', 'tpgb_search');
 add_action('wp_ajax_nopriv_tpgb_search', 'tpgb_search');

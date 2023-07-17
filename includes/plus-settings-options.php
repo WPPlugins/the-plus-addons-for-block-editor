@@ -2028,6 +2028,18 @@ class Tpgb_Gutenberg_Settings_Options {
 				),
 			),
 			array(
+				'name' => esc_html__('Global CSS','tpgb'),
+				'desc' => esc_html__('Note : If you disable this, It will not load global CSS and also not showing global option settings.','tpgb'),
+				'id'   => 'gbl_css',
+				'type' => 'select',
+				'show_option_none' => false,
+				'default' => 'enable',
+				'options' => array(
+					'enable' => esc_html__('Enable', 'tpgb'),
+					'disable' => esc_html__('Disable', 'tpgb'),
+				),
+			),
+			array(
 				'name' => esc_html__('Beta Version','tpgb'),
 				'desc' => esc_html__('Note : If you enable, You will be considered as a beta user and You will get beta update notice directly in your plugins update area. This works only for Pro Version of plugin, It will available in Free version soon.','tpgb'),
 				'id'   => 'beta_version',

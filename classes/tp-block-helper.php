@@ -1020,7 +1020,6 @@ class Tp_Blocks_Helper {
 			'padding' =>  isset( $cenpadding['md'] ) ? (int) $cenpadding['md'] : '',
 			'perMove' => isset( $attr['slideScroll']['md'] ) ? (int)$attr['slideScroll']['md']  : 1,
 			'perPage' => isset( $attr['slideColumns']['md'] ) ? (int)$attr['slideColumns']['md'] : 1,
-			'padding' =>  isset( $cenpadding['md'] ) ? (int) $cenpadding['md'] : '',
 			'wheel'   => isset( $attr['slidewheel'] ) ? $attr['slidewheel'] : false,
 			'releaseWheel' => isset( $attr['slidewheel'] ) ? $attr['slidewheel'] : false,
 			'waitForTransition' => isset( $attr['waitfortras'] ) ? $attr['waitfortras'] : false,
@@ -1134,21 +1133,19 @@ class Tp_Blocks_Helper {
 	public static function tpgb_carousel_arrow_css($showArrows , $block_id ){
 		$arrowCss = '';
 		if( isset($showArrows['md']) &&  $showArrows['md'] === true){
-	
+			$arrowCss .= '.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: block }';
 			if( isset($showArrows['sm']) && $showArrows['sm'] === false){
 				$arrowCss .= '@media (max-width:1024px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: none } }';
 			}
 			if( isset($showArrows['xs']) && $showArrows['xs'] === false){
 				$arrowCss .= '@media (max-width:767px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: none } }';
 			}
-			$arrowCss .= '.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: block }';
 		}
 		if( isset($showArrows['sm']) && $showArrows['sm'] === true ){
-	
+			$arrowCss .= '@media (max-width:1024px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: block } }';
 			if( isset($showArrows['xs']) && $showArrows['xs'] === false){
 				$arrowCss .= '@media (max-width:767px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: none } }';
 			}
-			$arrowCss .= '@media (max-width:1024px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: block } }';
 		}
 		if( isset($showArrows['xs']) && $showArrows['xs'] === true){
 			$arrowCss .= '@media (max-width:767px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: block } }';

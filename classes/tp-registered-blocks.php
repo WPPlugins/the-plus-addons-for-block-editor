@@ -869,6 +869,7 @@ function tpgb_registered_blocks(){
 				$tpgb_free .'classes/blocks/tp-search-bar/style.css',
 			],
 			'js' => [
+				$tpgb_free .'assets/js/main/common-created/tpgb-slidetoggle-block.min.js',
 				$tpgb_free . 'assets/js/main/search-bar/tpgb-search-bar.min.js', 
 			],
 		],
@@ -2024,6 +2025,13 @@ Class Tpgb_Library {
 		if((empty($fontawesome_load) || $fontawesome_load=='enable' || empty($fontawesome_pro) || !defined('TPGBP_VERSION')) && $fontawesome_load!='disable'){
 			wp_enqueue_style('tpgb-fontawesome', TPGB_URL.'assets/css/extra/fontawesome.min.css', array());
 		}
+
+		$check_gfontandcss_load = get_option( 'tpgb_connection_data' );
+
+		/** Disable Global CSS Here */
+		if(!empty($check_gfontandcss_load) && isset($check_gfontandcss_load['gbl_css']) && $check_gfontandcss_load['gbl_css']==='disable'){
+			return;
+		}
 		
 		$upload_dir			= wp_get_upload_dir();
 		$upload_base_dir 	= trailingslashit($upload_dir['basedir']);
@@ -2045,8 +2053,7 @@ Class Tpgb_Library {
 				if (!$wp_filesystem->is_dir($dir)) {
 					$wp_filesystem->mkdir($dir);
 				}
-				$check_gfont_load = get_option( 'tpgb_connection_data' );
-				if( !empty($check_gfont_load) && isset($check_gfont_load['gfont_load']) && $check_gfont_load['gfont_load']=== 'disable' ){
+				if( !empty($check_gfontandcss_load) && isset($check_gfontandcss_load['gfont_load']) && $check_gfontandcss_load['gfont_load']=== 'disable' ){
 					if (preg_match_all('/@import[^;]+;/', $global_css['css'], $matches)) {
 						if(!empty($matches) && isset($matches[0])){
 							$fonts = $matches[0];
