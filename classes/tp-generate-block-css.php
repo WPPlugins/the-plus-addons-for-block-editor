@@ -97,7 +97,7 @@ class Tp_Generate_Blocks_Css {
 				$context['postType'] = $post->post_type;
 			}
 			
-			$context = apply_filters( 'render_block_context', $context, $block );
+			$context = apply_filters( 'render_block_context', $context, $block, null );
 			$wpblock = new WP_Block( $block, $context );
 			
 			$attributes = isset( $wpblock->parsed_block['attrs'] ) ? $wpblock->parsed_block['attrs'] : array();

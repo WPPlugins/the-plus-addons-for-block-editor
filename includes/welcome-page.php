@@ -99,7 +99,14 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 
 				echo '<div class="tpgb-changelog-list">';
-					echo '<div class="changelog-date">'.esc_html__('14 July 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.3','tpgb').'</span></div>';
+					echo '<div class="changelog-date">'.esc_html__('18 July 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.4','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Fix : Block Context Error Bug Fix','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('17 July 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.0.3','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Added : Info Box : Carousel Option','tpgb').'</li>';
 						echo '<li>'.esc_html__('Added : Global Options : Gradient Color Field','tpgb').'</li>';
