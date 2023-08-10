@@ -1093,6 +1093,17 @@ class Tp_Blocks_Helper {
 			$settings['heightRatio'] = isset( $attr['slideheightRatio']) ? $attr['slideheightRatio'] : '';
 		}
 
+		if(isset( $attr['slideautoScroll'])  &&  !empty( $attr['slideautoScroll'] ) ){
+
+			if( isset($attr['autoscSpeed']) ){
+				$settings['autoScroll']['speed'] = (int) $attr['autoscSpeed'];
+			}else{
+				$settings['autoScroll']['speed'] = 1;
+			}
+
+			$settings['autoScroll']['pauseOnHover'] = isset( $attr['slideHoverPause'] ) ? $attr['slideHoverPause'] : false;
+		}
+
 		return $settings;
 	}
 	
@@ -1150,8 +1161,43 @@ class Tp_Blocks_Helper {
 		if( isset($showArrows['xs']) && $showArrows['xs'] === true){
 			$arrowCss .= '@media (max-width:767px){.tpgb-block-'.esc_attr($block_id).' .splide__arrows{display: block } }';
 		}
+		
+		$styleCSS = '';
+		if(!empty($arrowCss)){
+			$styleCSS = "<style>".$arrowCss."</style>";
+		}
+		
+		return $styleCSS;
+	}
 
-		return "<style>".$arrowCss."</style>";
+	/*
+	 * Get Carousel Arrow Dot Class 
+	 * @since 3.0.4
+	 */
+	public static function tpgb_carousel_arrowdot_class($attr){
+		$showDots = (!empty($attr['showDots'])) ? $attr['showDots'] : [ 'md' => false ];
+		$showArrows = (!empty($attr['showArrows'])) ? $attr['showArrows'] : [ 'md' => false ];
+		$dotsStyle = (!empty($attr['dotsStyle'])) ? $attr['dotsStyle'] : false;
+		$outerArrows = (!empty($attr['outerArrows'])) ? $attr['outerArrows'] : false;
+		$slideHoverArrows = (!empty($attr['slideHoverArrows'])) ? $attr['slideHoverArrows'] : false;
+		$slideHoverDots = (!empty($attr['slideHoverDots'])) ? $attr['slideHoverDots'] : false;
+
+		$Sliderclass = '';
+
+		if($slideHoverDots==true && ( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) )) ){
+			$Sliderclass .= ' hover-slider-dots';
+		}
+		if($outerArrows==true && ( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ) ){
+			$Sliderclass .= ' outer-slider-arrow';
+		}
+		if($slideHoverArrows==true && ( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ) ){
+			$Sliderclass .= ' hover-slider-arrow';
+		}
+		if( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) ) ){
+			$Sliderclass .= ' dots-'.esc_attr($dotsStyle);
+		}
+
+		return $Sliderclass;
 	}
 	
 	/**

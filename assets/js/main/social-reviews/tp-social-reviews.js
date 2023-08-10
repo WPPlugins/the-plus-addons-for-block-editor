@@ -1,58 +1,67 @@
-(function($) {
-    "use strict";
-    $('.tpgb-social-reviews').each( function() {
-        var e = $(this);
-        var i = 0,
-		BoxID = e.data("id"),
-		scroll_nrml = e.data("scroll-normal"),
-		Get_TL = e.data("textlimit");
-		
-		if(scroll_nrml.ScrollOn == true && scroll_nrml.TextLimit == false){
-			let SF_Text = e.find('.showtext');
-			SF_Text.each( function() {
-				if($(this)[0].clientHeight >= scroll_nrml.Height){
-					$(this).addClass(scroll_nrml.className);
-					$(this).css('height', scroll_nrml.Height);
+/**
+ * Social Reviews
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    let allSocRev = document.querySelectorAll('.tpgb-social-reviews');
+    if(allSocRev){
+        allSocRev.forEach((sr)=>{
+            var scroll_nrml = {
+            ScrollOn: sr.getAttribute("data-scroll-normal"),
+            TextLimit: sr.getAttribute("data-textlimit")
+            };
+            var Get_TL = sr.getAttribute("data-textlimit");
+            Get_TL = (Get_TL) ? JSON.parse(Get_TL) : '';
+
+            if (scroll_nrml.ScrollOn == "true" && scroll_nrml.TextLimit == "false") {
+                var SF_Text = sr.querySelectorAll(".showtext");
+                if(SF_Text){
+                    SF_Text.forEach(function(element) {
+                        if (element.clientHeight >= scroll_nrml.Height) {
+                            element.classList.add(scroll_nrml.className);
+                            element.style.height = scroll_nrml.Height;
+                        }
+                    });
+                }
+            }
+
+			document.addEventListener('click', function(e) {
+				if (e.target.matches('.readbtn')) {
+					let target = e.target;
+					var rMsg = target.closest('.tpgb-message');
+					var container = rMsg.closest('.tpgb-isotope .post-loop-inner');
+					var Scroll = target.closest('.tpgb-social-reviews').dataset.scrollNormal;
+					Scroll = (Scroll) ? JSON.parse(Scroll) : '';
+
+					var showtxt = rMsg.querySelector('.showtext');
+
+					if (rMsg.classList.contains('show-text')) {
+						rMsg.classList.remove('show-text', 'show-less');
+						target.innerHTML = Get_TL.showmoretxt;
+						rMsg.querySelector('.sf-dots').style.display = 'inline';
+						if (Scroll && Scroll.ScrollOn && Scroll.TextLimit) {
+							showtxt.classList.remove(Scroll.className);
+							showtxt.removeAttribute('style');
+						}
+					} else {
+						rMsg.classList.add('show-text', 'show-less');
+						target.innerHTML = Get_TL.showlesstxt;
+						rMsg.querySelector('.sf-dots').style.display = 'none';
+						if (Scroll && Scroll.ScrollOn && Scroll.TextLimit) {
+							if (showtxt.clientHeight >= Scroll.Height) {
+								showtxt.classList.add(Scroll.className);
+								showtxt.style.height = Scroll.Height+'px';
+							}
+						}
+					}
+					if(container){
+						new Isotope( container, {
+							itemSelector: '.grid-item',
+							resizable: true,
+							sortBy: 'original-order'
+						});
+					}			
 				}
 			});
-		}
-		
-		$(document).on( 'click', ".tpgb-block-"+BoxID+".tpgb-social-reviews .readbtn", function() {
-			var div = $(this).closest('.tpgb-message'),
-				container = div.closest('.tpgb-isotope .post-loop-inner'),
-				Scroll = div.closest('.tpgb-social-reviews').data("scroll-normal"),
-				S = div.find('.showtext');   
-
-				if(div.hasClass('show-text')){
-					div.removeClass('show-text show-less');
-					$(this).html(Get_TL.showmoretxt)
-					div.find('.sf-dots').css('display','inline');
-
-					if(Scroll.ScrollOn == true && Scroll.TextLimit == true){
-						S.removeClass(Scroll.className);
-						S.removeAttr('style');
-					}
-				}else{
-					div.addClass('show-text show-less');
-					$(this).html(Get_TL.showlesstxt)
-					div.find('.sf-dots').css('display','none');
-
-					let SF_Text = $('.tpgb-social-reviews').find(S);
-					if(Scroll.ScrollOn == true && Scroll.TextLimit == true){
-						SF_Text.each( function() {
-							if($(this)[0].clientHeight >= Scroll.Height){
-								S.addClass(Scroll.className);
-								S.css('height', Scroll.Height);
-							}
-						});
-					}
-				}
-				container.isotope({
-					itemSelector: ".grid-item",
-					resizable: !0,
-					sortBy: "original-order"
-				});
-		});
-    });
-
-})(jQuery);
+        });
+    }
+});

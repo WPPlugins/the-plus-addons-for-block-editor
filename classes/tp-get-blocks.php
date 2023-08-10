@@ -46,6 +46,9 @@ Class Tpgb_Get_Blocks {
 			$this->post_type = $post_type;
 			$this->post_id = intval( $post_id );
 			$this->tpgb_post_block_css( $post_type, $this->post_id );
+		}else{
+			$this->post_type = $post_type;
+			$this->post_id = intval( $post_id );
 		}
 	}
 
@@ -107,7 +110,7 @@ Class Tpgb_Get_Blocks {
 	 */
 	public function tpgb_post_block_css( $post_type = '' , $post_id = 0 ){
 
-		if ( $post_id != '' ) {
+		if ( $post_id !== '' ) {
 			$post_content = get_post( $post_id );
 			if ( isset( $post_content->post_content ) ) {
 				$content = $post_content->post_content;
@@ -160,6 +163,9 @@ Class Tpgb_Get_Blocks {
 	 * @since 2.0.0
 	 */
 	public function enqueue_scripts( $dependency = false) {
+		if(is_array($this->post_id) || is_array($this->post_type)){
+			return;
+		}
 		$plus_version = get_post_meta( $this->post_id, '_block_css', true );
 		if(!empty(get_queried_object_id()) && get_queried_object_id() != $this->post_id ){
 			$plus_version = get_post_meta( get_queried_object_id(), '_block_css', true );
@@ -198,6 +204,8 @@ Class Tpgb_Get_Blocks {
 			$tpgb_url = TPGB_URL;
 			$separate_path = tpgb_library()->load_separate_file($this->transient_blocks);
 			if(isset($separate_path['css']) && !empty($separate_path['css'])){
+				$iji = 1;
+                $total_eng = count($separate_path['css']);
 				foreach( $separate_path['css'] as $key => $path ){
 					if(is_readable(tpgb_library()->secure_path_url($path))){
 						$css_sep_url = str_replace( $tpgb_path, $tpgb_url, $path);
@@ -208,7 +216,11 @@ Class Tpgb_Get_Blocks {
 						$css_file_key = basename($css_file_key, ".min");
 						$lastFolder = basename(dirname($css_sep_url));
 						$enq_name = 'theplus-'.$css_file_key.'-'.$lastFolder;
+						if($iji === $total_eng){
+							$enq_name = 'tpgb-plus-block-front-css';
+						}
 						wp_enqueue_style( $enq_name , tpgb_library()->pathurl_security($css_sep_url), false,$plus_version);
+						$iji++;
 					}
 				}
 			}
@@ -293,6 +305,11 @@ Class Tpgb_Get_Blocks {
         }
 
 		if(!empty($options) && !empty($options['layoutType']) && $options['layoutType']=='carousel'){	//infobox / flipbox
+
+			if( isset($options['slideautoScroll']) && !empty($options['slideautoScroll']) ){
+				$this->transient_blocks[] = 'carouselautoScroll';
+			}
+
 			$this->transient_blocks[] = 'carouselSlider';
 		}
 		if(!empty($options) && !empty($options['extBtnshow'])){
@@ -475,6 +492,11 @@ Class Tpgb_Get_Blocks {
 	   
 	   	/* Testimonials */
 	   	if($blockname=='tpgb/tp-testimonials'){
+
+			if( isset($options['slideautoScroll']) && !empty($options['slideautoScroll']) ){
+				$this->transient_blocks[] = 'carouselautoScroll';
+			}
+
 			if(!empty($options) && !empty($options['telayout']) && $options['telayout']!='carousel'){
 				$this->transient_blocks[] = 'tpgb_grid_layout';
 			}

@@ -373,15 +373,24 @@ function tpgb_social_icons() {
 			],
 			'scopy' => true,
 		],
+		's3CircleWidth' => [
+			'type' => 'object',
+			'default' => [ 
+				'md' => '',
+				"unit" => 'px',
+			],
+			'style' => [
+				(object) [
+					'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-3' ] ],
+					'selector' => ' {{PLUS_WRAP}}.style-3 .tpgb-social-list > div{ width: {{s3CircleWidth}}; height: {{s3CircleWidth}}; }',
+				],
+			],
+			'scopy' => true,
+		],
 		'iconHgt' => [
 			'type' => 'object',
-			'default' => (object) [ 
-				'md' => [
-					"top" => '',
-					"right" => '',
-					"bottom" => '',
-					"left" => '',
-				],
+			'default' => [ 
+				'md' => '',
 				"unit" => 'px',
 			],
 			'style' => [

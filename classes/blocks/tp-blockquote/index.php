@@ -78,6 +78,19 @@ function tpgb_tp_blockquote_render() {
             ],
 			'scopy' => true,
         ],
+        'authorTypo' => [
+            'type' => 'object',
+            'default' => (object) [
+                'openTypography' => 0,
+                'size' => [ 'md' => '', 'unit' => 'px' ],
+            ],
+            'style' => [
+                (object) [
+                    'selector' => '{{PLUS_WRAP}} .tpgb-quote-style-2 .tpgb-quote-text .tpgb-quote-author',
+                ],
+            ],
+			'scopy' => true,
+        ],
         'textNormalColor' => [
             'type' => 'string',
             'default' => '#747474',
@@ -325,6 +338,32 @@ function tpgb_tp_blockquote_render() {
                 (object) [
                     'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-2']],
                     'selector' => '{{PLUS_WRAP}} .tpgb-blockquote-inner .tpgb-quote-left{ font-size : {{qiconSize}}; }',
+                ],
+            ],
+        ],
+        'iconLoffset' => [
+            'type' => 'object',
+            'default' => [ 
+                'md' => '',
+                "unit" => 'px',
+            ],
+            'style' => [
+                (object) [
+                    'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-2']],
+                    'selector' => '{{PLUS_WRAP}} .tpgb-blockquote-inner .tpgb-quote-left{ left: {{iconLoffset}}; }',
+                ],
+            ],
+        ],
+        'iconToffset' => [
+            'type' => 'object',
+            'default' => [ 
+                'md' => '',
+                "unit" => 'px',
+            ],
+            'style' => [
+                (object) [
+                    'condition' => [(object) ['key' => 'style', 'relation' => '==', 'value' => 'style-2']],
+                    'selector' => '{{PLUS_WRAP}} .tpgb-blockquote-inner .tpgb-quote-left{ top: {{iconToffset}}; }',
                 ],
             ],
         ],

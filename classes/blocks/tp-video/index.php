@@ -89,7 +89,7 @@ function tpgb_tp_video_callback( $settings, $content) {
         if ( !empty($settings[ 'BannerImg' ][ 'id' ] ) && isset($settings[ 'BannerImg' ][ 'id' ] ) ) {
             $BannerImg = $settings[ 'BannerImg' ][ 'id' ];
             $img          = wp_get_attachment_image_src( $BannerImg, $settings[ 'BannerImgSize' ] );
-			$BannerImg = (!empty($img) && isset($img[0])) ? $img[ 0 ] : '';
+			$BannerImg = (!empty($img) && isset($img[0])) ? $img[ 0 ] : TPGB_ASSETS_URL. 'assets/images/tpgb-placeholder.jpg';
         } else {
 			$BannerImg = (isset($settings['BannerImg']['dynamic']) && class_exists('Tpgbp_Pro_Blocks_Helper')) ? Tpgbp_Pro_Blocks_Helper::tpgb_dynamic_repeat_url($settings[ "BannerImg" ]) :  $settings[ "BannerImg" ][ "url" ];
         }

@@ -39,6 +39,8 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 	$animationRotate = (!empty($attributes['animationRotate'])) ? $attributes['animationRotate'] : [];
 	$extrOpt = (!empty($attributes['extrOpt'])) ? $attributes['extrOpt'] : [];
 	
+	$anchor = (!empty($attributes['anchor'])) ? $attributes['anchor'] : '';
+
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 	
 	$getExtraTitle = '';
@@ -196,7 +198,7 @@ function tpgb_tp_heading_title_render_callback( $attributes, $content) {
 		$styleCss .= (!empty($styleXS)) ? '@media (max-width:767px){'.$styleXS.'}' : '';
 	}
 	
-    $output .= '<div class="tpgb-heading-title tpgb-relative-block heading_style tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' heading-'.esc_attr($style).'">';
+    $output .= '<div id="'.esc_attr($anchor).'" class="tpgb-heading-title tpgb-relative-block heading_style tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' heading-'.esc_attr($style).'">';
 		if($style!='style-9'){
 			$output .='<div class="sub-style">';
 				if($style=='style-5'){

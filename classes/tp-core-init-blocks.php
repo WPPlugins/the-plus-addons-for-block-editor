@@ -86,6 +86,7 @@ class Tp_Core_Init_Blocks {
 
 		add_filter( 'tpgb_google_font_load', array( $this,'check_load_google_fonts') );
 		add_filter( 'tpgb_global_css_load', array( $this,'check_load_global_css') );
+		add_filter('mpcs_classroom_style_handles', array( $this,'memberpress_remove_style') );
 	}
 	
 	/**
@@ -184,7 +185,7 @@ class Tp_Core_Init_Blocks {
 			// Load Plus Style Editor Block
 			wp_enqueue_style(
 				'tpgb-plus-block-editor-css',
-				tpgb_library()->pathurl_security($css_file),
+				$css_file,
 				array('wp-edit-blocks'),
 				$plus_version
 			);
@@ -624,7 +625,9 @@ class Tp_Core_Init_Blocks {
 			if ($is_preview==false) {
 
 				// Clear Litespeed cache
-				if(method_exists('LiteSpeed_Cache_API', 'purge_all')){
+				if(method_exists('Purge', 'purge_all')){
+					Purge::purge_all();
+				}else if(method_exists('LiteSpeed_Cache_API', 'purge_all')){
 					LiteSpeed_Cache_API::purge_all();
 				}
 
@@ -903,33 +906,22 @@ class Tp_Core_Init_Blocks {
 			}
 		}
 		
-		//MemberPress Lesson Compatibility
-		if (class_exists('memberpress\courses\models\Course') && class_exists('memberpress\courses\models\Lesson')) {
-			global $post;
-			if($post instanceof \WP_Post && is_single() && in_array($post->post_type, \memberpress\courses\models\Lesson::lesson_cpts(), true)) {
-				$current_lesson = new \memberpress\courses\models\Lesson($post->ID);
-				if(!empty($current_lesson)){
-					$this->enqueue_post_css( $post->ID );
-				}
-			}
-		}
-
 		//Kadence Theme Pro
-		if ( is_admin() || is_singular( 'kadence_element' ) ) {
+		if ( is_admin() || is_singular( 'kadence_element' ) || is_singular( 'kadence_wootemplate' ) ) {
 			return;
 		}
 
 		if(!class_exists('Kadence_Pro') && !class_exists('Kadence_Pro\Elements_Controller') && !class_exists('Kadence_Pro\Elements_Post_Type_Controller')){
 			return;
 		}
-		
+
 		$kadence_element = [];
 		if(class_exists('Kadence_Pro\Elements_Post_Type_Controller')){
 			$kadence_element = Kadence_Pro\Elements_Post_Type_Controller::get_instance();
 		}else if(class_exists('Kadence_Pro\Elements_Controller')){
 			$kadence_element = Kadence_Pro\Elements_Controller::get_instance();
 		}
-
+		
 		$kadence_args = array(
 			'post_type'              => 'kadence_element',
 			'no_found_rows'          => true,
@@ -948,6 +940,43 @@ class Tp_Core_Init_Blocks {
 				$meta = $kadence_element->get_post_meta_array( $post );
 				if ( apply_filters( 'kadence_element_display', $kadence_element->check_element_conditionals( $post, $meta ), $post, $meta ) ) {
 					$this->enqueue_post_css( $post->ID );
+				}
+			}
+		}
+
+		if(class_exists('Kadence_Woo_Block_Editor_Templates')){
+			$kadence_woo_element = Kadence_Woo_Block_Editor_Templates::get_instance();
+			$woo_args = array(
+				'post_type'              => 'kadence_wootemplate',
+				'no_found_rows'          => true,
+				'update_post_term_cache' => false,
+				'post_status'            => 'publish',
+				'numberposts'            => 333,
+				'order'                  => 'ASC',
+				'orderby'                => 'menu_order',
+				'suppress_filters'       => false,
+			);
+		
+			$kadence_woo_posts = get_posts( $woo_args );
+			if( !empty($kadence_woo_posts) && !empty($kadence_woo_element) ){
+				foreach ( $kadence_woo_posts as $post ) {
+					
+					$meta = $kadence_woo_element->get_post_meta_array( $post );
+					/* $kadence_woo_element::$single_override = null;
+					$kadence_woo_element::$archive_override = null;
+					$kadence_woo_element::$loop_override = null; */
+					//if ( apply_filters( 'kadence_wootemplate_display', $kadence_woo_element->check_woo_template_conditionals( $post, $meta ), $post, $meta ) ) {
+						if ( 'single' === $meta['type'] ) {
+						//	$kadence_woo_element::$single_override = $post->ID;
+							$this->enqueue_post_css( $post->ID );
+						} else if ( 'archive' === $meta['type'] ) {
+							//$kadence_woo_element::$archive_override = $post->ID;
+							$this->enqueue_post_css( $post->ID );
+						} else if ( 'loop' === $meta['type'] ) {
+							//$kadence_woo_element::$loop_override = $post->ID;
+							$this->enqueue_post_css( $post->ID );
+						}
+					//}
 				}
 			}
 		}
@@ -1416,7 +1445,12 @@ class Tp_Core_Init_Blocks {
 					if(isset($posts->post_type)){
 						$template_list[$post_id]['post_type'] = $posts->post_type;
 						$post_type_obj = get_post_type_object( $posts->post_type );
-						$template_list[$post_id]['post_type_name'] = $post_type_obj->labels->singular_name;
+						
+						if( !empty($post_type_obj) && isset($post_type_obj->labels) && isset($post_type_obj->labels->singular_name) ){
+							$template_list[$post_id]['post_type_name'] = $post_type_obj->labels->singular_name;
+						}else{
+							$template_list[$post_id]['post_type_name'] = '';
+						}
 						
 						if($posts->post_type==='nxt_builder'){
 							if ( get_post_meta( $post_id, 'nxt-hooks-layout', true ) ){
@@ -1490,6 +1524,25 @@ class Tp_Core_Init_Blocks {
 	public function tpgb_rank_table_of_content($plugins){
 		$plugins['the-plus-addons-for-block-editor/the-plus-addons-for-block-editor.php'] = 'The Plus Addons for Block Editor';
 		return $plugins;
+	}
+
+	/*
+	 * MemberPress Course Compatibility
+	 * @since 3.0.5
+	 * */
+	public function memberpress_remove_style( $allowed_handles = [] ){
+		if (class_exists('memberpress\courses\models\Course') && class_exists('memberpress\courses\models\Lesson')) {
+			global $wp_styles;
+			if(!empty($wp_styles)){
+				foreach($wp_styles->queue as $style) {
+					$handle = $wp_styles->registered[$style]->handle;
+					if(preg_match('/^tpgb-/i', $handle) || substr( $handle, 0, 13 ) === 'plus-preview-' || substr( $handle, 0, 10 ) === 'plus-post-' || substr( $handle, 0, 7 ) === 'theplus' || $handle === 'plus-global'){
+						$allowed_handles[] = $handle;
+					}
+				}
+			}
+		}
+		return $allowed_handles;
 	}
 }
 

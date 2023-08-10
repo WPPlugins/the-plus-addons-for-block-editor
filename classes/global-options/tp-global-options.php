@@ -282,6 +282,15 @@ class Tpgb_Blocks_Global_Options {
 				'default' => false,
 				'scopy' => true,
 			],
+			'slideautoScroll' => [
+				'type' => 'boolean',
+				'default' => false,
+				'scopy' => true,
+			],
+			'autoscSpeed' => [
+				'type' => 'string',
+				'default' => '1',
+			],
 		];
 		
 		if(has_filter('tpgb_carousel_options')) {

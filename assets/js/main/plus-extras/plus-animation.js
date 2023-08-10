@@ -15,7 +15,7 @@
                 if(animate_div){
                     var splideInit = slideStore.get(obj);
                     if(splideInit){
-                        let activeSlide = splideInit.s.Controller.getIndex(),
+                        let activeSlide = splideInit.Controller.Components.getIndex(),
                         getSlide = splideInit.Components.Slides.get()
                         if(getSlide[activeSlide].slide){
                             let eleCheck  = getSlide[activeSlide].slide.querySelectorAll('.tpgb-view-animation');

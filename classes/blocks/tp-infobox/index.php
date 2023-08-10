@@ -39,6 +39,10 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 
 	$titleType = (!empty($attributes['titleType'])) ? $attributes['titleType'] : 'div';
 	$descType = (!empty($attributes['descType'])) ? $attributes['descType'] : 'div';
+
+	$showArrows = (!empty($attributes['showArrows'])) ? $attributes['showArrows'] : [ 'md' => false ];
+	$arrowsStyle = (!empty($attributes['arrowsStyle'])) ? $attributes['arrowsStyle'] : 'style-1';
+	$arrowsPosition = (!empty($attributes['arrowsPosition'])) ? $attributes['arrowsPosition'] : 'top-right';
 	
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
@@ -50,31 +54,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 		$carousel_settings = 'data-splide=\'' . json_encode($carousel_settings) . '\'';
 				
 		$Sliderclass .= 'tpgb-carousel splide';
-		
-		$showDots = (!empty($attributes['showDots'])) ? $attributes['showDots'] : [ 'md' => false ];
-		$showArrows = (!empty($attributes['showArrows'])) ? $attributes['showArrows'] : [ 'md' => false ];
-		$dotsStyle = (!empty($attributes['dotsStyle'])) ? $attributes['dotsStyle'] : false;
-		$outerArrows = (!empty($attributes['outerArrows'])) ? $attributes['outerArrows'] : false;
-		$slideHoverArrows = (!empty($attributes['slideHoverArrows'])) ? $attributes['slideHoverArrows'] : false;
-		$slideHoverDots = (!empty($attributes['slideHoverDots'])) ? $attributes['slideHoverDots'] : false;
-
-		if($slideHoverDots==true && ( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) )) ){
-			$Sliderclass .= ' hover-slider-dots';
-		}
-		if($outerArrows==true && ( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ) ){
-			$Sliderclass .= ' outer-slider-arrow';
-		}
-		if($slideHoverArrows==true && ( ( isset($showArrows['md']) && !empty($showArrows['md']) ) || ( isset($showArrows['sm']) && !empty($showArrows['sm']) ) || ( isset($showArrows['xs']) && !empty($showArrows['xs']) ) ) ){
-			$Sliderclass .= ' hover-slider-arrow';
-		}
-		if( ( isset($showDots['md']) && !empty($showDots['md']) ) || ( isset($showDots['sm']) && !empty($showDots['sm']) ) || ( isset($showDots['xs']) && !empty($showDots['xs']) ) ){
-			$Sliderclass .= ' dots-'.esc_attr($dotsStyle);
-		}
-		
-		$showArrows = (!empty($attributes['showArrows'])) ? $attributes['showArrows'] : [ 'md' => false ];
-		$arrowsStyle = (!empty($attributes['arrowsStyle'])) ? $attributes['arrowsStyle'] : 'style-1';
-		$arrowsPosition = (!empty($attributes['arrowsPosition'])) ? $attributes['arrowsPosition'] : 'top-right';
-		
+		$Sliderclass .= Tp_Blocks_Helper::tpgb_carousel_arrowdot_class($attributes);
 		$arrowCss = Tp_Blocks_Helper::tpgb_carousel_arrow_css( $showArrows , $block_id );
 	}
 	
@@ -381,7 +361,6 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 			$output .= '</style>';
 		}
     $output .= '</div>';
-	
 	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
 	if($layoutType=='carousel' && !empty($arrowCss)){
 		$output .= $arrowCss;
@@ -1592,12 +1571,48 @@ function tpgb_tp_infobox() {
 				],
 				'scopy' => true,
 			],
+			'iconGrNToggle' => [
+				'type' => 'boolean',
+				'default' => false,	
+				'scopy' => true,
+			],
+			'iconGrNClr' => [
+				'type' => 'string',
+				'default' => '',
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconstyleType', 'relation' => '==', 'value' => 'none' ], ['key' => 'iconGrNToggle', 'relation' => '==', 'value' => true ] ],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner .service-icon { background: {{iconGrNClr}}; background-color: transparent; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }',
+					],
+				],
+				'scopy' => true,
+			],
+			'iconGrHToggle' => [
+				'type' => 'boolean',
+				'default' => false,	
+				'scopy' => true,
+			],
+			'iconGrHClr' => [
+				'type' => 'string',
+				'default' => '',
+				'style' => [
+					(object) [
+						'condition' => [(object) ['key' => 'iconstyleType', 'relation' => '==', 'value' => 'none' ], ['key' => 'iconGrNToggle', 'relation' => '==', 'value' => true ] ],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .service-icon { background: {{iconGrHClr}}; background-color: transparent; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }',
+					],
+				],
+				'scopy' => true,
+			],
 			'iconNormalColor' => [
 				'type' => 'string',
 				'default' => '',
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ]],
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ],['key' => 'iconstyleType', 'relation' => '!=', 'value' => 'none' ]],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner .service-icon{ color: {{iconNormalColor}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ],['key' => 'iconstyleType', 'relation' => '==', 'value' => 'none' ],['key' => 'iconGrNToggle', 'relation' => '==', 'value' => false ]],
 						'selector' => '{{PLUS_WRAP}} .info-box-inner .service-icon{ color: {{iconNormalColor}}; }',
 					],
 				],
@@ -1608,7 +1623,11 @@ function tpgb_tp_infobox() {
 				'default' => '',
 				'style' => [
 					(object) [
-						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ]],
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ],['key' => 'iconstyleType', 'relation' => '!=', 'value' => 'none' ]],
+						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .service-icon{ color: {{iconHoverColor}}; }',
+					],
+					(object) [
+						'condition' => [(object) ['key' => 'iconType', 'relation' => '==', 'value' => 'icon' ],['key' => 'iconstyleType', 'relation' => '==', 'value' => 'none' ],['key' => 'iconGrHToggle', 'relation' => '==', 'value' => false ]],
 						'selector' => '{{PLUS_WRAP}} .info-box-inner:hover .service-icon{ color: {{iconHoverColor}}; }',
 					],
 				],

@@ -1,151 +1,174 @@
+/**
+ * Social Feed
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    let allSocFeed = document.querySelectorAll('.tpgb-social-feed');
+    if(allSocFeed){
+        allSocFeed.forEach((sf)=>{
+            let BoxID = sf.getAttribute("data-id"),
+                Setting = (sf.getAttribute("data-fancy-option")) ? JSON.parse(sf.getAttribute("data-fancy-option")) : '',
+                Get_SN = (sf.getAttribute("data-scroll-normal")) ? JSON.parse(sf.getAttribute("data-scroll-normal")) : '';
 
-(function($) {
-    "use strict";    
-        $('.tpgb-social-feed').each( function() {
-            let e = $(this),
-                BoxID = e.data("id"),
-                Setting = e.data("fancy-option"),
-                Get_SN = e.data("scroll-normal");
-
-            $('[data-fancybox="'+BoxID+'"]', this).fancybox({
+            jQuery('[data-fancybox="'+BoxID+'"]', this).fancybox({
                 buttons : Setting.button,
                 image: { 
-					preload: 0 
-				},
+                    preload: 0 
+                },
                 loop: Setting.loop,
-				infobar: Setting.infobar,
-				animationEffect: Setting.animationEffect,
-				animationDuration: Setting.animationDuration,
-				transitionEffect: Setting.transitionEffect,
-				transitionDuration: Setting.transitionDuration,
-				arrows: Setting.arrows,
-				clickContent: Setting.clickContent,
-				clickSlide: Setting.slideclick,
-				dblclickContent: false,
-				dblclickSlide: false,
-				smallBtn: false,
-				iframe : {
-					preload : 0
-				},
-				youtube : {
-					autoplay : 0
-				},
-				vimeo : {
-					autoplay : 0
-				},
-				mp4 : {
-					autoplay : 0
-				},                    
-				video: {
-					autoStart: 0
-				},
+                infobar: Setting.infobar,
+                animationEffect: Setting.animationEffect,
+                animationDuration: Setting.animationDuration,
+                transitionEffect: Setting.transitionEffect,
+                transitionDuration: Setting.transitionDuration,
+                arrows: Setting.arrows,
+                clickContent: Setting.clickContent,
+                clickSlide: Setting.slideclick,
+                dblclickContent: false,
+                dblclickSlide: false,
+                smallBtn: false,
+                iframe : {
+                    preload : 0
+                },
+                youtube : {
+                    autoplay : 0
+                },
+                vimeo : {
+                    autoplay : 0
+                },
+                mp4 : {
+                    autoplay : 0
+                },                    
+                video: {
+                    autoStart: 0
+                },
             });
 
-            $('.grid-item.feed-Facebook', this).each( function() {
-                var itemindex = $(this).data("index");
+            let gridItem = sf.querySelectorAll('.grid-item.feed-Facebook');
+            if(gridItem){
+                gridItem.forEach((gi)=>{
+                    let itemindex = gi.getAttribute('data-index');
+                    jQuery('[data-fancybox="album-'+itemindex+'-'+BoxID+'"]',this).fancybox({
+                        buttons : Setting.button,
+                        image: { preload: true },
+                        loop: Setting.loop,
+                        infobar: Setting.infobar,
+                        animationEffect:  Setting.animationEffect,
+                        animationDuration: Setting.animationDuration,
+                        transitionEffect: Setting.transitionEffect,
+                        transitionDuration: Setting.transitionDuration,
+                        arrows: Setting.arrows,
+                        clickContent: Setting.clickContent,
+                        clickSlide: Setting.slideclick,
+                        dblclickContent: false,
+                        dblclickSlide: false,
+                    });
+                })
+            }
 
-                $('[data-fancybox="album-'+itemindex+'-'+BoxID+'"]',this).fancybox({
-                    buttons : Setting.button,
-                    image: { preload: true },
-                    loop: Setting.loop,
-                    infobar: Setting.infobar,
-                    animationEffect:  Setting.animationEffect,
-                    animationDuration: Setting.animationDuration,
-                    transitionEffect: Setting.transitionEffect,
-                    transitionDuration: Setting.transitionDuration,
-                    arrows: Setting.arrows,
-                    clickContent: Setting.clickContent,
-                    clickSlide: Setting.slideclick,
-                    dblclickContent: false,
-                    dblclickSlide: false,
+            if(Get_SN && Get_SN.ScrollOn === true && Get_SN.TextLimit === false) {
+                let SF_Text = sf.querySelectorAll('.tpgb-message');
+                if(SF_Text){
+                    SF_Text.forEach(function(textElement) {
+                        if (textElement.clientHeight >= Get_SN.Height) {
+                            textElement.classList.add(Get_SN.className);
+                            textElement.style.height = Get_SN.Height+"px";
+                        }
+                    });
+                }
+            }
+
+            if (Get_SN.FancyScroll === true && Get_SN.TextLimit === false) {
+                let SF_FyText = sf.querySelectorAll('.fancybox-si .tpgb-message');
+                SF_FyText.forEach(function(textElement) {
+                    textElement.classList.add(Get_SN.Fancyclass);
+                    textElement.style.height = Get_SN.FancyHeight+"px";
                 });
-            });
+            }
 
-            if(Get_SN.ScrollOn == true && Get_SN.TextLimit == false){
-                let SF_Text = e.find('.tpgb-sf-Description .tpgb-message');
-                    SF_Text.each( function() {
-                        if($(this)[0].clientHeight >= Get_SN.Height){
-                            $(this).addClass(Get_SN.className);
-                            $(this).css('height', Get_SN.Height);
+            document.addEventListener('click', function(event) {
+                readmoreText(event);
+            });  
+
+            function readmoreText(event){
+                var target = event.target;
+                if (target.classList.contains('readbtn') && target.closest('.tpgb-social-feed')) {
+                    let getCsEl = target.closest('.tpgb-social-feed');
+                    console.log(getCsEl);
+                    let gtCuText =  target.getAttribute('aria-label');
+                    var div = target.closest('.tpgb-message');
+                    var container = div.closest('.tpgb-isotope .post-loop-inner');
+                    var scrollNormal = Get_SN;
+                    var showText = div.querySelector('.showtext');
+            
+                    if(div.classList.contains('show-text')) {
+                        div.classList.remove('show-text', 'show-less');
+                        target.innerHTML = gtCuText;
+                        div.querySelector('.sf-dots').style.display = 'inline';
+            
+                        if (scrollNormal.ScrollOn === true && scrollNormal.TextLimit === true) {
+                            showText.classList.remove(scrollNormal.className);
+                            showText.removeAttribute('style');
                         }
-                    });
-            }
-
-            if(Get_SN.FancyScroll == true && Get_SN.TextLimit == false){
-                let SF_FyText = e.find('.fancybox-si .tpgb-message');
-                    $(SF_FyText).addClass(Get_SN.Fancyclass);
-                    $(SF_FyText).css('height', Get_SN.FancyHeight);
-            }
-
-        });        
-
-        $(document).on( 'click' , ".tpgb-social-feed .readbtn", function() {
-            let div = $(this).closest('.tpgb-message'),
-                container = div.closest('.tpgb-isotope .post-loop-inner'),
-                Scroll = div.closest('.tpgb-social-feed').data("scroll-normal"),
-                S = div.find('.showtext');
-
-            if(div.hasClass('show-text')){
-                div.removeClass('show-text show-less');
-                    $(this).html('Show More');
-                div.find('.sf-dots').css('display' , 'inline');
-
-                if(Scroll.ScrollOn == true && Scroll.TextLimit == true){
-                    S.removeClass(Scroll.className);
-                    S.removeAttr('style');
+                    }else{
+                        div.classList.add('show-text', 'show-less');
+                        target.innerHTML = 'Show Less';
+                        div.querySelector('.sf-dots').style.display = 'none';
+            
+                        var SF_Text = sf.querySelectorAll('.showtext');
+                        if (scrollNormal.ScrollOn === true && scrollNormal.TextLimit === true && SF_Text) {
+                            SF_Text.forEach(function(textElement) {
+                                if (textElement.clientHeight >= scrollNormal.Height) {
+                                    showText.classList.add(scrollNormal.className);
+                                    showText.style.height = scrollNormal.Height+"px";
+                                }
+                            });
+                        }
+                    }
+            
+                    if (container) {
+                        var isotope = new Isotope(container, {
+                            itemSelector: ".grid-item",
+                            resizable: true,
+                            sortBy: "original-order"
+                        });
+                        isotope.layout();
+                    }
                 }
-            }else{
-                div.addClass('show-text show-less');
-                    $(this).html('Show Less');
-                div.find('.sf-dots').css('display' , 'none');
 
-                let SF_Text = $('.tpgb-social-feed').find(S);
-                if(Scroll.ScrollOn == true && Scroll.TextLimit == true){
-                    SF_Text.each( function() {
-                        if($(this)[0].clientHeight >= Scroll.Height){
-                            S.addClass(Scroll.className);
-                            S.css('height', Scroll.Height);
+                if (target.classList.contains('readbtn') && target.closest('.fancybox-si')) {
+                    console.log('ccc');
+                    let div = target.closest('.tpgb-message');
+                    let Scroll = Get_SN;
+                    let FcyMsg = target.closest('.tpgb-message');
+            
+                    if (div.classList.contains('show-text')) {
+                        div.classList.remove('show-text', 'show-less');
+                        target.innerHTML = 'Show More';
+                        div.querySelector('.sf-dots').style.display = 'inline';
+            
+                        if (Scroll.FancyScroll === 'true' && Scroll.TextLimit === 'true') {
+                            FcyMsg.classList.remove(Scroll.Fancyclass);
+                            FcyMsg.removeAttribute('style');
                         }
-                    });
-                }   
-            }
-
-            container.isotope({
-                itemSelector: ".grid-item",
-                resizable: !0,
-                sortBy: "original-order"
-            });	
+                    } else {
+                        div.classList.add('show-text', 'show-less');
+                        target.innerHTML = 'Show Less';
+                        div.querySelector('.sf-dots').style.display = 'none';
+            
+                        if (Scroll.FancyScroll === 'true' && Scroll.TextLimit === 'true') {
+                            Array.from(FcyMsg).forEach(function(item) {
+                                if (item.clientHeight >= Scroll.FancyHeight) {
+                                    item.classList.add(Scroll.Fancyclass);
+                                    item.style.height = Scroll.FancyHeight+"px";
+                                }
+                            });
+                        }
+                    }
+                }
+                this.removeEventListener('click',()=>{
+                    readmoreText(event);
+                })
+            }             
         });
-
-        $(document).on( 'click' , ".fancybox-si .readbtn", function() {
-            let div = $(this).closest('.fancybox-si .tpgb-message'),
-                Scroll = $('.tpgb-social-feed').data("scroll-normal"),
-                FcyMsg = $(this).closest('.fancybox-si .tpgb-message');
-
-            if(div.hasClass('show-text')){
-                div.removeClass('show-text show-less');
-                $(this).html('Show More')
-                div.find('.sf-dots').css('display' , 'inline');
-
-                if(Scroll.FancyScroll == true && Scroll.TextLimit == true){
-                    FcyMsg.removeClass(Scroll.Fancyclass);
-                    FcyMsg.removeAttr('style');
-                }
-            }else{
-                div.addClass('show-text show-less');
-                $(this).html('Show Less')
-                div.find('.sf-dots').css('display' , 'none');
-
-                if(Scroll.FancyScroll == true && Scroll.TextLimit == true){
-                    FcyMsg.each( function() {
-                        let $this = $(this);
-                        if($this[0].clientHeight >= Scroll.FancyHeight){
-                            $this.addClass(Scroll.Fancyclass);
-                            $this.css('height', Scroll.FancyHeight);
-                        }
-                    });
-                }
-            }
-        });
-
-})(jQuery);
+    }
+});

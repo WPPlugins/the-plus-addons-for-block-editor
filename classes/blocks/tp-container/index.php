@@ -10,7 +10,7 @@ function tpgb_tp_container_render_callback( $attributes, $content) {
     $stretchRow = (!empty($attributes['stretchRow'])) ? $attributes['stretchRow'] : false;
     $height = (!empty($attributes['height'])) ? $attributes['height'] : '';
     $customClass = (!empty($attributes['customClass'])) ? $attributes['customClass'] : '';
-	$customId = (!empty($attributes['customId'])) ? 'id="'.esc_attr($attributes['customId']).'"' : '';
+	$customId = (!empty($attributes['customId'])) ? 'id="'.esc_attr($attributes['customId']).'"' : ( isset($attributes['anchor']) && !empty($attributes['anchor']) ? 'id="'.esc_attr($attributes['anchor']).'"'  : '' ) ;
 	$tagName = (!empty($attributes['tagName'])) ? $attributes['tagName'] : '';
 
 	$wrapLink = (!empty($attributes['wrapLink'])) ? $attributes['wrapLink'] : false;
@@ -21,10 +21,6 @@ function tpgb_tp_container_render_callback( $attributes, $content) {
 	$colDir = (!empty($attributes['colDir'])) ? $attributes['colDir'] : '';
 
 	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
-	
-	if( !empty($contentWidth) && $contentWidth=='wide' && strpos($blockClass, 'alignwide') !== false ){
-		$blockClass = str_replace("alignwide","", $blockClass);
-	}
 
 	$sectionClass = '';
 	if( !empty( $height ) ){
@@ -95,6 +91,9 @@ function tpgb_tp_container_row() {
                 'type' => 'string',
 				'default' => '',
 			],
+			'anchor' => array(
+				'type' => 'string',
+			),
 			'className' => [
 				'type' => 'string',
 				'default' => '',
@@ -115,7 +114,7 @@ function tpgb_tp_container_row() {
 				'type' => 'object',
 				'default' => [ 
 					'md' => '',
-					"unit" => 'px',
+					"unit" => '%',
 				],
 				'style' => [
 					(object) [
@@ -170,7 +169,7 @@ function tpgb_tp_container_row() {
 				],
 				'style' => [
 					(object) [
-						'selector' => '{{PLUS_WRAP}}.tpgb-container-row > .tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-row > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="tpgb/tp-container-inner"],{{PLUS_WRAP}}.tpgb-container-row > .tpgb-container-col .inner-wrapper-sticky{ padding: {{gutterSpace}}; }',
+						'selector' => '{{PLUS_WRAP}}.tpgb-container-row > .tpgb-container-col,{{PLUS_WRAP}}.tpgb-container-row > .block-editor-inner-blocks > .block-editor-block-list__layout > [data-type="tpgb/tp-container-inner"]> .components-resizable-box__container > .tpgb-container-col-editor,{{PLUS_WRAP}}.tpgb-container-row > .tpgb-container-col .inner-wrapper-sticky{ padding: {{gutterSpace}}; }',
 					],
 				],
 			],

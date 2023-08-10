@@ -904,7 +904,11 @@ function tpgb_registered_blocks(){
 				$tpgb_free . 'assets/js/main/post-listing/post-splide.min.js',
 			],
 		],
-		
+		'carouselautoScroll' => [
+			'js' => [
+				$tpgb_free . 'assets/js/extra/splide-extension-auto-scroll.min.js',
+			],
+		],
 		'content-hover-effect' => [
 			'css' => [
 				$tpgb_free .'assets/css/main/plus-extras/plus-content-hover-effect.css',
@@ -1926,15 +1930,19 @@ Class Tpgb_Library {
 			$dynamic_id	= get_queried_object_id();
 			$blocks = parse_blocks( $_wp_current_template_content );
 			if(!empty($blocks) && class_exists('Tpgb_Get_Blocks')){
-				$post_obj = new Tpgb_Get_Blocks( 'post', $dynamic_id );
+				$type = is_singular() ? 'post' : 'term';
+				$post_obj = new Tpgb_Get_Blocks( $type, $dynamic_id );
+				
 				$templates = $post_obj->block_reference_id($blocks);
-				$post_obj->tpgb_post_block_css('post', $dynamic_id);
+				$post_obj->tpgb_post_block_css($type, $dynamic_id);
+				
 				if(isset($post_obj->transient_blocks) && !empty($post_obj->transient_blocks)){
 					$post_obj->enqueue_scripts( $this->dependency );
+					$this->dependency = true;
 				}
 				if(!empty($templates)){
 					foreach($templates as $temp_id){
-						$this->header_init_css_js('post', $temp_id );
+						$this->header_init_css_js($type, $temp_id );
 					}
 				}
 			}
@@ -1979,7 +1987,7 @@ Class Tpgb_Library {
 					if (empty($elements)) {
 						return;
 					}
-				}else if ( wp_is_block_theme() ) {
+				}else if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
 					$this->assets_fse_theme();
 				}
 				

@@ -11,6 +11,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 function splide_init(ele){
-    var slide = new Splide( ele ).mount();
+    var slide = new Splide( ele ).mount( ( window.splide && window.splide !== undefined && window.splide.Extensions) ? window.splide.Extensions : '' );
 	slideStore.set( ele, slide);
 }

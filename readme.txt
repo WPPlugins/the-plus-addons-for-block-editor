@@ -3,8 +3,8 @@ Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
 Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
-Tested up to: 6.2
-Stable tag: 3.0.4
+Tested up to: 6.3
+Stable tag: 3.1.0
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -328,6 +328,41 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 3.1.0 = 10 August 2023
+- Compatibility : WordPress Version 6.3
+- Added : Carousel Anything : Auto Scroll option in Carousel
+- Added : Media Listing : Auto Scroll option in Carousel
+- Added : Post Listing : Auto Scroll option in Carousel
+- Added : Product Listing : Auto Scroll option in Carousel
+- Added : InfoBox Carousel : Auto Scroll option in Carousel
+- Added : Flipbox : Auto Scroll option in Carousel
+- Added : Testimonials : Auto Scroll option in Carousel
+- Added : Team Members : Auto Scroll option in Carousel
+- Added : Social Feed : Auto Scroll option in Carousel
+- Added : Social Reviews : Auto Scroll option in Carousel
+- Added : Blockquote : Icon Position and Author Typography Option Added
+- Added : Info box : Icon gradient color option added
+- Added : Social Icons : Style-3 Icon Width Option Added
+- Revamped : Creative Image : Converted in Vanilla JS for Top notch performance.
+- Revamped : Count Down : Made it jQuery Free and converted in 100% Vanilla JS for Top notch performance.
+- Revamped : Post Image : Converted in Vanilla JS for Top notch performance.
+- Revamped : Search Bar : Converted in Vanilla JS for Top notch performance.
+- Revamped : Social Feed : Converted in Vanilla JS for Top notch performance.
+- Revamped : Social Review : Made it jQuery Free and converted in 100% Vanilla JS for Top notch performance.
+- Compatibility : MemberPress Courses : CSS Load Compatible
+- Compatibility : GetWid Plugin : Backend Error Bug Fix.
+- Compatibility : WP Grid Builder Plugin : Backend Error Bug Fix.
+- Compatibility : Kadence Shop Kit : WooCommerce Templates Kadence
+- Compatibility : Gutenberg HTML Anchor Tag Compatibility in Container & Heading Title block
+- Compatibility : WordPress Version 5.7
+- Compatibility : Gutenberg Standalone Plugin : V13.6.0 compatible
+- Update : Container : Improvement for Backend and Frontend Lookalike Setup
+- Fix : Testimonial : Masonry Layout Issue Front End
+- Fix : Info Box : Title & Description Rich Text Bug
+- Fix : TPAG Blocks : On Page Refresh block_id Change Bug Fix
+- Fix : Performance : On Demand Assets Bug Fix
+- Fix : Performance : Smart Optimization Site Editor Template Parts CSS Bug Fix
+
 = 3.0.4 = 18 July 2023
 - Fix : Block Context Error Bug Fix
 

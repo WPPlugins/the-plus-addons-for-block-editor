@@ -120,21 +120,20 @@ document.addEventListener("DOMContentLoaded", function () {
                         let tCloseBtn = sb.querySelector(".tpgb-close-btn"),
                             tajaxload = sb.querySelector(".tpgb-ajx-loading"),
                             serInArrow = sb.querySelector(".tpgb-dd-icon");
-
-                        if (tCloseBtn) {
-                            tCloseBtn.style.display = "none";
-                        }
-                        if (sb.classList.contains("tpgb-ser-input-dis")) {
-                            serInArrow.style.display = "none";
-                        }
-                        if (tajaxload) {
-                            tajaxload.style.display = "flex";
-                        }
-
+                            let timerLd = (eventType === "keyup") ? 1000 : 300;
                         clearTimeout(timeoutID);
                         timeoutID = setTimeout(function() {
+                            if (tCloseBtn) {
+                                tCloseBtn.style.display = "none";
+                            }
+                            if (sb.classList.contains("tpgb-ser-input-dis")) {
+                                serInArrow.style.display = "none";
+                            }
+                            if (tajaxload) {
+                                tajaxload.style.display = "flex";
+                            }
                             tpgb_block_searchbar(serText);
-                        }, 400);
+                        }, timerLd);
                     }
                 }
 

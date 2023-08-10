@@ -199,8 +199,15 @@ class Tpgb_Display_Conditions_Rules {
 				$tpgb_enddate_value = isset($rule['tpgb_enddate_value']) ? $rule['tpgb_enddate_value'] : '';
 				$value = $tpgb_startdate_value.' to '.$tpgb_enddate_value;
 			} else {
-				$value = isset($rule['tpgb_' . $key . '_value']) ? $rule['tpgb_' . $key . '_value'] : '';
+				$keyvalue = isset($rule['tpgb_' . $key . '_value']) ? $rule['tpgb_' . $key . '_value'] : '';
+				if( $key == 'single_archive' || $key == 'single_terms' ){
+					$texo = isset($rule['taxonomySlug']) ? $rule['taxonomySlug'] : '';
+					$value[$texo] = $keyvalue;
+				}else{
+					$value = $keyvalue;
+				}
 			}
+			
 			if ( method_exists('Tpgb_Display_Conditions_Rules', 'tpgb_check_' . $key ) ) {
 				$check = call_user_func( ['Tpgb_Display_Conditions_Rules', 'tpgb_check_' . $key], $value, $check_is_not,$key_name );
 				self::$conditions[ $id ][ $key . '_' . $rule['_key'] ] = $check;
