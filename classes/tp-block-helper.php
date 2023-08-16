@@ -570,6 +570,7 @@ class Tp_Blocks_Helper {
         } else {
             $home_link = $home_delimiter = '';
         }
+
         if($bdToggleParent != '' && $bdToggleParent = true) {
                 $link = '<span class="bc_parent"><a class="parent_sub_bread_tab" href="%1$s">%2$s'.$icons_sep_content.'</a>' . $linkAfter;
         } else {			
@@ -609,8 +610,7 @@ class Tp_Blocks_Helper {
 					"name" => $text['search'],
 					"item" => site_url().'/'.get_search_query()
 				);
-            }
-            elseif (is_singular('topic') ){
+            }elseif (is_singular('topic') ){
                 $post_type = get_post_type_object(get_post_type());
                 printf($link, $homeLink . '/forums/', $post_type->labels->singular_name);
 				$schemaArr['itemListElement'][] = array(
@@ -630,8 +630,7 @@ class Tp_Blocks_Helper {
 					"name" => $post_type->labels->singular_name,
 					"item" => $homeLink . '/forums/', $post_type->labels->singular_name
 				);
-            }
-            elseif (is_tax('topic-tag')){
+            }elseif (is_tax('topic-tag')){
                 $post_type = get_post_type_object(get_post_type());
                 printf($link, $homeLink . '/forums/', $post_type->labels->singular_name);
 				$schemaArr['itemListElement'][] = array(
@@ -640,8 +639,7 @@ class Tp_Blocks_Helper {
 					"name" => $post_type->labels->singular_name,
 					"item" => $homeLink . '/forums/', $post_type->labels->singular_name
 				);
-            }
-            elseif ( is_day() ) {
+            } elseif ( is_day() ) {
                 $crumbs_output .= sprintf($link, get_year_link(get_the_time('Y')), get_the_time('Y')) . $delimiter;
                 $crumbs_output .= sprintf($link, get_month_link(get_the_time('Y'),get_the_time('m')), get_the_time('F')) . $delimiter;
                 $crumbs_output .= $before . esc_html(get_the_time('d')) . $after;
@@ -847,7 +845,7 @@ class Tp_Blocks_Helper {
 				}
 			} elseif ( !is_single() && !is_page() && get_post_type() != 'post' && !is_404() ) {
                 $post_type = get_post_type_object(get_post_type());
-				if(!empty($post_type) && isset($post_type->labels) && isset($post_type->labels->singular_name)){
+                if(!empty($post_type) && isset($post_type->labels) && isset($post_type->labels->singular_name)){
 					$crumbs_output .= $before . esc_html($post_type->labels->singular_name) . $after;
 				}
             } elseif ( is_attachment() ) {
@@ -867,11 +865,24 @@ class Tp_Blocks_Helper {
 						"item" => get_category_link($cat[0]['term_id'])
 					);
                    
-					printf($link, get_permalink($parent), $parent->post_title);
-                    if ($showCurrent == 1) $crumbs_output .= $delimiter . $before . esc_html(get_the_title()) . $after;
+					if($letterLimitParent != '0'){
+						printf($link, get_permalink($parent), substr($parent->post_title,0,$letterLimitParent));
+					}else{
+						printf($link, get_permalink($parent), $parent->post_title);
+					}
+
+					if($letterLimitCurrent != '0'){
+						if ($showCurrent == 1) $crumbs_output .= $delimiter . $before . substr(get_the_title(),0,$letterLimitCurrent) . $after;
+					}else{
+						if ($showCurrent == 1) $crumbs_output .= $delimiter . $before . esc_html(get_the_title()) . $after;
+					}
                 }
             } elseif ( is_page() && !$post->post_parent ) {
-                if ($showCurrent == 1) $crumbs_output .= $before . esc_html(get_the_title()) . $after;
+				if($letterLimitCurrent != '0'){
+					if ($showCurrent == 1) $crumbs_output .= $before . substr(get_the_title(),0,$letterLimitCurrent) . $after;
+				}else{
+					if ($showCurrent == 1) $crumbs_output .= $before . esc_html(get_the_title()) . $after;
+				}
 				$schemaArr['itemListElement'][] = array(
 					"@type" => "ListItem",
 					"position"=> ++$breadposi,
@@ -885,7 +896,12 @@ class Tp_Blocks_Helper {
                 while ($parent_id) {
 					$posi++;
                     $page = get_page($parent_id);
-                    $breadcrumbs[] = sprintf($link, get_permalink($page->ID), get_the_title($page->ID));
+					if($letterLimitParent != '0'){
+						$breadcrumbs[] = sprintf($link, get_permalink($page->ID), substr(get_the_title($page->ID),0,$letterLimitParent));
+					}else{
+						$breadcrumbs[] = sprintf($link, get_permalink($page->ID), get_the_title($page->ID));
+					}
+                    
 					$schemaArr['itemListElement'][] = array(
 						"@type" => "ListItem",
 						"position"=> $posi,
@@ -901,7 +917,12 @@ class Tp_Blocks_Helper {
                     if ($i != count($breadcrumbs)-1) $crumbs_output .= $delimiter;
                 }
                 if ($showCurrent == 1){
-					$crumbs_output .= $delimiter . $before . esc_html(get_the_title()) . $after;
+					if($letterLimitCurrent != '0'){
+						$crumbs_output .= $delimiter . $before . substr(get_the_title(),0,$letterLimitCurrent) . $after;
+					}else{
+						$crumbs_output .= $delimiter . $before . esc_html(get_the_title()) . $after;
+					}
+					
 					$schemaArr['itemListElement'][] = array(
 						"@type" => "ListItem",
 						"position"=> ++$breadposi,

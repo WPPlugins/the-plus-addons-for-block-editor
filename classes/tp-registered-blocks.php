@@ -2528,6 +2528,17 @@ Class Tpgb_Library {
 	
 	public function plus_post_save_transient( $post_id, $post, $update ){
 		update_option('tpgb_save_updated_at', strtotime('now'),false);
+		if ( wp_is_post_revision( $post_id ) ) {
+			return;
+		}
+		$current_post_type = get_post_type( $post_id );
+		if ( 'wp_template_part' === $current_post_type || 'wp_template' === $current_post_type || 'wp_block' === $current_post_type || 'page' === $current_post_type) {
+			$css_path_url = $this->secure_path_url(TPGB_ASSET_PATH . DIRECTORY_SEPARATOR . 'plus-css-' . $post_id . '.css');
+		
+			if( file_exists($css_path_url) ) {
+				unlink($css_path_url);
+			}
+		}
 	}
 	
 	public function init_post_request_data(){

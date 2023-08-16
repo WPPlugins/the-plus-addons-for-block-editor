@@ -33,6 +33,8 @@ class Tp_Core_Init_Blocks {
 	protected $tpgb_global = 'tpgb_global_options';
 
 	public $template_ids = array();
+
+	protected $got_theme_template = false;
 	/**
 	 *  Initiator
 	 */
@@ -880,6 +882,24 @@ class Tp_Core_Init_Blocks {
 			}
 		}
 		
+		//block templates get_block_templates
+		if ( function_exists( 'wp_is_block_theme' ) && wp_is_block_theme() ) {
+			foreach ( $this->get_block_template_names() as $template => $conditional ) {
+				if ( $this->got_theme_template ) {
+					break;
+				}
+				$get_template = "get_{$template}_template";
+
+				if ( function_exists( $conditional ) && function_exists( $get_template ) && call_user_func( $conditional ) ) {
+					$this->got_theme_template = true;
+					$filter = str_replace( '_', '', "{$template}" );
+					add_filter( "{$filter}_template", array( $this, 'filter_template' ), PHP_INT_MAX, 3 );
+					call_user_func( $get_template );
+					remove_filter( "{$filter}_template", array( $this, 'filter_template' ), PHP_INT_MAX );
+				}
+			}
+		}
+
 		//third party plugins compatibility
 		$this->tpgb_compatibility_plugins();
 	}
@@ -997,6 +1017,54 @@ class Tp_Core_Init_Blocks {
 				}
 			}
 		}
+	}
+
+	public function get_block_template_names() {
+		$names = array();
+
+		$names['embed'] = 'is_embed';
+		$names['404'] = 'is_404';
+		$names['search'] = 'is_search';
+		$names['front_page'] = 'is_front_page';
+		$names['home'] = 'is_home';
+		$names['privacy_policy'] = 'is_privacy_policy';
+		$names['post_type_archive'] = 'is_post_type_archive';
+		$names['taxonomy'] = 'is_tax';
+		$names['attachment'] = 'is_attachment';
+		$names['single'] = 'is_single';
+		$names['page'] = 'is_page';
+		$names['singular'] = 'is_singular';
+		$names['category'] = 'is_category';
+		$names['tag'] = 'is_tag';
+		$names['author'] = 'is_author';
+		$names['date'] = 'is_date';
+		$names['archive'] = 'is_archive';
+		$names['index'] = '__return_true';
+
+		return $names;
+	}
+
+	public function filter_template( $template, $type, $templates ) {
+		
+		$block_template = self::wp_resolve_block_template( $type, $templates, $template );
+
+		if ( !empty($block_template) && isset($block_template->wp_id) && !empty($block_template->wp_id) ) {
+			$this->enqueue_post_css( $block_template->wp_id );
+		}
+
+		return $template;
+	}
+
+	protected static function wp_resolve_block_template( $template_type, $template_hierarchy, $fallback_template ) {
+		if ( ! function_exists( 'resolve_block_template' ) ) {
+			return null;
+		}
+
+		if ( ! current_theme_supports( 'block-templates' ) ) {
+			return null;
+		}
+
+		return resolve_block_template( $template_type, $template_hierarchy, $fallback_template );
 	}
 
 	/*

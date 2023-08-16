@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.3
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -328,6 +328,12 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 3.1.1 = 16 August 2023
+- Compatibility : WordPress 6.3 Further Compatibility Revisions
+- Compatibility : Gutenberg plugin 16.3.0.
+- Compatibility : FSE Theme : Attempt Block Recovery All TPAG Blocks Resolved
+- Fix : Breadcrumbs : Letter Limit Bug
+
 = 3.1.0 = 10 August 2023
 - Compatibility : WordPress Version 6.3
 - Added : Carousel Anything : Auto Scroll option in Carousel

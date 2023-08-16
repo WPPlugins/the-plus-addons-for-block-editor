@@ -6,8 +6,10 @@ document.addEventListener('DOMContentLoaded', (event) => {
             let roDiv = el.querySelector('.post-loop-inner');
             if(roDiv){
                 let griDiv = el.querySelector('.post-loop-inner > .grid-item'),
-                    gidsty = griDiv.currentStyle || window.getComputedStyle(griDiv);
-                roDiv.style.marginLeft =  roDiv.style.marginRight = '-'+gidsty.padding ;
+				gidsty = (griDiv) ? griDiv.currentStyle || window.getComputedStyle(griDiv) : null;
+				if(gidsty){
+					roDiv.style.marginLeft =  roDiv.style.marginRight = '-'+ gidsty.padding;
+				}
             }
         })
     }
