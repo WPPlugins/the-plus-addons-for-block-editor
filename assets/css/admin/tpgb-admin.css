@@ -1855,9 +1855,45 @@ form#tpgb_activate input.button-primary.tpgb-deactivate-btn:hover, form#tpgb_act
 
 .tp-pro-note-title p {
     color: #313131;
-    font-size: 16px;
+    font-size: 25px;
     line-height: 30px;
-    font-weight: 400;
+    font-weight: 600;
+}
+
+.tpgb-pro-note-step {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px
+}
+
+.tpgb-pro-note-step span:nth-child(1) {
+    font-weight: 700
+}
+
+.tpgb-pro-note-step span:nth-child(2) {
+    margin-left: 5px;
+    font-size: 16px
+}
+
+.tpgb-pro-note-step span:nth-child(2) a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #000
+}
+
+.tpgb-pro-note-step span:nth-child(2):hover a,.tpgb-pro-note-step span:nth-child(2):hover svg path {
+    color: #6f14f1;
+    stroke: #6f14f1
+}
+
+.tpgb-pro-note-step span:nth-child(2) svg {
+    transition: transform .3s ease;
+    margin-left: 5px
+}
+
+.tpgb-pro-note-step span:nth-child(2):hover a svg {
+    transform: translate(50%,0)
 }
 
 .tp-pro-note-link {

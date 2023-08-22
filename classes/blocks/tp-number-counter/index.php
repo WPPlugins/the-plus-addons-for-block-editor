@@ -118,7 +118,7 @@ function tpgb_tp_number_counter_render_callback( $attributes, $content) {
 		$getsvg .= '<a href="'.esc_url($linkURL).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$link_attr.' aria-label="'.$ariaLabel.'">';
 	}
 		
-		$getsvg .= '<object id="service-svg-'.esc_attr($block_id).'" role="none" type="image/svg+xml" data="'.$svgIcon['url'].'">';
+		$getsvg .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 		$getsvg .= '</object>';
 
 	if(!empty($linkURL)){

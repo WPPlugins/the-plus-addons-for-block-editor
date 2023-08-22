@@ -80,7 +80,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 									}
 									if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url']) ){
 										$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" role="none" data="'.esc_url($svgIcon['url']).'">';
+											$output .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 											$output .= '</object>';
 										$output .= '</div>';
 									}
@@ -136,7 +136,7 @@ function tpgb_tp_flipbox_render_callback( $attributes, $content) {
 											}
 											if($item['iconType']=='svg' && isset($item['svgFIcon']) && isset($item['svgFIcon']['url'])){
 												$output .= '<div class="tpgb-draw-svg" data-id="service-svg-'.esc_attr($item['_key']).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-													$output .= '<object id="service-svg-'.esc_attr($item['_key']).'" type="image/svg+xml" role="none" data="'.$item['svgFIcon']['url'].'">';
+													$output .= '<object id="service-svg-'.esc_attr($item['_key']).'" type="image/svg+xml" data="'.esc_url($item['svgFIcon']['url']).'">';
 													$output .= '</object>';
 												$output .= '</div>';
 											}

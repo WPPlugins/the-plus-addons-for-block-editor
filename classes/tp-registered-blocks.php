@@ -250,16 +250,33 @@ function tpgb_registered_blocks(){
 			],
 		],
 		TPGB_CATEGORY.'/tp-countdown' => [
-			'css' => [
-				$tpgb_free .'classes/blocks/tp-countdown/style.css',
-			],
 			'js' => [
 				$tpgb_free . 'assets/js/main/countdown/countdown.min.js',
 			],
 		],
 		'countdown-style-1' => [
+			'css' => [
+				$tpgb_free .'classes/blocks/tp-countdown/style.css',
+			],
 			'js' => [
 				$tpgb_free . 'assets/js/extra/jquery.downCount.js',
+			],
+		],
+		 'countdown-style-2' => [
+			'css' => [
+				$tpgb_free . 'assets/css/extra/flipdown.min.css',
+				$tpgb_free .'classes/blocks/tp-countdown/style-2.css',
+			],
+			'js' => [
+				$tpgb_free . 'assets/js/extra/flipdown.min.js',
+			],
+		],
+		'countdown-style-3' => [
+			'css' => [
+				$tpgb_free .'classes/blocks/tp-countdown/style-3.css',
+			],
+			'js' => [
+				$tpgb_free . 'assets/js/extra/progressbar.min.js',
 			],
 		],
 		
@@ -2443,7 +2460,7 @@ Class Tpgb_Library {
 					wp_cache_clean_cache( $file_prefix, true );
 				}
 			}
-			
+
 		}
 	}
 	

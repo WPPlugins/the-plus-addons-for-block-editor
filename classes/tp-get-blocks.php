@@ -216,7 +216,7 @@ Class Tpgb_Get_Blocks {
 						$css_file_key = basename($css_file_key, ".min");
 						$lastFolder = basename(dirname($css_sep_url));
 						$enq_name = 'theplus-'.$css_file_key.'-'.$lastFolder;
-						if($iji === $total_eng){
+						if($iji === $total_eng && $dependency == false){
 							$enq_name = 'tpgb-plus-block-front-css';
 						}
 						wp_enqueue_style( $enq_name , tpgb_library()->pathurl_security($css_sep_url), false,$plus_version);
@@ -316,7 +316,11 @@ Class Tpgb_Get_Blocks {
 			$this->transient_blocks[] = 'tpgb-group-button';
 		}
 		if($blockname=='tpgb/tp-countdown') {
-			$this->transient_blocks[] = 'countdown-style-1';
+			if( !empty($options) && !empty($options['style'])) {
+				$this->transient_blocks[] = 'countdown-'.$options['style'];
+			}else{
+				$this->transient_blocks[] = 'countdown-style-1';
+			}
 		}
 		if($blockname=='tpgb/tp-flipbox' && !empty($options) && (!empty($options['backBtn']) || !empty($options['backCarouselBtn']))){
 			$this->transient_blocks[] = 'tpgb-group-button';

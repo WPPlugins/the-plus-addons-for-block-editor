@@ -25,11 +25,39 @@ add_action('tpgb_free_notice_white_label', 'tpgb_free_white_label_content' );
  * @since 1.1.2
  */
 function tpgb_activate_content(){
-	echo '<div class="tp-pro-note-title"><p style="margin-bottom:40px;">'.esc_html__('Upgrade to Pro version to get lots more Features and Lot more.','tpgb').'</p></div>
+	echo '<div class="tp-pro-note-title"><p style="margin-bottom:40px;">'.esc_html__('Activate Licence to get access of our Pro Blocks, Features and Design Templates.','tpgb').'</p></div>
 		<div style="text-align:center;">
-			<img style="width:55%;" src="'.esc_url(TPGB_URL .'assets/images/activate.png').'" alt="'.esc_attr__('Activate','tpgb').'" class="panel-plus-activate" />
-		</div>';
-	/*echo '<div class="tp-pro-note-link"><a href="'.esc_url('theplusblocks.com/free-vs-pro/').'" target="_blank">'.esc_html__('Compare Free vs Pro','tpgb').'</a></div>';*/
+			<img style="width: auto;" src="'.esc_url(TPGB_URL .'assets/images/activate.png').'" alt="'.esc_attr__('Activate','tpgb').'" class="panel-plus-activate" />
+		</div>
+		<div style="display: flex;flex-direction: column;align-items: center;">
+            <div class="tpgb-pro-note-step">
+                <span>STEP I : </span>
+                <span>
+                    <a href="'.esc_url('https://theplusblocks.com/pricing/').'" target="_blank" rel="noopener noreferrer">
+                        Buy Pro Plugin from our Website
+                        <svg width="9" height="13" viewBox="0 0 9 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 1.5L7.5 7L1.5 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </span>
+            </div>
+            <div class="tpgb-pro-note-step">
+                <span>STEP II : </span>
+                <span>
+                    <a href="'.esc_url('https://store.posimyth.com/dashboard/').'" target="_blank" rel="noopener noreferrer">
+                        Download Pro Plugin from Dashboard.
+                        <svg width="9" height="13" viewBox="0 0 9 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 1.5L7.5 7L1.5 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </span>
+            </div>
+            <div class="tpgb-pro-note-step">
+                <span>STEP III : </span>
+                <span>
+                    <a href="'.esc_url('https://theplusblocks.com/docs/how-to-activate-the-plus-addons-for-block-editor/').'" target="_blank" rel="noopener noreferrer">
+                        Insert key and Activate Licence.
+                        <svg width="9" height="13" viewBox="0 0 9 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.5 1.5L7.5 7L1.5 12" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </span>
+            </div>
+        </div>';
 }
 add_action('tpgb_notice_activate', 'tpgb_activate_content' );
 
@@ -638,7 +666,7 @@ class Tpgb_Gutenberg_Settings_Options {
 						add_submenu_page(
 							$option_tabs[0]['id'],
 							$this->setting_name,
-							esc_html__( 'Reusable Blocks', 'tpgb' ),
+							esc_html__( 'Patterns', 'tpgb' ),
 							'edit_posts',
 							'edit.php?post_type=wp_block',
 							''

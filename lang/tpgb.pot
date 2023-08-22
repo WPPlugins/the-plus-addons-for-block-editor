@@ -522,7 +522,7 @@ msgid "The Plus Settings"
 msgstr ""
 
 #: includes/plus-settings-options.php:225
-msgid "Reusable Blocks"
+msgid "Patterns"
 msgstr ""
 
 #: includes/plus-settings-options.php:380

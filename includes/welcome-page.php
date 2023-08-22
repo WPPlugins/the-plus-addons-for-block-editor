@@ -99,6 +99,16 @@ echo '<div class="tpgb-panel-welcome-page">';
 				echo '<div class="tpgb-sec-border"></div>';
 
 				echo '<div class="tpgb-changelog-list">';
+					echo '<div class="changelog-date">'.esc_html__('22 August 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.1.2','tpgb').'</span></div>';
+					echo '<ul class="changelog-list">';
+						echo '<li>'.esc_html__('Added : Count Down : All Styles in Free Block.','tpgb').'</li>';
+						echo '<li>'.esc_html__('Performance : On Demand Assets : Patterns CSS Loading Bug Fix','tpgb').'</li>';
+						echo '<li>'.esc_html__('Menu : The Plus Settings : "Reusable Blocks" Rename to "Patterns"','tpgb').'</li>';
+						echo '<li>'.esc_html__('Fix : SVG is Creating invalid html : Bad value to none for attribute role on element object.','tpgb').'</li>';
+					echo '</ul>';
+				echo '</div>';
+
+				echo '<div class="tpgb-changelog-list">';
 					echo '<div class="changelog-date">'.esc_html__('16 August 2023','tpgb').' <span class="changelog-version">'.esc_html__('3.1.1','tpgb').'</span></div>';
 					echo '<ul class="changelog-list">';
 						echo '<li>'.esc_html__('Compatibility : WordPress 6.3 Further Compatibility Revisions','tpgb').'</li>';

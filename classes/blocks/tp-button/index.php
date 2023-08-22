@@ -20,8 +20,8 @@ function tpgb_button_render_callback( $attributes ) {
 	$btnTagText = (!empty($attributes['btnTagText'])) ? $attributes['btnTagText'] : '';
 	$hoverText = (!empty($attributes['hoverText'])) ? $attributes['hoverText'] : '';
 	$btnLink = (!empty($attributes['btnLink']['url'])) ? $attributes['btnLink']['url'] : '';
-	$target = (!empty($attributes['btnLink']['target'])) ? '_blank' : '';
-	$nofollow = (!empty($attributes['btnLink']['nofollow'])) ? 'nofollow' : '';
+	$target = (!empty($attributes['btnLink']['target'])) ? ' target="_blank" ' : '';
+	$nofollow = (!empty($attributes['btnLink']['nofollow'])) ? ' rel="nofollow" ' : '';
 	$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['btnLink']);
 	$ariaLabel = (!empty($attributes['ariaLabel'])) ? $attributes['ariaLabel'] : '';
 	$shakeAnimate = (!empty($attributes['shakeAnimate'])) ? $attributes['shakeAnimate'] : false;
@@ -212,7 +212,7 @@ function tpgb_button_render_callback( $attributes ) {
 		$extrAttr .= ' data-fancy-opt= \'' .$fancyData. '\' ';
 
 	}else{
-		$extrAttr = 'href="'.esc_url($btnLink).'" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" ';
+		$extrAttr = 'href="'.esc_url($btnLink).'" '.$target.' '.$nofollow;
 	}
 
 	$ariaLabelT = (!empty($ariaLabel)) ? esc_attr($ariaLabel) : ((!empty($btnText)) ? esc_attr($btnText) : esc_attr__("Button", 'tpgb'));

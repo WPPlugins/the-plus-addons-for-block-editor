@@ -161,11 +161,12 @@ h3.tpgb-posts-not-found{
     max-width: initial !important;
 }
 /* Kadence Theme */
-/* BlockPress Theme */
+/* BlockPress Theme Twenty Twenty-Three */
 .wp-site-blocks .tpgb-container-row.alignfull{
     max-width: initial !important;
+    width: auto;
 }
-/* BlockPress Theme */
+/* BlockPress Theme Twenty Twenty-Three */
 /*hestia*/
 .main.main-raised .tpgb-container-row.alignfull {
     max-width: unset !important;

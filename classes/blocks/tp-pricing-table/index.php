@@ -68,7 +68,7 @@ function tpgb_tp_pricing_table_render_callback( $attributes, $content) {
 			$getPriceIcon .= $imgSrc;
 		}
 		if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
-			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" role="none" data="'.esc_url($svgIcon['url']).'">';
+			$getPriceIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 			$getPriceIcon .= '</object>';
 		}
 	$getPriceIcon .= '</div>';

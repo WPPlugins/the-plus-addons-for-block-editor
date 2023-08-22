@@ -17,8 +17,8 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$pinText = (!empty($attributes['pinText'])) ? $attributes['pinText'] : 'New';
 	$IBoxLinkTgl = (!empty($attributes['IBoxLinkTgl'])) ? $attributes['IBoxLinkTgl'] : false;
 	$IBoxLink = (!empty($attributes['IBoxLink']['url'])) ? $attributes['IBoxLink']['url'] : '';
-	$target = (!empty($attributes['IBoxLink']['target'])) ? '_blank' : '';
-	$nofollow = (!empty($attributes['IBoxLink']['nofollow'])) ? 'nofollow' : '';
+	$target = (!empty($attributes['IBoxLink']['target'])) ? ' target="_blank" ' : '';
+	$nofollow = (!empty($attributes['IBoxLink']['nofollow'])) ? ' rel="nofollow" ' : '';
 	$iconType = (!empty($attributes['iconType'])) ? $attributes['iconType'] : 'icon';
 	$iconOverlay = (!empty($attributes['iconOverlay'])) ? $attributes['iconOverlay'] : false;
 	$imgOverlay = (!empty($attributes['imgOverlay'])) ? $attributes['imgOverlay'] : false;
@@ -118,7 +118,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 					$getIcon .= $imgSrc;
 				}else if($iconType=='svg' && !empty($svgIcon) && !empty($svgIcon['url'])){
 					$getIcon .= '<div class="tpgb-draw-svg tpgb-trans-linear" data-id="service-svg-'.esc_attr($block_id).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" role="none" data="'.esc_url($svgIcon['url']).'">';
+						$getIcon .= '<object id="service-svg-'.esc_attr($block_id).'" type="image/svg+xml" data="'.esc_url($svgIcon['url']).'">';
 						$getIcon .= '</object>';
 					$getIcon .= '</div>';
 				}
@@ -130,7 +130,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	if(!empty($Title)){
 		if(!$IBoxLinkTgl && !empty($IBoxLink)){
 			$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
-			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title tpgb-trans-linear" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>'.wp_kses_post($Title).'</a>';
+			$getTitle .='<a href="'.esc_url($IBoxLink).'" class="service-title tpgb-trans-linear" '.$target.' '.$nofollow.' '.$link_attr.'>'.wp_kses_post($Title).'</a>';
 		}else{
 			$getTitle .='<'.Tp_Blocks_Helper::validate_html_tag($titleType).' class="service-title tpgb-trans-linear">';
 				$getTitle .= wp_kses_post($Title);
@@ -162,7 +162,7 @@ function tpgb_tp_infobox_render_callback( $attributes, $content) {
 	$getInfoBox .='<div class="info-box-inner tpgb-trans-linear tpgb_cnt_hvr_effect tpgb-relative-block tp-info-nc cnt_hvr_'.esc_attr($cnt_hvr_class).'">';
 				if(!empty($IBoxLinkTgl) && !empty($IBoxLink)){
 					$link_attr = Tp_Blocks_Helper::add_link_attributes($attributes['IBoxLink']);
-					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box tpgb-trans-linear '.esc_attr($icnOvrlay).'" target="'.esc_attr($target).'"  rel="'.esc_attr($nofollow).'" '.$link_attr.'>';
+					$getInfoBox .='<a href="'.esc_url($IBoxLink).'" class="info-box-bg-box tpgb-trans-linear '.esc_attr($icnOvrlay).'" '.$target.' '.$nofollow.' '.$link_attr.'>';
 				}else{
 					$getInfoBox .='<div class="info-box-bg-box tpgb-trans-linear '.esc_attr($icnOvrlay).'">';
 				}
@@ -488,7 +488,7 @@ function getCInfobox($attributes){
 							$getCIcon .= $imgCSrc;
 						}else if($item['iconType']=='svg' && !empty($item['svgIcon']) && !empty($item['svgIcon']['url'])){
 							$getCIcon .= '<div class="tpgb-draw-svg tpgb-trans-linear" data-id="service-svg-'.esc_attr($item['_key']).'" data-type="'.esc_attr($svgDraw).'" data-duration="'.esc_attr($svgDura).'" data-stroke="'.esc_attr($svgstroColor).'" data-fillColor="'.esc_attr($svgfillColor).'" data-fillEnable="yes">';
-								$getCIcon .= '<object id="service-svg-'.esc_attr($item['_key']).'" class="info-box-svg" type="image/svg+xml" role="none" data="'.esc_url($item['svgIcon']['url']).'">';
+								$getCIcon .= '<object id="service-svg-'.esc_attr($item['_key']).'" class="info-box-svg" type="image/svg+xml" data="'.esc_url($item['svgIcon']['url']).'">';
 								$getCIcon .= '</object>';
 							$getCIcon .= '</div>';
 						}
@@ -502,13 +502,13 @@ function getCInfobox($attributes){
 				$btnText = (!empty($item['btnText'])) ? $item['btnText'] : '';
 
 				$btnUrl = (!empty($item['btnUrl'])) ? $item['btnUrl'] : '';
-				$target = (!empty($btnUrl['target'])) ? '_blank' : '';
-				$nofollow = (!empty($btnUrl['nofollow'])) ? 'nofollow' : '';
+				$target = (!empty($btnUrl['target'])) ? ' target="_blank" ' : '';
+				$nofollow = (!empty($btnUrl['nofollow'])) ? ' rel="nofollow" ' : '';
 
 				$getBtnText = '<div class="btn-text">'.wp_kses_post($btnText).'</div>';
 				
 				$getCbutton .= '<div class="tpgb-adv-button button-'.esc_attr($carBtnStyle).'">';
-					$getCbutton .= '<a href="'.esc_url($btnUrl['url']).'" class="button-link-wrap" role="button" target="'.esc_attr($target).'" rel="'.esc_attr($nofollow).'" '.$btn_attr.'>';
+					$getCbutton .= '<a href="'.esc_url($btnUrl['url']).'" class="button-link-wrap" role="button" '.$target.' '.$nofollow.' '.$btn_attr.'>';
 					if($carBtnStyle == 'style-8'){
 						if($carBtnIconPosition == 'before'){
 							if($carBtnIconType == 'icon'){

@@ -4,7 +4,7 @@ Donate link: https://theplusblocks.com/
 Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
 Requires at least: 4.0
 Tested up to: 6.3
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 Requires PHP: 5.6
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
@@ -328,6 +328,13 @@ Thank you so much for showing interesting in shaping the feature of The Plus Add
 11. Facebook & Google Reviews with 1 Click API Generation
 
 == Changelog ==
+= 3.1.2 = 22 August 2023
+- Added : Count Down : All Styles in Free Block.
+- Performance : On Demand Assets : Patterns CSS Loading Bug Fix
+- Compatibility : Container : Twenty Twenty-Three Theme Full Width Compatibility
+- Menu : The Plus Settings : "Reusable Blocks" Rename to "Patterns"
+- Fix : SVG is Creating invalid html : Bad value to none for attribute role on element object.
+
 = 3.1.1 = 16 August 2023
 - Compatibility : WordPress 6.3 Further Compatibility Revisions
 - Compatibility : Gutenberg plugin 16.3.0.
