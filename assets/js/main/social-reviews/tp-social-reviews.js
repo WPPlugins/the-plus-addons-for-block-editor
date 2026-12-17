@@ -1,8 +1,10 @@
-/**
- * Social Reviews
- */
 document.addEventListener('DOMContentLoaded', () => {
-    let allSocRev = document.querySelectorAll('.tpgb-social-reviews');
+	tpsocialReview(document);
+});
+
+function tpsocialReview(doc){
+
+ let allSocRev = doc.querySelectorAll('.tpgb-social-reviews');
     if(allSocRev){
         allSocRev.forEach((sr)=>{
             var scroll_nrml = {
@@ -36,7 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 					if (rMsg.classList.contains('show-text')) {
 						rMsg.classList.remove('show-text', 'show-less');
-						target.innerHTML = Get_TL.showmoretxt;
+						target.textContent = Get_TL.showmoretxt;
 						rMsg.querySelector('.sf-dots').style.display = 'inline';
 						if (Scroll && Scroll.ScrollOn && Scroll.TextLimit) {
 							showtxt.classList.remove(Scroll.className);
@@ -44,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
 						}
 					} else {
 						rMsg.classList.add('show-text', 'show-less');
-						target.innerHTML = Get_TL.showlesstxt;
+						target.textContent = Get_TL.showlesstxt;
 						rMsg.querySelector('.sf-dots').style.display = 'none';
 						if (Scroll && Scroll.ScrollOn && Scroll.TextLimit) {
 							if (showtxt.clientHeight >= Scroll.Height) {
@@ -62,6 +64,6 @@ document.addEventListener('DOMContentLoaded', () => {
 					}			
 				}
 			});
-        });
-    }
-});
+    });
+  }
+}

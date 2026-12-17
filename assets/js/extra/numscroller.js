@@ -1,2 +1,108 @@
-/*v1.0 */
-(function($){function numberRoller(a){var b=$(".roller-title-number-"+a).attr("data-min"),c=$(".roller-title-number-"+a).attr("data-max"),d=$(".roller-title-number-"+a).attr("data-delay"),e=$(".roller-title-number-"+a).attr("data-increment");numberRoll(a,b,c,e,1e3*d/(c-b))}function numberRoll(slno,min,max,increment,timeout){min<=max?($(".roller-title-number-"+slno).html(min),min=parseInt(min)+parseInt(increment),setTimeout(function(){numberRoll(eval(slno),eval(min),eval(max),eval(increment),eval(timeout))},timeout)):$(".roller-title-number-"+slno).html(max)}$(window).on("load",function(){$(document).scrollzipInit(),$(document).rollerInit()}),$(window).on("load scroll resize",function(){$(".numscroller").scrollzip({showFunction:function(){numberRoller($(this).attr("data-slno"))},wholeVisible:!1})}),$.fn.scrollzipInit=function(){$("body").prepend("<div style='position:fixed;top:0px;left:0px;width:0;height:0;' id='scrollzipPoint'></div>")},$.fn.rollerInit=function(){var a=0;$(".numscroller").each(function(){a++,$(this).attr("data-slno",a),$(this).addClass("roller-title-number-"+a)})},$.fn.scrollzip=function(a){var b=$.extend({showFunction:null,hideFunction:null,showShift:0,wholeVisible:!1,hideShift:0},a);return this.each(function(){return $(this).addClass("scrollzip"),$.isFunction(b.showFunction)&&$("#scrollzipPoint").length&&!$(this).hasClass("isShown")&&$(window).outerHeight()+$("#scrollzipPoint").offset().top-b.showShift>$(this).offset().top+(b.wholeVisible?$(this).outerHeight():0)&&$("#scrollzipPoint").offset().top+(b.wholeVisible?$(this).outerHeight():0)<$(this).outerHeight()+$(this).offset().top-b.showShift&&($(this).addClass("isShown"),b.showFunction.call(this)),$.isFunction(b.hideFunction)&&$("#scrollzipPoint").length&&$(this).hasClass("isShown")&&($(window).outerHeight()+$("#scrollzipPoint").offset().top-b.hideShift<$(this).offset().top+(b.wholeVisible?$(this).outerHeight():0)||$("#scrollzipPoint").offset().top+(b.wholeVisible?$(this).outerHeight():0)>$(this).outerHeight()+$(this).offset().top-b.hideShift)&&($(this).removeClass("isShown"),b.hideFunction.call(this)),this})}})(jQuery);
+
+window.tpgbPrefersReducedMotion = window.tpgbPrefersReducedMotion || function () {
+    return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+};
+function numscrollerfun() {
+    function numberRoller(g) {
+        var element = document.querySelector(".roller-title-number-" + g);
+        var min = parseFloat(element.getAttribute("data-min"));
+        var max = parseFloat(element.getAttribute("data-max"));
+        var delay = parseFloat(element.getAttribute("data-delay"));
+        var increment = parseFloat(element.getAttribute("data-increment"));
+        var numeration = element.getAttribute("data-numeration");
+
+         if (window.tpgbPrefersReducedMotion()) {
+            // Skip the incremental count-up animation; show the final value immediately.
+            element.innerHTML = formatNumber(max, numeration);
+            return;
+        }
+        
+        numberRoll(g, min, max, increment, 1000 * delay / (max - min), numeration);
+    }
+
+    function numberRoll(slno, min, max, increment, timeout, numeration) {
+        if (min <= max) {
+            var element = document.querySelector(".roller-title-number-" + slno);
+            element.innerHTML = formatNumber(min, numeration);
+            min = parseFloat(min) + parseFloat(increment);
+            setTimeout(function() {
+                numberRoll(slno, min, max, increment, timeout, numeration);
+            }, timeout);
+        } else {
+            var element = document.querySelector(".roller-title-number-" + slno);
+            element.innerHTML = formatNumber(max, numeration);
+        }
+    }
+
+    function formatNumber(a, b) {
+        if (b === "indian") {
+            let b = a.toString();
+            var c = b.substring(b.length - 3);
+            var d = b.substring(0, b.length - 3);
+            if (d !== "") {
+                c = "," + c;
+            }
+            var e = d.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + c;
+            return e;
+        }
+        return b === "international" ? a.toLocaleString("en-US") : a;
+    }
+
+    // window.addEventListener("load", function() {
+    //     document.addEventListener("scroll", function() {
+    //         document.querySelectorAll(".numscroller").forEach(function(element) {
+    //             if(element){
+    //                 if (isElementInViewport(element) && !element.classList.contains('isshown')) {
+    //                     element.classList.add('isshown')
+    //                     numberRoller(element.getAttribute("data-slno"));
+    //                 }
+    //             }
+    //         });
+    //     });
+    // });
+
+    function isElementInViewport(el, partiallyVisible = false) {
+        const { top, left, bottom, right } = el.getBoundingClientRect();
+        const { innerHeight, innerWidth } = window;
+        return partiallyVisible
+            ? ((top > 0 && top < innerHeight) ||
+                (bottom > 0 && bottom < innerHeight)) &&
+                ((left > 0 && left < innerWidth) || (right > 0 && right < innerWidth))
+            : top >= 0 && left >= 0 && bottom <= innerHeight && right <= innerWidth;
+    }
+
+    function rollerInit() {
+        var numscrollers = document.querySelectorAll(".numscroller");
+        if(numscrollers){
+            numscrollers.forEach(function(element, index) {
+                if(element){
+                    element.setAttribute("data-slno", index + 1);
+                    element.classList.add("roller-title-number-" + (index + 1));
+    
+                    document.addEventListener("scroll", function() {
+                        if (isElementInViewport(element) && !element.classList.contains('isshown')) {
+                            element.classList.add('isshown')
+                            numberRoller(element.getAttribute("data-slno"));
+                        }
+                    });
+                }
+            });
+        }
+    }
+
+    function initialLoad(){
+        document.querySelectorAll(".numscroller").forEach(function(element) {
+            if(element){
+                if (isElementInViewport(element) && !element.classList.contains('isshown')) {
+                    element.classList.add('isshown')
+                    numberRoller(element.getAttribute("data-slno"));
+                }
+            }
+        });
+    }
+    rollerInit();
+    initialLoad();
+}
+document.addEventListener('DOMContentLoaded', ()=>{
+    numscrollerfun();
+});

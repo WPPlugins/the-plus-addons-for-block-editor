@@ -1,6 +1,10 @@
 /**Post Listing*/
 document.addEventListener('DOMContentLoaded', (event) => {
-    let dyHcntAll = document.querySelectorAll(".tpgb-post-listing.dynamic-style-1");
+    tppostList(document);
+});
+function tppostList(doc){
+
+    let dyHcntAll = doc.querySelectorAll(".tpgb-post-listing.dynamic-style-1");
     if (dyHcntAll) {
         dyHcntAll.forEach(function(dyAll) {
             let dyListcnt = dyAll.querySelectorAll(".dynamic-list-content");
@@ -18,4 +22,4 @@ document.addEventListener('DOMContentLoaded', (event) => {
             }
         });
     }
-});
+}

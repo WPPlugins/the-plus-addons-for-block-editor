@@ -7,7 +7,7 @@
     box-sizing: inherit
 }
 .tpgb-cssfilters {
-    transition: all .3s linear
+    transition: opacity .3s linear, transform .3s linear, color .3s linear, background-color .3s linear, border-color .3s linear, fill .3s linear, stroke .3s linear
 }
 .tpgb-trans-none>div {
     transition: none
@@ -37,13 +37,13 @@
     width: 100%
 }
 .tpgb-trans-linear,.tpgb-trans-linear-after:after,.tpgb-trans-linear-before:before {
-    transition: all .3s linear
+    transition: opacity .3s linear, transform .3s linear, color .3s linear, background-color .3s linear, border-color .3s linear, fill .3s linear, stroke .3s linear
 }
 .tpgb-trans-easeinout,.tpgb-trans-easeinout-after:after,.tpgb-trans-easeinout-before:before {
-    transition: all .3s ease-in-out
+    transition: opacity .3s ease-in-out, transform .3s ease-in-out, color .3s ease-in-out, background-color .3s ease-in-out, border-color .3s ease-in-out, fill .3s ease-in-out, stroke .3s ease-in-out
 }
 .tpgb-trans-ease, .tpgb-trans-ease-before:before, .tpgb-trans-ease-after:after {
-    transition: all 0.3s ease;
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, fill 0.3s ease, stroke 0.3s ease;
 }
 .tpgb-abs-flex,.tpgb-rel-flex {
     display: flex;
@@ -55,6 +55,9 @@
 }
 .tpgb-abs-flex {
     position: absolute
+}
+[class*="tpgb-"] a {
+    text-decoration: none;
 }
 /* Post Not Found Css */
 h3.tpgb-posts-not-found{
@@ -101,7 +104,7 @@ h3.tpgb-posts-not-found{
 /* Theme Compatibility Css */
 
 /* Hello Elementor */
-.alignfull .tpgb-before-after .tpgb-before-sepicon > img,.alignfull .tpgb-creative-image img,.alignfull .tpgb-flipbox img.service-img,.alignfull .tpgb-process-steps .tpgb-process-steps-wrapper img.tp-icon-img,.alignfull img.progress-bar-img{
+.alignfull .tpgb-before-after .tpgb-before-sepicon > img,.alignfull:not(.stk-row):not(.wp-block-stackable-columns):not(.tpgb-container-row) .tpgb-creative-image img,.alignfull .tpgb-flipbox img.service-img,.alignfull .tpgb-process-steps .tpgb-process-steps-wrapper img.tp-icon-img,.alignfull img.progress-bar-img{
     width: auto;
 }
 /* Hello Elementor */
@@ -130,6 +133,7 @@ h3.tpgb-posts-not-found{
 .entry-content[ast-blocks-layout] .tpgb-container-row.alignfull, .ast-no-sidebar .entry-content .alignfull {
     max-width: initial !important;
 }
+
 /* Astra Theme*/
 
 /* Guten Theme */
@@ -222,9 +226,14 @@ h3.tpgb-posts-not-found{
     }
 }
 /* Global Position Css */
+
 /*  Pop Up Builder Button Css */
 .theme-geeks .toggle-button-style .btn-icon{
 	width : auto;
 	height : auto;
 	font-weight : 900;
+}
+
+[class*="tpgb-"] img[sizes^="auto" i],[class*="tpgb-"] img[sizes="auto" i] {
+    contain-intrinsic-size: none !important;
 }

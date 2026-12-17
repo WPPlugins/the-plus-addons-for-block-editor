@@ -1,6 +1,10 @@
-/** Social Icons */
 document.addEventListener('DOMContentLoaded', (event) => {
-    let socIcons = document.querySelectorAll('.tpgb-social-icons');
+    tpsoIcon(document);
+});
+  
+function tpsoIcon(doc){
+  
+    let socIcons = doc.querySelectorAll('.tpgb-social-icons');
     if(socIcons){
         socIcons.forEach((si)=>{
             let iconTt = si.querySelectorAll('.social-icon-tooltip');
@@ -11,7 +15,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     settings = JSON.parse(settings);
                     if(settings.content != ''){
                         tippy( '#'+id , {
-                            allowHTML : true,
+                            allowHTML : false,
                             content: settings.content,
                             trigger : settings.trigger,
                             maxWidth : settings.MaxWidth,
@@ -22,4 +26,4 @@ document.addEventListener('DOMContentLoaded', (event) => {
             });
         });
     }
-});
+  }

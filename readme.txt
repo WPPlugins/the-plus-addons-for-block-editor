@@ -1,228 +1,230 @@
-=== The Plus Blocks for Block Editor | Gutenberg ===
-Contributors: posimyththemes, nirmalkavaiya, sagarpatel124
-Donate link: https://theplusblocks.com/
-Tags: blocks, block editor, Gutenberg, Gutenberg blocks, WordPress blocks, Gutenberg addons,
-Requires at least: 4.0
-Tested up to: 6.3
-Stable tag: 3.1.2
-Requires PHP: 5.6
+=== Nexter Blocks - Gutenberg Blocks, Page Builder & AI Website Builder ===
+Contributors: posimyththemes, jigar9998, sagarpatel124
+Donate link: https://nexterwp.com/nexter-blocks/
+Tags: gutenberg blocks, page builder, site builder, block editor, wordpress blocks
+Requires at least: 5.6
+Tested up to: 7.2
+Stable tag: 5.0.18
+Requires PHP: 7.4
 License: GPLv3
 License URI: https://opensource.org/licenses/GPL-3.0
 
-The Ultimate 85+ WordPress Blocks for Gutenberg, you will ever need with a collection of Mega Menu, Data Tables, Media Gallery & more.
+90+ Gutenberg Blocks & AI Website Builder with 1000+ Templates. Complete Page Builder, Popup Builder, Mega Menu, Form Builder & More. No Code.
 
 == Description ==
 
-The Plus Addons for Block Editor  (Gutenberg) comes with <strong>85+ Advanced WordPress Blocks, 300+ Prebuild UI Blocks & Templates</strong>, with powerful functionalities like Blog Builder, WooCommerce Builder, Mega Menu, Gallery Filter, Ajax Live Search Bar, Magic Scroll, Responsive Data Tables, Page Loading Animations, Multi-Social Feeds, Google & Facebook Reviews, Vertical & Horizontal Mega Menu, Global Dark Mode, and much more to supercharge your Gutenberg Editor like never before. 
+You installed WordPress. Then you installed a page builder. Then a popup plugin. Then a mega menu plugin. Then a gallery plugin, a form plugin, a team members plugin, a countdown timer plugin — and suddenly you're managing 12 plugins, dreading every update, and wondering why your site is slow.
 
-Enjoy a Complete<strong> No-Code experience</strong> and build everything with your simple mouse clicks. <strong>No Technical knowledge</strong> required, just install and get started. Crafted with care and love to seamlessly integrate for smooth & happy workflow to impress your clients. Perfect for <strong>Bloggers, Freelancers, Marketers, Agency Owners, Designers</strong> and anyone who loves using Gutenberg giving you the freedom to innovate.
+[Nexter Blocks](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) is the answer to all of it. It's a complete [wordpress website builder](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) and [wordpress page builder](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) that lives natively inside Gutenberg — 90+ blocks, built-in AI powered by ChatGPT and Gemini, popup builder, mega menu, form builder, header builder, and full theme building — all in one plugin with one dashboard, one update, and zero jQuery. Our users call it "the plugin that replaced 20 others." That's what we built it to be.
 
-| <strong> [ ⚡ CHECK 85+ BLOCKS LIVE DEMO](https://theplusblocks.com/)</strong> |
+Works with Nexter Theme, Astra, Kadence, Blocksy, GeneratePress, OceanWP, Neve, Hello Elementor, and all major block themes.
 
-~~~~~~~~~~~~~~~~
+[Website](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [All Blocks Demo](https://nexterwp.com/wordpress-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Free vs Pro](https://nexterwp.com/free-vs-pro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Pricing](https://nexterwp.com/pricing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Docs](https://nexterwp.com/docs/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Roadmap](https://roadmap.nexterwp.com/) | [Community](https://www.facebook.com/groups/nexterwpcommunity/) | [Free Support](https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/#new-topic-0) | [Premium Support](https://store.posimyth.com/helpdesk/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [AI Chat](https://nexterwp.com/chat/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Video Tutorials](https://www.youtube.com/c/POSIMYTHInnovations/?sub_confirmation=1)
 
-<strong> Quick Navigation Links</strong>
-[ 🌐 Visit Website](https://theplusblocks.com/) | [ 📹 Gutenberg Video Tutorials ](https://www.youtube.com/c/POSIMYTHInnovations/?sub_confirmation=1)| [ 📑 Documentations](https://docs.posimyth.com/tpag/) | [ 🛣️ Roadmap](https://roadmap.theplusblocks.com/) | [ 👥 Join Community](https://www.facebook.com/groups/theplus4gutenberg) |[ 🤝 Free Support](https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/) | [ ⭐ Premium Support](https://store.posimyth.com/helpdesk/)
+== 🤖 AI Website Builder Natively Inside Gutenberg ==
 
-### 💪  The Plus Addons for Gutenberg Features overview <a href="https://www.youtube.com/watch?v=UGVlqN9VjIQ"> Watch Now</a>
+No other Gutenberg blocks plugin has AI this deep. While other tools make you leave the editor to use AI, Nexter Blocks connects directly to ChatGPT (OpenAI) and Gemini — choose your preferred model in the AI settings dashboard — and runs generation inside the block editor itself. AI credits are included with Pro.
 
-https://www.youtube.com/watch?v=UGVlqN9VjIQ
+This is what a real [ai website builder wordpress](https://nexterwp.com/nexter-blocks/extras/nexter-ai/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) experience looks like in 2026:
 
-### 👑 Exclusive Features of The Plus Addons for Gutenberg
-* <strong>Blog Builder</strong> to customize Blog Single Page, Archive Page, Listing Page, Search Page etc <br><br><br>
-* <strong>Cross Domain Live Copy Pasting</strong> to easily copy any section with images between different domains<br><br><br>
-* Custom <strong>WordPress Login Form Block</strong> with Password Reset Form, Facebook & Google Login, Google reCAPTCHA & Mailchimp integration<br><br><br>
-* <strong>Ajax Search Bar for Gutenberg</strong> with dropdown filters for Blog Post, Custom Post Types & WooCommerce Products<br><br><br>
-* Vertical and Horizontal <strong>Mega Menu Builder</strong> for Gutenberg🔥<br><br><br>
-* <strong>Advanced Carousel for Gutenberg</strong> Convert any section, template into Carousel Slider, and also link as Carousel Remote with Tabs, Accordions, Circular Menu etc🔥<br><br><br>
-* <strong>Embed Facebook & Google Reviews</strong> for WordPress, show in grid, carousel, masonry<br><br><br>
-* <strong>Show Facebook Feed, Instagram Feed, Vimeo Feed, Twitter Feed and YouTube Feed</strong> dynamically in multiple responsive layouts<br><br><br>
-* <strong>Dynamic Data Content for Gutenberg</strong> WordPress, Integrated with ACF, Toolset, Pods and Metabox for dynamic text, link, image etc meta fields. Using this you can also create Custom Loop Skin for Blogs, Custom Post Types<br><br><br>
-* High converting <strong>Popup Builder, Modal Popup, & Off canvas for Gutenberg </strong> to create Sale banner, Full Screen Popup, Slide ins, Exit Intent Popup, Page Targeting etc<br><br><br>
-* <strong>Global Dark Mode</strong> for WordPress Gutenberg with Global colors connections<br><br><br>
-* <strong>Advanced Magic Scroll</strong>  animations to create full page interactive scrolling animations with images, videos in series<br><br><br>
-* Powerful Extensions like <strong>Equal Heights, Advanced Border Radius, Tooltips, Floating Animations </strong> and <strong>Design Grid Layout Tool for equal alignment designs</strong><br><br><br>
-* <strong>Supports RTL | WPML</strong> or any Translation | <strong>Multisite</strong><br><br><br>
-* <strong>Optimized Code Delivery</strong> with <strong>Ultra Light Modular</strong> backend architecture<br><br><br>
-* <strong>Completely White-label Plugin under your Brand Name, SEO Friendly,  A/B Tested Designs</strong> and <strong>Mobile Friendly</strong><br><br><br>
-* <strong>Custom CSS & JS options</strong> Add Custom Code anywhere on your site for any customization <br><br><br>
-* Compatible with all Popular WordPress themes like <strong>Nexter, Blocksy, Kadence, Astra, OceanWP, GeneratePress, Neve</strong><br><br><br>
-* <strong>Regular Updates & Extended Support</strong> We are always refining the products so that our users have the greatest experience with new trends of web designing 🚀<br><br><br>
+* [AI Content Generator](https://nexterwp.com/nexter-blocks/extras/nexter-ai/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Write, expand, rewrite or translate any block content with a prompt. Supports all Gutenberg text blocks. The fastest AI content workflow for Gutenberg builders.
+* [AI Image Generator](https://nexterwp.com/nexter-blocks/extras/nexter-ai/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Generate original images from a text prompt and drop them directly into any block. No Midjourney tab. No copy-pasting.
+* [AI Repeater Auto-Fill](https://nexterwp.com/nexter-blocks/extras/nexter-ai/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Populate entire repeating sections in one prompt. Fill a 6-card testimonial grid, a 4-step process, or a full FAQ accordion from a single instruction.
+* [AI Toolbar Editing](https://nexterwp.com/nexter-blocks/extras/nexter-ai/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Select any text in the editor. The AI toolbar appears. Improve, shorten, translate, or rewrite without leaving the block.
+* [1000+ AI-Ready Website Templates](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Import a full site template, let AI fill every content section with your brand voice, and go live in hours — not days.
 
-and much more, keep scrolling to explore more
+== 🏗️ Full Gutenberg Page Builder — Popups, Mega Menus, Headers & More ==
 
-<strong>🏆 REVIEWED AND FEATURED BY TOP YOUTUBERS 🏆</strong>
+Most people are surprised to discover that Nexter Blocks is a complete [gutenberg page builder](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — not just a block collection. Every major site-building capability is built in, without any additional plugin or third-party dependency.
 
-https://youtu.be/xiaWCmudXhg
+###Popup Builder
 
-<em>"Very Very Impressed! If you are ever going to invest in a Gutenberg Addon, i would highly recommend this plugin."<strong> ~ [Web Monkey](https://youtu.be/xiaWCmudXhg)</strong></em>
+The built-in [wordpress popup builder](https://nexterwp.com/nexter-blocks/builder/wordpress-popup-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) covers 6 popup types (modal, slide-in, bar, full screen, inline, and widget), 10+ trigger conditions (scroll, exit intent, click, time delay, inactivity, URL, device, cookie, login status), and 16+ display rules. Build any popup directly in the Gutenberg editor. Design it like a page. No separate popup plugin needed.
 
-https://youtu.be/e9VTStmKVjc
+###Mega Menu Builder
 
-<em>"Honestly, I am blown away by the features as there some really unique features that most Gutenberg block plugins don't provide."<strong> ~ [Jack Cao](https://youtu.be/e9VTStmKVjc)</strong></em>
+The [wordpress mega menu](https://nexterwp.com/nexter-blocks/builder/wordpress-mega-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) builder lets you design horizontal and vertical mega menus with full Gutenberg block content inside every dropdown panel — images, icons, columns, CTAs. No code. No third-party mega menu plugin required.
 
-<strong>⭐ REVIEW FROM OUR USERS ⭐</strong>
+###Header Builder
 
-★★★★★
-> <strong>Fantastic array of Gutenberg Goodness!</strong>
->
-> "This really is a superb collection of Gutenberg blocks that are both varied in style as well a functionality. There’s a mind-boggling selection to choose from with some really  unusual blocks to use in the Gutenberg editor. Dynamic content has just been added which really opens up the design options as well as being able to turn off any blocks that you’re not using which really helps with page speed.  Posimyth is a fantastic company. They really go ‘over-and-above’ to help and the Support is amongst the best I’ve ever experienced… Highly recommended if you want a complete Gutenberg solution…" [ - @captainretro](https://wordpress.org/support/topic/fantastic-array-of-gutenberg-goodness/)
+Design sticky, transparent, and scroll-triggered headers that are completely independent of your theme. Combine with the [Sticky Header Scrolling Effect](https://nexterwp.com/nexter-blocks/builder/wordpress-header-effects/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks), color-change-on-scroll, nested sticky effects, and transparent header variants for effects that used to require a premium theme.
 
-★★★★★
-> <strong>It’s Time Ahead Phenomenal Block Builder Addon Plugin</strong>
->
->"Massive collection of Blocks, Features and what not. Being a user of Elementor from long and coming to Gutenberg for performance with customisability.  My end is over with The Plus Blocks, I must say It’s one of the best gutenberg addons in the WordPress. Try this and you will increase potential of block editor. Used in more than 10 client websites and it have increased productivity to next level. Cheers to Team and Highly Recommended to all." [ - @vincentbao](https://wordpress.org/support/topic/its-time-ahead-phenomenal-block-builder-addon-plugin/) 
+###Form Builder
 
-★★★★★
-> <strong>The most complete Gutenberg suite in town</strong>
->
->"The Plus Addon is the most complete Gutenberg suite in town.
-> Support is something magic!
-> Great response time, great devs." [ - @seventhose](https://wordpress.org/support/topic/the-most-complete-gutenberg-suite-in-town/) 
+A full [wordpress form builder](https://nexterwp.com/nexter-blocks/builder/wordpress-form-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) block in Gutenberg — contact forms, newsletter signups, lead forms. Mailchimp integration built in. No WPForms or Contact Form 7 required for basic form needs.
 
-★★★★★
-> <strong>Great Toolbox with fast growing and even faster support</strong>
-> I own ThePlusAddons (Pro) some month and use it across several sites. It comes with a lot of handy solutions and makes other Addons more and more unnecessary. (Slider, Timeline, Social Review and Instagram-Embedding…)
-I sometimes faced incompatibilities with other plugins. If common ones or not, The problem was fixed mostly faster than a 24 hours. ." [ - @torsten3d](https://wordpress.org/support/topic/great-toolbox-with-fast-growing-and-even-faster-support/) 
+###Blog Builder, Ajax Search & Navigation
 
-[ 🞂 Read More Reviews ](https://wordpress.org/plugins/the-plus-addons-for-block-editor/#reviews)
+[Blog Builder](https://nexterwp.com/nexter-blocks/builder/wordpress-blog-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) for fully custom blog archive layouts, [Ajax Search Bar](https://nexterwp.com/nexter-blocks/builder/wordpress-ajax-search-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) for real-time live search across posts and WooCommerce, [Navigation Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-navigation-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks), and [Mobile Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-mobile-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with slide-in, toggle, and dropdown variants.
 
-### ⚙️Installing for First Time? Watch our complete plugin activation guide
+###WooCommerce Store Builder
 
-https://youtu.be/3SDphcu5vuU
+Build your entire [WooCommerce store in Gutenberg](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with 27 dedicated WooCommerce blocks. Design the single product page, cart, mini cart, checkout, thank-you page, and My Account dashboard block by block, with no page builder and no separate plugins for a custom checkout, variation swatches, wishlist, compare, or quick view. Every block inherits your theme colors, typography, and spacing, so your store stays on brand without CSS.
 
-###🏆 30+ Free Blocks & Extensions
+###Dynamic Post Grid Builder
 
-- <strong>[TP Containers](https://theplusblocks.com/container/)</a></strong> - Allows you to place any block element within columns & rows. It's based on the CSS flexbox layout module and is compatible with all modern browsers.
-- <strong>[Accordion](https://theplusblocks.com/plus-blocks/accordion/)</a></strong> -  Show more content on your website without cluttering the screen in foldable Accordion Tabs. Trigger them on click or hover. You can also enable SEO Schema Markup, which will help you in google search listing. Style them with icons, custom colour for hover, active & normal state. Connect with carousel slider like a remote to change slides
-- <strong>[Breadcrumbs](https://theplusblocks.com/plus-blocks/breadcrumb-bar/)</strong> - Make site navigation for sub-page easier with breadcrumbs, with SEO optimised Schema Markup.
-- <strong>[Blockquote](https://theplusblocks.com/plus-blocks/blockquote/)</strong>  - Typographic element used to quote text from any source, mostly used when citing a source or referring to a text
-- <strong>[Button](https://theplusblocks.com/plus-blocks/button/)</strong>  - The key element for every website, with 20+ unique style you can create any form of button for Call to Action, or inter page linking
-- <strong>[Countdown](https://theplusblocks.com/plus-blocks/countdown/)</strong>  - A block loved by every marketer to create scarcity countdown timer. After countdown expiry you can show custom message, redirect to other page or show custom design website template using reusable blocks
-- <strong>[Creative Images](https://theplusblocks.com/plus-blocks/creative-images/)</strong>  - Image with more than creative options.
-- <strong>[Draw SVG](https://theplusblocks.com/plus-blocks/draw-svg/)</strong> - Self drawing image.
-- <strong>[Flipbox](https://theplusblocks.com/plus-blocks/flipbox/)</strong> - UI widget which flips itself on hover.
-- <strong>[Google Map](https://theplusblocks.com/plus-blocks/google-maps/)</strong> - Simply Google maps with way more options.
-- <strong>[Heading Title](https://theplusblocks.com/plus-blocks/heading-title/)</strong> - A title and a description option.
-- <strong>[Hover Card](https://theplusblocks.com/plus-blocks/advanced-hover-card-animations/)</strong> - Most creative UI widget to make customized layouts.
-- <strong>[Infobox](https://theplusblocks.com/plus-blocks/infobox/)</strong> - List of features.
-- <strong>[Message Box](https://theplusblocks.com/plus-blocks/message-box/)</strong> - Alert box with creative UI.
-- <strong>[Number Counter](https://theplusblocks.com/plus-blocks/number-counter/)</strong> - A counter to count to some specific number.<
-- <strong>[PieChart](https://theplusblocks.com/plus-blocks/piechart/)</strong> - A circular statistical graph to display data.
-- <strong>[Pricing List](https://theplusblocks.com/plus-blocks/pricing-list/)</strong> - List of current prices of the different items, kind of menu.
-- <strong>[Pricing Table](https://theplusblocks.com/plus-blocks/pricing-table/)</strong> - Table to show prices of single product with different variants or plans.
-- <strong>[Progress Bar](https://theplusblocks.com/plus-blocks/progress-bar/)</strong> - Visualize the progression of program or activity.
-- <strong>[Social Icon](https://theplusblocks.com/plus-blocks/social-icon/)</strong> - A list of your social media profiles.
-- <strong>[Stylish List](https://theplusblocks.com/plus-blocks/stylish-list/)</strong> - Sequence of connected items in a stylish way.
-- <strong>[Tabs Tours](https://theplusblocks.com/plus-blocks/tabs-tours/)</strong> - Display multiple portions of content concurrently.
-- <strong>[Interactive Circular Info](https://theplusblocks.com/plus-blocks/interactive-circle-info/)</a></strong> - Interactive circular data representation with clickable links 
-- <strong>[Testimonials](https://theplusblocks.com/plus-listing/testimonials/)</strong> - Testimonials for your service by your clients in a slider form.
-- <strong>[Video](https://theplusblocks.com/plus-blocks/video/)</strong> - YouTube / Vimeo / Custom video.
-- <strong>[Data Table](https://theplusblocks.com/plus-blocks/data-table/)</strong> - Display information in tabular form with rows and columns.
-- <strong>[Column](https://theplusblocks.com/column/)</strong> - Vertical section.
-- <strong>[Pro Paragraph](https://theplusblocks.com/plus-blocks/advance-text-block/)</strong> - A WYSIWYG text editor with some extra features.
-- <strong>[Section / Row](https://theplusblocks.com/row/)</strong> - Horizontal Section.
-- <strong>[Blog Builder](https://theplusblocks.com/blog-builder/)</strong> - Post Title, Post Content, Post Image, Post Meta info, Post Author, Post Navigation, Post Comments and Reaction Blocks
-- <strong>[Post Listing](https://theplusblocks.com/plus-listing/)</strong> - Any type of Post Listing (Related Posts and Archive Posts).
-- <strong>Spacer</strong> - Add space between components.
-- <strong>[On Scroll Animation ](https://theplusblocks.com/plus-extras/on-scroll-animations/)</strong> - Amazing On Scroll Animations for all your individual Blocks of Gutenberg, You can set up one-time scroll animation in Gutenberg or dual scroll animation It has more than 30 Animation styles.
-- <strong>[Live Copy Paste](https://theplusblocks.com/plus-extras/live-copy-paste/)</strong> - Use "Plus Copy" to transfer your Gutenberg Sections, Widgets & Columns from One site to another with simple method. It will change the way you are using Plus Design Templates, You just need to Live Copy from our demo pages and Paste it on your website directly.
-- <strong>[Smooth Scroll](https://theplusblocks.com/plus-blocks/smooth-scroll/)</strong> - Some pages of your site needs amazing smooth experience. You can do it using this plugin to have a smooth scroll effect for amazing UX on your website.
-- <strong>[Reading Progress Scroll](https://theplusblocks.com/plus-blocks/reading-scroll-bar/)</strong> - Display a visual indicator of user progress while scrolling through your webpage. This block helps you enhance the user experience by visually tracking their progress as they navigate your content. Scroll Circle and Bar Tracker for Blog readers.
-- <strong>[Display Condition Rules](https://theplusblocks.com/plus-extras/display-rules/) - Compatible with all  Gutenberg Blocks like Kadence Blocks, Premium Blocks, Essential Blocks, Stackable Blocks, Spectra Blocks or Ultimate Gutenberg Blocks
-- <strong>[Dark Mode](https://theplusblocks.com/plus-blocks/dark-mode/)</strong> - for Gutenberg Block Editor, works across all devices and is fully responsive. Instantly make your website more appealing to your audience.
-- <strong>[Ajax Search Bar](https://theplusblocks.com/plus-blocks/advanced-wp-ajax-searchbar/)</strong> - for WordPress Gutenberg. Using this Free Block you create Search Bar for WooCommerce Products, Blogs or any Custom Post Types with dropdown filters.
+A drag-and-drop skin builder for any post type, CPT, or WooCommerce product — build fully custom grid, carousel, masonry, and metro layouts without touching code. [Learn more](https://nexterwp.com/nexter-blocks/builder/wordpress-custom-post-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks).
 
+== 👑 Why Serious WordPress Builders Choose Nexter Blocks ==
 
-### 📽️ ARE YOU A VIDEO LEARNER?
+###Performance: Zero jQuery, Pure Vanilla JS
 
-We cover every block features in depth on our YouTube Channel, make sure to [Subscribe](https://www.youtube.com/c/POSIMYTHInnovations/?sub_confirmation=1), as we upload new video every week
+Every block is a separate module. Disable it, and it loads zero CSS and zero JavaScript on the front end. Enable only what you need. One CSS file and one JS file load per page regardless of how many blocks are active. Vanilla JS throughout — no jQuery dependency means no jQuery debt. This is why our users score Core Web Vitals in the green while other block plugins struggle.
 
-https://www.youtube.com/watch?v=tBMkpew1Uew&list=PLFRO-irWzXaLLiwxYWM0-FbzAKFHhxvJr
+###[Global Block Styles](https://nexterwp.com/nexter-blocks/extras/wordpress-global-block-style/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Site-Wide Design Control
 
-[Save Playlist for Future](https://www.youtube.com/watch?v=tBMkpew1Uew&list=PLFRO-irWzXaLLiwxYWM0-FbzAKFHhxvJr)
+Change one setting, update every instance of that block across your entire site. Global Block Styles is the feature that turns 90 blocks into a consistent design system — not 90 separate styling decisions to maintain.
 
-### 🏆 40+ Premium Blocks & Extensions
+###[Display Conditions](https://nexterwp.com/nexter-blocks/extras/wordpress-display-conditional-rules/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Show the Right Content to the Right Person
 
-- <strong>[Advanced Typography](https://theplusblocks.com/plus-blocks/advanced-typography/)</strong> The Ultimate typography tool for WordPress web designers. You can create Stroke effect, Vertical Text, Circular Text Animation, Text Shadow, CSS blur overlay, Marquee Text Scroll, Overlay underline styles, reveal image on hover, image and video fill text background and much more.
-- <strong>[Anything Carousel Remote](https://theplusblocks.com/plus-blocks/carousel-remote/)</strong> - Connect any carousel using unique id to trigger carousel motion
-- <strong>[Anything Carousel ](https://theplusblocks.com/plus-blocks/carousel-anything/)</strong> - An effective way to display different images, videos, and other media in a sequence of slides like Carousel
-- <strong>[Login & Registration Block](https://theplusblocks.com/plus-blocks/registration-form/)</strong> - The Powerful WordPress Login Form, Registration Form & Forgot Password Reset Form Page Maker with Custom Fields, Facebook & Google Login, Google reCAPTCHA. This comes with Mailchimp integration as well.
-- <strong>[Dynamic Devices](https://theplusblocks.com/plus-blocks/dynamic-device/)</strong> - Create your website design mockups in desktop, tablet or mobile screen modes. Use this to show your full website portfolio with scrolling animation on hover.
-- <strong>[Expand](https://theplusblocks.com/plus-blocks/expand/)</strong> - Show or Hide complete info on the page, when it cannot be viewed fully on the initial screen using Expand or Read More options
-- <strong>[Heading Animation](https://theplusblocks.com/plus-blocks/heading-animation/)</strong> - Create Heading text animation based on each word or individual letters
-- <strong>[Hotspot/Pin Point](https://theplusblocks.com/plus-blocks/hotspot-pin-point/)</strong> - Make your images interactive, and display more details for your viewers.
-- <strong>[Mega Menu](https://theplusblocks.com/plus-blocks/mega-menu/)</strong> - Display expandable sections of menu with rich media content 
--  <strong>[Navigation Menu](https://theplusblocks.com/plus-blocks/navigation-menu/)</strong> - Make navigating through all the pages of your site easier for your visitors
--  <strong>[Popup Builder](https://theplusblocks.com/plus-blocks/popup-builder/)</strong> - Excellent way to get your website visitors to buy, sign up, or subscribe by gaining complete attention of your site visitors using Popups.
--  <strong>[Process Steps](https://theplusblocks.com/plus-blocks/process-steps/)</strong> - Add Process/ Steps with unique variation using step indicator styles
--  <strong>[Scroll Navigation](https://theplusblocks.com/plus-blocks/one-page-scroll-navigation/)</strong> - Create complete scroll navigation on your website using multiple sections
-- <strong>[Scroll Sequence](https://theplusblocks.com/plus-blocks/scroll-sequence/)</strong> - Create interactive scrolling sequence animations on mouse wheel movement using images in series or playing video in scroll movement.
--  <strong>[Switcher](https://theplusblocks.com/plus-blocks/switcher/)</strong> - Change content or layouts with one click switcher button
--  <strong>[Shape Divider](https://theplusblocks.com/plus-blocks/row-shape-dividers/)</strong> - Separates content into multiple sections with unique design styles
-- <strong>[Global Tooltip](https://theplusblocks.com/plus-extras/global-tooltips)</strong> - Tooltips are popular and increase interactiveness on your website. Best Global tooltip option available in Gutenberg. 
--  <strong>[White Label](https://theplusblocks.com/plus-extras/white-label-branding/)</strong> - You may change every detail of plugin icon, Image, name with 'your agency blocks' to your own or your client’s. It will give personalization to your client projects.
--  <strong>[Mouse Hover Parallax](https://theplusblocks.com/plus-extras/special-effects)</strong> - Looking for some wonderful effects for each block? Now, You can use mouse move-based parallax in Gutenberg Blocks, Special Scroll Overlay dual color effects, Tilt 3D Hover Effects, and Continuous animation effects in widgets.
--  <strong>[Social Reviews](https://theplusblocks.com/plus-blocks/social-reviews)</strong> - Dynamically show Reviews & Badges in Grid, Carousel, masonry layouts. Completely GDPR-compliant with Secure API. Check [Google Reviews & Badge for WordPress](https://theplusblocks.com/plus-blocks/social-reviews/google-reviews/) | [Facebook Reviews & Badge for WordPress](https://theplusblocks.com/plus-blocks/social-reviews/facebook-reviews/)
--  <strong>[Social Feeds](https://theplusblocks.com/plus-blocks/social-reviews)</strong> - Show Live Social Media Feed for YouTube, Facebook, Instagram, Vimeo, Twitter in multiple Grid, Carousel Layouts for WordPress Gutenberg. See Live Demo [YouTube Feed](https://theplusblocks.com/plus-blocks/social-feed/youtube-feed/) | [Vimeo Feed](https://.theplusblocks.com/plus-blocks/social-feed/vimeo-feed/) | [Twitter Feed](https://theplusblocks.com/plus-blocks/social-feed/twitter-feed/) | [Facebook Feed](https://.theplusblocks.com/plus-blocks/social-feed/facebook-feed/) | [Instagram Feed](https://theplusblocks.com/plus-blocks/social-feed/instagram-feed/)
--  <strong>[Social Embed](https://theplusblocks.com/plus-blocks/social-embed/)</strong> - Directly embed any social media Post from Facebook, Instagram, Twitter, YouTube, Vimeo easily without any 3rd Party API connection.
--  <strong>[Dynamic Meta Fields Support for Gutenberg](https://theplusblocks.com/dynamic-content/)</strong> - Create Advanced Dynamic WordPress website with our Dynamic Support in all our Blocks, using this you can also create Custom Loop Skin for WordPress site for Blog Post, Custom Post Types or WooCommerce Product Skin
--  <strong>[Preloader Animations & Page Transitions](https://theplusblocks.com/plus-blocks/preloader/)</strong> - Add Page Loading Screen Animation for WordPress with using Custom Image, Text, Lottie Files, CSS, or shortcodes. That's not all you also get to choose from our multiple predefine preloading page animations and page transitions.
--  <strong>[Custom Mouse Cursor Icons](https://theplusblocks.com/plus-blocks/mouse-cursor-icon-block/)</strong> - Create Custom Mouse Cursor Icons on WordPress. Upload custom PNG, JPEG or even GIF with Follow Text and Circle.
--  <strong>[Coupon Codes for WordPress](https://theplusblocks.com/plus-blocks/coupon-code/)</strong> - The one and only Gutenberg Block required to create coupons codes website in Gutenberg. choose from multiple types of button with popup, slider, peel and scratch coupon card effects.
--  <strong>[Code Syntax Highlighter](https://theplusblocks.com/plus-blocks/source-code-syntax-highlighter/)</strong> - Make your boring codes stylist. Using this 22+ Code Highlighter Gutenberg block, you can show code with copy button in 8 stylish designs.
--  <strong>[Timeline](https://theplusblocks.com/plus-blocks/timeline/)</strong> - Create attractive roadmap or event series in a sequence
--  <strong>[Mailchimp](https://theplusblocks.com/plus-blocks/mailchimp/)</strong> - Directly integrate your MailChimp signup forms with unique designs
--  <strong>[Audio Player](https://theplusblocks.com/plus-blocks/audio-player/)</strong> - Stream your audio, create playlists directly from your site
--  <strong>[Shape Divider](https://docs.posimyth.com/tpag/row-shape-dividers/)</strong> -
--  <strong>[CTA Banner](https://theplusblocks.com/plus-blocks/cta-banner/)</strong> - Display eye-popping banners and advertisements to gain attention and conversions.
--  <strong>[Table of Content](https://theplusblocks.com/plus-blocks/table-of-contents)</strong> -List of the main headings of your blogs or page for easy navigation and readability.
--  <strong>[Social Sharing](https://theplusblocks.com/plus-blocks/social-sharing/)</strong> - Let users share your web content on Facebook, Twitter, LinkedIn, Reddit, and more!
-- <strong>[Media Gallery (Image Gallery)](https://theplusblocks.com/plus-image-gallery/)</strong> - Showcase your Images in the best way.
-- <strong>[Media Gallery (Video Gallery)](https://theplusblocks.com/video-gallery/)</strong> - A simple and intuitive block that enables you to quickly create beautiful galleries of your videos,
-- <strong>[Team member](https://theplusblocks.com/plus-listing/team-members/)</strong> - List your team members on your website with intuitive design
-- <strong>[Lottie Animations](https://theplusblocks.com/plus-blocks/lottiefiles-animations/)</strong> - Embed JSON or Lottie animation with complete freedom of customization
-- <strong>[Row Background](https://theplusblocks.com/plus-blocks/row-background/)</strong> - Create premium, multiple layered and uniquely advanced section backgrounds
-- <strong>[Circle Menu](https://theplusblocks.com/plus-blocks/circle-menu/)</strong> - Display eye-catching dynamic site navigation in circular style
-- <strong>[Advanced Charts](https://theplusblocks.com/plus-blocks/advanced-charts/)</strong> - Show your complex data with detailed charts and analytics for better understanding
-- <strong>[Advanced Buttons](https://theplusblocks.com/plus-blocks/advanced-button/)</strong> - Appealing A/B Tested buttons build for better conversion
-- <strong>[Animated Service Boxes](https://theplusblocks.com/plus-blocks/animated-service-boxes)</strong> - Showcase your best features & services through interactive design.
-- <strong>[Mobile Menu](https://theplusblocks.com/plus-blocks/mobile-menu/)</strong> - Special responsive and mobile-friendly menu designs crafted for easier navigation
-- <strong>[Before After](https://theplusblocks.com/plus-blocks/before-after/)</strong> - Display two different versions of a webpage or product for comparison, measurement, and decision-making
-- <strong>[Product listing](https://theplusblocks.com/plus-listing/product-grid/)</strong> - List your WooCommerce Store Products on your website with intuitive filters and categories.
-- <strong>[Magic Scroll](https://theplusblocks.com/plus-extras/magic-scroll/)</strong> - Animate your Gutenberg blocks from range of smooth on-scroll animation to create mesmerizing on page scrolling effects.
-- <strong>[Spline 3d Viewer](https://theplusblocks.com/plus-blocks/spline-3d-viewer/)</strong> - Embed interactive 3D models from Spline into your WordPress website effortlessly. Customize their appearance with lighting, background color, and camera controls, and choose from various viewing modes for an immersive 3D experience. Support for OBJ, STL, and GLB formats allows versatile integration and enhances user engagement.
-- <strong>[Display Conditional Rules](https://theplusblocks.com/plus-extras/display-rules/)</strong> works with all The Plus Addons for Gutenberg Blocks,Kadence Blocks, Stackable Blocks, Spectra (Ultimate Addons for Gutenberg), Gutentor, Gutenverse, Ultimate Blocks – Gutenberg Blocks Plugin, PostX – Gutenberg Post Grid Blocks, Toolkit for Block Theme, CoBlocks, Otter, Qubely, Cwickly, EditorsKit, Extendify, Essential Blocks, Premium Blocks and more.
-- <strong>[Equal Height for WordPress](https://theplusblocks.com/plus-extras/equal-height/)</strong> - Make all the boxes of equal height in Infobox, Iconbox, service box regardless of any content size
-- <strong>[Global Tooltips for WordPress](https://theplusblocks.com/global-tooltip/)</strong> - Add extra information on hover or click on any block/section with text, media or reusable block templates. In short any form of tooltip data
-- <strong>[Advanced Border Radius](https://theplusblocks.com/plus-extras/advance-border-radius/)</strong> - Go beyond simple radius borders and create custom shaped border based on 8 parameters.Choose from predesign shapes or create your own
-- <strong>[Floating Effects](https://theplusblocks.com/plus-extras/floating-effect/)</strong> - Animate any part of your website with continuously based on float, pulse, toss & rotate animation set.
-- <strong>[Design Grid Tool Layout](https://theplusblocks.com/plus-extras/design-tool/)</strong> - Align all designs equally using our Grid layout tools to make sure your website content is perfectly aligned correctly with each other
+Show or hide any block based on user role, login status, device type, ACF field value, URL parameter, post category, WooCommerce cart status, and 20+ more conditions. Build personalized pages without a membership plugin.
 
-### 🤔 So many Blocks, what about Performance?
+###[Cross-Domain Live Copy-Paste](https://nexterwp.com/nexter-blocks/extras/wordpress-cross-domain-live-copy-paste-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Unique to Nexter Blocks
 
-We bring you the 1st Unused Block Scanner inside an Addon, where you can disable all the non-used blocks on your website in 1-click, this makes sure no extra block code is active on your website, and you enjoy a smoother experience. We also bring unused block scanner for Core Gutenberg Blocks. 
+Copy any styled section from one WordPress site and paste it — live, with all styles — into a completely different site. No plugin on the market does this. It is the single most requested feature by agency users managing multiple client sites.
 
-This way you can comfortably use your 1 favourite Gutenberg block without worrying about your website performance.
+###ACF, WooCommerce, WPML & Multisite Ready
 
-### 👑 Who are We
+[Dynamic Content (Pro)](https://nexterwp.com/nexter-blocks/extras/wordpress-dynamic-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) pulls live data from ACF, Toolset, Pods, and native WordPress custom fields into any block. Full WooCommerce integration. WPML, RTL, and Multisite supported. Security audited by Patchstack.
 
-We're Team POSIMYTH Innovation, a Lab started in 2019 to build for amazing WordPress plugin. After a great success with our Elementor Addon, we are here to level up the game of Gutenberg. We promise you will fall in love with every block option, as this  something you never experience in any Gutenberg Block Addons
+###[1000+ Gutenberg Block Templates](https://nexterwp.com/nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
 
-[Visit Official Website](https://posimyth.com/)
+Full starter site kits, section templates, and per-block presets — importable in one click. Built by professional designers. Compatible with AI Auto-Fill so you can use a starter template as a structure and let AI write the content.
 
-###🔍 Check our other Products
-<strong><a href="https://theplusaddons.com/">🥇 The Plus Addons for Elementor</a></strong> - 120+ All-in-One widgets for Elementor Page Builder
+== ⭐ What Our Users Say ==
 
-<strong><a href="https://nexterwp.com/">🥇 Nexter WP Theme</a></strong> - Advanced Theme Builder for WordPress Build on ultra-light architecture with tons of features. Nexter is the Theme you always dreamt of.
+★★★★★ "Superb collection of Gutenberg blocks... support is amongst the best I've ever experienced." — [@captainretro](https://wordpress.org/support/topic/fantastic-array-of-gutenberg-goodness/)
 
-> "I was hating gutenberg from it’s release day, I recently started using it for one of my client project, Then I got to know about The Plus Addons’s Gutenberg version(I must mention that, I was using plus addons elementor before 1 years and It’s my favourite one), and I have started using it. It’s Global options, range of widgets and overall gutenberg’s UX made me surprised. Gutenberg seems to be next level compare to I have started using it way back. Gutenberg + The plus addons = Unlimited possibilities. Hope POSIMYTH team will make it just like their elementor version, It will be game changer." [ - @rudrakshinfocom](https://wordpress.org/support/topic/5-star-for-features/) 
+★★★★★ "Massive collection of Blocks. One of the best gutenberg addons in WordPress. Used on more than 10 client websites." — [@vincentbao](https://wordpress.org/support/topic/its-time-ahead-phenomenal-block-builder-addon-plugin/)
 
-<p><strong>If this Plugin adds value to your business, please share your valuable review ⭐️ ⭐️ ⭐️ ⭐️ ⭐️ to encourage for future improvement.<br>❤️Thank you <a href="https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/reviews/?filter=5">👉 ADD 5 STAR</a> </strong></p>
+[Read All Reviews on WordPress.org](https://wordpress.org/plugins/the-plus-addons-for-block-editor/#reviews)
 
-### 🔐 Your PRIVACY & SECURITY
+###🆓 45+ Free Gutenberg Blocks
 
-We respect your privacy, we do not collect or store any information without your permissions. We regularly partner with 3rd Party Security experts to audit the plugin for enterprise grade security so that your website remains safe and secure.
+= Layout & Structure =
+
+* [Flexbox Container](https://nexterwp.com/nexter-blocks/blocks/wordpress-container/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — full flexbox layout control, the foundation of every page
+* [Section Background](https://nexterwp.com/nexter-blocks/blocks/wordpress-section-background/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — video, gradient, image, and parallax section backgrounds
+* [Spacer](https://nexterwp.com/nexter-blocks/blocks/wordpress-spacer/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Typography & Heading Blocks =
+
+* [Advanced Heading](https://nexterwp.com/nexter-blocks/blocks/wordpress-title-block/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — gradient text, animated typing, split, highlight, and stroke effects on any heading
+* [Heading](https://nexterwp.com/nexter-blocks/blocks/wordpress-heading/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Pro Paragraph](https://nexterwp.com/nexter-blocks/blocks/wordpress-pro-paragraph/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Block Quote](https://nexterwp.com/nexter-blocks/blocks/wordpress-blockquote-block/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Message Box](https://nexterwp.com/nexter-blocks/blocks/wordpress-message-box/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Source Code Syntax Highlighter](https://nexterwp.com/nexter-blocks/blocks/wordpress-source-code-syntax-highlighter/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Accordion, Tabs & Interactive UI =
+
+* [Accordion Toggle](https://nexterwp.com/nexter-blocks/blocks/wordpress-accordion-toggle/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — the [wordpress accordion plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-accordion-toggle/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) experience built into Gutenberg, with FAQ schema markup for SEO
+* [Tab Content](https://nexterwp.com/nexter-blocks/blocks/wordpress-tab-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — horizontal and vertical tabs with full Gutenberg blocks inside each panel
+* [Infobox & Iconbox](https://nexterwp.com/nexter-blocks/blocks/wordpress-infobox/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — service cards and feature boxes with icon, image, and hover animation support
+* [Flipbox](https://nexterwp.com/nexter-blocks/blocks/wordpress-flipbox/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — animated front-back flip cards for services, team, and portfolio
+* [Hover Card Animations](https://nexterwp.com/nexter-blocks/blocks/hover-card-animations-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Dark Mode Switcher](https://nexterwp.com/nexter-blocks/blocks/wordpress-dark-mode-switcher/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Interactive Circle Infographic](https://nexterwp.com/nexter-blocks/blocks/wordpress-interactive-circle-infographic/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Conversion & Sales Blocks =
+
+These are the blocks that turn pages into revenue. Every one is optimized for performance and built with SEO and conversion in mind.
+
+* [Pricing Table](https://nexterwp.com/nexter-blocks/blocks/wordpress-pricing-table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — the [wordpress pricing table plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-pricing-table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) experience as a native Gutenberg block. Toggle highlights, badges, feature lists, and CTA buttons — no shortcodes.
+* [Countdown Timer](https://nexterwp.com/nexter-blocks/blocks/wordpress-countdown-timer/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress countdown timer plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-countdown-timer/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) block with evergreen, fixed-date, and recurring modes. Adds urgency to offers and launch pages without a separate plugin.
+* [Data Table](https://nexterwp.com/nexter-blocks/blocks/wordpress-data-table/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — responsive data tables with search, sort, filter, and pagination — zero jQuery dependency
+* [Number Counter](https://nexterwp.com/nexter-blocks/blocks/wordpress-number-counter/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — animate social proof numbers on scroll: clients, projects, years of experience
+* [Progress Bar](https://nexterwp.com/nexter-blocks/blocks/wordpress-progress-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Pie Chart](https://nexterwp.com/nexter-blocks/blocks/wordpress-pie-chart/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Stylish Icon List](https://nexterwp.com/nexter-blocks/blocks/wordpress-stylish-list/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Pricing List](https://nexterwp.com/nexter-blocks/blocks/wordpress-pricing-list/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Button](https://nexterwp.com/nexter-blocks/blocks/wordpress-button/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Advanced Button](https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-button/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Post, Blog & Testimonials =
+
+* [Testimonial Reviews](https://nexterwp.com/nexter-blocks/listing/wordpress-testimonial-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — the [wordpress testimonials plugin](https://nexterwp.com/nexter-blocks/listing/wordpress-testimonial-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) experience as a Gutenberg block — star ratings, author photos, structured layouts
+* [Post Grid](https://nexterwp.com/nexter-blocks/listing/wordpress-post-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — fully customizable blog post grid with category filters and AJAX load more
+* [Post Listing](https://nexterwp.com/nexter-blocks/listing/wordpress-post-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Carousel](https://nexterwp.com/nexter-blocks/listing/wordpress-post-carousel/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Masonry](https://nexterwp.com/nexter-blocks/listing/wordpress-post-masonry/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Metro](https://nexterwp.com/nexter-blocks/listing/wordpress-post-metro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Testimonial Masonry](https://nexterwp.com/nexter-blocks/listing/wordpress-testimonial-reviews-masonry/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Media & Icons =
+
+* [Image](https://nexterwp.com/nexter-blocks/blocks/wordpress-image/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Advanced Image](https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-image/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Video Player](https://nexterwp.com/nexter-blocks/blocks/wordpress-video-player/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Animated SVG Icons](https://nexterwp.com/nexter-blocks/blocks/wordpress-draw-animated-svg-icon/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Social Icons](https://nexterwp.com/nexter-blocks/blocks/wordpress-social-icons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Icons](https://nexterwp.com/nexter-blocks/blocks/wordpress-icon/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Google Maps](https://nexterwp.com/nexter-blocks/blocks/wordpress-google-maps/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Social Feeds & Embeds =
+
+* [Facebook Feed](https://nexterwp.com/nexter-blocks/blocks/wordpress-facebook-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Social Feed](https://nexterwp.com/nexter-blocks/blocks/wordpress-social-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Facebook Reviews](https://nexterwp.com/nexter-blocks/blocks/wordpress-facebook-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Social Reviews](https://nexterwp.com/nexter-blocks/blocks/wordpress-social-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Social Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-social-embed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [YouTube Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-youtube-embed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Vimeo Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-vimeo-embed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Facebook Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-facebook-embed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Instagram Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-instagram-embed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Google Map Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-google-map-embed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Contact Form Styler](https://nexterwp.com/nexter-blocks/blocks/wordpress-contact-form-stylers/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Theme Builder Blocks =
+
+Build complete post and page templates with these Gutenberg theme builder blocks:
+
+* [Site Logo](https://nexterwp.com/nexter-blocks/builder/wordpress-site-logo/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Image](https://nexterwp.com/nexter-blocks/builder/wordpress-post-featured-image/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Title](https://nexterwp.com/nexter-blocks/builder/wordpress-post-title/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Content](https://nexterwp.com/nexter-blocks/builder/wordpress-post-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Navigation](https://nexterwp.com/nexter-blocks/builder/wordpress-post-navigation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Meta Info](https://nexterwp.com/nexter-blocks/builder/wordpress-post-meta-info/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Comments Form](https://nexterwp.com/nexter-blocks/builder/wordpress-post-comment-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Post Author Box](https://nexterwp.com/nexter-blocks/builder/wordpress-post-author-box/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= SEO, Scroll & Site-Wide Productivity =
+
+* [Breadcrumb Bar](https://nexterwp.com/nexter-blocks/blocks/wordpress-breadcrumb-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — SEO breadcrumb navigation with schema markup built in
+* [On Scroll Content Animations](https://nexterwp.com/nexter-blocks/extras/wordpress-on-scroll-content-animations/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — entrance animations for any block, triggered on scroll
+* [Reading Scroll Progress Bar](https://nexterwp.com/nexter-blocks/blocks/wordpress-reading-scroll-progress-bar/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Smooth Scroll](https://nexterwp.com/nexter-blocks/blocks/wordpress-smooth-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Global Block Styles](https://nexterwp.com/nexter-blocks/extras/wordpress-global-block-style/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Global Options](https://nexterwp.com/nexter-blocks/extras/wordpress-global-options/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Copy Paste Style](https://nexterwp.com/nexter-blocks/extras/copy-paste-style-values/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Cross-Domain Live Copy-Paste](https://nexterwp.com/nexter-blocks/extras/wordpress-cross-domain-live-copy-paste-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+###🔒 45+ Pro Gutenberg Blocks
+
+= Animation & Visual Effects =
+
+* [Parallax Background](https://nexterwp.com/nexter-blocks/blocks/wordpress-parallax-background-effect/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress parallax plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-parallax-background-effect/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) effect on any section or container
+* [Lottiefiles Animations](https://nexterwp.com/nexter-blocks/blocks/wordpress-lottiefiles-animations/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress lottie animation plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-lottiefiles-animations/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) as a native Gutenberg block
+* [Heading Animation](https://nexterwp.com/nexter-blocks/blocks/wordpress-heading-animation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — typewriter, wave, character-by-character, and word-by-word heading animations
+* [Image Scroll Sequence](https://nexterwp.com/nexter-blocks/blocks/wordpress-image-scroll-sequence/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Canvas Background](https://nexterwp.com/nexter-blocks/blocks/wordpress-canvas-background/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Gallery Background](https://nexterwp.com/nexter-blocks/blocks/wordpress-gallery-background/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Floating Effect](https://nexterwp.com/nexter-blocks/extras/wordpress-floating-effect/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Page Preloader & Transitions](https://nexterwp.com/nexter-blocks/blocks/wordpress-preloader-animation-and-page-transitions/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Spline 3D Embed](https://nexterwp.com/nexter-blocks/blocks/wordpress-spline-3d-viewer/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Animated Service Boxes](https://nexterwp.com/nexter-blocks/blocks/wordpress-animated-service-boxes/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Magic Scroll Effect](https://nexterwp.com/nexter-blocks/extras/magic-scroll-effect-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Mouse Hover Animation](https://nexterwp.com/nexter-blocks/extras/mouse-hover-animation-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Advanced UI & Content Blocks =
+
+* [Table of Contents](https://nexterwp.com/nexter-blocks/blocks/wordpress-table-of-contents/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — auto-generated sticky [wordpress table of contents plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-table-of-contents/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) for long posts and documentation
+* [Before After Image Comparison](https://nexterwp.com/nexter-blocks/blocks/wordpress-before-after-image-comparison-slider/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — interactive drag-slider for portfolios, transformations, and product demos
+* [Hotspot Pinpoint Image](https://nexterwp.com/nexter-blocks/blocks/wordpress-hotspot-pinpoint-image/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — clickable image hotspots with tooltip and popup support
+* [Advanced Carousel Sliders](https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-carousel-sliders/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress carousel plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-carousel-sliders/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) that works with any block content — not just images
+* [Content Switcher](https://nexterwp.com/nexter-blocks/blocks/wordpress-content-switcher/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [One Page Scroll Navigation](https://nexterwp.com/nexter-blocks/blocks/wordpress-one-page-scroll-navigation/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Process Steps](https://nexterwp.com/nexter-blocks/blocks/wordpress-process-steps/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Timeline](https://nexterwp.com/nexter-blocks/blocks/wordpress-timeline/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Circle Menu](https://nexterwp.com/nexter-blocks/blocks/wordpress-circle-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Device Mockup Previewer](https://nexterwp.com/nexter-blocks/blocks/wordpress-device-mockups/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Advanced Typography](https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-typography/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [CTA Banners](https://nexterwp.com/nexter-blocks/blocks/wordpress-cta-banner/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Read More Unfold](https://nexterwp.com/nexter-blocks/blocks/wordpress-unfold-read-more-button/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Copy Coupon Code](https://nexterwp.com/nexter-blocks/blocks/wordpress-coupon-code/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Custom Cursors](https://nexterwp.com/nexter-blocks/blocks/wordpress-custom-cursors/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Pro Button](https://nexterwp.com/nexter-blocks/blocks/wordpress-pro-button/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Audio Music Player](https://nexterwp.com/nexter-blocks/blocks/wordpress-audio-music-player/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Advanced Charts & Graph](https://nexterwp.com/nexter-blocks/blocks/wordpress-advanced-charts-and-graph/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Global Tooltip](https://nexterwp.com/nexter-blocks/extras/wordpress-global-tooltip/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Advanced Border Radius](https://nexterwp.com/nexter-blocks/extras/wordpress-advanced-border-radius/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Same Equal Height](https://nexterwp.com/nexter-blocks/extras/wordpress-same-equal-height/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Dynamic Content & Data =
+
+* [Dynamic Content](https://nexterwp.com/nexter-blocks/extras/wordpress-dynamic-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — the complete [wordpress dynamic content plugin](https://nexterwp.com/nexter-blocks/extras/wordpress-dynamic-content/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) experience: pull ACF, Toolset, Pods, and WordPress custom fields into any block
+* [Dynamic Repeater](https://nexterwp.com/nexter-blocks/builder/wordpress-dynamic-repeater-field-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Smart Ajax Content](https://nexterwp.com/nexter-blocks/extras/wordpress-smart-ajax/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Remote Sync](https://nexterwp.com/nexter-blocks/blocks/wordpress-remote-sync/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Display Conditional Rules](https://nexterwp.com/nexter-blocks/extras/wordpress-display-conditional-rules/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Analytics & Admin =
+
+* [GA4 Event Conversion Tracker](https://nexterwp.com/nexter-blocks/extras/wordpress-ga4-event-conversion-tracker/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Facebook Pixel Event Tracker](https://nexterwp.com/nexter-blocks/extras/wordpress-facebook-pixel-event-conversion-tracker/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [White Label Nexter Plugin](https://nexterwp.com/nexter-blocks/extras/white-label-nexter-blocks/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Design Grid Tool](https://nexterwp.com/nexter-blocks/extras/wordpress-design-grid-tool/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Sticky Column Effect](https://nexterwp.com/nexter-blocks/extras/wordpress-sticky-column/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Google Reviews, Social Feeds & Galleries =
+
+* [Google Reviews](https://nexterwp.com/nexter-blocks/blocks/wordpress-google-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — embed live [wordpress google reviews plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-google-reviews/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) on any page — auto-updated from your Google listing
+* [Image Gallery](https://nexterwp.com/nexter-blocks/listing/wordpress-image-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress image gallery plugin](https://nexterwp.com/nexter-blocks/listing/wordpress-image-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with grid, masonry, metro, and carousel layouts with lightbox
+* [Video Gallery](https://nexterwp.com/nexter-blocks/listing/wordpress-video-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress video gallery plugin](https://nexterwp.com/nexter-blocks/listing/wordpress-video-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with category filters and an inline lightbox player
+* [Google Reviews Badge](https://nexterwp.com/nexter-blocks/blocks/wordpress-google-badge/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Google & Facebook Reviews Wall](https://nexterwp.com/nexter-blocks/blocks/wordpress-reviews-wall/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Facebook Reviews Badge](https://nexterwp.com/nexter-blocks/blocks/wordpress-facebook-badge/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Instagram Feed](https://nexterwp.com/nexter-blocks/blocks/wordpress-instagram-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [YouTube Feed](https://nexterwp.com/nexter-blocks/blocks/wordpress-youtube-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Vimeo Feed](https://nexterwp.com/nexter-blocks/blocks/wordpress-vimeo-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Multi Social Feed](https://nexterwp.com/nexter-blocks/blocks/wordpress-multi-social-feed/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Social Sharing Icons](https://nexterwp.com/nexter-blocks/blocks/wordpress-social-sharing-icons/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Image Carousel](https://nexterwp.com/nexter-blocks/listing/wordpress-image-carousel/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Image Masonry](https://nexterwp.com/nexter-blocks/listing/wordpress-image-masonry/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Image Metro](https://nexterwp.com/nexter-blocks/listing/wordpress-image-metro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Image Grid](https://nexterwp.com/nexter-blocks/listing/wordpress-image-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Video Grid Gallery](https://nexterwp.com/nexter-blocks/listing/wordpress-video-grid-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Video Masonry Gallery](https://nexterwp.com/nexter-blocks/listing/wordpress-video-masonry-gallery/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Video Carousel](https://nexterwp.com/nexter-blocks/listing/wordpress-video-carousel/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Video Metro](https://nexterwp.com/nexter-blocks/listing/video-metro-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= WooCommerce Blocks =
+
+* [WooCommerce Product Grid](https://nexterwp.com/nexter-blocks/listing/wordpress-product-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — fully styled [wordpress woocommerce blocks](https://nexterwp.com/nexter-blocks/listing/wordpress-product-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) with custom layouts beyond the default WooCommerce templates
+* [Product Carousel](https://nexterwp.com/nexter-blocks/listing/wordpress-product-carousel/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Masonry](https://nexterwp.com/nexter-blocks/listing/wordpress-product-masonry/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Metro](https://nexterwp.com/nexter-blocks/listing/wordpress-product-metro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Listing](https://nexterwp.com/nexter-blocks/listing/wordpress-product-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Taxonomy Category & Tags Listing](https://nexterwp.com/nexter-blocks/builder/wordpress-taxonomy-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= WooCommerce Store Builder Blocks =
+
+Build the entire store in the block editor: 27 dedicated blocks across the single product page, cart, checkout, order, thank-you page, and account. [See the full WooCommerce Store Builder demo](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks).
+
+* Single Product Page: [Single Product Image](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Pricing](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Rating](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Stock](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Meta](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Review](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Single Product Tab](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Add to Cart](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Cart & Mini Cart: [Cart Table](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Cart Total](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Mini Cart](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Apply Coupon](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Free Shipping Progress Bar](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Checkout: [Checkout Login](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Billing Address](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Shipping Address](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Additional Information](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Payment Method](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Order Review](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Order, Thank You & My Account: [Order Confirmation](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Order Payment](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Thank You Order Details](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Thank You Address](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [My Account](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+* Catalog & Conversion: [Product Quick View](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Compare](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Product Wishlist](https://nexterwp.com/nexter-blocks/builder/woocommerce-store-builder-for-wordpress/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Team Members =
+
+* [Team Member](https://nexterwp.com/nexter-blocks/listing/wordpress-team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — [wordpress team members plugin](https://nexterwp.com/nexter-blocks/listing/wordpress-team-members/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) block — photos, bio, role, and social profile links
+* [Team Members Grid](https://nexterwp.com/nexter-blocks/listing/wordpress-team-members-grid/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Team Members Carousel](https://nexterwp.com/nexter-blocks/listing/wordpress-team-members-carousel/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Header, Mega Menu & Navigation (Pro) =
+
+* [Horizontal Mega Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-horizontal-mega-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Vertical Toggle Mega Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-vertical-toggle-mega-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Vertical Mega Menu](https://nexterwp.com/nexter-blocks/builder/wordpress-vertical-mega-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Sticky Header Scrolling Effect](https://nexterwp.com/nexter-blocks/builder/wordpress-header-effects/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Nested Sticky Header](https://nexterwp.com/nexter-blocks/builder/nested-sticky-header-effect/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Sticky Color Change on Scroll](https://nexterwp.com/nexter-blocks/builder/sticky-header-color-change-on-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Sticky Fixed Header](https://nexterwp.com/nexter-blocks/builder/sticky-fixed-header/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Change Header Height on Scroll](https://nexterwp.com/nexter-blocks/builder/change-header-height-on-scroll/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Transparent Sticky Header](https://nexterwp.com/nexter-blocks/builder/transparent-sticky-header-effect/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Header Menu Logo on Hover](https://nexterwp.com/nexter-blocks/builder/change-header-menu-logo-on-hover/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Shape Dividers](https://nexterwp.com/nexter-blocks/extras/wordpress-shape-dividers/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+= Login, Registration & Membership Forms =
+
+* [Login Form](https://nexterwp.com/nexter-blocks/blocks/wordpress-login-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — a fully styled [wordpress login form plugin](https://nexterwp.com/nexter-blocks/blocks/wordpress-login-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) experience as a Gutenberg block — brand-consistent, no shortcodes
+* [Registration Form](https://nexterwp.com/nexter-blocks/blocks/wordpress-registration-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Password Reset Form](https://nexterwp.com/nexter-blocks/blocks/wordpress-password-reset-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Mailchimp Form](https://nexterwp.com/nexter-blocks/blocks/wordpress-mailchimp-form/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Blog Builder](https://nexterwp.com/nexter-blocks/builder/wordpress-blog-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [Custom Dynamic Post Listing](https://nexterwp.com/nexter-blocks/builder/wordpress-custom-post-listing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
+
+== 🔍 Our Other Products ==
+
+* [Nexter Extension](https://nexterwp.com/nexter-extension/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — 50+ site tools: Security, SMTP, Image Optimizer (WebP/AVIF), Theme Builder, Code Snippets, Performance
+* [The Plus Addons for Elementor](https://theplusaddons.com/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — 120+ All-in-One widgets for Elementor
+* [NexterWP Theme](https://nexterwp.com/nexter-theme/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Ultra-light, FSE-ready starter theme. Zero jQuery
+* [UiChemy — Figma to Gutenberg Converter](https://uichemy.com/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — Convert Figma designs to editable Gutenberg blocks
+* [WDesignKit](https://wdesignkit.com/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) — 1000+ Templates, Cloud Block Storage, Gutenberg Block Builder
 
 == Installation ==
 
@@ -230,552 +232,253 @@ We respect your privacy, we do not collect or store any information without your
 
 <h3>☑️ 5 Steps for Installation </h3>
 1. Go to <strong>‘Plugins’</strong> option in your dashboard and select <strong>'Add New'</strong>
-2. Search for <strong>'The Plus Addons for Gutenberg'</strong> and install it
-3. Now You will have all Blocks available in your Block Library. You can easily add them using the ‘Add Block’ button in your page editor.
-4. You may enable/disable Blocks from The Plus Settings from Dashboard.
-5. Congratulation, Now your site is ⚡ SUPERCHARGED, Get ready to build amazing websites
-
-<h3>👉 <a href="https://youtu.be/watch?v=KYiWUOA7LWs"> Watch this Quick Installation Guide under ⏱️ 60 Seconds</a></h3>
-
-<em> For Elementor Page Builder, check <a href="https://wordpress.org/plugins/the-plus-addons-for-elementor-page-builder/">The Plus Addons for Elementor</a></em>
+2. Search for <strong>'Nexter Blocks'</strong> and install it
+3. Now You will have all the Blocks available in your Block Library. You can easily add them using the ‘Add Block’ button in your page editor.
+4. You may enable/disable Blocks from Nexter Dashboard.
+5. Congratulations, Now your site is ⚡ SUPERCHARGED, Get ready to build amazing websites
 
 == Frequently Asked Questions ==
 
-= What Themes are supported with The Plus Addons for Block Editor ? =
+= Will 90+ blocks slow down my site? =
 
-We have designed the blocks in compatibility with all popular themes out there, and we have made tags and CSS structure in a manner so that you can enjoy designing websites without any design hassles.We have tested with Kadence Theme, Blocksy Theme,  Astra Theme, OceanWP Theme, GeneratePress Theme, Neve Theme
+No — and this is the most important thing to understand about how Nexter Blocks is built. Every block is a completely isolated module. When you disable a block in the Nexter dashboard, it loads zero CSS and zero JavaScript on the front end. Only enabled blocks add any page weight at all. And because the entire plugin is built on Vanilla JS with no jQuery dependency, the overhead is a fraction of what comparable page builders add. One CSS file and one JS file load per page regardless of how many blocks you have enabled.
 
-However, we recommend having our dedicated powerful [Nexter Theme](https://nexterwp.com/), which gives you Advanced WordPress Page Builder, Header Footer Builder, WooCommerce Builder, 2FA, Page duplicator, Google reCAPTCHA, Change Wp-Admin, Branded WordPress login and much more. [Check full feature list](https://nexterwp.com/features/)
+= How does the built-in AI work? =
 
-= Will so many Blocks slow down my website? =
+Nexter Blocks connects directly to ChatGPT (OpenAI) and Gemini. You choose your preferred AI model in the AI settings dashboard inside your WordPress admin. AI credits are included with the Pro plan — no separate API key required for Pro users. The AI generates content, images, and full section auto-fills entirely inside the Gutenberg block editor without switching to any external tool or browser tab.
 
-Absolutely not! Performance is our top most priority with rich features.Our advanced asset delivery method makes sure only 1 CSS and 1 JS file is loaded dynamically for each page, regardless or any no. of blocks you use.
+= Why Nexter Blocks instead of a standalone page builder? =
 
-Moreover, we bring the 1st unused block scanner inside addon, where you can disable all the non-used Gutenberg blocks in 1 click, this way you can be rest assured that no extra code is loaded on your website.
+Standalone page builders like Elementor, Beaver Builder, and Divi replace the native WordPress editor with a custom interface. Nexter Blocks extends the native Gutenberg block editor — which means your content is portable, your editor stays standard, your site loads faster (no heavy page builder wrapper), and everything is compatible with the Full Site Editor direction WordPress is heading. You get a better page builder experience while staying inside the native editor.
 
-= Why should i use The Plus Addons for Block Editor (Gutenberg) ?=
+= Does it work with my theme? =
 
-If you're tired of activating multiple plugins for every small feature, or feel frustrated of limited features from other blocks, then The Plus Addons for Block Editor(Gutenberg) is your perfect plugin, with curated 85+ blocks you can be rest assured of making full fledge website with great design & performance.
+Compatible with Nexter Theme, Astra, Kadence, Blocksy, GeneratePress, OceanWP, Neve, Hello Elementor, and all major block-based and classic themes. Also compatible with the Full Site Editor. [Nexter Theme](https://wordpress.org/themes/nexter/) is recommended for best combined performance.
 
-Any questions? [Reach us here](https://store.posimyth.com/get-support/tpag/)
+= Does it work with WooCommerce? =
 
-=Do you have a Premium version of plugin?=
+Yes. WooCommerce Product Grid, Carousel, Masonry, and Metro blocks give you complete design control over product listings. The Dynamic Post Grid Builder supports WooCommerce custom post types. Dynamic Content (Pro) pulls WooCommerce meta fields into any block. Login, Registration, and Password Reset form blocks are WooCommerce account-compatible.
 
-Yes, we do have a Premium version of the plugin which gives you more 35+ blocks. [View All](https://theplusblocks.com/plus-blocks/)
+= Can I build popups without a separate popup plugin? =
 
-Our FREE plugins comes with 26 FREE blocks and 15 FREEMIUM Blocks, in all you get 41 Blocks for FREE. 
-But to unlock the complete feature, we suggest upgrading to [PRO](https://theplusblocks.com/pricing/)
+Yes. The built-in [Popup Builder](https://nexterwp.com/nexter-blocks/builder/wordpress-popup-builder/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) supports 6 popup types, 10+ trigger conditions (including exit intent, scroll depth, time delay, and click), and 16+ display rules. Every popup is designed inside the Gutenberg editor itself — no separate popup plugin, no shortcodes.
 
-[Compare FREE Vs PRO blocks](https://theplusblocks.com/free-vs-pro/)
+= Can I build a mega menu without a separate plugin? =
 
-= Does the blocks works with WooCommerce? =
+Yes. The [Mega Menu Builder](https://nexterwp.com/nexter-blocks/builder/wordpress-mega-menu/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) supports horizontal and vertical mega menus with full Gutenberg block content inside every dropdown panel — columns, icons, images, CTAs. No separate mega menu plugin required.
 
-Yes, we have dedicated blocks for WooCommerce product listing with Search & Filters, and very soon we will be having dedicated WooBuilder using which you can customize checkout, cart, product single page and more.
+= Does it support ACF and custom post type dynamic content? =
 
-= I am unable to find a block in Gutenberg Panel, How to enable them? =
+Yes. Dynamic Content (Pro) pulls live field data from ACF, Toolset, Pods, and native WordPress custom fields into any block on any page. The Custom Dynamic Post Listing builder creates fully custom layouts for any post type or CPT with drag-and-drop skin control.
 
-If you're unable to find any block in the Gutenberg backend panel, please ensure they are enabled from backend.
-Visit The Plus Settings → Plus Blocks → Turn on the Toggle for the block you wish to use
+= Does it support WPML, RTL, and multisite? =
 
-Facing issue? [Get Support](https://store.posimyth.com/get-support/tpag/)
+Yes — fully compatible with WPML for multilingual sites, right-to-left languages, and WordPress multisite networks. The plugin is security-audited by Patchstack.
 
-= I am facing issue, how to reach you guys? =
+= How do I enable a block I cannot find in the editor? =
 
-First of all, we apologize for any inconvenience caused while using the plugin. If you require any assistance or help while using the plugin, you can reach our team at official WordPress.org Support of our plugin - [Here](https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/) or leave a message to our team from our [Get Support Page](https://store.posimyth.com/get-support/tpag/)
+Go to Nexter, Blocks in your WordPress dashboard and toggle the block on. It appears in the block inserter immediately. Disabled blocks load no code on the front end, so you can enable and disable freely without affecting site performance.
 
-We would get back you typically under 24 working hours.
+= Is there a Pro version? =
 
-= Can i use this for my client's website?=
+Yes. [Compare Free vs Pro](https://nexterwp.com/free-vs-pro/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks) | [See Pricing](https://nexterwp.com/pricing/?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks). Pro includes 45+ additional blocks, AI credits, dynamic content, display conditions, WooCommerce blocks, gallery layouts, and all advanced animation and header effects.
 
-Yes, you can use this plugin on your client website or any project. Thats why our PRO version comes with white label option using which you can brand the plugin under your agency name, and your client will never name the name of The Plus Addons for Gutenberg
+= Where can I suggest new features or vote on the roadmap? =
 
-[Learn More about Branding](https://theplusblocks.com/plus-extras/white-label-branding/)
+[Submit and vote on the public roadmap](https://roadmap.nexterwp.com/boards/feature-requests?utm_source=wordpress&utm_medium=readmepage&utm_campaign=nexterblocks)
 
-= Will this work with other page builders like Elementor, Beaver? =
+= How do I report a security vulnerability? =
 
-The Plus Addons for Block Editor (Gutenberg) is designed with work only with default WordPress editor, we do not support any other page builder.
-For Elementor, we have a separate addon with very similar features, [Check The Plus Addons for Elementor](http://theplusaddons.com/)
-
-= Can i use this with other Block plugins like Spectra, Stackable, Ultimate Blocks, Kadence Blocks etc.? =
-
-Yes, you can use our blocks with any 3rd party block addon without any conflicts, we perform multiple test to make sure you enjoy a smoother flow. But it's highly less likely, you will feel the need to install any other addon once you use The Plus Addons for Block Editor, which comes with the highest and most customizable blocks for WordPress.
-
-Still if you feel any feature missing or have an idea, you can always share us on our Roadmap [Request Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
-
-= Do you have prebuilt website templates build using The Plus Addons for Gutenberg blocks? =
-
-At present, you can use our [Live Cross Domain Feature](https://theplusblocks.com/plus-extras/live-copy-paste/) to copy any design from our website + you also get access to 300+ UI Blocks 14+ website template build using our blocks. [Check Templates](https://theplusblocks.com/plus-design/)
-
-Soon we will be launching our dedicated product [WDesignKit](https://wdesignkit.com/) with 100s of prebuild full-fledge Gutenberg websites, which you can import in few clicks. Make sure to check that :)
-
-=I have an idea, where can i request new feature?=
-
-Thank you so much for showing interesting in shaping the feature of The Plus Addons for Gutenberg, you can always suggest your great ideas on our Roadmap. [Suggest Feature](https://roadmap.theplusblocks.com/boards/feature-requests)
-
+Via Patchstack Vulnerability Disclosure: https://patchstack.com/database/vdp/the-plus-addons-for-block-editor
 
 == Screenshots ==
 
-1. All-in-One WordPress 85+ Gutenberg Blocks Collections
-2. Horizontal & Vertical Mega Menu Builder
-3. Popup, Modal & Off Canvas Builder for Sale & Advertisement
-4. Advanced Table of Contents with Sticky Mode for Sidebar
-5. Image & Video Gallery (Grid, Carousel, Masonry) with Ajax Filters
-6. WooCommerce Product Ajax Category Filters
-7. Facebook, Instagram, Twitter, YouTube, Vimeo Feeds
-8. Responsive Data Tables with Search, Sort & Filters
-9. Most Advanced Carousel Slider with Remote Connection with Accordion, Tabs, etc.
-10. Real-time Live Ajax Search for Blogs, Woo Products, Dynamic Listing & Filters
-11. Facebook & Google Reviews with 1 Click API Generation
+1. All-in-One WordPress 90+ WordPress Blocks Collections
+2. 1000+ Ready to Use WordPress Templates & Sections
+3. Horizontal & Vertical Mega Menu Builder
+4. Popup, Modal & Off Canvas Builder for Sale & Advertisement
+5. Login Form, Register Form & Forgot Password Form Maker
+6. Facebook, Instagram, Twitter, YouTube, Vimeo Feeds
+7. Image & Video Gallery (Grid, Carousel, Masonry) with Category Filters
+8. Advanced Dynamic Display & Visibility Controls for Blocks
+9. Responsive Data Tables with Search, Sort & Filters
+10. Most Advanced Carousel Slider with Remote Connection with Accordion, Tabs, etc.
+11. Real-time Live Ajax Search for Blogs, Woo Products, Dynamic Listing & Filters
+12. Go Limitedness with Nexter WordPress Gutenberg Blocks
+
+== External services ==
+
+Nexter Blocks may connect to external services only when the related feature is enabled:
+
+* **api.posimyth.com** — usage analytics. Off by default; submitting the plugin deactivation feedback form also sends it, even when sharing is off. [Terms](https://store.posimyth.com/terms-conditions/) · [Privacy](https://store.posimyth.com/privacy-policy/) · [what's shared](https://nexterwp.com/docs/data-sharing/)
+* **theplusaddons.com** — fetches templates and social review data. [Terms](https://store.posimyth.com/terms-conditions/) · [Privacy](https://store.posimyth.com/privacy-policy/)
+* **instagram.com** — embeds Instagram content when an Instagram block is used. [Terms](https://help.instagram.com/581066165581870) · [Privacy](https://privacycenter.instagram.com/policy)
+* **connect.facebook.net** — Facebook SDK for sharing and embedding Facebook content when a Facebook block is used. [Terms](https://www.facebook.com/terms.php) · [Privacy](https://www.facebook.com/privacy/policy/)
+* **maps.google.com** — displays maps and directions, using your own Google Maps API key. [Terms](https://cloud.google.com/maps-platform/terms) · [Privacy](https://maps.google.com/intl/en-US/policies/privacy/archive/20171002/)
+* **player.vimeo.com** — embeds Vimeo videos when a Vimeo block is used. [Terms](https://vimeo.com/terms) · [Privacy](https://vimeo.com/privacy)
+* **api.openai.com** — AI content, using your own OpenAI API key. [Terms](https://openai.com/policies/terms-of-use/) · [Privacy](https://openai.com/policies/privacy-policy/)
+* **generativelanguage.googleapis.com** — AI content, using your own Gemini API key. [Terms](https://policies.google.com/terms) · [Privacy](https://policies.google.com/privacy)
+
 
 == Changelog ==
-= 3.1.2 = 22 August 2023
-- Added : Count Down : All Styles in Free Block.
-- Performance : On Demand Assets : Patterns CSS Loading Bug Fix
-- Compatibility : Container : Twenty Twenty-Three Theme Full Width Compatibility
-- Menu : The Plus Settings : "Reusable Blocks" Rename to "Patterns"
-- Fix : SVG is Creating invalid html : Bad value to none for attribute role on element object.
 
-= 3.1.1 = 16 August 2023
-- Compatibility : WordPress 6.3 Further Compatibility Revisions
-- Compatibility : Gutenberg plugin 16.3.0.
-- Compatibility : FSE Theme : Attempt Block Recovery All TPAG Blocks Resolved
-- Fix : Breadcrumbs : Letter Limit Bug
+### View Complete Changelog at [changelog.nexterwp.com](https://roadmap.nexterwp.com/en/changelogs)
 
-= 3.1.0 = 10 August 2023
-- Compatibility : WordPress Version 6.3
-- Added : Carousel Anything : Auto Scroll option in Carousel
-- Added : Media Listing : Auto Scroll option in Carousel
-- Added : Post Listing : Auto Scroll option in Carousel
-- Added : Product Listing : Auto Scroll option in Carousel
-- Added : InfoBox Carousel : Auto Scroll option in Carousel
-- Added : Flipbox : Auto Scroll option in Carousel
-- Added : Testimonials : Auto Scroll option in Carousel
-- Added : Team Members : Auto Scroll option in Carousel
-- Added : Social Feed : Auto Scroll option in Carousel
-- Added : Social Reviews : Auto Scroll option in Carousel
-- Added : Blockquote : Icon Position and Author Typography Option Added
-- Added : Info box : Icon gradient color option added
-- Added : Social Icons : Style-3 Icon Width Option Added
-- Revamped : Creative Image : Converted in Vanilla JS for Top notch performance.
-- Revamped : Count Down : Made it jQuery Free and converted in 100% Vanilla JS for Top notch performance.
-- Revamped : Post Image : Converted in Vanilla JS for Top notch performance.
-- Revamped : Search Bar : Converted in Vanilla JS for Top notch performance.
-- Revamped : Social Feed : Converted in Vanilla JS for Top notch performance.
-- Revamped : Social Review : Made it jQuery Free and converted in 100% Vanilla JS for Top notch performance.
-- Compatibility : MemberPress Courses : CSS Load Compatible
-- Compatibility : GetWid Plugin : Backend Error Bug Fix.
-- Compatibility : WP Grid Builder Plugin : Backend Error Bug Fix.
-- Compatibility : Kadence Shop Kit : WooCommerce Templates Kadence
-- Compatibility : Gutenberg HTML Anchor Tag Compatibility in Container & Heading Title block
-- Compatibility : WordPress Version 5.7
-- Compatibility : Gutenberg Standalone Plugin : V13.6.0 compatible
-- Update : Container : Improvement for Backend and Frontend Lookalike Setup
-- Fix : Testimonial : Masonry Layout Issue Front End
-- Fix : Info Box : Title & Description Rich Text Bug
-- Fix : TPAG Blocks : On Page Refresh block_id Change Bug Fix
-- Fix : Performance : On Demand Assets Bug Fix
-- Fix : Performance : Smart Optimization Site Editor Template Parts CSS Bug Fix
+= 5.0.18 = 17 Dec 2026
+- Security Fix: Countdown expiry redirect now only follows http/https URLs, and only countdowns rendered by the block are started.
+- Security Fix: Video – Vimeo ID and player color are now escaped and validated before output.
+- Security Fix: Stylist List and Heading Title – data attributes are now quoted and escaped, and Heading Title animation effect values are filtered.
+- Security Fix: Post Comments – shortcodes typed into a comment author name or body are no longer executed.
+- Security Fix: Code Highlighter – copy, copied and download button text and icon classes are now escaped before being shown.
+- Security Fix: Search Bar – the custom "nothing found" message is now escaped before it is shown.
+- Improvement: Security hardening across block output.
 
-= 3.0.4 = 18 July 2023
-- Fix : Block Context Error Bug Fix
+= 5.0.17 = 15 Dec 2026
+- Security Fix: Pattern (reusable block) loading no longer returns password-protected patterns to visitors who cannot edit them.
+- Security Fix: Cross-site copy/paste media import is limited to image files and to users who can upload files.
+- Security Fix: Author details in REST responses are only exposed to users allowed to see them.
+- Security Fix: Blockquote icon class is now sanitised before output.
+- Improvement: Search Bar results never list password-protected posts.
+- Fix: Accordion item with a Unique ID now opens when its link (#id) is used, on page load and on the same page.
+- Improvement: Security hardening across pattern loading, media import and block output.
+- Security Fix: Additional output escaping hardening in Info Box, Search Bar, Breadcrumbs and Post Title, and stricter input filtering for AI Abilities block settings.
 
-= 3.0.3 = 17 July 2023
-- Added : Info Box : Carousel Option
-- Added : Global Options : Gradient Color Field
-- Added : Global Options : Disable Global options Completely - No Assets will be loaded on Frontend - #7790
-- Compatibility : MemberPress Courses : Courses and Lessons Page Compatibility
-- Fix : Search Bar : On First load Results Visibility Bug
-- Fix : FSE Theme Editor : All Plus Blocks Advanced Tab : Custom CSS Field Bug
-- Fix : Carousel Option : Arrow Responsive Bug
+= 5.0.16 = 10 Dec 2026
+- Improvement: Post Listing – Pagination on blog, archive and search pages now uses a per-block query (?tpgb-page-<block id>=N) when the block's Posts Per Page differs from Settings > Reading, so it paginates correctly.
+- Fix: Button – Animated content inner width now fills the button.
+- Fix: Container – Grid Column Gap and Row Gap sliders now accept lower values: px 0–1600, % and vw 0–100.
+- Fix: Spacing controls – rem values are now saved and output correctly.
+- Fix: Dashboard – Free Shipping Progress Bar now appears in the WooCommerce block list.
+- Fix: Code Highlighter – No longer crashes in the editor when a saved page is reopened.
+- Security Fix: Search Bar front-end search now only applies public, searchable post types from the URL, and the result template is limited to Patterns / Nexter templates.
+- Security Fix: Social Embed YouTube iframe source is validated and output as a quoted, escaped URL.
+- Security Fix: Video player lazy-load iframe now copies only allowlisted attributes and accepts only https YouTube / Vimeo sources.
+- Security Fix: Carousel auto-sync now clicks dots only on genuine Nexter remote elements.
 
-= 3.0.2 = 04 July 2023
-- Added : Container : New Property Align Item normal & Justify content Space Evenly Options add.
-- Added : Container : Add Reverse Column Options with Responsive.
-- Added : Info box : Add Padding Option for Title and Description
-- Added : Search Bar : Add Option for Selected Taxonomy All result on load
-- Added : Social Icons : Add Padding Option for Style-1, Style-2 and Style-14
-- Fix : Container : Equal Column Bug Fix in Backend
-- Fix : Post Meta : Dynamic Field Bug Fix
-- Fix : Social Feed : Post URL Bug Fix
-- Fix : Core Blocks : RSS, Archives, Latest Comments, Tag Cloud Bug Fix
-- Fix : More Improvement and Bug Fix
+= 5.0.15 = 7 Dec 2026
+- Security Fix: Search Bar result template now only renders Patterns / Nexter templates and only searches public post types.
+- Security Fix: Carousel (Splide) options from data-splide are now sanitized to prevent script injection.
+- Security Fix: Form block now escapes field names/values in responses and emails, and validates From / Reply-To / Cc / Bcc headers.
+- Security Fix: Tooltip content in Social Icons and Stylist List is now rendered as plain text, and Countdown labels are escaped.
+- Security Fix: Testimonials column values are validated and Post Meta read-time prefix is sanitized.
+- Fix: Templates – A published page or post used as a template (for example through the [tpgb-reusable] shortcode) shows to logged-out visitors again. It was empty for them in 5.0.14.
+- Fix: Search Bar – Searching no longer returns a server error when the page is served from cache and its security token has expired.
+- Improvement: Carousel – The Free carousel script (post-splide.js) was rewritten to match Pro: Carousel Remote and connected blocks (Accordion, Tabs & Tours, Process Steps, Interactive Circle Info, Scroll Navigation) are handled in the same script, and Splide extensions now load only when Auto Scroll is on.
 
-= 3.0.1 = 19 June 2023
-- Added : Post Meta Info : Post Reading Time Add Option & Custom Meta Field Repeater Option Add
-- Component : Range Field : Unit Value bug fix
-- Update : The Plus Settings : On Boarding Process update text
-- Fix : More Improvement and Bug Fix
+= 5.0.14 = 4 Dec 2026
+- Fix: Container – Boxed Width range now accepts the full value range (up to 1600px, 100% in percent units) instead of stopping at a low limit.
+- Fix: Button – Max Width range no longer caps early; limits now follow the selected unit (px / %).
+- Fix: Flex Basis controls (Container / Flex settings) – slider and typed values now respect per-unit limits.
+- Security Fix : Display Rules : Blocks hidden by display rules no longer appear in REST API responses, post excerpts or feeds.
+- Security Fix : Social Reviews : "Show More" / "Show Less" text is now sanitized and displayed as plain text.
+- Improvement: Range control now supports optional per-unit min/max limits. Existing controls are unchanged.
+- Improvement: WordPress 7.2 compatibility.
 
-= 3.0.0 = 17 June 2023
-- Added : Progress Tracker : New Block
-- Added : Reusable Block : Add Shortcode Support.
-- Added : The Plus Settings : On Boarding Process
-- Update : Remove All Block Title "TP" word
-- Update : Components : Responsive Mode Change Unit value (px to em) Range Slider and Dimension Fields
-- Fix : External Form Styler : Container block Bug
-- Fix : Social Feed : Feed Image URL change to Feed Post URL
-- Fix : Tab Tours : CSS Bug
-- Fix : More Improvements and Bugs Fixed
+= 5.0.13 = 1 Dec 2026
+- Improvement : AI Abilities : Updated the Process Steps ability text and the typography skill guidance (settings override replaces the whole group).
+- Improvement : Admin : Added the Cyber Monday sale notice.
 
-= 2.0.7 = 30 May 2023
-- Improved : Plus Paste : Live Copy to Paste Content Import Media Improvements
-- Added : TP Button : Add Fancy Box Popup options.
-- Added : TP Search Bar : Reusable Block layout for search result
-- Compatibility : TP Post Image : Background Compatible With TP Container.
-- Revamped : TP Heading Title : Made it jQuery Free and converted in Vanilla JS for Top notch performance.
-- Revamped : TP Progress Bar : Progress type Made it jQuery Free and converted in Vanilla JS for Top notch performance.
-- Revamped : TP Smooth Scroll : Made it jQuery Free and converted in Vanilla JS for Top notch performance.
-- Fix : TP Heading Title : Title Limit Bug Fix
-- Fix : TP Social Icons : Tooltip JS Bug Fix
+= 5.0.12 = 30 Nov 2026
+- Fix : Form : Fields inserted through AI abilities (MCP) now render on the frontend and validate in the editor.
+- Fix : Tabs & Tours : A link to a tab's Unique ID (for example #testing3) now opens that tab, and the URL hash stays in sync with the open tab.
+- Fix : AI Abilities : Fixed a possible fatal error when Free and Pro both load the typography skill.
+- Improvement : AI Abilities : Added a Process Steps ability and a WooCommerce skill.
+- Improvement : AI Abilities : Updated the image-to-page, performance and typography skill guidance.
+- Improvement : Dashboard : Template count text updated to 1600+, with new WDesignKit install and activate messages.
+- Fix : Post Listing : Pagination no longer shows an empty last page when Offset Posts is used.
+- Fix : Post Listing : The NEXT link in standard pagination now shows on pages where the block is not the main query.
+- Fix : Creative Image : A linked image no longer gets a fixed "Creative Image" aria-label that replaced the image alt text. The label is now added only when you set one.
 
-= 2.0.6 = 12 May 2023
-- Update : TP Post Content : Bug fix
-- Component : Repeater : Bug fix
+= 5.0.11 = 17 Nov 2026
+- Security: Restricted button-preset create/update/delete abilities to administrators and sanitized preset values written to the generated CSS.
 
-= 2.0.5 = 11 May 2023
-- Added : TP Info Box : Dynamic Heading Tag option for Title and Description Fields
-- Added : TP Data Table : Responsive Column Width Option for Table Header
-- Added : TP Search Bar : Disable option for Input Search Field
-- Compatibility : Polylang plugin : Site Editor Templates
-- Compatibility : WP Rocket : Generate Cache Exclude Dynamic CSS
-- Revamped : TP External Form Styler : Made it jQuery Free and converted in Vanilla JS for Top notch performance.
-- Deprecated : TP External Form Styler : Caldera Form Style Options deprecated
-- Fix : Caching : On Demand Assets Cache bug fix template load
-- Fix : Caching : Smart Optimized bug fix
-- Fix : Responsive CSS Bug Fix
+= 5.0.10 = 16 Nov 2026
+- Improvement: Search Bar now shows a styled "no results" message and a fallback list when nothing matches.
+- Improvement: Search Bar results for ACF / custom-field searches now follow the matched order.
+- Improvement: Tabs / Tours can now open the matching tab from a URL anchor (#hash).
+- Improvement: Accordion items now include role="presentation" for better screen-reader output.
+- Improvement: Social Feed error and label text is now translatable.
+- Improvement: Page CSS cache is now cleared when a page or post is saved, on both block and classic themes.
+- Improvement: Smaller RTL stylesheet transitions, matching the LTR styles for smoother rendering.
+- Fix: Per-post CSS files are now deleted when a post is deleted, so they no longer pile up in uploads.
+- Fix: Default image URLs in block settings that showed as broken because of an unresolved asset path.
+- Fix: Typography control in the editor could throw a JavaScript error when no value was set.
+- Fix: Social Feed / Reviews showed an incorrect username fallback when the name was missing.
+- Fix: Template/widget API request could end in a PHP fatal error instead of returning a proper error message.
+- Security: Widget API now validates widget name and ID and rejects empty or path-style values.
+- Fix: AI / MCP abilities no longer break escaped characters (backslashes, JSON) when saving block content, and page inspection results are no longer served from cache.
 
-= 2.0.4 = 13 April 2023
-- Added : TP Data Table : Table Header Alignment Option
-- Fix : TP Container : Front End Tag Bug Fix
-- Fix : Frontend Preview : Global Load CSS Bug Fix
-- Fix : Backend Responsive Bug Fix
-- Fix : Responsive Device Page Crash Bug Fix
-- Fix : More Improvements and Bugs Fixes
+= 5.0.9 = 28 Oct 2026
+- Added : Cookie Consent : New GDPR/CCPA cookie banner block with consent categories, a preferences modal, and a privacy policy link — renders through Nexter Extension's consent engine.
+- Fixed : Theme Builder : Theme Builder menu item now opens the Theme Builder screen correctly.
 
-= 2.0.3 = 03 April 2023
-- Added : TP Search Bar : Query Include/Exclude terms from search result
-- Added : TP Pricing List : Add RichText for Price Field
-- Added : Social Review : Add Disable option for Social Icon and Profile
-- Compatibility : FSE Block Theme
-- Compatibility : WordPress 6.2
-- Compatibility : TP Container : GeneratePress Theme
-- Fix : Gravity Form : Display Rules Bug
-- Fix : Frontend  Caching Performance code 80% Improvement
-- Fix : Backend Editor Reusable blocks use Loop Listing improve loading Performance Editor Side
-- Fix : Accordion : Minor JS Bug
-- Fix : More Improvements and Bugs Fixes
+= 5.0.8 = 23 Oct 2026
+- Added : Search Bar : No-results fallback — show suggested posts when a search returns nothing.
+- Improvement : Tabs & Tours : Keyboard arrow-key navigation and proper screen-reader roles.
+- Improvement : Accordion : Full keyboard support and screen-reader roles for headers and panels.
+- Improvement : Form : Required and error states are announced to screen readers, and focus moves to the first invalid field.
+- Improvement : Switcher : Toggle supports Enter/Space keyboard interaction and reports its on/off state.
+- Improvement : Stylist List : Item spacing can now be set to 0.
+- Fix : Breadcrumbs : Dynamic Field set on the Home Title now displays its value instead of raw code.
+- Fix : Search Bar : Added nonce protection and throttling to search requests.
+- Fix : Blocks Spacing : A spacing value set to 0 now applies correctly.
+- Fix : Controls : Number and slider fields now stay within their minimum and maximum limits.
+- Fix : Compatibility : Accordion, Tabs & Tours, Switcher, Flipbox, Infobox, and Form fields updated without breaking existing content.
+- Security : Multiple Blocks : Escaped dynamic data attributes to prevent XSS.
+- Improvement : Search Bar : Added nonce refresh and rate limiting for safer search and form requests.
+- Fix : Navigation Builder : Fixed a stored-XSS risk in mega-menu link text.
+- Fix : Countdown : Redirect URL is now sanitized for safe output.
+- Fix : Info Box : Fixed carousel settings not applying due to undefined values.
+- Fix : Social Embed : Twitter profile link now uses correct URL escaping.
+- Fix : Post Comment : Logout text is now safely escaped.
+- Fix : Creative Image, Flipbox, Testimonials, Post Image, Smooth Scroll : Fixed data attributes being output unescaped.
 
-= 2.0.2 = 14 March 2023
-- Compatibility: TP Container: Astra, Kadence, OceanWP, GeneratePress, Neve, Blocsy, BlockPress, and Twenty Twenty-Three Themes Testing, Improvement and Compatibility
-- Fix: TP Draw SVG: Firefox Browser CSS Bug
-- Compatibility: Kadence Pro Plugin: Latest V1.0.9 compatibility
+= 5.0.7 = 22 Sep 2026
+- Added : Block Widget Areas : Nexter blocks can now be used in block widget areas (Appearance → Widgets). Blocks placed there have no parent post, so a dedicated handler generates and caches their CSS.
+- Added : Dynamic CSS API : New generate_dynamic_css_blocks() method builds block CSS from parsed block markup instead of requiring a post ID.
+- Improved : Widgets Screen : The widgets screen now loads the wp-edit-widgets editor dependencies, which were previously skipped on that screen entirely.
+- Improved : CSS Caching : Widget-area block assets are merged into the element list before cache files are checked, so widget CSS is no longer missed on first render.
+- Fixed : RTL Slider Arrows : Outer slider arrows collapsed to one side in RTL layouts. Previous and next arrows now keep their intended outside positions.
+- Fixed : Search Bar : Relevance ordering (title matches ranked first) was silently discarded when Generic Filter or ACF-field search was enabled, falling back to default date ordering instead.
 
-= 2.0.1 = 13 March 2023
-- Fix : TP Social Reviews : Minor Bug
-- Fix : TP Post Listing : Minor Bug
+= 5.0.6 = 08 Sep 2026
+- Added : Form Builder : Conditional Logic — any field can watch another field and show or hide itself based on the answer, with six operators (is, is not, contains, doesn't contain, is empty, is not empty) across 12 field types, set from the block sidebar with no code.
 
-= 2.0.0 = 13 March 2023
-- Improved: Revamped CSS File Structures and made all assets condition based for all 100+ Blocks and Features to make assets lightweight and improve the performance of the site.
-- Update : Full Site Editing(FSE) : 100+ Blocks and Features : Improved for Compatibility
-- Improved: Revamped CSS & JS Generation Algorithm and Added Two Fresh options for Assets Generation. The first one is Smart Optimized, and the Second one is On Demand Assets Loading.
-- Accessibility: 100+ Blocks and Features: Aria Text and Accessibility related Updates based on Google Lighthouse
-- Update: 100+ Blocks and Features: Responsive Devices compatibility and improvements as required
-- Added: Delay Extra 3rd Party JS Option:  If enabled, It will delay heavy JS like Font Awesome Pro, Google Map, Lottie files and More in future.
-- Added: Defer CSS & JS: If enabled, It will load all CSS & JS of the page with defer method to render HTML Faster.
-- Added: Fluid Typography: Font Size with Clamp Option
-- Improved: Multi-Select Component for all Blocks
-- Update: All TPAG Blocks will be shown first in the Gutenberg Blocks Selection panel
-- Compatibility: LearnPress Initial Compatibility
-- Compatibility: Plus Extra: Display Rules Added Compatibility with selected other block plugins
-- Update: TP Accordions: Hover Triggers improved for responsive setup
-- Update: TP Tabs & Tours: Hover Triggers improved for responsive setup
-- Update: TP Progress Bar: Hover Triggers improved for responsive setup
-- Update: TP Social Feed: Carousel JS Improved to make it Responsive in Backend
-- Update: TP Post Listing: Carousel JS Improved to make it Responsive in Backend
-- Update: TP Testimonials: Carousel JS Improved to make it Responsive in Backend
-- Accessibility: TP Social Embed: aria-label Custom Text Option Added
-- Accessibility: TP Video: aria-label Custom Text Option Added
-- Accessibility: TP Creative Image: aria-label Custom Text Option Added
-- Accessibility: TP Number Counter: aria-label Custom Text Option Added
-- Accessibility: TP Site Logo: aria-label Custom Text Option Added
-- Accessibility: TP Button: aria-label Custom Text Option Added
-- Accessibility: TP Data Table: aria-label Custom Text Option Added
-- Accessibility: TP Tabs & Tours: aria-label Custom Text Option Added
-- Accessibility: TP Container - iFrame: aria-label Custom Text Option Added
-- Accessibility: TP Row: aria-label Custom Text Option Added
-- Accessibility: TP Social Feed: aria-label Custom Text Option Added
-- Update : FSE: TP Post Meta Info: Improved for Compatibility
-- Compatibility : Wp Fastest Cache Plugin : Purge cache compatibility after every page/post save.
-- Compatibility: W3 Total Cache Plugin : Purge cache compatibility after every page/post save.
-- Compatibility : WP Super Cache Plugin : Purge cache compatibility after every page/post save.
-- Added : TP Button: Option for Image
-- Update : Site Logo: Editor Side URL Disabled
-- Update : TP Image : Float Align Option Added
-- Fix: TP Post Content: Post Excerpt bug
-- Fix: TP Message Box: Front JS Bug
-- Fix : TP Post Listing: Post Excerpt bug Fix and JS Bug Fix
-- Fix: Many more bug fixes and Improvements
+= 5.0.5 = 20 Aug 2026
+- Added : MCP : WordPress 7.1 Abilities API support — every Nexter Blocks ability now sets the unified public exposure flag so abilities stay discoverable to AI/MCP clients on WordPress 7.1 and later.
+- Compatibility : Tested and confirmed compatible with WordPress 7.1.
+- Improvement : MCP : WordPress 7.1 execution-lifecycle support — input presets for faster block building, result caching for read-only abilities, and automatic page verification after inserts.
+- Improvement : Form Builder : Form email recipients, headers and action settings are now validated on the server for safer, more reliable submissions.
+- Improvement : Form Builder : Improved escaping of submitted values in the notification email.
+- Improvement : Performance & Cache : Added capability checks to the cache-clear actions so only authorized users can trigger them.
+- Improvement : Dashboard : Plugin and theme installation now uses the native WordPress API for more reliable installs.
+- Improvement : Search : Custom search result templates now render published content only.
+- Improvement : Core : Introduced a unique per-site key for encoding configuration data and added direct-access protection to plugin files.Fix : Cache : Fixed and optimized the transient cache-clear query.
 
-= 1.4.9 = 21 November 2022
-- Fix : Accordion : JS Bug Fixed and Improved
-- Fix : TP Breadcrumb : Dynamic CSS Frontend loading Bug
+= 5.0.4 = 14 Aug 2026
+- Added : MCP : "Get Site Fonts" ability — lists installed fonts and whether each will render on the front end.
+- Added : Global Block Style : Added an Edit option to load a saved style's values into the block so you can view and change them.
+- Added : Global Block Style : Added a Default option to set a style as the default for a block type — new blocks apply it automatically.
+- Improvement : MCP : Typography guide now resolves site/brand fonts via Get Site Fonts before building.
+- Update : Dashboard : Fresh design and new filters, browse ready-made website kits by category or AI Compatible right from the dashboard.
+- Improvement : right-to-left (RTL) support across every block, on both the front end and inside the Gutenberg editor.
+- Improvement : Global Block Style : Redesigned the panel and action buttons for a cleaner, clearer layout.
+- Improvement : Global Block Style : Refined the Sync popup and helper text so the options are easier to understand.
+- Fix : MCP : Installed fonts with no active variants are detected and reported instead of failing silently.
 
-= 1.4.8 = 17 November 2022
-- Added : TP Container : Add new Column Option
-- Added : TP Social Feed : Facebook Feed
-- Added : TP Social Review : Facebook Reviews
-- Added : TP Social Embed
-- Improved : TP Draw SVG : Revamped block by Converting jQuery To Javascript for Front End for better performance.
-- Fixed : TP External Form Styler Contact Form 7 Acceptance Field Bug
-- Fixed : TP Accordion : Front end JavaScript Bug
-- Fixed : Minor other bug fixes and Improvements.
+= 5.0.3 = 07 Aug 2026
+– Fix : Minor Bugs and Improvements.
 
-= 1.4.7 = 04 November 2022
-- Fixed : Cache Manager : On Demand Assets Caching fixed bugs
+= 5.0.2 = 27 July 2026
+– Security : Fixed Author+ Stored XSS via SVG upload (SVGs now restricted to trusted users and sanitized).
+– Security : Fixed Contributor+ Stored CSS Injection in the global CSS endpoint (now admin-only).
+– Fix : Minor Bugs and Improvements.
 
-= 1.4.6 = 04 November 2022
-- Added : Tp Accordion : Added inline Block Editor Option to add content to avoid multiple reusable blocks to create (For Performance)
-- Added : Tp Tabs & Tours : Added inline Block Editor Option to add content to avoid multiple reusable blocks to create (For Performance)
-- Improved : Tp Accordion : Revamped block by Converting jQuery To Javascript for Front End for better performance.
-- Improved : TP Message box : Revamped block by Converting jQuery To Javascript for Front End for better performance.
-- Improved : TP Stylish List : Revamped block by Converting jQuery To Javascript for Front End for better performance.
-- Improved : TP Social Icon : Revamped block by Converting jQuery To Javascript for Front End for better performance.
-- Improved : TP Row : Revamped block by Converting jQuery To Javascript for Front End for better performance.
-- Improved : Cache Manager : On Demand Assets Caching Improved and fixed few bugs
-- Compatibility : Improved some compatibility with Blocksy Theme
-- Compatibility : Basic Compatibility with HivePress WordPress Plugin
-- Fixed : Load Reusable Block CSS : Blocksy Content Template Front End Bug
-- Fixed : Tp Container : Padding Bug
-- Fixed : Minor other bug fixes and Improvements.
+= 5.0.1 = 20 July 2026
+– Update : Dashboard : WooCommerce Blocks Demo and Documentation URLs to the Dashboard Block List for easier access.
+– Fix : Minor Bugs and Improvements.
 
-= 1.4.5 = 15 September 2022
-- Update : Container block default Enabled
-
-= 1.4.4 = 14 September 2022
-- Added : TP Button
-- Added : TP Social Icon
-- Added : TP InfoBox
-- Added : TP Code Highlighter
-- Update : TP Post Listing : Option For Author Split Text
-- Compatibility : Astra Custom Layout Template CSS Load
-- Fix : TP External Form Styler : Bug
-- Fix : TP Container : Bug
-
-= 1.4.3 = 17 AUGUST 2022
-- Fix : TP Row Block to Convert TP Container Block default options bug fix
-
-= 1.4.2 = 17 AUGUST 2022
-- Compatibility : Rank Math : Filter for TOC List
-- Fix : TP Breadcrumbs : WooCommerce Product Category, Product Tag, Shop Page compatibility and more
-- Fix : Performance : Cache Manager Improvement
-
-= 1.4.1 = 04 AUGUST 2022
-- Fix : Readme Update
-- Fix : TP Container Bug
-
-= 1.4.0 = 04 AUGUST 2022
-- Added : TP Row : Convert to Container Option for Better Performance and Easy Migration
-- Added : TP Container Block
-- Added : TP Button : Width option
-- Added : TP Creative Image : Image Filter Effect for Normal and Hover
-- Added : TP Infobox : Border option for Image
-- Added : TP Search Bar : Alignment option
-- Added : Advance option : All Blocks : Position Absolute / Fixed
-- Added : TP BlockQuote : Custom BlockQuote Icon list
-- Added : TP BlockQuote : Change Icon Size Option
-- Added : TP Paragraph : Margin Padding Option for UL / OL
-- Added : Help/Description Fields in Components
-- Updated : TP External Form Styler : Spinner CSS Changes for Alignment.
-- Updated : Reusable Blocks Editing and Selection UX Improvement
-- Fix : TP Row : Stretch(Full Width) Bug
-- Fix : Reusable Block : On Save Bug Fix CSS Generate
-- Fix : TP Post Meta : Archive/Singular Pages Category Bug
-- Fix :  CSS/JS Assets Frontend Loading error Bug
-- Fix : Typography, Box Shadow, etc : All Popover Component Alignment bug
-- Compatibility : Genesis Custom Blocks Bug
-- Compatibility : Rank Math : TP Paragraph block
-- Compatibility : Rank Math : TP Data Table block
-- Compatibility : Rank Math : TP Pricing List block
-- Compatibility : Rank Math : TP Pricing Table block
-- Compatibility : Rank Math : TP Tab Tours block
-
-= 1.3.1 = 11 MAY 2022
-- Added : Settings : Plus Blocks : Scan and Disable Unused Blocks
-- Added : Settings : Performance : WordPress(Gutenberg aka Block Editor) Default Blocks Scan and Disable Unused Blocks
-- Update : URL Component : Added Custom Attribute option.
-- Fix : Blocksy Content template Dynamic CSS load Bug
-- Fix : Appearance : Widgets And Customizer : All The Plus Blocks Hidden in Widgets Area and Customizer Area
-- Fix : Post Listing : Display Category HTML Render add class.
-- Fix : Basic Blocks (TP Button, TP Heading, Pro Paragraph, etc) jQuery won't be loaded bug
-
-= 1.3.0.3 = 21 APRIL 2022
-- Fix : Minor bug fix
-
-= 1.3.0.2 = 21 APRIL 2022
-- Update : Full Site Editing : Compatibility Improvements
-- Fix : Appearance : Widgets : Block Editor Bug
-- Fix : Bug fix and Improvements
-
-= 1.3.0.1 = 13 APRIL 2022
-- Fix : Backend Editor block Textarea component Bug fix
-
-= 1.3.0 = 13 APRIL 2022
-- New : Post Search bar : New block Added [View Demo](https://theplusblocks.com/plus-blocks/advanced-wp-ajax-searchbar/)
-- New : TP Row : New Feature Added : Wrapper Link
-- New : TP Column : New Feature Added : Wrapper Link
-- Compatibility : Blocksy Pro : Content Blocks CSS Load
-- Compatibility : GeneratePress Theme : GP Premium Content Blocks CSS Load
-- Compatibility : Jet Engine Gutenberg Block Plugin :  Display Rules Bug
-- Compatibility : Canvas Block Plugin : Display Rules Bug
-- Compatibility : Lordicon Animated Icons Plugin : Display Rules Bug
-- Compatibility : Kadence Pro Elements Blocks : CSS Load
-- Update : Pro Paragraph : "a" tag CSS Bug
-- Update : Heading Title : "a" tag CSS Bug
-- Update : Post Listing : OrderBy Added Random option
-- Fix : Dark Mode : JS Bug
-- Fix : Breadcrumb : Parent Off Bug
-- Fix : Posts Listing : PHP Bug
-- Fix : Google Map : Map JS load in GeneratePress Bug
-- Fix : Post Listing : Post Title HTML Tag Frontend Encapsulation Bug
-- Fix : Post Listing : No Of Category List Backend Bug
-- Fix : Tp Row -> Column : Vertical/Horizontal Bug issue and Update Field Devices
-- Fix : Embed Block : Youtube and Vimeo Video Frontend Iframe Height Bug
-- Fix : SVG Icon Duration Option Bug
-- Fix : Smooth Scroll : Allowed Browser Bug
-- Fix : Post title : Archive page title Bug
-- Fix : More Bug Fixes and Improvements
-
-= 1.2.4.1 = 27 Dec 2021
-- Fix : Typography : Font Family bug fix
-
-= 1.2.4 = 27 Dec 2021
-- Fix : Core/Calender Block : Display Rules Attribute bug fix
-
-= 1.2.3 = 24 Dec 2021
-- Update : Number Counter : Update Option of Prefix & Postfix Both Together
-- Update : Latest version of Splide JS for Carousels- Update : Carousel Slider added Option : MouseWheel & Keyboard Accessibility
-- Update : FlipBox Block : Back Side Alignment option Added
-- Fix : Post Listing Block : Select Child Terms Fix
-- Fix : Blocks Frontend CSS Bug
-
-= 1.2.2 = 20 Nov 2021
-- Fix : Stylish List : Edit Page Error Bug
-- Fix : Global Spacing : Save Bug 
-
-= 1.2.1 = 18 Nov 2021
-- Update : Dark Mode Compatibility With Global Palettes of Astra, Kadence, Blocksy Theme and Many More.
-- Update : Breadcrumbs Block : Custom Home URL Option
-- Update : Security Update
-- Fix : Pricing List : Price Option Bug
-- Fix : Kadence Compatibility : Custom Font : Undefined Variable Bug
-- Rank Math : Accordion, TP Image, InfoBox, TP Heading, Stylist List, TP Button, FlipBox Blocks compatibility for Words Counts
-
-= 1.2.0 = 25 Oct 2021
-- Added : Block : Dark Mode
-- Added : Display/Conditional Rules based on Login Status : All Blocks Compatibility
-- Update : TP Post Image Block : Fancy Box Popup
-- Update : Tp Image Block : Fancy Box Popup
-- Fix : Site Logo : SVG URL Bug
-- Compatibility : Themes : Global Colors : Astra, Kadence, Blocksy and more based on Gutenberg Default Color Palette
-- Compatibility : Plugins : Global Colors : Stackable
-- Compatibility : Themes : Custom Fonts : Blocksy, Kadence
-- Compatibility : Plugins : Custom Fonts plugin ["Custom Fonts"](https://wordpress.org/plugins/custom-fonts/), ["Use Any Font"](https://wordpress.org/plugins/use-any-font/)
-
-= 1.1.7 = 04 Oct 2021
-- Added : InfoBox : SVG Icon Option
-- Added : Pricing Table : SVG Icon Option
-- Added : FlipBox : SVG Icon Option
-- Added : Number Counter : SVG Icon Option
-- Added : Extra option : Disable Google Font Load
-- Update : TP Post Image : New Styling Options
-- Update : Improved Regenerate Assets : CSS Regeneration
-- Compatibility : Nexter Theme : Improved CSS Regeneration Process
-- Compatibility : Blocksy Theme : Global Colors and Custom Font Family Connection
-- Compatibility : Stackable Gutenberg Blocks : Global Colors
-- Compatibility : Astra Theme : CSS Related Compatibility with Testing
-- Compatibility : Guten Theme : CSS Related Compatibility with Testing
-- Compatibility : PopularFX Theme : CSS Related Compatibility with Testing
-- Compatibility : GO Theme : CSS Related Compatibility with Testing
-- Compatibility : Neve Theme : CSS Related Compatibility with Testing
-- Fix : TP Post Content : Editor Error Bug
-- Fix : TP Post Image : Bug Fix
-- Fix : Other Bug Fixes & Improvements
-
-= 1.1.6 = 20 Sep 2021
-- Update : Theme Compatibility (Hello Elementor) 
-- Fix : Carousel Bug in Most of Carousel related Blocks
-- Fix : JQuery Migration Update
-- Fix : TP Post Meta Block Author Image Bug
-
-= 1.1.5 = 11 Sep 2021
-- Added : Option of "Reusable Block" in The Plus Settings
-- Update : Assets Regenerate Option Added
-- Update : Backend Google Font Issue Update
-- Update : TP Image Block : Backend Link Modal box removed
-
-= 1.1.4 = 08 Sep 2021
-- Fix : Option of Dynamic Cache from The Plus Settings removed
-
-= 1.1.3 = 08 Sep 2021
-- Added : Block : TP External Form Styler (Contact Form 7, Gravity Form, Everest Form etc..)
-- Added : Global Options Save Button Added
-- Update : Post Author Block : Show User Role bug Fix and Label Option Added
-- Update : Draw SVG Block : Fill Color Not working
-- Update : Row inside Column Horizontal Position Option added
-- Update : TP Heading block : Subtitle Margin Field added
-- Update : Post Title Block : Hide Dots Option Added
-- Update : Post Listing Block : Default Columns Options
-- Fix : Post Comment Block : Bug Fix
-- Fix : Post Content Block : Bug Fix
-- Fix : Paste Feature : Plus Block Media Import bug Fix
-
-= 1.1.2 = 23 July 2021
-- Compatibility : WordPress 5.8
-- Update : Column Responsive Show/Hide Options
-- Update : Video Block : Schema Option
-- Update : Stylish List : Rich Text Integration in Content
-- Update : Breadcrumb Block : Schema Option
-- Update : Accordion Block : Schema Option
-- Update : Performance Improvement by Minifying Dynamic CSS and Global CSS
-- Update : Post Meta Block : Field Category Option
-- Update : Post Meta Block : CSS Updates
-- Update : Pricing Table Block : Improvements
-- Update : Carousel All Blocks Migrated from Slick.js to Splide Vanilla Js
-- Fix : Further Bug Fix and Improvement
-
-= 1.1.1 = 19 June 2021
-- Added : Smooth Scroll Block
-- Update : Post Meta Block
-- Fix : Reusable Block Load CSS Bug
-- Fix : Plus Paste Import Issue whole Block Media Import
-
-= 1.1.0 = 18 May 2021
-- Added : Site Logo Block
-- Added : Post Listing Block
-- Added : Post Title Block
-- Added : Post Content Block
-- Added : Post Meta Info Block
-- Added : Post Image Block
-- Added : Post Comment Block
-- Added : Post Author Info Block
-
-= 1.0.4 = 16 December 2020
-- Fix : Nested blocks dynamic assets loading bug fix
-
-= 1.0.3 = 14 December 2020
-- Update : Performance improvement for plugin used without any blocks used
-
-= 1.0.2 = 14 December 2020
-- Update : Compatibility with .alignfull & .alignwide classes of Gutenberg
-- Update : Static CSS for Default Column Width Values
-
-= 1.0.1 = 11 December 2020
-- Fix : Advance Tab Styling Fixed (Each Block)
-- Fix : Creative Image : Margin CSS Fixed
-- Fix : Infobox Style 3 : Margin CSS Fixed
-- Fix : Other Minor bug fix
-
-= 1.0.0 = 09 December 2020
-- Initial Release
+= 5.0.0 = 13 July 2026
+– Fixed an authenticated (Subscriber+) path traversal vulnerability in the cache-clear handler that could delete arbitrary CSS/JS files.
 
 == Upgrade Notice ==

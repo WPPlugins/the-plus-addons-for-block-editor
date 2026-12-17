@@ -1,253 +1,246 @@
 <?php
 /**
- * The Plus Gutenberg Loader.
+ * Nexter Blocks Loader.
+ *
  * @since 1.0.0
- * @package TP_Gutenberg_Loader
+ * @package Tpgb_Gutenberg_Loader
  */
-if ( !defined( 'ABSPATH' ) ) {
-    exit; // Exit if accessed directly.
+
+// phpcs:disable Squiz.PHP.CommentedOutCode.Found
+// phpcs:disable Squiz.Commenting.InlineComment.InvalidEndChar
+
+// phpcs:disable Universal.Files.SeparateFunctionsFromOO.Mixed
+// phpcs:disable WordPress.Files.FileName
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
 }
 
-if ( !class_exists( 'TP_Gutenberg_Loader' ) ) {
-    
-    /**
-     * Class TP_Gutenberg_Loader.
-     */
-    final class TP_Gutenberg_Loader {
-        
-        /**
-         * Member Variable
-         *
-         * @var instance
-         */
-        private static $instance;
-        
-        public $post_assets_objects = array();
+if ( ! class_exists( 'Tpgb_Gutenberg_Loader' ) ) {
 
-        /**
-         *  Initiator
-         */
-        public static function get_instance() {
-            if ( !isset( self::$instance ) ) {
-                self::$instance = new self;
-            } 
-            return self::$instance;
-        }
-        
-        /**
-         * Constructor
-         */
-        public function __construct() {
-            
-            //check Gutenberg plugin required
-            if ( !function_exists( 'register_block_type' ) ) {
-                add_action( 'admin_notices', array( $this, 'tpgb_check_gutenberg_req' ) );
-                return;
-            } 
-            
-            $this->loader_helper();
-            
-            add_action( 'plugins_loaded', array( $this, 'tp_plugin_loaded' ) );
+	/**
+	 * Class Tpgb_Gutenberg_Loader.
+	 */
+	final class Tpgb_Gutenberg_Loader {
 
-            if ( is_admin() ) {
-                add_filter( 'plugin_action_links_' . TPGB_BASENAME, array( $this, 'tpgb_settings_pro_link' ) );
-                add_filter( 'plugin_row_meta', array( $this, 'tpbg_extra_links_plugin_row_meta' ), 10, 2 );
-            }
+		/**
+		 * Member Variable
+		 *
+		 * @var instance
+		 */
+		private static $instance;
 
-            // Activation hook For Redirect.
-            add_action( 'activated_plugin', array( $this,'tpgb_activate_redirect') );
-        }
-        
-        /**
-         * Loads Helper/Other files.
-         *
-         * @since 1.0.0
-         *
-         * @return void
-         */
-        public function loader_helper() {
-           
-			if ( ! class_exists( 'CMB2' ) ){
-				require_once TPGB_PATH . 'includes/metabox/init.php';
-            }
-			
-			$option_name='default_tpgb_load_opt';
-			$value='1';
-			if ( is_admin() && get_option( $option_name ) !== false ) {
-			} else if( is_admin() ){
-				$default_load=get_option( 'tpgb_normal_blocks_opts' );
-				if ( $default_load !== false && $default_load!='') {
-					$deprecated = null;
+		/**
+		 * Post assets objects.
+		 *
+		 * @var array
+		 */
+		public $post_assets_objects = array();
+
+		/**
+		 *  Initiator
+		 */
+		public static function get_instance() {
+			if ( ! isset( self::$instance ) ) {
+				self::$instance = new self();
+			}
+			return self::$instance;
+		}
+
+		/**
+		 * Constructor
+		 */
+		public function __construct() {
+
+			$this->loader_helper();
+
+			add_action( 'plugins_loaded', array( $this, 'tp_plugin_loaded' ) );
+
+			if ( is_admin() ) {
+				require_once TPGB_PATH . 'classes/tp-admin.php';
+			}
+		}
+
+		/**
+		 * Loads Helper/Other files.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @return void The result.
+		 */
+		public function loader_helper() {
+			$option_name = 'default_tpgb_load_opt';
+			$value       = '1';
+			if ( is_admin() && get_option( $option_name ) !== false ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedIF, Generic.CodeAnalysis.EmptyStatement.DetectedIf
+			} elseif ( is_admin() ) {
+				$default_load = get_option( 'tpgb_normal_blocks_opts' );
+				if ( false !== $default_load && '' !== $default_load ) {
 					$autoload = 'no';
-					add_option( $option_name,$value, $deprecated, $autoload );
-				}else{
-					$tpgb_normal_blocks_opts=get_option( 'tpgb_normal_blocks_opts' );
-                    if($tpgb_normal_blocks_opts === false){
-                        $tpgb_normal_blocks_opts = [];
-                    }
-					$tpgb_normal_blocks_opts['enable_normal_blocks']= array("tp-accordion","tp-breadcrumbs","tp-blockquote","tp-button","tp-countdown","tp-container","tp-creative-image","tp-data-table","tp-draw-svg","tp-empty-space","tp-flipbox","tp-google-map","tp-heading-title","tp-hovercard","tp-infobox","tp-messagebox","tp-number-counter","tp-pricing-list","tp-pricing-table","tp-pro-paragraph","tp-progress-bar","tp-row","tp-stylist-list","tp-social-icons","tp-tabs-tours","tp-testimonials","tp-video","tp-login-register");
-					
-					$deprecated = null;
+					add_option( $option_name, $value, '', $autoload );
+				} else {
+					$tpgb_normal_blocks_opts = get_option( 'tpgb_normal_blocks_opts' );
+					if ( false === $tpgb_normal_blocks_opts ) {
+						$tpgb_normal_blocks_opts = array();
+					}
+					$tpgb_normal_blocks_opts['enable_normal_blocks'] = array( 'tp-accordion', 'tp-breadcrumbs', 'tp-blockquote', 'tp-button-core', 'tp-countdown', 'tp-container', 'tp-data-table', 'tp-draw-svg', 'tp-empty-space', 'tp-flipbox', 'tp-google-map', 'tp-heading', 'tp-icon-box', 'tp-infobox', 'tp-image', 'tp-messagebox', 'tp-number-counter', 'tp-post-listing', 'tp-pricing-list', 'tp-pricing-table', 'tp-pro-paragraph', 'tp-stylist-list', 'tp-social-icons', 'tp-tabs-tours', 'tp-testimonials' );
+
+					$tpgb_normal_blocks_opts['tp_extra_option'] = array( 'tp-global-block-style', 'tp-advanced-border-radius', 'tp-display-rules', 'tp-equal-height', 'tp-event-tracking', 'tp-magic-scroll', 'tp-global-tooltip', 'tp-continuous-animation', 'tp-content-hover-effect', 'tp-mouse-parallax', 'tp-3d-tilt', 'tp-scoll-animation' );
+
 					$autoload = 'no';
-					add_option( 'tpgb_normal_blocks_opts',$tpgb_normal_blocks_opts, $deprecated, $autoload );
-					add_option( $option_name,$value, $deprecated, $autoload );
-                    $action_delay = 'tpgb_delay_css_js';
-                    if ( false === get_option($action_delay) ){
-                        add_option( $action_delay, 'true' );
-                    }
-                    $action_defer = 'tpgb_defer_css_js';
-                    if ( false === get_option($action_defer) ){
-                        add_option( $action_defer, 'true' );
-                    }
+					add_option( 'tpgb_normal_blocks_opts', $tpgb_normal_blocks_opts, '', $autoload );
+					add_option( $option_name, $value, '', $autoload );
+					$action_delay = 'tpgb_delay_css_js';
+					if ( false === get_option( $action_delay ) ) {
+						add_option( $action_delay, 'true' );
+					}
+					$action_defer = 'tpgb_defer_css_js';
+					if ( false === get_option( $action_defer ) ) {
+						add_option( $action_defer, 'true' );
+					}
+
+					// Add option For Init Nexter Block Version.
+					$nxt_data = array(
+						'install-version' => TPGB_VERSION,
+						'install-date'    => gmdate( 'd-m-Y' ),
+					);
+					add_option( 'nexter-installed-data', $nxt_data );
+
 				}
 			}
-			
-			//Load Conditions Rules
+
+			// Load Conditions Rules.
 			require_once TPGB_PATH . 'classes/extras/tpgb-conditions-rules.php';
-			require TPGB_PATH . 'includes/rollback.php';
-            require TPGB_PATH . 'includes/plus-settings-options.php';
-            
-            // Reusable Short code
-            require_once TPGB_PATH . 'classes/extras/tpag-reusable-shortcode.php';
 
-            require_once TPGB_PATH . 'classes/tp-block-helper.php';
-        }
-        
-        /*
-         * Files load plugin loaded.
-         *
-         * @since 1.1.3
-         *
-         * @return void
-         */
-        public function tp_plugin_loaded() {
-            $this->load_textdomain();
-            require_once TPGB_PATH . 'classes/tp-generate-block-css.php';
+			// Reusable Short code.
+			require_once TPGB_PATH . 'classes/extras/tpag-reusable-shortcode.php';
 
-            require_once TPGB_PATH . 'classes/tp-get-blocks.php';
-            require_once TPGB_PATH . 'classes/tp-core-init-blocks.php';
-        }
-        
-        /*
-         * Check Gutenberg Plugin Install / Activate Notice
-         *
-         * @since 1.0.0
-         *
-         */
-        public function tpgb_check_gutenberg_req() {
-            
-            $notice_class = 'notice notice-error';
-            
-            $plugin = 'gutenberg/gutenberg.php';
-            if ( $this->check_gutenberg_installed( $plugin ) ) {
-                if ( !current_user_can( 'activate_plugins' ) ) {
-                    return;
-                }
-                $message              = sprintf( __( '%1$sThe Plus Addons for Block Editor%2$s plugin requires %1$sGutenberg%2$s plugin activated.', 'tpgb' ), '<strong>', '</strong>' );
-                $button_text          = __( 'Activate Gutenberg', 'tpgb' );
-                $gutenberg_action_url = wp_nonce_url( 'plugins.php?action=activate&amp;plugin=' . $plugin . '&amp;plugin_status=all&amp;paged=1&amp;s', 'activate-plugin_' . $plugin );
-                
-            } else {
-                
-                if ( !current_user_can( 'install_plugins' ) ) {
-                    return;
-                }
-                $message              = sprintf( __( '%1$sThe Plus Addons for Block Editor%2$s plugin requires %1$sGutenberg%2$s plugin installed.', 'tpgb' ), '<strong>', '</strong>' );
-                $button_text          = __( 'Install Gutenberg', 'tpgb' );
-                $gutenberg_action_url = wp_nonce_url( self_admin_url( 'update.php?action=install-plugin&plugin=gutenberg' ), 'install-plugin_gutenberg' );
-            }
-            
-            $button = '<p><a href="' . $gutenberg_action_url . '" class="button-primary">' . $button_text . '</a></p>';
-            printf( '<div class="%1$s"><p>%2$s</p>%3$s</div>', esc_attr( $notice_class ), $message, $button );
-            
-        }
-        
-        /**
-         * Load The Plus Addon Gutenberg Text Domain.
-         * Text Domain : tpgb
-         * @since  1.0.0
-         * @return void
-         */
-        public function load_textdomain() {
-            load_plugin_textdomain( 'tpgb', false, TPGB_BDNAME . '/lang' );
-        }
-        
-        /**
-         * If Check Gutenberg is installed
-         *
-         * @since 1.0.0
-         *
-         * @param string $plugin_url Plugin path.
-         * @return boolean true | false
-         * @access public
-         */
-        public function check_gutenberg_installed( $plugin_url ) {
-            $get_plugins = get_plugins();
-            return isset( $get_plugins[ $plugin_url ] );
-        }
+			if ( is_admin() ) {
 
-        /**
-		 * Adds Links to the plugins page.
-		 * @since 2.0.0
-		 */
-        public function tpgb_settings_pro_link( $links ){
-            // Settings link.
-            if ( current_user_can( 'manage_options' ) ) {
-                $free_vs_pro = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url('https://theplusblocks.com/free-vs-pro/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links'), __( 'FREE vs Pro', 'tpgb' ) );
-                $links = (array) $links;
-                $links[] = $free_vs_pro;
-                $need_help = sprintf( '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>', esc_url('https://store.posimyth.com/get-support/tpag/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links'), __( 'Need Help?', 'tpgb' ) );
-                $links = (array) $links;
-                $links[] = $need_help;
-            }
+				// Rollback.
+				require TPGB_PATH . 'includes/rollback.php';
 
-            // Upgrade PRO link.
-            if ( ! defined('TPGBP_VERSION') ) {
-                $pro_link = sprintf( '<a href="%s" target="_blank" style="color: #cc0000;font-weight: 700;" rel="noopener noreferrer">%s</a>', esc_url('https://theplusblocks.com/pricing/'), __( 'Upgrade PRO', 'tpgb' ) );
-                $links = (array) $links;
-                $links[] = $pro_link;
-            }
+				// What's New Notification.
+				require TPGB_PATH . 'classes/extras/nexter-block-whats-new.php';
 
-            return $links;
-        }
-
-        /*
-         * Adds Extra Links to the plugins row meta.
-         * @since 2.0.0
-         */
-        public function tpbg_extra_links_plugin_row_meta( $plugin_meta = [], $plugin_file =''){
-
-            if ( strpos( $plugin_file, TPGB_BASENAME ) !== false && current_user_can( 'manage_options' ) ) {
-				$new_links = array(
-						'official-site' => '<a href="'.esc_url('https://theplusblocks.com/?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Visit Plugin site', 'tpgb' ).'</a>',
-						'docs' => '<a href="'.esc_url('https://theplusblocks.com/docs?utm_source=wpbackend&utm_medium=pluginpage&utm_campaign=links').'" target="_blank" rel="noopener noreferrer" style="color:green;">'.esc_html__( 'Docs', 'tpgb' ).'</a>',
-						'video-tutorials' => '<a href="'.esc_url('https://www.youtube.com/c/POSIMYTHInnovations/?sub_confirmation=1').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Video Tutorials', 'tpgb' ).'</a>',
-						'join-community' => '<a href="'.esc_url('https://www.facebook.com/groups/theplus4gutenberg').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Join Community', 'tpgb' ).'</a>',
-						'whats-new' => '<a href="'.esc_url('https://roadmap.theplusblocks.com/updates').'" target="_blank" rel="noopener noreferrer" style="color: orange;">'.esc_html__( 'What\'s New?', 'tpgb' ).'</a>',
-						'req-feature' => '<a href="'.esc_url('https://roadmap.theplusblocks.com/boards/feature-requests').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Request Feature', 'tpgb' ).'</a>',
-						'rate-plugin-star' => '<a href="'.esc_url('https://wordpress.org/support/plugin/the-plus-addons-for-block-editor/reviews/?filter=5').'" target="_blank" rel="noopener noreferrer">'.esc_html__( 'Rate 5 Stars', 'tpgb' ).'</a>'
-						);
-				 
-				$plugin_meta = array_merge( $plugin_meta, $new_links );
+				// Dashboard Options.
+				require TPGB_PATH . 'includes/plus-settings-options.php';
 			}
-			 
-			return $plugin_meta;
-        }
 
-         /*
-         * Activation Reset
-         * @since 2.0.9
-         */
-        public function tpgb_activate_redirect($plugin){
-            if( $plugin == 'the-plus-addons-for-block-editor/the-plus-addons-for-block-editor.php' ) {
-                exit( wp_redirect( admin_url( 'admin.php?page=tpgb_welcome_page' ) ) );
-            }
-        }
-    }
-    
-    TP_Gutenberg_Loader::get_instance();
+			require_once TPGB_PATH . 'classes/tp-block-helper.php';
 
-    function tpgb_load_data() {
-        return TP_Gutenberg_Loader::get_instance();
-    }
+			require_once TPGB_PATH . 'includes/tpgb-rtl-styles.php';
+
+			// Load AI API registration file only on admin OR during REST API requests to our namespace (tpgb/v1).
+			$values = '';
+
+			$ai_enabled          = false;
+			$options             = get_option( 'tpgb_connection_data', array() );
+			$nxt_ai_settings_raw = Tp_Blocks_Helper::get_extra_option( 'nxtAiSettings' );
+			$encrypted           = '';
+			if ( is_string( $nxt_ai_settings_raw ) ) {
+				// Correct & ideal case.
+				$encrypted = $nxt_ai_settings_raw;
+			} elseif ( is_array( $nxt_ai_settings_raw ) ) {
+				// Case: numeric array [0 => 'encrypted']. // phpcs:ignore Squiz.PHP.CommentedOutCode.Found, Squiz.Commenting.InlineComment.InvalidEndChar
+				if ( isset( $nxt_ai_settings_raw[0] ) && is_string( $nxt_ai_settings_raw[0] ) ) {
+					$encrypted = $nxt_ai_settings_raw[0];
+					// Case: associative array ['value' => 'encrypted']. // phpcs:ignore Squiz.PHP.CommentedOutCode.Found, Squiz.Commenting.InlineComment.InvalidEndChar
+				} elseif ( count( $nxt_ai_settings_raw ) === 1 ) {
+					$encrypted = reset( $nxt_ai_settings_raw );
+				}
+			}
+			if ( is_string( $encrypted ) && ! empty( $encrypted ) ) {
+				$decrypted       = Tp_Blocks_Helper::tpgb_simple_decrypt( $encrypted, 'dy' );
+				$nxt_ai_settings = json_decode( $decrypted, true );
+
+				if ( is_array( $nxt_ai_settings ) && isset( $nxt_ai_settings['aiIntegrationEnabled'] ) ) {
+					$ai_enabled = (bool) $nxt_ai_settings['aiIntegrationEnabled'];
+				}
+			} else {
+				$nxt_ai_settings = array();
+			}
+
+			$rest_prefix     = '/' . rest_get_url_prefix() . '/';
+			$is_our_rest_api = ( isset( $_SERVER['REQUEST_URI'] ) && strpos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), $rest_prefix . 'tpgb/v1/' ) !== false ) || ( isset( $_GET['rest_route'] ) && strpos( sanitize_text_field( wp_unslash( $_GET['rest_route'] ) ), '/tpgb/v1/' ) === 0 ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+			if ( $ai_enabled && ( ( defined( 'WP_ADMIN' ) && WP_ADMIN ) || ( isset( $_SERVER['REQUEST_URI'] ) && strpos( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), '/wp-admin/' ) !== false ) || $is_our_rest_api ) ) {
+				require_once TPGB_PATH . 'includes/nxt_ai_apis/nxt-ai-register-api.php';
+			}
+
+			if ( function_exists( 'wp_register_ability' ) ) {
+				$mcp_option        = get_option( 'tpgb_connection_data', array() );
+				$mcp_ability_value = isset( $mcp_option['nxt_enable_mcp_abilities'] ) ? $mcp_option['nxt_enable_mcp_abilities'] : 'enable';
+				if ( empty( $mcp_option ) || 'enable' === $mcp_ability_value ) {
+					require_once TPGB_PATH . 'includes/abilities/class-tpgb-mcp-abilities.php';
+					Tpgb_MCP_Abilities::instance();
+				}
+			}
+		}
+
+		/**
+		 * Files load plugin loaded.
+		 *
+		 * @since 1.1.3
+		 *
+		 * @return void The result.
+		 */
+		public function tp_plugin_loaded() {
+			$this->load_textdomain();
+			require_once TPGB_PATH . 'classes/tp-generate-block-css.php';
+
+			require_once TPGB_PATH . 'classes/tp-get-blocks.php';
+			require_once TPGB_PATH . 'classes/tp-core-init-blocks.php';
+			require_once TPGB_PATH . 'classes/extras/class-tpgb-widget-blocks.php';
+
+			if ( defined( 'AGNI_PLUGIN_URL' ) || class_exists( 'AgniBuilder' ) ) {
+				require_once TPGB_PATH . 'classes/extras/compatibility/class-tpag-cartify.php';
+			}
+
+			// wdkit widget api.
+			if ( is_admin() && isset( $_GET['page'] ) && 'nexter_welcome' === $_GET['page'] ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput,WordPress.Security.NonceVerification.Missing,WordPress.Security.NonceVerification.Recommended
+				require_once TPGB_PATH . 'classes/extras/tpgb-wdk-widgets-api.php';
+			}
+		}
+
+		/**
+		 * Load Nexter Blocks Text Domain.
+		 * Text Domain : the-plus-addons-for-block-editor
+		 *
+		 * @since  1.0.0
+		 * @return void The result.
+		 */
+		public function load_textdomain() {
+			load_plugin_textdomain( 'the-plus-addons-for-block-editor', false, TPGB_BDNAME . '/languages/' );
+		}
+
+		/**
+		 * If Check Gutenberg is installed
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param string $plugin_url Plugin path.
+		 * @return boolean true | false.
+		 * @access public
+		 */
+		public function check_gutenberg_installed( $plugin_url ) {
+			$get_plugins = get_plugins();
+			return isset( $get_plugins[ $plugin_url ] );
+		}
+	}
+
+	add_action(
+		'plugins_loaded',
+		function () {
+			Tpgb_Gutenberg_Loader::get_instance();
+		},
+		1
+	);
+
+	/**
+	 * Tpgb load data.
+	 *
+	 * @return mixed The result.
+	 */
+	function tpgb_load_data() {
+		return Tpgb_Gutenberg_Loader::get_instance();
+	}
 }

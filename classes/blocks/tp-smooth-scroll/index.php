@@ -1,152 +1,68 @@
 <?php
-/* Tp Block : Smooth Scroll
- * @since	: 1.1.1
+/**
+ * Tp Block : Smooth Scroll.
+ *
+ * @package ThePluginAddonsForBlockEditor
  */
+
+// phpcs:disable Squiz.PHP.CommentedOutCode.Found
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * Tpgb tp smooth scroll render callback.
+ *
+ * @param mixed $attributes The attributes.
+ * @return mixed The result.
+ */
 function tpgb_tp_smooth_scroll_render_callback( $attributes ) {
-	$output = '';
-    $block_id = (!empty($attributes['block_id'])) ? $attributes['block_id'] : uniqid("title");
-	$frameRate = (!empty($attributes['frameRate'])) ? (int)$attributes['frameRate'] : 150;
-	$aniTime = (!empty($attributes['aniTime'])) ? (int)$attributes['aniTime'] : 400;
-	$stepSize = (!empty($attributes['stepSize'])) ? (int)$attributes['stepSize']  : 100;
-	$plusAlgo = (!empty($attributes['plusAlgo'])) ? 1 : 0; 
-	$pulseScale = (!empty($attributes['pulseScale'])) ? (int)$attributes['pulseScale'] : 4;
-	$pulseNorma = (!empty($attributes['pulseNorma'])) ? (int)$attributes['pulseNorma'] : 1;
-	$accDelta = (!empty($attributes['accDelta'])) ? (int)$attributes['accDelta'] : 50;
-	$accMax = (!empty($attributes['accMax'])) ? (int)$attributes['accMax'] : 3;
-	$keySupp = (!empty($attributes['keySupp'])) ? 1 : 0;
-	$arrowSco = (!empty($attributes['arrowSco'])) ? (int)$attributes['arrowSco'] : 50;
-	$touchSupp = (!empty($attributes['touchSupp'])) ? 1 : 0;
-	$fixSupp = (!empty($attributes['fixSupp'])) ? 1 : 0;
-	$browsers = (!empty($attributes['browsers'])) ? $attributes['browsers'] : [];
-	$responsive = (!empty($attributes['responsive'])) ? 'yes' : 'no';
+	$output   = '';
+	$block_id = ( ! empty( $attributes['block_id'] ) ) ? $attributes['block_id'] : uniqid( 'title' );
+	// $frameRate = (!empty($attributes['frameRate'])) ? (int)$attributes['frameRate'] : 150; // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+	$ani_time   = ( ! empty( $attributes['aniTime'] ) ) ? (int) $attributes['aniTime'] : 400;
+	$step_size  = ( ! empty( $attributes['stepSize'] ) ) ? (int) $attributes['stepSize'] : 100;
+	$touch_supp = ( ! empty( $attributes['touchSupp'] ) ) ? 1 : 0;
+	$t_mult     = ( ! empty( $attributes['tMult'] ) ) ? (int) $attributes['tMult'] : 2;
+	$easing     = ( ! empty( $attributes['easing'] ) ) ? $attributes['easing'] : '(t) => 1 - Math.pow(1 - t, 3)';
+	$infinite   = ( ! empty( $attributes['infinite'] ) ) ? $attributes['infinite'] : false;
+	$sm_nav     = ( ! empty( $attributes['smNav'] ) ) ? $attributes['smNav'] : false;
+	$cust_ease  = ( ! empty( $attributes['custEase'] ) ) ? $attributes['custEase'] : '';
+	$viewport   = ( ! empty( $attributes['viewport'] ) ) ? $attributes['viewport'] : '80';
 
-	$blockClass = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
+	$block_class = Tp_Blocks_Helper::block_wrapper_classes( $attributes );
 
-	//Set Data Attr For Js
-	$dataAttr = [
-		'frameRate' => $frameRate,
-		'animationTime' => $aniTime,
-		'stepSize' => $stepSize,
-		'pulseAlgorithm' => $plusAlgo,
-		'pulseScale' => $pulseScale,
-		'pulseNormalize' => $pulseNorma,
-		'accelerationDelta' => $accDelta,
-		'accelerationMax' => $accMax,
-		'keyboardSupport' => $keySupp,
-		'arrowScroll' => $arrowSco,
-		'touchpadSupport' => $touchSupp,
-		'fixedBackground' => $fixSupp,
-		'responsive' => $responsive,
-	];
-	$bro_arr = array();
-	if ( is_string($browsers )) {
-		$browsers = json_decode($browsers);
-		if (is_array($browsers) || is_object($browsers)) {
-			foreach ($browsers as $value) {
-				$bro_arr[] = $value->value;
-			}
-		}
+	// Set Data Attr For Js.
+	$encoded_ease = htmlspecialchars( wp_json_encode( $cust_ease ), ENT_QUOTES, 'UTF-8' );
+	$data_attr    = array(
+		// 'frameRate' => $frameRate, // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
+		'animationTime'    => $ani_time,
+		'stepSize'         => $step_size,
+		'touchMultiplier'  => $t_mult,
+		'easing'           => $easing,
+		'infiniteScroll'   => $infinite,
+		'orientation'      => 'vertical',
+		'smoothNavigation' => $sm_nav,
+		'viewport'         => $viewport,
+	);
+	if ( 'custom' === $easing ) {
+		$data_attr['customEasing'] = $cust_ease;
 	}
-	$bro_arr = !empty($bro_arr) ? $bro_arr : ["ieWin7","chrome","firefox","safari"];
-	$bro_arr = json_encode($bro_arr);
-	
-	$dataAttr = json_encode($dataAttr);
 
-    $output .= '<div class="tpgb-smooth-scroll tpgb-relative-block tpgb-block-'.esc_attr($block_id).' '.esc_attr($blockClass).' " data-scrollAttr= \'' . $dataAttr . '\' >';
-		$output .= "<script>var smoothAllowedBrowsers = ".($bro_arr)."</script>";
+	$data_attr = wp_json_encode( $data_attr );
+
+	$output .= '<div class="tpgb-smooth-scroll tpgb-relative-block tpgb-block-' . esc_attr( $block_id ) . ' ' . esc_attr( $block_class ) . ' " data-scrollAttr= \'' . htmlspecialchars( $data_attr, ENT_QUOTES, 'UTF-8' ) . '\' >';
+
 	$output .= '</div>';
-	
-	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render($attributes, $output);
-	
-    return $output;
+
+	$output = Tpgb_Blocks_Global_Options::block_Wrap_Render( $attributes, $output );
+
+	return $output;
 }
 
 /**
  * Render for the server-side
  */
 function tpgb_tp_smooth_scroll() {
-	$globalpositioningOption = Tpgb_Blocks_Global_Options::load_positioning_options();
-	
-	$attributesOptions = [
-			'block_id' => [
-                'type' => 'string',
-				'default' => '',
-			],
-			'className' => [
-				'type' => 'string',
-				'default' => '',
-			],
-			'editorOff' => [
-				'type' => 'boolean',
-				'default' => false,	
-			],
-			'frameRate' => [
-				'type' => 'string',
-				'default' => '150',			
-			],
-			'aniTime' => [
-				'type' => 'string',
-				'default' => '400',
-			],
-			'stepSize' => [
-				'type' => 'string',
-				'default' => '100',
-			],
-			'plusAlgo' => [
-				'type' => 'boolean',
-				'default' => true,	
-			],
-			'pulseScale' => [
-				'type' => 'string',
-				'default' => '4',
-			],
-			'pulseNorma' => [
-				'type' => 'string',
-				'default' => '1',
-			],
-			'accDelta' => [
-				'type' => 'string',
-				'default' => '50',
-			],
-			'accMax' => [
-				'type' => 'string',
-				'default' => '3',
-			],
-			'keySupp' => [
-				'type' => 'boolean',
-				'default' => true,	
-			],
-			'arrowSco' => [
-				'type' => 'string',
-				'default' => '50',
-			],
-			'touchSupp' => [
-				'type' => 'boolean',
-				'default' => true,	
-			],
-			'fixSupp' => [
-				'type' => 'boolean',
-				'default' => true,	
-			],
-			'browsers'=> [
-				'type' => 'string',
-				'default' => '[]',
-			],
-			'responsive' => [
-				'type' => 'boolean',
-				'default' => true,	
-			],
-		];
-	
-	$attributesOptions = array_merge($attributesOptions,$globalpositioningOption);
-	
-	register_block_type( 'tpgb/tp-smooth-scroll', [
-		'attributes' => $attributesOptions,
-		'editor_script' => 'tpgb-block-editor-js',
-		'editor_style'  => 'tpgb-block-editor-css',
-        'render_callback' => 'tpgb_tp_smooth_scroll_render_callback'
-    ] );
+	$block_data = Tpgb_Blocks_Global_Options::merge_options_json( __DIR__, 'tpgb_tp_smooth_scroll_render_callback' );
+	register_block_type( $block_data['name'], $block_data );
 }
 add_action( 'init', 'tpgb_tp_smooth_scroll' );

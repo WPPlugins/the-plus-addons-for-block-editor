@@ -74,7 +74,7 @@ Front End + Back End */
 .tpgb-circle-content-wrap .circle-content-inner .circle-content-title {
 	font-size: 20px;
 	font-weight: 600;
-	color: #555;   
+	color: #555;
 	margin-bottom: 5px;
 	font-family: 'Roboto';
 }
@@ -89,6 +89,11 @@ Front End + Back End */
 	visibility: visible;
 	opacity: 1;
 }
+
+.tpgb-ia-circle-info .tpgb-adv-button {
+	margin-top: 10px;
+}
+
 .circle-style-1 .ia-circle-inner-wrap[data-total="1"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap, .circle-style-1 .ia-circle-inner-wrap[data-total="2"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap, .circle-style-1 .ia-circle-inner-wrap[data-total="3"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap, .circle-style-1 .ia-circle-inner-wrap[data-total="5"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap, .circle-style-1 .ia-circle-inner-wrap[data-total="6"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap, .circle-style-1 .ia-circle-inner-wrap[data-total="7"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap, .circle-style-1 .ia-circle-inner-wrap[data-total="8"] .tpgb-circle-item-1 .tpgb-circle-icon-wrap {
 	top: 0;
 	left: 50%;
@@ -188,7 +193,7 @@ Front End + Back End */
 }
 .circle-style-1.ia-circle-animation-rotate .ia-circle-inner {
 	animation: tpgb-circle-rotate-animation 2s;
-} 
+}
 @keyframes tpgb-icon-rotate-animation {
 	0% {
 		top: 50%;

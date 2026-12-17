@@ -1,96 +1,88 @@
-/*post Masonry*/
-document.addEventListener('DOMContentLoaded', (event) => {
-    var isoDiv = document.querySelectorAll('.tpgb-isotope');
-    if(isoDiv){
-        isoDiv.forEach((el)=>{
-            let roDiv = el.querySelector('.post-loop-inner');
-            if(roDiv){
-                let griDiv = el.querySelector('.post-loop-inner > .grid-item'),
-				gidsty = (griDiv) ? griDiv.currentStyle || window.getComputedStyle(griDiv) : null;
-				if(gidsty){
-					roDiv.style.marginLeft =  roDiv.style.marginRight = '-'+ gidsty.padding;
-				}
-            }
-        })
-    }
-});
+document.addEventListener(
+	'DOMContentLoaded',
+	function () {
+		tppoMaso( document )
+	}
+);
+window.addEventListener(
+	'resize',
+	function () {
+		tppoMaso( document )
+	}
+);
+document.addEventListener(
+	"post-load",
+	function () {
+		setTimeout(
+			function () {
+				tppoMaso( document );
+			},
+			800
+		);
+	}
+);
+document.addEventListener(
+	"resort-isotope",
+	function () {
+		setTimeout(
+			function () {
+				tppoMaso( document );
+			},
+			800
+		);
+	}
+);
+document.addEventListener(
+	"tabs-reinited",
+	function () {
+		setTimeout(
+			function () {
+				tppoMaso( document );
+			},
+			800
+		);
+	}
+);
 
-( function( $ ) {
-	"use strict";
-	if( $('.tpgb-isotope').length > 0 ){
-		var b = window.theplus || {};
-		b.window = $(window),
-		b.document = $(document),
-		b.windowHeight = b.window.height(),
-		b.windowWidth = b.window.width();	
-		b.tpgb_isotope_Posts = function() {
-			var c = function(c) {
-				var rtlVal = true;
-				if(document.dir== 'rtl'){
-					rtlVal = false;
-				}
-				$('.tpgb-isotope').each(function() {
-					
-					var e, c = $(this), d = c.data("layout"),f = {
-						itemSelector: ".grid-item",
-						resizable: !0,
-						sortBy: "original-order",
-						originLeft : rtlVal
-					};
-					var uid=c.data("id");
-					var inner_c=$('.tpgb-block-'+uid).find(".post-loop-inner");
-					e = "masonry" === d  ? "masonry" : "fitRows",
-					f.layoutMode = e,
-					function() {
-						//b.initMetroIsotope(),
-						inner_c.isotope(f)
-					}();
-				});
-			};
-			
-			if($('.tpgb-isotope .tpgb-filter-data').length>0){
-				$('.tpgb-isotope .tpgb-filter-data').each(function() {
-					//List Isotope Filter Item					
-					$(this).find(".tpgb-category-list").on('click',function(event) {
-						event.preventDefault();
-						var p_list = $(this).closest(".tpgb-isotope"),
-							uid = p_list.data("id");
-
-						var d = $(this).attr("data-filter");
-								$(this).parent().parent().find(".active").removeClass("active"),
-								$(this).addClass("active"),
-								$('#'+uid).find(".post-loop-inner").isotope({
-									filter: d
-								}),
-								$("body").trigger("isotope-sorted");
-					});
-				});
+function tppoMaso(doc){
+	var tpgbIsotope = doc.querySelectorAll( '.tpgb-isotope' );
+	if (tpgbIsotope.length > 0) {
+		var b          = window.theplus || {};
+		b.window       = window,
+		b.document     = document,
+		b.windowHeight = window.innerHeight || document.documentElement.clientHeight,
+		b.windowWidth  = window.innerWidth || document.documentElement.clientWidth;
+		function tpgbIsotopePosts() {
+			var rtlVal = true;
+			if (document.dir == 'rtl') {
+				rtlVal = false;
 			}
+			tpgbIsotope.forEach(
+				function (item) {
+					var e, c     = item,
+					d            = c.getAttribute( "data-layout" ),
+					f            = {
+						itemSelector: ".grid-item",
+						resizable: true,
+						sortBy: "original-order",
+						originLeft: rtlVal
+					};
+					var uid      = c.getAttribute( "data-id" );
+					var inner_c  = document.querySelector( '.tpgb-block-' + uid + ' .post-loop-inner' );
+					e            = "masonry" === d ? "masonry" : "fitRows",
+					f.layoutMode = e;
+					if (inner_c) {
+						var iso = new Isotope( inner_c, f );
+						iso.arrange();
+					}
+				}
+			);
 
-			b.window.on("load resize", function() {
-				c('.tpgb-isotope')
-			}),
-			window.addEventListener('DOMContentLoaded', (event) => {
-				c('.tpgb-isotope')
-			})
-			$(document).ready(function() {
-				c('.tpgb-isotope')
-			}),
-			$("body").on("post-load resort-isotope", function() {
-				setTimeout(function() {
-					c('.tpgb-isotope')
-				}, 800)
-			}),
-			$("body").on("tabs-reinited", function() {
-				setTimeout(function() {
-					c('.tpgb-isotope')
-				}, 800)
-			});
-			
-		},
-		b.init = function() {
-			b.tpgb_isotope_Posts();
-		},
+		}
+
+		b.init = function () {
+			tpgbIsotopePosts();
+		};
 		b.init();
 	}
-})(jQuery);
+}

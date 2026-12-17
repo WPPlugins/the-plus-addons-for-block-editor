@@ -1,13 +1,17 @@
-/* Interactive Circle Info Start */
 document.addEventListener('DOMContentLoaded', (event) => {
-    let intCircle = document.querySelectorAll('.tpgb-ia-circle-info');
+    tpinCircle(document);
+  });
+  
+  function  tpinCircle(doc){
+  
+    let intCircle = doc.querySelectorAll('.tpgb-ia-circle-info');
     if(intCircle){
         intCircle.forEach( el => {
             let mTrigger = el.getAttribute('data-trigger');
             let allRep = el.querySelectorAll('.tpgb-ia-circle-item');
             allRep.forEach(e=>{
                 let tglBtn = e.querySelector('.tpgb-circle-icon-wrap');
-
+  
                 if(mTrigger && mTrigger=='hover'){
                     tglBtn.addEventListener("mouseenter",function(ev){
                         inActToggleFun(ev.currentTarget);
@@ -19,7 +23,7 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     })
                 }
             });
-
+  
             if(mTrigger && mTrigger=='auto'){
                 let autoTime  = Number(el.getAttribute('data-auto-time'));
                 setInterval(function() {
@@ -38,12 +42,12 @@ document.addEventListener('DOMContentLoaded', (event) => {
                     }
                 }, autoTime);
             }
-
+  
         });
     }
-});
-
-function inActToggleFun(tglBtn) {
+  }
+  
+  function inActToggleFun(tglBtn) {
     let closeRep = tglBtn.closest('.tpgb-ia-circle-item');
     if(!closeRep.classList.contains('active')){
         let mainWrap = tglBtn.closest('.ia-circle-inner');
@@ -55,5 +59,5 @@ function inActToggleFun(tglBtn) {
         });
         closeRep.classList.add('active');
     }
-}
-/* Interactive Circle Info End */
+  }
+  /* Interactive Circle Info End */

@@ -1,6 +1,9 @@
-/** Progress Bar */
 document.addEventListener("DOMContentLoaded", function () {
-    let progressbar = document.querySelectorAll(".tpgb-progress-bar");
+    tpproBar(document); 
+  });
+  
+  function tpproBar(doc){
+    let progressbar = doc.querySelectorAll(".tpgb-progress-bar");
   
     if (progressbar) {
         progressbar.forEach(function (pb) {
@@ -26,4 +29,5 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
-});
+  }
+  

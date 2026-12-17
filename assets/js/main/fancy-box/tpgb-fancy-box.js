@@ -1,35 +1,35 @@
-(function($) {
-    "use strict";
-    $(document).ready(function() {
-        $('.tpgb-fancy-popup').each(function(){
-            tpgb_fancy_popup($(this));
-        });
-    });
-})(jQuery);
+document.addEventListener("DOMContentLoaded", function() {
+    tpgnbtnPopup(document)
+});
+
+function tpgnbtnPopup(doc){
+    let fancyPopup = doc.querySelectorAll('.tpgb-fancy-popup');
+    if(fancyPopup){
+        fancyPopup.forEach((fp)=>{
+            tpgb_fancy_popup(fp);
+        })
+    }
+}
 
 function tpgb_fancy_popup(obj) {
-    jQuery(obj).off('click');
-    jQuery(obj).on('click', function() {
-        let src = jQuery(this).data('src');
-        jQuery.fancybox.open({
-            src  : src,
-            afterShow : function( instance, current ) {
-                if(instance.current && instance.current.$content){
-                    let reDiv = instance.current.$content.find('.tpgb-gallery-list').find('.post-loop-inner');
-                    
-                    reDiv.isotope({
-                        itemSelector: ".grid-item",
-                        resizable: !0,
-                        sortBy: "original-order",
-                        resizesContainer: true,
-                    });
-                    reDiv.isotope('layout');
-                    setTimeout(function(){
-                        reDiv.isotope('layout');
-                    }, 10);
-                     
+    obj.addEventListener('click', (e)=>{
+        let src = e.currentTarget.getAttribute('data-src');
+        Fancybox.bind('[data-src="'+src+'"]',{
+            on: {
+                ready: (fancybox) => {
+                    if(fancybox.container){
+                        fancybox.container.classList.add('tpgb-button-fancy')
+                    }
+                },
+              done: (fancybox) => {
+                let isotopinner = fancybox.container.querySelectorAll('.tpgb-gallery-list .post-loop-inner');
+                if(isotopinner){
+                    if ( typeof tppoMaso == 'function' ) {
+                        tppoMaso(document)
+                    }
                 }
-            }
-        } , { baseClass: "tpgb-button-fancy" , live: false } );
-    });
+              },
+            },
+        })
+    })
 }

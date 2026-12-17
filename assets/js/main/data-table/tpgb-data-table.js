@@ -1,46 +1,60 @@
-(function($) {
-    "use strict";
-	$('.tpgb-table-wrapper').each(function(){
-		var e = $(this);
-		if (void 0 !== e) {
-			var n = e.find('.tpgb-table').data("id")
-				, l = e.find("#tpgb-table-id-"+n)
-				, d = !1
-				, r = !1
-				, i = !1;
-			
-			if ( 0 != l.length) {    
-				"yes" == l.data("searchable") && (d = !0),
-				"yes" ==l.data("show-entry") && (r = !0),
-				"yes" == l.data("sort-table") && (l.find("th").css({
-					cursor: "pointer"
-				}),i = !0);
-				
-				var o = l.data("searchable-label");
-				if (d || r || i)
-					l.DataTable({
-						paging: false,
-						searching: false,
-						ordering: i,
-						info: !1,
-						"pagingType": "full_numbers",
-						"lengthMenu": [[5, 10, 15, -1], [5, 10, 15, "All"]],
-						oLanguage: {
-							sSearch: o
+document.addEventListener(
+	"DOMContentLoaded",
+	function () {
+		tpdataTable( document );
+	}
+);
+
+function tpdataTable(doc) {
+	let tdiv = doc.querySelectorAll( '.tpgb-table-wrapper' );
+
+	if (tdiv.length) {
+		tdiv.forEach(
+			function (ele) {
+				let tableDiv = ele.querySelector( '.tpgb-table' ),
+				tanleData    = tableDiv.dataset;
+
+				if ( tableDiv ) {
+					new simpleDatatables.DataTable(
+						tableDiv,
+						{
+							sortable: tanleData.sortTable == 'yes' ? true : false,
+							searchable: false,
+							perPageSelect: false,
+							labels: {
+								info: '',
+							},
 						}
-					}),
-					e.find(".dataTables_length").addClass("tpgb-tbl-entry-wrapper tpgb-table-info"),
-					e.find(".dataTables_filter").addClass("tpgb-tbl-search-wrapper tpgb-table-info"),
-					e.find(".tpgb-table-info").wrapAll('<div class="tpgb-advance-heading"></div>');
-				window.addEventListener("load", s),
-				window.addEventListener("resize", s)
+					);
+
+					window.addEventListener(
+						"load",
+						function () {
+							s( tableDiv );
+						}
+					);
+					window.addEventListener(
+						"resize",
+						function () {
+							s( tableDiv );
+						}
+					);
+
+					if (tableDiv.querySelector( 'thead tr' ) != null) {
+						tableDiv.querySelector( 'thead tr' ).classList.add( 'tpgb-table-row' )
+					}
+				}
 			}
-		}
-  
-		function s() {
-			$(window).width() > 767 ? ($(l).addClass("tpgb-column-rules"),
-			$(l).removeClass("tpgb-no-column-rules")) : ($(l).removeClass("tpgb-column-rules"),
-			$(l).addClass("tpgb-no-column-rules"))
-		}
-	});
-})(jQuery);
+		);
+	}
+}
+
+function s(tDiv) {
+	if (window.innerWidth > 767) {
+		tDiv.classList.add( "tpgb-column-rules" );
+		tDiv.classList.remove( "tpgb-no-column-rules" );
+	} else {
+		tDiv.classList.remove( "tpgb-column-rules" );
+		tDiv.classList.add( "tpgb-no-column-rules" );
+	}
+}

@@ -1,8 +1,10 @@
-/**
- * Post Image
- */
 document.addEventListener('DOMContentLoaded', () => {
-    let postImg = document.querySelectorAll('.tpgb-post-image');
+    postimageInit(document);
+});
+
+function postimageInit(doc){
+
+    let postImg = doc.querySelectorAll('.tpgb-post-image');
     if(postImg){
         postImg.forEach((pi)=>{
             if(pi.classList.contains('post-img-bg')){
@@ -14,7 +16,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (closestSection) {
                         closestSection.insertAdjacentHTML('afterbegin', tpOuterHTML(pi));
                     } else {
-                        pi.closest('.tpgb-container-row').insertAdjacentHTML('afterbegin', tpOuterHTML(pi));
+                        if( pi.closest('.tpgb-container-row') ){
+                             pi.closest('.tpgb-container-row').insertAdjacentHTML('afterbegin', tpOuterHTML(pi));
+                        }
+                       
                     }
                     pi.remove();
                 } else if (setting.imgType === 'background' && setting.imgLocation === 'column') {
@@ -22,32 +27,30 @@ document.addEventListener('DOMContentLoaded', () => {
                     if (closestColumn) {
                         closestColumn.insertAdjacentHTML('afterbegin', tpOuterHTML(pi));
                     } else {
-                        pi.closest('.tpgb-container-col').insertAdjacentHTML('afterbegin', tpOuterHTML(pi));
+                        if( pi.closest('.tpgb-container-col') ){
+                            pi.closest('.tpgb-container-col').insertAdjacentHTML('afterbegin', tpOuterHTML(pi));
+                        }
+                        
                     }
                     pi.remove();
                 }
             }
 
             if(pi.classList.contains('tpgb-fancy-add')){
-                let BoxID = pi.dataset.id, 
-                    Setting = JSON.parse(pi.dataset.fancyOption);
-				jQuery('[data-fancybox="postImg-'+BoxID+'"]').fancybox({
-					buttons : Setting && Setting.button ?  Setting.button : '',
-					image: {
-						preload: true
-					},
-					loop: true,
-					animationEffect:  (Setting.animationEffect=='none' ? false : Setting.animationEffect),
-					animationDuration: Setting.animationDuration,
-					clickContent:'next',
-					clickSlide:'close',
-					dblclickContent: false,
-					dblclickSlide: false,
-				});
+                let BoxID = pi.dataset.id;
+                let Setting = JSON.parse(pi.dataset.fancyOption);
+                
+                Fancybox.bind('[data-fancybox="postImg-'+BoxID+'"]',{
+                    Toolbar: {
+                        display: {
+                            right: Setting.button,
+                        },
+                    }
+                })
             }
         });
     }
-});
+}
 function tpOuterHTML(element) {
     var wrapper = document.createElement('div');
     wrapper.appendChild(element.cloneNode(true));

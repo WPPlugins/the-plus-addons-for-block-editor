@@ -1,7 +1,9 @@
-/**
- * Social Feed
- */
 document.addEventListener('DOMContentLoaded', () => {
+    tpsocialFeed(document);
+  });
+  
+  function tpsocialFeed(doc){
+  
     let allSocFeed = document.querySelectorAll('.tpgb-social-feed');
     if(allSocFeed){
         allSocFeed.forEach((sf)=>{
@@ -9,59 +11,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 Setting = (sf.getAttribute("data-fancy-option")) ? JSON.parse(sf.getAttribute("data-fancy-option")) : '',
                 Get_SN = (sf.getAttribute("data-scroll-normal")) ? JSON.parse(sf.getAttribute("data-scroll-normal")) : '';
 
-            jQuery('[data-fancybox="'+BoxID+'"]', this).fancybox({
-                buttons : Setting.button,
-                image: { 
-                    preload: 0 
+            let optns = {
+                Carousel: {
+                    infinite: Setting.loop,
+                    transition: Setting.transitionEffect
                 },
-                loop: Setting.loop,
-                infobar: Setting.infobar,
-                animationEffect: Setting.animationEffect,
-                animationDuration: Setting.animationDuration,
-                transitionEffect: Setting.transitionEffect,
-                transitionDuration: Setting.transitionDuration,
-                arrows: Setting.arrows,
-                clickContent: Setting.clickContent,
-                clickSlide: Setting.slideclick,
-                dblclickContent: false,
-                dblclickSlide: false,
-                smallBtn: false,
-                iframe : {
-                    preload : 0
+                Toolbar: {
+                    display: {
+                        right: Setting.button,
+                    },
                 },
-                youtube : {
-                    autoplay : 0
-                },
-                vimeo : {
-                    autoplay : 0
-                },
-                mp4 : {
-                    autoplay : 0
-                },                    
-                video: {
-                    autoStart: 0
-                },
-            });
+                contentClick: Setting.clickContent
+            }
+            if(!Setting.arrows){
+                optns.Carousel.Navigation = false;
+            }
+            optns.Thumbs = false;
+            Fancybox.bind('[data-fancybox="'+BoxID+'"]',optns)
 
             let gridItem = sf.querySelectorAll('.grid-item.feed-Facebook');
             if(gridItem){
                 gridItem.forEach((gi)=>{
                     let itemindex = gi.getAttribute('data-index');
-                    jQuery('[data-fancybox="album-'+itemindex+'-'+BoxID+'"]',this).fancybox({
-                        buttons : Setting.button,
-                        image: { preload: true },
-                        loop: Setting.loop,
-                        infobar: Setting.infobar,
-                        animationEffect:  Setting.animationEffect,
-                        animationDuration: Setting.animationDuration,
-                        transitionEffect: Setting.transitionEffect,
-                        transitionDuration: Setting.transitionDuration,
-                        arrows: Setting.arrows,
-                        clickContent: Setting.clickContent,
-                        clickSlide: Setting.slideclick,
-                        dblclickContent: false,
-                        dblclickSlide: false,
-                    });
+                    Fancybox.bind('[data-fancybox="album-'+itemindex+'-'+BoxID+'"]',optns)
                 })
             }
 
@@ -93,7 +65,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 var target = event.target;
                 if (target.classList.contains('readbtn') && target.closest('.tpgb-social-feed')) {
                     let getCsEl = target.closest('.tpgb-social-feed');
-                    console.log(getCsEl);
                     let gtCuText =  target.getAttribute('aria-label');
                     var div = target.closest('.tpgb-message');
                     var container = div.closest('.tpgb-isotope .post-loop-inner');
@@ -136,7 +107,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
 
                 if (target.classList.contains('readbtn') && target.closest('.fancybox-si')) {
-                    console.log('ccc');
                     let div = target.closest('.tpgb-message');
                     let Scroll = Get_SN;
                     let FcyMsg = target.closest('.tpgb-message');
@@ -171,4 +141,5 @@ document.addEventListener('DOMContentLoaded', () => {
             }             
         });
     }
-});
+  }
+  
